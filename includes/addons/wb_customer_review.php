@@ -719,13 +719,13 @@ class WL_Customer_Review_Element extends Widget_Base {
             echo '<ul class="rating">';
                 for($i = 1; $i <= 5; $i++){
                     if( $i <= $rating_whole ){
-                        echo '<li><i class="fa fa-star"></i></li>';
+                        echo '<li><i class="fas fa-star"></i></li>';
                     } else {
                         if( $rating_fraction != 0 ){
-                            echo '<li><i class="fa fa-star-half-o"></i></li>';
+                            echo '<li><i class="fas fa-star-half-alt"></i></li>';
                             $rating_fraction = 0;
                         } else {
-                            echo '<li><i class="fa fa-star-o"></i></li>';
+                            echo '<li><i class="far fa-star empty"></i></li>';
                         }
                     }
                 }

@@ -154,6 +154,10 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+= Version: 1.7.3 - Date: 2020-11-11 =
+* Template Library Improve
+* Rating improve
+* Style css improve
 
 = Version: 1.7.1 - Date: 2020-10-11 =
 * Capability With the latest WordPress and WooCommerce.

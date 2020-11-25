@@ -133,7 +133,6 @@
             }
             // Projects Data Filter for Free/Pro
             if (htwptTypeValue != "all") {
-                // htwptProjectData = htwptProjectData.filter(i => i.isPro == htwptTypeValue)
                 htwptProjectData = htwptProjectData.filter(i => i.tmpType == htwptTypeValue)
             }
             // Projects Data Filter by Search
@@ -148,7 +147,7 @@
                 let {
                     thumbnail,
                     id,
-                    demoUrl,
+                    url,
                     shareId,
                     title
                 } = htwptPrintData[i],
@@ -261,16 +260,15 @@
                 let {
                     thumbnail,
                     id,
-                    demoUrl,
+                    url,
                     shareId,
                     title,
                     isPro,
                     freePlugins,
                     proPlugins,
                     requiredtheme,
-                    fullimage
                 } = htwptPrintGroupData[i];
-                if(isPro == '1' ){
+                if(isPro == '1'){
                     $impbutton = `<a href="${WLTM.prolink}" target="_blank">${WLTM.buttontxt.buynow}</a>`;
                     $tmptitle = `<h5 class="title">${title} <span>(${WLTM.prolabel})</span></h5>`;
                 }else{
@@ -281,11 +279,11 @@
                             <div class="htwpt-project-item">
                                 <div class="htwpt-project-thumb">
                                     <a href="${thumbnail}" class="htwpt-image htwpt-image-popup">
-                                        <img src="${thumbnail}" data-preview='{"templpateid":"${id}","templpattitle":"${title}","parentid":"${shareId}","fullimage":"${fullimage}"}' alt="${title}" />
+                                        <img src="${thumbnail}" data-preview='{"templpateid":"${id}","templpattitle":"${title}","parentid":"${shareId}","fullimage":"${thumbnail}"}' alt="${title}" />
                                         <span class="img-loader"></span>
                                     </a>
                                     <div class="htwpt-actions">
-                                        <a href="${demoUrl}" target="_blank">${WLTM.buttontxt.preview}</a>
+                                        <a href="${url}" target="_blank">${WLTM.buttontxt.preview}</a>
                                         ${$impbutton}
                                     </div>
                                 </div>
@@ -294,7 +292,7 @@
                                     <h6 class="sub-title">${shareId}</h6>
                                 </div>
                             </div>
-                            <div id="htwpt-popup-prev-${id}" style="display: none;"><img src="${fullimage}" alt="${title}" style="width:100%;"/></div>
+                            <div id="htwpt-popup-prev-${id}" style="display: none;"><img src="${thumbnail}" alt="${title}" style="width:100%;"/></div>
                         </div>`;
             }
             if (!$(htwptLoaderSelector).hasClass('finish')) {

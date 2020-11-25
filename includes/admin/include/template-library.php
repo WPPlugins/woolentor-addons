@@ -5,10 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly.
 class Woolentor_Template_Library{
 
     const TRANSIENT_KEY = 'woolentor_template_info';
-    public static $buylink = null;
 
-    public static $endpoint = WOOLENTOR_ADDONS_PL_URL . 'includes/admin/json/layoutinfofree.json';
-    public static $templateapi = 'https://api.hasthemes.com/api/woolentor/layouts-free-89123/%s.json';
+    public static $endpoint = 'https://woolentor.com/library/wp-json/woolentor/v1/templates';
+    public static $templateapi = 'https://woolentor.com/library/wp-json/woolentor/v1/templates/%s';
 
     public static $api_args = [];
 
@@ -22,7 +21,6 @@ class Woolentor_Template_Library{
     }
 
     function __construct(){
-        self::$buylink = isset( $this->get_templates_info()['pro_link'][0]['url']) ? $this->get_templates_info()['pro_link'][0]['url'] : '#';
         if ( is_admin() ) {
             add_action( 'admin_menu', [ $this, 'admin_menu' ], 225 );
             add_action( 'wp_ajax_woolentor_ajax_request', [ $this, 'templates_ajax_request' ] );
@@ -81,11 +79,6 @@ class Woolentor_Template_Library{
 
     public function library_render_html(){
         require_once WOOLENTOR_ADDONS_PL_PATH . 'includes/admin/include/templates_list.php';
-    }
-
-    // Get Buy Now link
-    public function get_pro_link(){
-        return self::$buylink;
     }
 
     public static function request_remote_templates_info( $force_update ) {
@@ -166,18 +159,21 @@ class Woolentor_Template_Library{
             $response_data  = $this->templates_get_content_remote_request( $templateurl );
             $defaulttitle   = ucfirst( $template_parentid ) .' -> '.$template_title;
 
+
             $args = [
                 'post_type'    => !empty( $page_title ) ? 'page' : 'elementor_library',
                 'post_status'  => !empty( $page_title ) ? 'draft' : 'publish',
                 'post_title'   => !empty( $page_title ) ? $page_title : $defaulttitle,
                 'post_content' => '',
             ];
+
             $new_post_id = wp_insert_post( $args );
 
-            update_post_meta( $new_post_id, '_elementor_data', $response_data['content'] );
-            update_post_meta( $new_post_id, '_elementor_page_settings', $response_data['page_settings'] );
+            update_post_meta( $new_post_id, '_elementor_data', $response_data['content']['content'] );
             update_post_meta( $new_post_id, '_elementor_template_type', $response_data['type'] );
             update_post_meta( $new_post_id, '_elementor_edit_mode', 'builder' );
+            
+            update_post_meta( $new_post_id, '_elementor_page_settings', $response_data['page_settings'] );
 
             if ( $new_post_id && ! is_wp_error( $new_post_id ) ) {
                 update_post_meta( $new_post_id, '_wp_page_template', !empty( $response_data['page_template'] ) ? $response_data['page_template'] : 'elementor_canvas' );
@@ -186,7 +182,7 @@ class Woolentor_Template_Library{
             echo json_encode(
                 array( 
                     'id'      => $new_post_id,
-                    'edittxt' => !empty( $page_title ) ? esc_html__( 'Edit Page', 'woolentor' ) : esc_html__( 'Edit Template', 'woolentor' )
+                    'edittxt' => !empty( $page_title ) ? esc_html__( 'Edit Page', 'move-pro' ) : esc_html__( 'Edit Template', 'move-pro' )
                 )
             );
         }

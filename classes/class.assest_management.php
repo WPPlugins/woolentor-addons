@@ -231,7 +231,7 @@ class Assets_Management{
                 'version'          => WOOLENTOR_VERSION,
                 'pluginURL'        => plugin_dir_url( __FILE__ ),
                 'alldata'          => ( !empty( \Woolentor_Template_Library::instance()->get_templates_info()['templates'] ) ? \Woolentor_Template_Library::instance()->get_templates_info()['templates']:array() ),
-                'prolink'          => ( !empty( \Woolentor_Template_Library::instance()->get_pro_link() ) ? \Woolentor_Template_Library::instance()->get_pro_link() : '#' ),
+                'prolink'          => 'https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd',
                 'prolabel'         => esc_html__( 'Pro', 'woolentor' ),
                 'loadingimg'       => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/images/loading.gif',
                 'message'          =>[

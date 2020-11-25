@@ -326,33 +326,40 @@ if( class_exists('WooCommerce') ){
             if ( get_option( 'woocommerce_enable_review_rating' ) === 'no' ) { return; }
             global $product;
             $rating_count = $product->get_rating_count();
-            $review_count = $product->get_review_count();
             $average      = $product->get_average_rating();
+            $rating_whole = floor($average);
+            $rating_fraction = $average - $rating_whole;
+            $flug = 0;   
+            
             if ( $rating_count > 0 ) {
-                $rating_whole = $average / 5*100;
                 $wrapper_class = is_single() ? 'rating-number' : 'top-rated-rating';
                 ob_start();
             ?>
-            <div class="<?php echo esc_attr( $wrapper_class ); ?>">
-                <span class="ht-product-ratting">
-                    <span class="ht-product-user-ratting" style="width: <?php echo esc_attr( $rating_whole );?>%;">
-                        <i class="sli sli-star"></i>
-                        <i class="sli sli-star"></i>
-                        <i class="sli sli-star"></i>
-                        <i class="sli sli-star"></i>
-                        <i class="sli sli-star"></i>
+                <div class="<?php echo esc_attr( $wrapper_class ); ?>">
+                    <span class="ht-product-ratting">
+                        <span class="ht-product-user-ratting">
+                            <?php for($i = 1; $i <= 5; $i++){
+                                if( $i <= $rating_whole ){
+                                    echo '<i class="fas fa-star"></i>';
+                                } else {
+                                    if( $rating_fraction > 0 && $flug == 0 ){
+                                        echo '<i class="fas fa-star-half-alt"></i>';
+                                        $flug = 1;
+                                    } else {
+                                        echo '<i class="far fa-star empty"></i>';
+                                    }
+                                }
+                            } ?>
+                        </span>
                     </span>
-                    <i class="sli sli-star"></i>
-                    <i class="sli sli-star"></i>
-                    <i class="sli sli-star"></i>
-                    <i class="sli sli-star"></i>
-                    <i class="sli sli-star"></i>
-                </span>
-            </div>
-            <?php
-                $html = ob_get_clean();
-            } else { $html  = ''; }
-            return $html;
+                </div>
+                 <?php
+                    $html = ob_get_clean();
+                } else {
+                    $html  = '';
+                }
+
+                return $html;
         }
     }
 

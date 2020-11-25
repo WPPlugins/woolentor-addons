@@ -97,6 +97,9 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         '5' => esc_html__( '5', 'woolentor' ),
                         '6' => esc_html__( '6', 'woolentor' ),
                     ],
+                    'condition' => [
+                        'proslider!' => 'yes',
+                    ]
                 ]
             );
 
@@ -273,10 +276,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
                             'default' =>'#23252a',
                             'selectors' => [
                                 '{{WRAPPER}} .ht-tab-menus li a' => 'color: {{VALUE}};',
@@ -289,10 +288,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Product tab menu background', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
                             'default' =>'#ffffff',
                             'selectors' => [
                                 '{{WRAPPER}} .ht-tab-menus li a' => 'background-color: {{VALUE}} !important;',
@@ -360,10 +355,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
                             'default' =>'#23252a',
                             'selectors' => [
                                 '{{WRAPPER}} .ht-tab-menus li a:hover' => 'color: {{VALUE}};',
@@ -377,10 +368,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Product tab menu background', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
                             'default' =>'#ffffff',
                             'selectors' => [
                                 '{{WRAPPER}} .ht-tab-menus li a:hover' => 'background-color: {{VALUE}} !important;',
@@ -656,10 +643,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                             [
                                 'label' => __( 'Color', 'woolentor' ),
                                 'type' => Controls_Manager::COLOR,
-                                'scheme' => [
-                                    'type' => Scheme_Color::get_type(),
-                                    'value' => Scheme_Color::COLOR_1,
-                                ],
                                 'default' =>'#dddddd',
                                 'selectors' => [
                                     '{{WRAPPER}} .product-slider .slick-arrow' => 'color: {{VALUE}};',
@@ -672,10 +655,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                             [
                                 'label' => __( 'Background Color', 'woolentor' ),
                                 'type' => Controls_Manager::COLOR,
-                                'scheme' => [
-                                    'type' => Scheme_Color::get_type(),
-                                    'value' => Scheme_Color::COLOR_1,
-                                ],
                                 'default' =>'#ffffff',
                                 'selectors' => [
                                     '{{WRAPPER}} .product-slider .slick-arrow' => 'background-color: {{VALUE}} !important;',
@@ -728,10 +707,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                 [
                                     'label' => __( 'Background Color', 'woolentor' ),
                                     'type' => Controls_Manager::COLOR,
-                                    'scheme' => [
-                                        'type' => Scheme_Color::get_type(),
-                                        'value' => Scheme_Color::COLOR_1,
-                                    ],
                                     'default' =>'#ffffff',
                                     'selectors' => [
                                         '{{WRAPPER}} .product-slider .slick-dots li button' => 'background-color: {{VALUE}} !important;',
@@ -783,10 +758,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                             [
                                 'label' => __( 'Color', 'woolentor' ),
                                 'type' => Controls_Manager::COLOR,
-                                'scheme' => [
-                                    'type' => Scheme_Color::get_type(),
-                                    'value' => Scheme_Color::COLOR_1,
-                                ],
                                 'default' =>'#23252a',
                                 'selectors' => [
                                     '{{WRAPPER}} .product-slider .slick-arrow:hover' => 'color: {{VALUE}};',
@@ -799,10 +770,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                             [
                                 'label' => __( 'Background', 'woolentor' ),
                                 'type' => Controls_Manager::COLOR,
-                                'scheme' => [
-                                    'type' => Scheme_Color::get_type(),
-                                    'value' => Scheme_Color::COLOR_1,
-                                ],
                                 'default' =>'#ffffff',
                                 'selectors' => [
                                     '{{WRAPPER}} .product-slider .slick-arrow:hover' => 'background-color: {{VALUE}} !important;',
@@ -844,10 +811,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                 [
                                     'label' => __( 'Background Color', 'woolentor' ),
                                     'type' => Controls_Manager::COLOR,
-                                    'scheme' => [
-                                        'type' => Scheme_Color::get_type(),
-                                        'value' => Scheme_Color::COLOR_1,
-                                    ],
                                     'default' =>'#282828',
                                     'selectors' => [
                                         '{{WRAPPER}} .product-slider .slick-dots li button:hover' => 'background-color: {{VALUE}} !important;',
@@ -940,10 +903,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Product Image Background', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
                             'default' =>'#ffffff',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .product-inner .image-wrap' => 'background-color: {{VALUE}} !important;',
@@ -968,10 +927,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Product Content Background', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
                             'default' =>'#ffffff',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .product-inner .content' => 'background-color: {{VALUE}} !important;',
@@ -1031,10 +986,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Title color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
+                            'default' =>'#444444',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .product-inner .content .title a' => 'color: {{VALUE}};',
                             ],
@@ -1054,12 +1006,10 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Price color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
+                            'default' =>'#444444',
                             'selectors' => [
-                                '{{WRAPPER}} .product-item .product-inner .content .price' => 'color: {{VALUE}};',
+                                '{{WRAPPER}} .product-item .product-inner .content .price ' => 'color: {{VALUE}};',
+                                '{{WRAPPER}} .product-item .product-inner .content .price .amount' => 'color: {{VALUE}};',
                             ],
                         ]
                     );
@@ -1069,7 +1019,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'name' => 'pricetypography',
                             'scheme' => Scheme_Typography::TYPOGRAPHY_1,
-                            'selector' => '{{WRAPPER}} .product-item .product-inner .content .price',
+                            'selector' => '{{WRAPPER}} .product-item .product-inner .content .price ',
                         ]
                     );
 
@@ -1119,10 +1069,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Title color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
+                            'default' =>'#dc9a0e',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .product-inner .content .title a:hover' => 'color: {{VALUE}};',
                             ],
@@ -1134,10 +1081,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Product content background', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
                             'default' =>'#ffffff',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .product-inner .product_information_area .content' => 'background-color: {{VALUE}} !important;',
@@ -1187,10 +1130,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
+                            'default' =>'#444444',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .actions a, {{WRAPPER}} .product-item .woocommerce.compare-button a.button, {{WRAPPER}} .product-item .actions a::before' => 'color: {{VALUE}};',
                             ],
@@ -1202,10 +1142,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Backgournd Color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
+                            'default' =>'#ffffff',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .actions' => 'background-color: {{VALUE}};',
                             ],
@@ -1253,10 +1190,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
+                            'default' =>'#dc9a0e',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .actions a:hover, {{WRAPPER}} .product-item .woocommerce.compare-button a.button:hover, {{WRAPPER}} .product-item .actions a:hover::before' => 'color: {{VALUE}};',
                             ],
@@ -1268,10 +1202,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         [
                             'label' => __( 'Backgournd Color', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
-                            'scheme' => [
-                                'type' => Scheme_Color::get_type(),
-                                'value' => Scheme_Color::COLOR_1,
-                            ],
+                            'default' =>'#ffffff',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .actions:hover' => 'background-color: {{VALUE}};',
                             ],
