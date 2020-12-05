@@ -431,6 +431,44 @@ if( class_exists('WooCommerce') ){
 }
 
 /**
+ * [woolentor_pro_get_taxonomies]
+ * @return [array] product texonomies
+ */
+function woolentor_get_taxonomies( $object = 'product' ) {
+    $all_taxonomies = get_object_taxonomies( $object );
+    $taxonomies_list = [];
+    foreach ( $all_taxonomies as $taxonomy_data ) {
+        $taxonomy = get_taxonomy( $taxonomy_data );
+        if( $taxonomy->show_ui ) {
+            $taxonomies_list[ $taxonomy_data ] = $taxonomy->label;
+        }
+    }
+    return $taxonomies_list;
+}
+
+/**
+ * [woolentor_order_by_opts]
+ * @return [array] [description]
+ */
+function woolentor_order_by_opts() {
+    $options = [
+        'none'                  => esc_html__( 'None', 'woolentor' ),
+        'ID'                    => esc_html__( 'ID', 'woolentor' ),
+        'date'                  => esc_html__( 'Date', 'woolentor' ),
+        'name'                  => esc_html__( 'Name', 'woolentor' ),
+        'title'                 => esc_html__( 'Title', 'woolentor' ),
+        'comment_count'         => esc_html__( 'Comment count', 'woolentor' ),
+        'rand'                  => esc_html__( 'Random', 'woolentor' ),
+        'featured'              => esc_html__( 'Featured', 'woolentor' ),
+        '_price'                => esc_html__( 'Product Price', 'woolentor' ),
+        'total_sales'           => esc_html__( 'Top Seller', 'woolentor' ),
+        '_wc_average_rating'    => esc_html__( 'Top Rated', 'woolentor' ),
+    ];
+    return apply_filters( 'woolentor_order_by_opts', $options );
+
+}
+
+/**
 * Usages: Compare button shortcode [yith_compare_button] From "YITH WooCommerce Compare" plugins.
 * Plugins URL: https://wordpress.org/plugins/yith-woocommerce-compare/
 * File Path: yith-woocommerce-compare/includes/class.yith-woocompare-frontend.php

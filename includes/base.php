@@ -348,6 +348,7 @@ final class Base {
             if( !is_admin() && !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && woolentor_get_option( 'enablerenamelabel', 'woolentor_rename_label_tabs', 'off' ) == 'on' ){
                 require( WOOLENTOR_ADDONS_PL_PATH.'includes/rename_label.php' );
             }
+            require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.product_query.php' );
         }
 
         // Search

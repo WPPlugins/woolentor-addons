@@ -62,6 +62,7 @@ class Widgets_Control{
         if( woolentor_get_option( 'enablecustomlayout', 'woolentor_woo_template_tabs', 'on' ) == 'on' ){
             $wlb_element  = array(
                 'wb_archive_product',
+                'wl_product_filter',
                 'wb_product_title',
                 'wb_product_related',
                 'wb_product_add_to_cart',

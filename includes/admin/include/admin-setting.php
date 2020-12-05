@@ -330,6 +330,14 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'  => 'wl_product_filter',
+                    'label'  => __( 'Product Filter', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
                     'name'  => 'wb_product_title',
                     'label'  => __( 'Product Title', 'woolentor' ),
                     'type'  => 'checkbox',
