@@ -57,7 +57,10 @@ class WooLentorBlocks_Store_Feature{
 	public function render_content( $settings, $content ){
 		
 		$uniqClass = 'woolentor-'.$settings['blockUniqId'];
+		$areaClasses = array('woolentor-store-feature-area');
 		$classes = array( $uniqClass, 'woolentor-blocks ht-feature-wrap' );
+
+		!empty( $settings['align'] ) ? $areaClasses[] = 'align'.$settings['align'] : '';
 
 		!empty( $settings['className'] ) ? $classes[] = $settings['className'] : '';
         !empty( $settings['layout'] ) ? $classes[] = 'ht-feature-style-'.$settings['layout'] : 'ht-feature-style-1';
@@ -109,26 +112,28 @@ class WooLentorBlocks_Store_Feature{
 		ob_start();
 		?>
 			<style><?php echo $all_styles; ?></style>
-			<div class="<?php echo implode(' ', $classes ); ?>">
+			<div class="<?php echo implode(' ', $areaClasses ); ?>">
+				<div class="<?php echo implode(' ', $classes ); ?>">
 
-				<div class="ht-feature-inner">
-					<?php
-						if( !empty( $store_image ) ){
-							echo '<div class="ht-feature-img">'.$store_image.'</div>';
-						}
-					?>
-					<div class="ht-feature-content">
+					<div class="ht-feature-inner">
 						<?php
-							if( !empty( $settings['title'] ) ){
-								echo '<h4>'.$settings['title'].'</h4>';
-							}
-							if( !empty( $settings['subTitle'] ) ){
-								echo '<p>'.$settings['subTitle'].'</p>';
+							if( !empty( $store_image ) ){
+								echo '<div class="ht-feature-img">'.$store_image.'</div>';
 							}
 						?>
+						<div class="ht-feature-content">
+							<?php
+								if( !empty( $settings['title'] ) ){
+									echo '<h4>'.$settings['title'].'</h4>';
+								}
+								if( !empty( $settings['subTitle'] ) ){
+									echo '<p>'.$settings['subTitle'].'</p>';
+								}
+							?>
+						</div>
 					</div>
-				</div>
 
+				</div>
 			</div>
 		<?php
 		return ob_get_clean();

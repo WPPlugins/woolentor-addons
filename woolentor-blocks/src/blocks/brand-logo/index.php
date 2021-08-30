@@ -58,8 +58,10 @@ class WooLentorBlocks_Brand_Logo{
 		
 		$uniqClass = 'woolentor-'.$settings['blockUniqId'];
 		$classes = array( $uniqClass, 'ht-brand-wrap' );
+		$areaClasses = array( 'woolentor-brand-area' );
 
-		!empty( $settings['className'] ) ? $classes[] = $settings['className'] : '';
+		!empty( $settings['align'] ) ? $areaClasses[] = 'align'.$settings['align'] : '';
+
         !empty( $settings['columns'] ) ? $classes[] = 'wl-columns-'.$settings['columns'] : 'wl-columns-6';
 
 		$default_img = '<img src="'.WOOLENTOR_BLOCK_URL.'/src/assets/images/brand.png'.'" alt="'.esc_html__('Brand Logo','woolentor').'">';
@@ -80,6 +82,8 @@ class WooLentorBlocks_Brand_Logo{
 		$brandImageBorderRadius = woolentorBlocks_Dimention_Control( $settings, 'brandImageBorderRadius', 'border-radius' );
 		$brandImageBorderColor = woolentorBlocks_generate_css( $settings, 'brandImageBorderColor', 'border-color' );
 
+		$itemSpace = ! $settings['noGutter'] ? $settings['itemSpace'] : '0';
+
 		$all_styles = "
 			.{$uniqClass} .wl-single-brand{
 				{$singleItemAreaBorderType}
@@ -97,43 +101,45 @@ class WooLentorBlocks_Brand_Logo{
 				{$brandImageBorderColor}
 			}
 			.{$uniqClass} .wl-row > [class*='col-']{
-				padding: 0  {$settings['itemSpace']}px;
+				padding: 0  {$itemSpace}px;
 			}
 		";
 
 		ob_start();
 		?>
 			<style><?php echo $all_styles; ?></style>
-			<div class="<?php echo implode(' ', $classes ); ?>">
-				<?php
-					$collumval = 'wl-col-6';
-					if( !empty( $settings['columns'] ) ){
-						$collumval = 'wl-col-'.$settings['columns'];
-					}
-					
-					if( is_array( $brands ) ){
-						echo '<div class="wl-row '.( $settings['noGutter'] === true ? 'wlno-gutters' : '' ).'">';
-							foreach ( $brands as $key => $brand ) {
-			
-								$image = !empty( $brand['image']['id'] ) ? wp_get_attachment_image( $brand['image']['id'], 'full' ) : $default_img;
-			
-								if( !empty( $brand['link'] ) ){
-									$logo = sprintf('<a href="%s" target="_blank">%s</a>',esc_url( $brand['link'] ), $image );
-								}else{
-									$logo = $image;
-								}
-			
-								?>
-									<div class="<?php echo esc_attr( esc_attr( $collumval ) ); ?>">
-										<div class="wl-single-brand">
-											<?php echo $logo; ?>
+			<div class="<?php echo implode(' ', $areaClasses ); ?>">
+				<div class="<?php echo implode(' ', $classes ); ?>">
+					<?php
+						$collumval = 'wl-col-6';
+						if( !empty( $settings['columns'] ) ){
+							$collumval = 'wl-col-'.$settings['columns'];
+						}
+						
+						if( is_array( $brands ) ){
+							echo '<div class="wl-row '.( $settings['noGutter'] === true ? 'wlno-gutters' : '' ).'">';
+								foreach ( $brands as $key => $brand ) {
+				
+									$image = !empty( $brand['image']['id'] ) ? wp_get_attachment_image( $brand['image']['id'], 'full' ) : $default_img;
+				
+									if( !empty( $brand['link'] ) ){
+										$logo = sprintf('<a href="%s" target="_blank">%s</a>',esc_url( $brand['link'] ), $image );
+									}else{
+										$logo = $image;
+									}
+				
+									?>
+										<div class="<?php echo esc_attr( esc_attr( $collumval ) ); ?>">
+											<div class="wl-single-brand">
+												<?php echo $logo; ?>
+											</div>
 										</div>
-									</div>
-								<?php
-							}
-						echo '</div>';
-					}
-				?>
+									<?php
+								}
+							echo '</div>';
+						}
+					?>
+				</div>
 			</div>
 		<?php
 		return ob_get_clean();

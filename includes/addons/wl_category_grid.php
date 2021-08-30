@@ -323,7 +323,6 @@ class WL_Category_Grid_Element extends Widget_Base {
                 ]
             );
 
-
             $this->add_control(
                 'slanimation_speed',
                 [
@@ -1031,7 +1030,7 @@ class WL_Category_Grid_Element extends Widget_Base {
 
                     <?php if( '1' === $layout ): ?>
                         <div class="ht-category-wrap">
-                            <?php if( !empty( $thumbnails ) ):?>
+                            <?php if( !empty( $thumbnails ) ): ?>
                             <div class="ht-category-image ht-category-image-zoom">
                                 <a class="ht-category-border" href="<?php echo esc_url( $term_link ); ?>">
                                     <?php echo $thumbnails; ?>

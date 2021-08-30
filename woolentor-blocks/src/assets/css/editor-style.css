@@ -1,12 +1,6 @@
-.wp-block-woolentor-image-marker .wlb_image_pointer .wlb_pointer_box h4{
-    margin-top: 0;
-}
 .wp-core-ui .wp-block-woolentor-product-tab .button:hover{
     background-color: inherit;
     border-radius: 20px;
-}
-.wp-core-ui select[multiple] {
-    height: auto !important;
 }
 .woolentor-alignment-btn-group{
     justify-content: start;
@@ -47,6 +41,19 @@ span.woolentor-reset-btn:hover{
     margin-bottom: 0;
 }
 
+/* Category grid */
+.wp-block-woolentor-category-grid .components-spinner{
+    margin: 0 auto;
+}
+.product-slider .slick-arrow{
+    display: block !important;
+}
+.product-slider .slick-arrow i{
+    font-style: normal !important;
+}
+.product-slider .slick-dots{
+    display: flex !important;
+}
 /* Section Title */
 h2.woolentor-blocks-section-title {
     margin: 0;
@@ -112,7 +119,7 @@ h2.woolentor-blocks-section-title {
 .wp-block-selector-woolentor-dimensions-control button.components-button.has-icon .dashicon{
     margin-right: 0;
 }
-.wp-block-selector-woolentor-dimensions-control button.components-button.has-icon:focus,.wp-block-selector-woolentor-dimensions-control .woolentor-dimensions-btn-group button:focus{
+.wp-block-selector-woolentor-dimensions-control button.components-button.has-icon:focus,.wp-block-selector-woolentor-dimensions-control .woolentor-dimensions-btn-group button:focus,.wp-block-selector-woolentor-dimensions-control .components-button.is-secondary.has-icon{
     box-shadow: none !important;
 }
 .wp-block-selector-woolentor-dimensions-control .woolentor-dimensions-btn-group button{
@@ -126,11 +133,11 @@ h2.woolentor-blocks-section-title {
 /* Background Control */
 .wp-block-selector-woolentor-background-control .components-select-control .components-flex__item,.wp-block-selector-woolentor-background-control .components-select-control .components-input-control__container{
     width: 50% !important;
-    flex: 0 0 50% !important;
+    flex: 0 1 50%;
 }
 
 /* Repeter Field style */
-.woolentor_repeater-fields .woolentor_repeater-controls {
+.woolentor_repeater-fields .woolentor_repeater-controls:not(.woolentor_active_repeter) {
     display: none;
 }
 .woolentor_repeater-fields {
@@ -158,4 +165,30 @@ h2.woolentor-blocks-section-title {
     border: 1px solid #d5dadf;
     padding: 10px;
     border-top: 0;
+}
+
+/* Taxonomy Field style */
+.woolentor-component-taxonomy-area {
+    margin-bottom: 20px;
+}
+.woolentor-component-taxonomy-fileds {
+    max-height: 290px;
+    overflow: hidden;
+    transition: 0.4s;
+}
+.woolentor-component-taxonomy-fileds:hover{
+    overflow-y: auto;
+}
+.woolentor-component-taxonomy-fileds::-webkit-scrollbar {
+    width: 5px;
+}
+.woolentor-component-taxonomy-fileds::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.woolentor-component-taxonomy-fileds::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 5px;
+}
+.woolentor-component-taxonomy-fileds::-webkit-scrollbar-thumb:hover {
+    background: #555;
 }

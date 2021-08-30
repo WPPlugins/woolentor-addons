@@ -58,7 +58,7 @@ class WL_Brand_Element extends Widget_Base {
                         'default' => esc_html__('Default','woolentor'),
                     ],
                     'label_block' => true,
-                    'description'   => wp_kses_post( 'Slider layout are available in the pro version. (<a href="'.esc_url('https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd').'" target="_blank">Get Pro</a>)', 'woolentor' ),
+                    'description' => sprintf( __( 'Slider layouts are available in the pro version. <a href="%s" target="_blank">Get Pro</a>', 'woolentor' ), esc_url( 'https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd' ) ),
                 ]
             );
 
@@ -219,7 +219,7 @@ class WL_Brand_Element extends Widget_Base {
                                 __( 'Slider Option', 'woolentor' ) .
                             '</div>
                             <div class="elementor-nerd-box-message">' .
-                                __( 'Purchase our premium version to unlock these pro feature!', 'woolentor' ) .
+                                __( 'Purchase our premium version to unlock these pro features!', 'woolentor' ) .
                             '</div>
                             <a class="elementor-nerd-box-link elementor-button elementor-button-default elementor-go-pro" href="' . esc_url( 'https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd' ) . '" target="_blank">' .
                                 __( 'Go Pro', 'woolentor' ) .
@@ -362,7 +362,7 @@ class WL_Brand_Element extends Widget_Base {
                             __( 'Slider Controller Style', 'woolentor' ) .
                         '</div>
                         <div class="elementor-nerd-box-message">' .
-                            __( 'Purchase our premium version to unlock these pro feature!', 'woolentor' ) .
+                            __( 'Purchase our premium version to unlock these pro features!', 'woolentor' ) .
                         '</div>
                         <a class="elementor-nerd-box-link elementor-button elementor-button-default elementor-go-pro" href="' . esc_url( 'https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd' ) . '" target="_blank">' .
                             __( 'Go Pro', 'woolentor' ) .

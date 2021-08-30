@@ -47,7 +47,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".ht-feature-wrap"
         },
@@ -58,7 +59,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".ht-feature-wrap"
         },
@@ -81,7 +83,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".ht-feature-wrap .ht-feature-content h4"
         },
@@ -100,7 +103,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".ht-feature-wrap .ht-feature-content p"
         }

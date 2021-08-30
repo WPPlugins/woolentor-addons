@@ -1131,17 +1131,23 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
                         // Get newly selected elements
                         var currentlySelected = $(this).val();
                         if( currentlySelected != null ){
-                            var newSelections = currentlySelected.filter(function (element) {
-                                return previouslySelected.indexOf(element) == -1;
-                            });
-                            previouslySelected = currentlySelected;
-                            if (newSelections.length) {
-                                // If there are multiple new selections, we'll take the last in the list
-                                var lastSelected = newSelections.reverse()[0];
+
+                             if( currentlySelected.length == 0 ){
+                                window.location = current_url;
+                            }else{
+                                var newSelections = currentlySelected.filter(function (element) {
+                                    return previouslySelected.indexOf(element) == -1;
+                                });
+                                previouslySelected = currentlySelected;
+                                if (newSelections.length) {
+                                    // If there are multiple new selections, we'll take the last in the list
+                                    var lastSelected = newSelections.reverse()[0];
+                                }
+                                if ( lastSelected ) {
+                                    window.location = lastSelected;
+                                }
                             }
-                            if ( lastSelected ) {
-                                window.location = lastSelected;
-                            }
+                            
                         }else{
                             window.location = current_url;
                         }

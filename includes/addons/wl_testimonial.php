@@ -86,7 +86,7 @@ class WL_Testimonial_Element extends Widget_Base {
                 [
                     'label'   => __( 'Designation', 'woolentor' ),
                     'type'    => Controls_Manager::TEXT,
-                    'default' => __('Deginer','woolentor'),
+                    'default' => __('Designer','woolentor'),
                 ]
             );
 
@@ -139,7 +139,7 @@ class WL_Testimonial_Element extends Widget_Base {
 
                         [
                             'client_name' => __('Anna Miller','woolentor'),
-                            'client_designation' => __( 'Deginer','woolentor' ),
+                            'client_designation' => __( 'Designer','woolentor' ),
                             'client_say' => __( '“ Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, laboris consequat. ”', 'woolentor' ),
                         ],
 

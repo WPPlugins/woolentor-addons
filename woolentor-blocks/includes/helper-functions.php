@@ -64,5 +64,49 @@ function woolentorBlocks_Background_Control( $settings, $attribute ){
         return false;
     }
     
+}
+
+/**
+ * Get Category data
+ */
+function woolentorBlocks_taxnomy_data( $taxnomySlug = '', $number = 20, $order = 'asc', $type = '' ){
     
+    $data = array();
+    $taxnomyKey = 'product_cat';
+
+    $queryArg = array(
+        'orderby'    => 'name',
+        'order'      => $order,
+        'number'     => $number,
+        'hide_empty' => true,
+    );
+
+    if( !empty( $taxnomySlug ) ){
+        $queryArg['slug'] = $taxnomySlug;
+    }
+
+    $term_data = get_terms( 'product_cat', $queryArg );
+
+    if( !empty( $term_data ) && !is_wp_error( $term_data ) ){
+
+        foreach ( $term_data as $terms ) {
+            $tempData = array();
+            $thumbnail_id   = get_term_meta( $terms->term_id, 'thumbnail_id', true ) ? get_term_meta( $terms->term_id, 'thumbnail_id', true ) : ''; 
+            $image_src      = $thumbnail_id ? wp_get_attachment_url( $thumbnail_id ) : '';
+            $tempData['link']   = get_term_link( $terms );
+            $tempData['name']   = $terms->name;
+            $tempData['desc']   = $terms->description;
+            $tempData['count']  = $terms->count;
+            $tempData['image']  = [
+                'src'            => $image_src,
+                'id'             => $thumbnail_id,
+                'placeholderImg' => wc_placeholder_img_src( 'woocommerce_single' )
+            ];
+            $data[] = $tempData;
+        }
+        
+    }
+
+    return $data;
+
 }

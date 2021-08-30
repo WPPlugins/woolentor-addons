@@ -53,7 +53,7 @@ h2.element_section_title.margin_0 {
 }
 
 .woolentor-setting-area .metabox-holder .group{
-  padding: 25px;
+  padding: 25px 0 25px 20px;
 }
 #wpbody-content .woolentor-setting-area .metabox-holder {
     padding-top: 0;
@@ -183,14 +183,23 @@ h2.element_section_title.margin_0 {
 #woolentor_elements_tabs table tr.woolentor_table_row{
   border: 1px solid #ddd;
   float: left;
-  margin-bottom: 5px;
-  margin-right: 5px;
-  padding: 0 20px;
+  margin: 0 5px 5px 0px;
+  padding: 0 14px;
 }
-#woolentor_elements_tabs table tr td,#woolentor_elements_tabs table tr th{
+#woolentor_elements_tabs table tr th {
+    padding: 15px 0 14px 0;
+    width: 226px;
+    line-height: 1;
+    vertical-align: middle;
+}
+@media (min-width: 1366px) and (max-width: 1479px) {
+#woolentor_elements_tabs table tr th {
+    width: 198px;
+}
+}
+#woolentor_elements_tabs table tr td, #woolentor_elements_tabs table tr th {
     padding-right: 0;
 }
-
 #woolentor_elements_tabs table tr.htmega_title_row{
   border: medium none;
   display: block;
@@ -208,7 +217,7 @@ h2.element_section_title.margin_0 {
 /* Check box */
 .htoptions_element_checkbox label {
     padding: 2px;
-    width: 43px;
+    width: 35px;
     height: 15px;
     background-color: #2c3e50;
     border-radius: 60px;
@@ -258,7 +267,7 @@ h2.element_section_title.margin_0 {
 }
 .htoptions_element_checkbox input:checked + label::after {
     background-color: #22b9ff;
-    margin-left: 23px;
+    margin-left: 14px;
 }
 
 .woolentor_table_row span{

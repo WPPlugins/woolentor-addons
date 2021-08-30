@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WooLentor - WooCommerce Elementor Addons + Builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-07-27 04:57+0000\n"
+"POT-Creation-Date: 2021-08-07 10:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -238,6 +238,7 @@ msgid "99Fy Pro - included in WooLentor Pro"
 msgstr ""
 
 #: includes/addons/product_tabs.php:1475 includes/addons/product_tabs.php:1601
+#: woolentor-blocks/src/blocks/product-tab/index.php:373
 msgid ":"
 msgstr ""
 
@@ -338,7 +339,7 @@ msgstr ""
 msgid "Additional information"
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:83
+#: includes/addons/wl_faq.php:179 includes/addons/wl_product_filter.php:83
 #: includes/addons/wl_product_horizontal_filter.php:186
 msgid "Additional Options"
 msgstr ""
@@ -346,10 +347,6 @@ msgstr ""
 #: includes/admin/include/admin-setting.php:959
 #: includes/admin/include/admin-setting.php:962
 msgid "Address Optional"
-msgstr ""
-
-#: includes/addons/wl_faq.php:179
-msgid "Aditional Options"
 msgstr ""
 
 #: includes/addons/wb_product_suggest_price.php:87
@@ -365,12 +362,20 @@ msgstr ""
 msgid "Advance Product Image <span>( Pro )</span>"
 msgstr ""
 
-#: includes/addons/wl_category_grid.php:572
+#: includes/addons/wl_category_grid.php:571
 msgid "After Border Color"
 msgstr ""
 
 #: includes/addons/wl_faq.php:242
 msgid "After Title"
+msgstr ""
+
+#: includes/admin/include/admin-setting.php:1262
+msgid "AJAX Add to Cart on Single Product page"
+msgstr ""
+
+#: includes/admin/include/admin-setting.php:1253
+msgid "AJAX Search Widget"
 msgstr ""
 
 #: includes/admin/include/admin-setting.php:1252
@@ -439,7 +444,7 @@ msgid "Archive Product"
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:274
-#: includes/addons/wl_category_grid.php:438
+#: includes/addons/wl_category_grid.php:437
 #: includes/addons/wl_onepage_slider.php:156
 #: includes/addons/wl_product_horizontal_filter.php:291
 #: includes/addons/wl_store_features.php:127
@@ -475,7 +480,7 @@ msgid "Ascending"
 msgstr ""
 
 #: includes/addons/product_tabs.php:503
-#: includes/addons/wl_category_grid.php:330
+#: includes/addons/wl_category_grid.php:329
 #: includes/addons/wl_testimonial.php:363
 msgid "Autoplay animation speed"
 msgstr ""
@@ -486,7 +491,7 @@ msgstr ""
 msgid "Autoplay speed"
 msgstr ""
 
-#: includes/addons/wl_category_grid.php:1014
+#: includes/addons/wl_category_grid.php:1013
 msgid "Awaiting category image"
 msgstr ""
 
@@ -520,8 +525,8 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:335
 #: includes/addons/wb_product_suggest_price.php:433
 #: includes/addons/wb_product_suggest_price.php:510
-#: includes/addons/wl_category_grid.php:468
-#: includes/addons/wl_category_grid.php:850 includes/addons/wl_faq.php:304
+#: includes/addons/wl_category_grid.php:467
+#: includes/addons/wl_category_grid.php:849 includes/addons/wl_faq.php:304
 #: includes/addons/wl_faq.php:382 includes/addons/wl_faq.php:467
 #: includes/addons/wl_faq.php:645 includes/addons/wl_faq.php:780
 #: includes/addons/wl_onepage_slider.php:192
@@ -567,9 +572,9 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:661
 #: includes/addons/wb_product_suggest_price.php:772
 #: includes/addons/wb_product_suggest_price.php:804
-#: includes/addons/wl_category_grid.php:716
-#: includes/addons/wl_category_grid.php:790
-#: includes/addons/wl_category_grid.php:890
+#: includes/addons/wl_category_grid.php:715
+#: includes/addons/wl_category_grid.php:789
+#: includes/addons/wl_category_grid.php:889
 #: includes/addons/wl_testimonial.php:851
 #: includes/addons/wl_testimonial.php:925
 #: includes/addons/wl_testimonial.php:1025
@@ -619,7 +624,7 @@ msgstr ""
 msgid "Banner Title"
 msgstr ""
 
-#: includes/addons/wl_category_grid.php:630
+#: includes/addons/wl_category_grid.php:629
 msgid "Before Border Color"
 msgstr ""
 
@@ -664,11 +669,11 @@ msgstr ""
 #: includes/addons/wb_wishsuite_table.php:95
 #: includes/addons/wb_wishsuite_table.php:123 includes/addons/wl_brand.php:246
 #: includes/addons/wl_brand.php:327 includes/addons/wl_category.php:268
-#: includes/addons/wl_category_grid.php:515
-#: includes/addons/wl_category_grid.php:728
-#: includes/addons/wl_category_grid.php:802
-#: includes/addons/wl_category_grid.php:862
-#: includes/addons/wl_category_grid.php:903 includes/addons/wl_faq.php:284
+#: includes/addons/wl_category_grid.php:514
+#: includes/addons/wl_category_grid.php:727
+#: includes/addons/wl_category_grid.php:801
+#: includes/addons/wl_category_grid.php:861
+#: includes/addons/wl_category_grid.php:902 includes/addons/wl_faq.php:284
 #: includes/addons/wl_faq.php:405 includes/addons/wl_faq.php:489
 #: includes/addons/wl_faq.php:674 includes/addons/wl_faq.php:809
 #: includes/addons/wl_onepage_slider.php:528
@@ -744,11 +749,11 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:618
 #: includes/addons/wb_product_suggest_price.php:761
 #: includes/addons/wl_brand.php:254 includes/addons/wl_brand.php:335
-#: includes/addons/wl_category_grid.php:523
-#: includes/addons/wl_category_grid.php:736
-#: includes/addons/wl_category_grid.php:810
-#: includes/addons/wl_category_grid.php:870
-#: includes/addons/wl_category_grid.php:911 includes/addons/wl_faq.php:292
+#: includes/addons/wl_category_grid.php:522
+#: includes/addons/wl_category_grid.php:735
+#: includes/addons/wl_category_grid.php:809
+#: includes/addons/wl_category_grid.php:869
+#: includes/addons/wl_category_grid.php:910 includes/addons/wl_faq.php:292
 #: includes/addons/wl_faq.php:413 includes/addons/wl_faq.php:497
 #: includes/addons/wl_faq.php:685 includes/addons/wl_faq.php:820
 #: includes/addons/wl_onepage_slider.php:536
@@ -783,12 +788,12 @@ msgstr ""
 msgid "Bottom Space"
 msgstr ""
 
-#: includes/addons/wl_category_grid.php:488
+#: includes/addons/wl_category_grid.php:487
 msgid "Box Color"
 msgstr ""
 
 #: includes/addons/wb_archive_product.php:225
-#: includes/addons/wl_category_grid.php:459 includes/addons/wl_faq.php:314
+#: includes/addons/wl_category_grid.php:458 includes/addons/wl_faq.php:314
 #: includes/addons/wl_faq.php:426 includes/addons/wl_faq.php:523
 #: includes/addons/wl_faq.php:701 includes/addons/wl_faq.php:836
 #: includes/addons/wl_product_horizontal_filter.php:355
@@ -809,7 +814,7 @@ msgid "Brand Link"
 msgstr ""
 
 #: includes/addons/wl_brand.php:47 includes/admin/include/admin-setting.php:372
-#: woolentor-blocks/src/blocks/brand-logo/index.php:65
+#: woolentor-blocks/src/blocks/brand-logo/index.php:67
 msgid "Brand Logo"
 msgstr ""
 
@@ -859,6 +864,7 @@ msgid "Buy"
 msgstr ""
 
 #: classes/class.assest_management.php:327
+#: includes/admin/include/admin-setting.php:1762
 #: includes/admin/include/class.extension-manager.php:222
 #: includes/admin/include/template-library.php:272
 #: includes/admin/include/template-library.php:324
@@ -1139,7 +1145,7 @@ msgid "Collapse Background"
 msgstr ""
 
 #: includes/addons/product_accordion.php:421
-msgid "Collapse Iocn Color"
+msgid "Collapse Icon Color"
 msgstr ""
 
 #: includes/addons/add_banner.php:155 includes/addons/add_banner.php:197
@@ -1179,10 +1185,10 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:412
 #: includes/addons/wb_product_suggest_price.php:498
 #: includes/addons/wb_product_upsell.php:112 includes/addons/wb_whols.php:52
-#: includes/addons/wl_category.php:315 includes/addons/wl_category_grid.php:548
-#: includes/addons/wl_category_grid.php:619
-#: includes/addons/wl_category_grid.php:705
-#: includes/addons/wl_category_grid.php:839 includes/addons/wl_faq.php:435
+#: includes/addons/wl_category.php:315 includes/addons/wl_category_grid.php:547
+#: includes/addons/wl_category_grid.php:618
+#: includes/addons/wl_category_grid.php:704
+#: includes/addons/wl_category_grid.php:838 includes/addons/wl_faq.php:435
 #: includes/addons/wl_faq.php:476 includes/addons/wl_faq.php:548
 #: includes/addons/wl_faq.php:628 includes/addons/wl_faq.php:657
 #: includes/addons/wl_faq.php:763 includes/addons/wl_faq.php:792
@@ -1303,7 +1309,7 @@ msgstr ""
 msgid "Content Settings"
 msgstr ""
 
-#: includes/addons/wl_category_grid.php:611
+#: includes/addons/wl_category_grid.php:610
 msgid "Count"
 msgstr ""
 
@@ -1369,7 +1375,7 @@ msgstr ""
 
 #: includes/admin/include/admin-setting.php:1874
 msgid ""
-"Daniel is a preimum woocommerce theme included in WooLentor pro. It will "
+"Daniel is a premium woocommerce theme included in WooLentor pro. It will "
 "save money for the WooLentor pro users."
 msgstr ""
 
@@ -1387,16 +1393,34 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
+#: includes/admin/include/admin-setting.php:1312
+#: includes/admin/include/admin-setting.php:1326
+#: includes/admin/include/admin-setting.php:1333
+#: includes/admin/include/admin-setting.php:1347
+#: includes/admin/include/admin-setting.php:1354
+#: includes/admin/include/admin-setting.php:1368
+#: includes/admin/include/admin-setting.php:1375
+#: includes/admin/include/admin-setting.php:1389
+#: includes/admin/include/admin-setting.php:1403
+#: includes/admin/include/admin-setting.php:1410
+#: includes/admin/include/admin-setting.php:1424
+#: includes/admin/include/admin-setting.php:1438
+#: includes/admin/include/admin-setting.php:1445
+#: includes/admin/include/admin-setting.php:1452
+#: includes/admin/include/admin-setting.php:1466
+#: includes/admin/include/admin-setting.php:1473
+#: includes/admin/include/admin-setting.php:1480
+#: includes/admin/include/admin-setting.php:1487
+#: includes/admin/include/admin-setting.php:1501
+msgid "Default Color for universal layout."
+msgstr ""
+
 #: includes/helper-function.php:508
 msgid "Default sorting"
 msgstr ""
 
 #: includes/addons/wl_brand.php:72
 msgid "Default title"
-msgstr ""
-
-#: includes/addons/wl_testimonial.php:89 includes/addons/wl_testimonial.php:142
-msgid "Deginer"
 msgstr ""
 
 #: includes/addons/wb_archive_product.php:149
@@ -1431,6 +1455,10 @@ msgstr ""
 #: includes/addons/wb_customer_review.php:445
 #: includes/addons/wl_testimonial.php:87 includes/addons/wl_testimonial.php:629
 msgid "Designation"
+msgstr ""
+
+#: includes/addons/wl_testimonial.php:89 includes/addons/wl_testimonial.php:142
+msgid "Designer"
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:154
@@ -1879,7 +1907,7 @@ msgstr ""
 
 #: includes/admin/include/admin-setting.php:1866
 msgid ""
-"Holmes is a preimum woocommerce theme included in WooLentor pro. It will "
+"Holmes is a premium woocommerce theme included in WooLentor pro. It will "
 "save money for the WooLentor pro users."
 msgstr ""
 
@@ -1903,7 +1931,7 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:491
 #: includes/addons/wb_product_suggest_price.php:643
 #: includes/addons/wb_product_suggest_price.php:786
-#: includes/addons/wl_category_grid.php:824
+#: includes/addons/wl_category_grid.php:823
 #: includes/addons/wl_product_filter.php:340
 #: includes/addons/wl_product_filter.php:461
 #: includes/addons/wl_product_filter.php:698
@@ -1933,7 +1961,7 @@ msgid "Hover Border Type"
 msgstr ""
 
 #: includes/addons/add_banner.php:251 includes/addons/wl_category.php:327
-#: includes/addons/wl_category_grid.php:560
+#: includes/addons/wl_category_grid.php:559
 #: includes/addons/wl_onepage_slider.php:322
 #: includes/addons/wl_onepage_slider.php:400
 #: includes/addons/wl_product_horizontal_filter.php:707
@@ -1963,7 +1991,7 @@ msgstr ""
 
 #: includes/admin/include/admin-setting.php:1882
 msgid ""
-"Hurst is a preimum woocommerce theme included in WooLentor pro. It will save "
+"Hurst is a premium woocommerce theme included in WooLentor pro. It will save "
 "money for the WooLentor pro users."
 msgstr ""
 
@@ -2027,7 +2055,7 @@ msgstr ""
 #: includes/addons/wb_customer_review.php:357
 #: includes/addons/wb_image_marker.php:39
 #: includes/addons/wb_product_image.php:40
-#: includes/addons/wl_category_grid.php:480
+#: includes/addons/wl_category_grid.php:479
 #: includes/addons/wl_onepage_slider.php:49
 #: includes/addons/wl_store_features.php:68
 #: includes/addons/wl_store_features.php:93
@@ -2093,6 +2121,7 @@ msgstr ""
 msgid "Install Elementor"
 msgstr ""
 
+#: includes/admin/include/admin-setting.php:1744
 #: includes/admin/include/class.extension-manager.php:186
 #: includes/admin/include/class.extension-manager.php:267
 #: includes/admin/include/template-library.php:259
@@ -2165,13 +2194,13 @@ msgctxt "label"
 msgid "Search for:"
 msgstr ""
 
+#: includes/addons/wl_product_filter.php:599
+msgid "Label Color"
+msgstr ""
+
 #: includes/admin/include/admin-setting.php:932
 #: includes/admin/include/admin-setting.php:935
 msgid "Last name"
-msgstr ""
-
-#: includes/addons/wl_product_filter.php:599
-msgid "Lavel Color"
 msgstr ""
 
 #: includes/addons/wl_store_features.php:44
@@ -2368,8 +2397,8 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:740
 #: includes/addons/wb_product_title.php:88
 #: includes/addons/wb_product_upsell.php:138 includes/addons/wl_brand.php:278
-#: includes/addons/wl_category_grid.php:501
-#: includes/addons/wl_category_grid.php:595
+#: includes/addons/wl_category_grid.php:500
+#: includes/addons/wl_category_grid.php:594
 #: includes/addons/wl_onepage_slider.php:236
 #: includes/addons/wl_onepage_slider.php:278
 #: includes/addons/wl_product_filter.php:191
@@ -2458,13 +2487,13 @@ msgid "Mixed order Products"
 msgstr ""
 
 #: includes/addons/product_tabs.php:570
-#: includes/addons/wl_category_grid.php:394
+#: includes/addons/wl_category_grid.php:393
 #: includes/addons/wl_testimonial.php:427
 msgid "Mobile Phone"
 msgstr ""
 
 #: includes/addons/product_tabs.php:603
-#: includes/addons/wl_category_grid.php:425
+#: includes/addons/wl_category_grid.php:424
 #: includes/addons/wl_testimonial.php:458
 msgid "Mobile Resolution"
 msgstr ""
@@ -2567,20 +2596,20 @@ msgid "Name Field Placeholder"
 msgstr ""
 
 #: includes/addons/product_tabs.php:753
-#: includes/addons/wl_category_grid.php:831
+#: includes/addons/wl_category_grid.php:830
 #: includes/addons/wl_testimonial.php:966
 msgid "Navigation"
 msgstr ""
 
 #: includes/addons/product_tabs.php:638
-#: includes/addons/wl_category_grid.php:674
+#: includes/addons/wl_category_grid.php:673
 #: includes/addons/wl_testimonial.php:809
 msgid "Navigation Arrow"
 msgstr ""
 
 #: includes/addons/product_tabs.php:702 includes/addons/product_tabs.php:806
-#: includes/addons/wl_category_grid.php:759
-#: includes/addons/wl_category_grid.php:882
+#: includes/addons/wl_category_grid.php:758
+#: includes/addons/wl_category_grid.php:881
 #: includes/addons/wl_testimonial.php:894
 #: includes/addons/wl_testimonial.php:1017
 msgid "Navigation Dots"
@@ -2649,7 +2678,7 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:405
 #: includes/addons/wb_product_suggest_price.php:558
 #: includes/addons/wb_product_suggest_price.php:701
-#: includes/addons/wl_category_grid.php:667 includes/addons/wl_faq.php:374
+#: includes/addons/wl_category_grid.php:666 includes/addons/wl_faq.php:374
 #: includes/addons/wl_faq.php:621 includes/addons/wl_product_filter.php:289
 #: includes/addons/wl_product_filter.php:396
 #: includes/addons/wl_product_filter.php:633
@@ -2836,8 +2865,8 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:585
 #: includes/addons/wb_product_suggest_price.php:728
 #: includes/addons/wb_whols.php:72 includes/addons/wl_brand.php:266
-#: includes/addons/wl_category_grid.php:446
-#: includes/addons/wl_category_grid.php:747 includes/addons/wl_faq.php:322
+#: includes/addons/wl_category_grid.php:445
+#: includes/addons/wl_category_grid.php:746 includes/addons/wl_faq.php:322
 #: includes/addons/wl_faq.php:391 includes/addons/wl_faq.php:509
 #: includes/addons/wl_faq.php:594 includes/addons/wl_onepage_slider.php:299
 #: includes/addons/wl_product_filter.php:179
@@ -2948,8 +2977,8 @@ msgid "Popularity"
 msgstr ""
 
 #: includes/addons/wb_archive_product.php:891
-#: includes/addons/wl_category_grid.php:682
-#: includes/addons/wl_category_grid.php:767
+#: includes/addons/wl_category_grid.php:681
+#: includes/addons/wl_category_grid.php:766
 #: includes/addons/wl_testimonial.php:817
 #: includes/addons/wl_testimonial.php:902
 #: includes/admin/include/admin-setting.php:1066
@@ -3007,7 +3036,7 @@ msgid "Price color"
 msgstr ""
 
 #: includes/addons/wl_product_filter.php:590
-msgid "Price Lavel"
+msgid "Price Label"
 msgstr ""
 
 #: includes/addons/wl_product_horizontal_filter.php:165
@@ -3292,7 +3321,7 @@ msgid "Purchase our"
 msgstr ""
 
 #: includes/addons/wl_brand.php:222 includes/addons/wl_brand.php:365
-msgid "Purchase our premium version to unlock these pro feature!"
+msgid "Purchase our premium version to unlock these pro features!"
 msgstr ""
 
 #: includes/addons/wb_product_qr_code.php:39
@@ -3587,6 +3616,22 @@ msgstr ""
 msgid "Send To Mail"
 msgstr ""
 
+#: includes/admin/include/admin-setting.php:1204
+msgid "Set the background color of the notification. <span>( Pro )</span>"
+msgstr ""
+
+#: includes/admin/include/admin-setting.php:1220
+msgid "Set the content color of the notification. <span>( Pro )</span>"
+msgstr ""
+
+#: includes/admin/include/admin-setting.php:1228
+msgid "Set the cross icon color of the notification. <span>( Pro )</span>"
+msgstr ""
+
+#: includes/admin/include/admin-setting.php:1212
+msgid "Set the heading color of the notification. <span>( Pro )</span>"
+msgstr ""
+
 #: includes/admin/include/admin-setting.php:1079
 msgid "Set the image position of the notification. <span>( Pro )</span>"
 msgstr ""
@@ -3601,6 +3646,10 @@ msgstr ""
 
 #: includes/admin/include/admin-setting.php:1155
 msgid "Set the number of notifications to display."
+msgstr ""
+
+#: includes/admin/include/admin-setting.php:1240
+msgid "Set the number of products to load in Elementor Addons"
 msgstr ""
 
 #: includes/admin/include/admin-setting.php:1288
@@ -3751,7 +3800,7 @@ msgid "Slider autoplay"
 msgstr ""
 
 #: includes/addons/product_tabs.php:616 includes/addons/wl_brand.php:350
-#: includes/addons/wl_brand.php:362 includes/addons/wl_category_grid.php:653
+#: includes/addons/wl_brand.php:362 includes/addons/wl_category_grid.php:652
 #: includes/addons/wl_testimonial.php:788
 msgid "Slider Controller Style"
 msgstr ""
@@ -3768,9 +3817,9 @@ msgstr ""
 
 #: includes/addons/product_tabs.php:515 includes/addons/product_tabs.php:548
 #: includes/addons/product_tabs.php:591
-#: includes/addons/wl_category_grid.php:342
-#: includes/addons/wl_category_grid.php:373
-#: includes/addons/wl_category_grid.php:414
+#: includes/addons/wl_category_grid.php:341
+#: includes/addons/wl_category_grid.php:372
+#: includes/addons/wl_category_grid.php:413
 #: includes/addons/wl_testimonial.php:375
 #: includes/addons/wl_testimonial.php:406
 #: includes/addons/wl_testimonial.php:447
@@ -3780,12 +3829,19 @@ msgstr ""
 #: includes/addons/product_tabs.php:423 includes/addons/product_tabs.php:536
 #: includes/addons/product_tabs.php:579
 #: includes/addons/wl_category_grid.php:263
-#: includes/addons/wl_category_grid.php:362
-#: includes/addons/wl_category_grid.php:403
+#: includes/addons/wl_category_grid.php:361
+#: includes/addons/wl_category_grid.php:402
 #: includes/addons/wl_testimonial.php:296
 #: includes/addons/wl_testimonial.php:395
 #: includes/addons/wl_testimonial.php:436
 msgid "Slider Items"
+msgstr ""
+
+#: includes/addons/wl_brand.php:61
+#, php-format
+msgid ""
+"Slider layouts are available in the pro version. <a href=\"%s\" "
+"target=\"_blank\">Get Pro</a>"
 msgstr ""
 
 #: includes/addons/wl_category_grid.php:162
@@ -3874,8 +3930,12 @@ msgstr ""
 msgid "State"
 msgstr ""
 
+#: includes/admin/include/admin-setting.php:1271
+msgid "Sticky Add to Cart on Single Product page"
+msgstr ""
+
 #: includes/admin/include/admin-setting.php:804
-msgid "Stock Progressbar <span>( Pro )</span>"
+msgid "Stock Progress Bar <span>( Pro )</span>"
 msgstr ""
 
 #: includes/addons/wl_store_features.php:37
@@ -4025,13 +4085,13 @@ msgid "Table Heading"
 msgstr ""
 
 #: includes/addons/product_tabs.php:527
-#: includes/addons/wl_category_grid.php:353
+#: includes/addons/wl_category_grid.php:352
 #: includes/addons/wl_testimonial.php:386
 msgid "Tablet"
 msgstr ""
 
 #: includes/addons/product_tabs.php:560
-#: includes/addons/wl_category_grid.php:384
+#: includes/addons/wl_category_grid.php:383
 #: includes/addons/wl_testimonial.php:417
 msgid "Tablet Resolution"
 msgstr ""
@@ -4119,13 +4179,13 @@ msgid "The Basics Of Western Astrology Explained"
 msgstr ""
 
 #: includes/addons/product_tabs.php:604
-#: includes/addons/wl_category_grid.php:426
+#: includes/addons/wl_category_grid.php:425
 #: includes/addons/wl_testimonial.php:459
 msgid "The resolution to mobile."
 msgstr ""
 
 #: includes/addons/product_tabs.php:561
-#: includes/addons/wl_category_grid.php:385
+#: includes/addons/wl_category_grid.php:384
 #: includes/addons/wl_testimonial.php:418
 msgid "The resolution to the tablet."
 msgstr ""
@@ -4179,7 +4239,7 @@ msgstr ""
 #: includes/addons/wb_image_marker.php:300
 #: includes/addons/wb_product_related.php:78
 #: includes/addons/wb_product_upsell.php:62 includes/addons/wl_category.php:307
-#: includes/addons/wl_category_grid.php:540 includes/addons/wl_faq.php:64
+#: includes/addons/wl_category_grid.php:539 includes/addons/wl_faq.php:64
 #: includes/addons/wl_onepage_slider.php:69
 #: includes/addons/wl_onepage_slider.php:207
 #: includes/addons/wl_product_filter.php:90
@@ -4325,8 +4385,8 @@ msgstr ""
 #: includes/addons/wb_product_upsell.php:127
 #: includes/addons/wb_wc_multicurrency.php:86 includes/addons/wb_whols.php:64
 #: includes/addons/wb_wishsuite_table.php:104
-#: includes/addons/wl_category.php:340 includes/addons/wl_category_grid.php:587
-#: includes/addons/wl_category_grid.php:642 includes/addons/wl_faq.php:448
+#: includes/addons/wl_category.php:340 includes/addons/wl_category_grid.php:586
+#: includes/addons/wl_category_grid.php:641 includes/addons/wl_faq.php:448
 #: includes/addons/wl_faq.php:561 includes/addons/wl_onepage_slider.php:228
 #: includes/addons/wl_onepage_slider.php:270
 #: includes/addons/wl_onepage_slider.php:334
@@ -4343,6 +4403,10 @@ msgstr ""
 
 #: includes/admin/include/admin-setting.php:1694
 msgid "Universal layout"
+msgstr ""
+
+#: includes/admin/include/admin-setting.php:1682
+msgid "Universal layout style options"
 msgstr ""
 
 #: includes/admin/include/admin-setting.php:260
@@ -4638,6 +4702,13 @@ msgstr ""
 msgid "WooLentor Free VS WooLentor Pro."
 msgstr ""
 
+#: includes/admin/include/admin-setting.php:1640
+msgid ""
+"WooLentor is one of the most popular WooCommerce Elementor Addons on "
+"WordPress.org. It has been downloaded more than 528,763 times and 50,000 "
+"stores are using WooLentor plugin. Why not you?"
+msgstr ""
+
 #: includes/admin/include/admin-setting.php:1747
 msgid "WooLentor Pro"
 msgstr ""
@@ -4688,6 +4759,10 @@ msgstr ""
 
 #: includes/admin/include/admin-setting.php:1530
 msgid "You can enable duplicator for individual post."
+msgstr ""
+
+#: includes/admin/include/admin-setting.php:134
+msgid "You can handle the product limit for the Shop page"
 msgstr ""
 
 #: includes/admin/include/admin-setting.php:167

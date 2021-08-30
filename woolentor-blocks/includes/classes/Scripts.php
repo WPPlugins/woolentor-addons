@@ -66,6 +66,15 @@ class Scripts {
 		    'all'
 		);
 
+		/**
+		 * Localize data
+		 */
+		wp_localize_script( 'woolentor-block', 'woolentorData', array(
+			'url' 		=> WOOLENTOR_BLOCK_URL,
+			'ajax' 		=> admin_url('admin-ajax.php'),
+			'security' 	=> wp_create_nonce('woolentorblock-nonce'),
+		));
+
 	}
 	/**
 	 * Block editor assets.
@@ -88,10 +97,12 @@ class Scripts {
         }
 
         wp_enqueue_style( 'font-awesome-four' );
+		wp_enqueue_style( 'htflexboxgrid' );
+		wp_enqueue_style( 'simple-line-icons' );
+		wp_enqueue_style( 'slick' );
 
 		wp_enqueue_style( 'woolentor-block-editor-style', WOOLENTOR_BLOCK_URL . '/src/assets/css/editor-style.css', false, time(), 'all' );
 
 	}
-
 	
 }

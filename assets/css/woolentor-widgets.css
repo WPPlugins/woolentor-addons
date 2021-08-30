@@ -2053,29 +2053,48 @@
   display: block;
 }
 
-.elementor-widget-wl-product-related.woolentorducts-columns-6 .related.products ul.products li.product{
-    width: calc(16% - 15px) !important;
+[class*="woolentorducts-columns-"] ul.products{
+  display: block !important;
+}
+.woolentorducts-columns-6 ul.products li.product{
+    width: calc(16% - 30px) !important;
+    margin-right: 30px !important;
+    float: left;
 }
 
-.elementor-widget-wl-product-related.woolentorducts-columns-5 .related.products ul.products li.product{
-    width: calc(19% - 15px) !important;
+.woolentorducts-columns-5 ul.products li.product{
+    width: calc(19% - 30px) !important;
+    margin-right: 30px !important;
+    float: left;
 }
-.elementor-widget-wl-product-related.woolentorducts-columns-3 .related.products ul.products li.product{
-    width: calc(33.33% - 15px) !important;
+.woolentorducts-columns-4 ul.products li.product{
+    width: calc(25% - 30px) !important;
+    margin-right: 30px !important;
+    float: left;
 }
-.elementor-widget-wl-product-related.woolentorducts-columns-2 .related.products ul.products li.product{
-    width: calc(50% - 15px) !important;
+.woolentorducts-columns-3 ul.products li.product{
+    width: calc(33.33% - 30px) !important;
+    margin-right: 30px !important;
+    float: left;
 }
-.elementor-widget-wl-product-related.woolentorducts-columns-1 .related.products ul.products li.product{
+.woolentorducts-columns-2 ul.products li.product{
+    width: calc(50% - 30px) !important;
+    margin-right: 30px !important;
+    float: left;
+}
+.woolentorducts-columns-1 ul.products li.product{
     width: 100% !important;
 }
-.elementor-widget-wl-product-related.woolentorducts-columns-6 .related.products ul.products li.product:nth-child(6n),
-.elementor-widget-wl-product-related.woolentorducts-columns-5 .related.products ul.products li.product:nth-child(5n),
-.elementor-widget-wl-product-related.woolentorducts-columns-4 .related.products ul.products li.product:nth-child(4n),
-.elementor-widget-wl-product-related.woolentorducts-columns-3 .related.products ul.products li.product:nth-child(3n),
-.elementor-widget-wl-product-related.woolentorducts-columns-2 .related.products ul.products li.product:nth-child(2n),
-.elementor-widget-wl-product-related.woolentorducts-columns-1 .related.products ul.products li.product{
-    margin-right: 0 !important;
+[class*="woolentorducts-columns-"] ul.products li.product.first{
+  clear: none !important;
+}
+.woolentorducts-columns-6 ul.products li.product:nth-child(6n),
+.woolentorducts-columns-5 ul.products li.product:nth-child(5n),
+.woolentorducts-columns-4 ul.products li.product:nth-child(4n),
+.woolentorducts-columns-3 ul.products li.product:nth-child(3n),
+.woolentorducts-columns-2 ul.products li.product:nth-child(2n),
+.woolentorducts-columns-1 ul.products li.product{
+    margin-right: 0;
 }
 
 .woocommerce #content div.product .woolentor-woo-template-builder div.images,.woocommerce div.product .woolentor-woo-template-builder div.images {
@@ -5020,22 +5039,51 @@ div[class*="woolentor-single-select-drop"] .select2-results__option::before{
       flex: 0 0 10%;
       max-width: 10%;
     }
-
-    .elementor-widget-wl-product-related.woolentorducts-columns-6 .related.products ul.products li.product:nth-child(6n),
-    .elementor-widget-wl-product-related.woolentorducts-columns-5 .related.products ul.products li.product:nth-child(5n),
-    .elementor-widget-wl-product-related.woolentorducts-columns-4 .related.products ul.products li.product:nth-child(4n),
-    .elementor-widget-wl-product-related.woolentorducts-columns-3 .related.products ul.products li.product:nth-child(3n),
-    .elementor-widget-wl-product-related.woolentorducts-columns-2 .related.products ul.products li.product:nth-child(2n){
+    
+    [class*="woolentorducts-columns-"] ul.products li.product{
+      width: calc(50% - 15px) !important;
       margin-right: 15px !important;
     }
-
-    .elementor-widget-wl-product-related[class*="woolentorducts-columns-"] .related.products ul.products li.product{
+    .woolentorducts-columns-tablet-1 ul.products li.product{
+      width: 100% !important;
+      margin-right: 0 !important;
+    }
+    .woolentorducts-columns-tablet-2 ul.products li.product{
+      width: calc(50% - 15px) !important;
+      margin-right: 15px !important;
+      float: left;
+    }
+    .woolentorducts-columns-tablet-3 ul.products li.product{
         width: calc(33.33% - 15px) !important;
         margin-right: 15px !important;
+        float: left;
     }
-
-    .elementor-widget-wl-product-related[class*="woolentorducts-columns-"] .related.products ul.products li.product:nth-child(3n){
-      margin-right: 0 !important;
+    .woolentorducts-columns-tablet-4 ul.products li.product{
+        width: calc(25% - 15px) !important;
+        margin-right: 15px !important;
+        float: left;
+    }
+    .woolentorducts-columns-tablet-5 ul.products li.product{
+        width: calc(19% - 15px) !important;
+        margin-right: 15px !important;
+        float: left;
+    }
+    .woolentorducts-columns-tablet-6 ul.products li.product{
+        width: calc(16% - 15px) !important;
+        margin-right: 15px !important;
+        float: left;
+    }
+    
+    [class*="woolentorducts-columns-tablet-"] ul.products li.product.first{
+      clear: none !important;
+    }
+    .woolentorducts-columns-tablet-6 ul.products li.product:nth-child(6n),
+    .woolentorducts-columns-tablet-5 ul.products li.product:nth-child(5n),
+    .woolentorducts-columns-tablet-4 ul.products li.product:nth-child(4n),
+    .woolentorducts-columns-tablet-3 ul.products li.product:nth-child(3n),
+    .woolentorducts-columns-tablet-2 ul.products li.product:nth-child(2n),
+    .woolentorducts-columns-tablet-1 ul.products li.product{
+        margin-right: 0 !important;
     }
 
 }
@@ -5150,21 +5198,49 @@ div[class*="woolentor-single-select-drop"] .select2-results__option::before{
       padding-right: 15px;
     }
 
-    .elementor-widget-wl-product-related.woolentorducts-columns-6 .related.products ul.products li.product:nth-child(6n),
-    .elementor-widget-wl-product-related.woolentorducts-columns-5 .related.products ul.products li.product:nth-child(5n),
-    .elementor-widget-wl-product-related.woolentorducts-columns-4 .related.products ul.products li.product:nth-child(4n),
-    .elementor-widget-wl-product-related.woolentorducts-columns-3 .related.products ul.products li.product:nth-child(3n),
-    .elementor-widget-wl-product-related.woolentorducts-columns-2 .related.products ul.products li.product:nth-child(2n){
-      margin-right: 15px !important;
+    [class*="woolentorducts-columns-"] ul.products li.product{
+      width: 100% !important;
     }
-
-    .elementor-widget-wl-product-related[class*="woolentorducts-columns-"] .related.products ul.products li.product{
-        width: calc(50% - 15px) !important;
-        margin-right: 15px !important;
-    }
-
-    .elementor-widget-wl-product-related[class*="woolentorducts-columns-"] .related.products ul.products li.product:nth-child(2n){
+    .woolentorducts-columns-mobile-1 ul.products li.product{
+      width: 100% !important;
       margin-right: 0 !important;
+    }
+    .woolentorducts-columns-mobile-2 ul.products li.product{
+      width: calc(50% - 15px) !important;
+      margin-right: 15px !important;
+      float: left;
+    }
+    .woolentorducts-columns-mobile-3 ul.products li.product{
+        width: calc(33.33% - 15px) !important;
+        margin-right: 15px !important;
+        float: left;
+    }
+    .woolentorducts-columns-mobile-4 ul.products li.product{
+        width: calc(25% - 15px) !important;
+        margin-right: 15px !important;
+        float: left;
+    }
+    .woolentorducts-columns-mobile-5 ul.products li.product{
+        width: calc(19% - 15px) !important;
+        margin-right: 15px !important;
+        float: left;
+    }
+    .woolentorducts-columns-mobile-6 ul.products li.product{
+        width: calc(16% - 15px) !important;
+        margin-right: 15px !important;
+        float: left;
+    }
+    
+    [class*="woolentorducts-columns-mobile-"] ul.products li.product.first{
+      clear: none !important;
+    }
+    .woolentorducts-columns-mobile-6 ul.products li.product:nth-child(6n),
+    .woolentorducts-columns-mobile-5 ul.products li.product:nth-child(5n),
+    .woolentorducts-columns-mobile-4 ul.products li.product:nth-child(4n),
+    .woolentorducts-columns-mobile-3 ul.products li.product:nth-child(3n),
+    .woolentorducts-columns-mobile-2 ul.products li.product:nth-child(2n),
+    .woolentorducts-columns-mobile-1 ul.products li.product{
+        margin-right: 0 !important;
     }
 
 }

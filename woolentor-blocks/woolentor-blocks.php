@@ -64,6 +64,7 @@ if ( ! class_exists( 'WooLentorBlocks' ) ) :
 		 */
 		private function dependency_class_instance() {
 			WooLentorBlocks\Scripts::instance();
+			WooLentorBlocks\Actions::instance();
 			WooLentorBlocks\Blocks_init::instance();
 		}
 

@@ -418,7 +418,7 @@ class Woolentor_Product_Accordion_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'product_collapse_icon_color',
                 [
-                    'label' => __( 'Collapse Iocn Color', 'woolentor' ),
+                    'label' => __( 'Collapse Icon Color', 'woolentor' ),
                     'type' => Controls_Manager::COLOR,
                    'default' => '#3951E1',
                     'selectors' => [

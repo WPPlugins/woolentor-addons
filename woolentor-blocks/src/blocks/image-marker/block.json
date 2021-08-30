@@ -63,7 +63,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlb-marker-wrapper .wlb_image_pointer"
         },
@@ -74,7 +75,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlb-marker-wrapper .wlb_image_pointer"
         },
@@ -89,7 +91,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlb-marker-wrapper .wlb_image_pointer .wlb_pointer_box"
         },
@@ -100,7 +103,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlb-marker-wrapper .wlb_image_pointer .wlb_pointer_box"
         },
@@ -119,7 +123,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlb-marker-wrapper .wlb_image_pointer .wlb_pointer_box h4"
         },
@@ -138,7 +143,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlb-marker-wrapper .wlb_image_pointer .wlb_pointer_box p"
         }

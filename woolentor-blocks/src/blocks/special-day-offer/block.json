@@ -70,7 +70,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlspcial-banner .banner-content h2"
         },
@@ -81,7 +82,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlspcial-banner .banner-content h2"
         },
@@ -100,7 +102,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             }
         },
         "subTitlePadding": {
@@ -110,7 +113,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             }
         },
         "contentAlignment":{
@@ -124,7 +128,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             }
         },
         "contentAreaMargin": {
@@ -134,7 +139,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             }
         },
         "desColor":{
@@ -152,7 +158,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlspcial-banner .banner-content p"
         },
@@ -163,7 +170,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlspcial-banner .banner-content p"
         },
@@ -182,7 +190,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlspcial-banner .banner-content h5"
         },
@@ -201,7 +210,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlspcial-banner .banner-content h5 span"
         },
@@ -224,7 +234,8 @@
                 "right":"",
                 "bottom":"",
                 "left":"",
-                "unit":"px"
+                "unit":"px",
+                "link":"yes"
             },
             "selector": ".wlspcial-banner .banner-content a"
         }

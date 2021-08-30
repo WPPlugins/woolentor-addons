@@ -587,7 +587,7 @@ class WL_Product_Filter_Element extends Widget_Base {
             $this->add_control(
                 'slider_lavel_options',
                 [
-                    'label' => esc_html__( 'Price Lavel', 'woolentor' ),
+                    'label' => esc_html__( 'Price Label', 'woolentor' ),
                     'type' => Controls_Manager::HEADING,
                     'separator' => 'before',
                 ]
@@ -596,7 +596,7 @@ class WL_Product_Filter_Element extends Widget_Base {
             $this->add_control(
                 'price_lavel_color',
                 [
-                    'label' => esc_html__( 'Lavel Color', 'woolentor' ),
+                    'label' => esc_html__( 'Label Color', 'woolentor' ),
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
                         '{{WRAPPER}} .woolentor_price_label' => 'color: {{VALUE}}',

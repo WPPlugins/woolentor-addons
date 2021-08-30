@@ -172,11 +172,11 @@ class WL_Faq_Element extends Widget_Base {
 
         $this->end_controls_section();
 
-        // Aditional Options area Start
+        // Additional Options area Start
         $this->start_controls_section(
             'aditional_options',
             [
-                'label' => esc_html__( 'Aditional Options', 'woolentor' ),
+                'label' => esc_html__( 'Additional Options', 'woolentor' ),
             ]
         );
             

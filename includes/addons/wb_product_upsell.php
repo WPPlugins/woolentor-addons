@@ -45,9 +45,10 @@ class WL_Product_Upsell_Element extends Widget_Base {
                 [
                     'label' => __( 'Columns', 'woolentor' ),
                     'type' => Controls_Manager::NUMBER,
+                    'prefix_class' => 'woolentorducts-columns%s-',
                     'default' => 4,
                     'min' => 1,
-                    'max' => 12,
+                    'max' => 6,
                 ]
             );
 

@@ -3,7 +3,7 @@ Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.8
-Stable tag: 1.9.3
+Stable tag: 1.9.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -321,6 +321,16 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.9.5 - Date: 2021-08-09 =
+* Solved Product column issue for the Astra Theme
+
+= Version: 1.9.4 - Date: 2021-08-08 =
+* Added Category Grid and Product tab blocks.
+* Solved Product image showing issue in editor mode.
+* Solved Horizontal filter item select issue.
+* Solved Translate issue.
+* Solved Related Product, Upsale product and Cross sale Product Column issue for storefront theme
 
 = Version: 1.9.3 - Date: 2021-27-07 =
 * Added Title tag change option in universal layout

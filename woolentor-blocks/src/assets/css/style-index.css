@@ -15,3 +15,76 @@
 .woolentor-text-align-center{
     text-align: center !important;
 }
+[class*="woolentor"] a{
+    text-decoration: none !important;
+}
+
+
+/* Alignment support */
+[class*="woolentor"].alignfull {
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    max-width: 100vw;
+    width: 100vw;
+    padding: 0 15px;
+}
+[class*="woolentor"].alignwide {
+    margin-left: -100px;
+    margin-right: -100px;
+    max-width: unset;
+    width: unset;
+}
+
+[class*="woolentor"].alignfull .alignfull,
+[class*="woolentor"].alignfull .alignwide {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+  
+[class*="woolentor"].alignwide .alignfull,
+[class*="woolentor"].alignwide .alignwide {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+  
+.wp-block-column [class*="woolentor"].alignfull,
+.wp-block-column [class*="woolentor"].alignwide {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+@media (max-width: 1200px) {
+    [class*="woolentor"].alignfull {
+      margin-left: -2.4em;
+      margin-right: -2.4em;
+    }
+}
+  
+@media (max-width: 768px) {
+    [class*="woolentor"].alignfull {
+      margin-left: -2.14em;
+      margin-right: -2.14em;
+    }
+}
+  
+@media (max-width: 544px) {
+    [class*="woolentor"].alignfull {
+      margin-left: -1em;
+      margin-right: -1em;
+    }
+}
+  
+[class*="woolentor"].alignwide {
+    margin-left: -20px;
+    margin-right: -20px;
+}
+  
+.wp-block-column [class*="woolentor"].alignfull,
+.wp-block-column [class*="woolentor"].alignwide {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}

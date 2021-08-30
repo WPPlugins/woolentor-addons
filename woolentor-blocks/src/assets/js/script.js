@@ -28,7 +28,7 @@
         var rtl = settings['rtl'];
         var autoplay_speed = parseInt(settings['autoplay_speed']) || 3000;
         var animation_speed = parseInt(settings['animation_speed']) || 300;
-        var fade = settings['fade'];
+        var fade = false;
         var pause_on_hover = settings['pause_on_hover'];
         var display_columns = parseInt(settings['product_items']) || 4;
         var scroll_columns = parseInt(settings['scroll_columns']) || 4;
@@ -48,7 +48,7 @@
             autoplay: autoplay,
             autoplaySpeed: autoplay_speed,
             speed: animation_speed,
-            fade: false,
+            fade: fade,
             pauseOnHover: pause_on_hover,
             slidesToShow: display_columns,
             slidesToScroll: scroll_columns,

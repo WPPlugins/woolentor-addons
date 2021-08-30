@@ -49,7 +49,7 @@ class Woolentor_Elementor_Widget_Archive_Product extends Widget_Base {
                 [
                     'label' => __( 'Columns', 'woolentor' ),
                     'type' => Controls_Manager::NUMBER,
-                    'prefix_class' => 'woolentorproducts-columns%s-',
+                    'prefix_class' => 'woolentorducts-columns%s-',
                     'min' => 1,
                     'max' => 12,
                     'default' => 4,
