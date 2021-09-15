@@ -190,7 +190,7 @@ class Assets_Management{
             'woolentor-widgets-scripts' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/woolentor-widgets-active.js',
                 'version' => WOOLENTOR_VERSION,
-                'deps'    => [ 'jquery','slick' ]
+                'deps'    => [ 'jquery','slick','wc-add-to-cart-variation' ]
             ],
             'woolentor-ajax-search' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/addons/ajax-search/js/ajax-search.js',
@@ -281,6 +281,9 @@ class Assets_Management{
                 'option_data'=>[
                     'contenttype' => woolentor_get_option( 'notification_content_type','woolentor_sales_notification_tabs', 'actual' ),
                     'side_mini_cart' => woolentor_get_option( 'mini_side_cart','woolentor_others_tabs', 'off' ),
+                    'enablecustomlayout' => woolentor_get_option( 'enablecustomlayout','woolentor_woo_template_tabs', 'on' ),
+                    'enablerenamelabel' => woolentor_get_option( 'enablerenamelabel','woolentor_rename_label_tabs', 'off' ),
+                    'single_product_sticky_add_to_cart' => woolentor_get_option( 'single_product_sticky_add_to_cart','woolentor_others_tabs', 'off' ),
                 ],
             );
             wp_localize_script( 'woolentor-admin-main', 'admin_wllocalize_data', $datalocalize );

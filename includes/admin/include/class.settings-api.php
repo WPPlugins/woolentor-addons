@@ -102,7 +102,7 @@ class Woolentor_Settings_API {
 
             if ( isset($section['desc']) && !empty($section['desc']) ) {
                 $section['desc'] = '<div class="inside">' . $section['desc'] . '</div>';
-                $callback = create_function('', 'echo "' . str_replace( '"', '\"', $section['desc'] ) . '";');
+                $callback = function() use ( $section ) { echo str_replace( '"', '\"', $section['desc'] ); };
             } else if ( isset( $section['callback'] ) ) {
                 $callback = $section['callback'];
             } else {
@@ -433,6 +433,35 @@ class Woolentor_Settings_API {
 
         $html  = sprintf( '<input type="text" class="%1$s-text wp-color-picker-field" id="%2$s[%3$s]" name="%2$s[%3$s]" value="%4$s" data-default-color="%5$s" />', $size, $args['section'], $args['id'], $value, $args['std'] );
         $html  .= $this->get_field_description( $args );
+
+        echo $html;
+    }
+
+    /**
+     * Displays a DIMENSIONS for a settings field
+     *
+     * @param array   $args settings field args
+     */
+    function callback_dimensions( $args ) {
+
+        $value = $this->get_option( $args['id'], $args['section'], $args['std'] );
+        $html  = '<fieldset><ul class="htoption_dimensions">';
+        foreach ( $args['options'] as $key => $label ) {
+            $new_value = isset( $value[$key] ) ? $value[$key] : '';
+            $html    .= '<li>';
+
+            if( 'unit' === $key ){
+                $html    .= sprintf( '<input type="text" class="dimensionsbox" id="htoptions_sp_%1$s[%2$s][%3$s]" name="%1$s[%2$s][%3$s]" value="%4$s" />', $args['section'], $args['id'], $key, $new_value );
+                $html    .= sprintf( '<label for="htoptions_sp_%1$s[%2$s][%3$s]">%4$s</label>', $args['section'], $args['id'], $key, $label );
+            }else{
+                $html    .= sprintf( '<input type="number" class="dimensionsbox" id="htoptions_sp_%1$s[%2$s][%3$s]" name="%1$s[%2$s][%3$s]" value="%4$s" />', $args['section'], $args['id'], $key, $new_value );
+                $html    .= sprintf( '<label for="htoptions_sp_%1$s[%2$s][%3$s]">%4$s</label>', $args['section'], $args['id'], $key, $label );
+            }
+
+            $html    .= '</li>';
+        }
+
+        $html .= '</ul>'.$this->get_field_description( $args ).'</fieldset>';
 
         echo $html;
     }

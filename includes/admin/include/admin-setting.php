@@ -136,8 +136,9 @@ class Woolentor_Admin_Settings {
                     'max'               => 100,
                     'step'              => '1',
                     'type'              => 'number',
-                    'std'               => '10',
-                    'sanitize_callback' => 'floatval'
+                    'default'           => '2',
+                    'sanitize_callback' => 'floatval',
+                    'class' => 'depend_enable_custom_layout',
                 ),
 
                 array(
@@ -146,7 +147,8 @@ class Woolentor_Admin_Settings {
                     'desc'    => __( 'You can select a custom template for the product details page layout', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
-                    'options' => woolentor_elementor_template()
+                    'options' => woolentor_elementor_template(),
+                    'class' => 'depend_enable_custom_layout',
                 ),
 
                 array(
@@ -155,7 +157,8 @@ class Woolentor_Admin_Settings {
                     'desc'    => __( 'You can select a custom template for the Shop page layout', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
-                    'options' => woolentor_elementor_template()
+                    'options' => woolentor_elementor_template(),
+                    'class' => 'depend_enable_custom_layout',
                 ),
 
                 array(
@@ -167,7 +170,7 @@ class Woolentor_Admin_Settings {
                     'options' => array(
                         'select'=>'Select a template for the cart page layout',
                     ),
-                    'class'=>'proelement',
+                    'class'=>'proelement depend_enable_custom_layout',
                 ),
 
                 array(
@@ -179,7 +182,7 @@ class Woolentor_Admin_Settings {
                     'options' => array(
                         'select'=>'Select a template for the Checkout page layout',
                     ),
-                    'class'=>'proelement',
+                    'class'=>'proelement depend_enable_custom_layout',
                 ),
 
                 array(
@@ -191,7 +194,7 @@ class Woolentor_Admin_Settings {
                     'options' => array(
                         'select'=>'Select a template for the Thank you page layout',
                     ),
-                    'class'=>'proelement',
+                    'class'=>'proelement depend_enable_custom_layout',
                 ),
 
                 array(
@@ -203,7 +206,7 @@ class Woolentor_Admin_Settings {
                     'options' => array(
                         'select'=>'Select Template',
                     ),
-                    'class'=>'proelement',
+                    'class'=>'proelement depend_enable_custom_layout',
                 ),
 
                 array(
@@ -215,7 +218,7 @@ class Woolentor_Admin_Settings {
                     'options' => array(
                         'select'=>'Select Template',
                     ),
-                    'class'=>'proelement',
+                    'class'=>'proelement depend_enable_custom_layout',
                 ),
 
                 array(
@@ -227,7 +230,7 @@ class Woolentor_Admin_Settings {
                     'options' => array(
                         'select'=>'Select Template',
                     ),
-                    'class'=>'proelement',
+                    'class'=>'proelement depend_enable_custom_layout',
                 ),
 
             ),
@@ -836,13 +839,14 @@ class Woolentor_Admin_Settings {
                     'desc'  => __( 'Enable', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
-                    'class'=>'woolentor_table_row',
+                    'class'   =>'woolentor_table_row enablerenamelabel',
                 ),
 
                 array(
                     'name'      => 'shop_page_heading',
                     'headding'  => __( 'Shop Page', 'woolentor' ),
                     'type'      => 'title',
+                    'class'     => 'depend_enable_rename_label',
                 ),
                 
                 array(
@@ -850,13 +854,15 @@ class Woolentor_Admin_Settings {
                     'label'       => __( 'Add to Cart Button Text', 'woolentor' ),
                     'desc'        => __( 'Change the Add to Cart button text for the Shop page.', 'woolentor' ),
                     'type'        => 'text',
-                    'placeholder' => __( 'Add to Cart', 'woolentor' )
+                    'placeholder' => __( 'Add to Cart', 'woolentor' ),
+                    'class'       => 'depend_enable_rename_label',
                 ),
 
                 array(
                     'name'      => 'product_details_page_heading',
                     'headding'  => __( 'Product Details Page', 'woolentor' ),
                     'type'      => 'title',
+                    'class'     => 'depend_enable_rename_label',
                 ),
 
                 array(
@@ -864,7 +870,8 @@ class Woolentor_Admin_Settings {
                     'label'       => __( 'Add to Cart Button Text', 'woolentor' ),
                     'desc'        => __( 'Change the Add to Cart button text for the Product details page.', 'woolentor' ),
                     'type'        => 'text',
-                    'placeholder' => __( 'Add to Cart', 'woolentor' )
+                    'placeholder' => __( 'Add to Cart', 'woolentor' ),
+                    'class'       => 'depend_enable_rename_label',
                 ),
 
                 array(
@@ -873,7 +880,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the tab title for the product description. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Description', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
                 
                 array(
@@ -882,7 +889,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the tab title for the product additional information <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Additiona information', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
                 
                 array(
@@ -891,13 +898,14 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the tab title for the product review <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Reviews', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       =>'proelement depend_enable_rename_label',
                 ),
 
                 array(
                     'name'      => 'checkout_page_headingp',
                     'headding'  => __( 'Checkout Page', 'woolentor' ),
                     'type'      => 'title',
+                    'class'     => 'depend_enable_rename_label',
                 ),
 
                 array(
@@ -906,7 +914,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the First name field <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'First name', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -915,7 +923,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Last name field <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Last name', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -924,7 +932,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Company field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Company name', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -933,7 +941,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Street address field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Street address', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -942,7 +950,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Optional address field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Address Optional', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -951,7 +959,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Town/City field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Town / City', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -960,7 +968,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Postcode / ZIP field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Postcode / ZIP', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -969,7 +977,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the State field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'State', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -978,7 +986,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Phone field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Phone', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -987,7 +995,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Email address field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Email address', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -996,7 +1004,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Country field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Country', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -1005,7 +1013,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Order notes field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Order notes', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
                 array(
@@ -1014,7 +1022,7 @@ class Woolentor_Admin_Settings {
                     'desc'        => __( 'Change the label for the Place order field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Place order', 'woolentor' ),
-                    'class'=>'proelement',
+                    'class'       => 'proelement depend_enable_rename_label',
                 ),
 
             ),
@@ -1027,7 +1035,7 @@ class Woolentor_Admin_Settings {
                     'desc'  => __( 'Enable', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
-                    'class'=>'woolentor_table_row',
+                    'class'=>'woolentor_table_row enableresalenotification',
                 ),
 
                 array(
@@ -1069,8 +1077,8 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'    => 'notification_loadduration',
-                    'label'   => __( 'Loading Time', 'woolentor' ),
-                    'desc'    => __( 'Set the time duration to load the notifications.', 'woolentor' ),
+                    'label'   => __( 'First loading time', 'woolentor' ),
+                    'desc'    => __( 'When to start notification load duration.', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '3',
                     'options' => array(
@@ -1091,6 +1099,18 @@ class Woolentor_Admin_Settings {
                         '90'       =>__( '1.5 minutes','woolentor' ),
                         '120'       =>__( '2 minutes','woolentor' ),
                     ),
+                ),
+
+                array(
+                    'name'    => 'notification_time_showingp',
+                    'label'   => esc_html__( 'Notification showing time', 'woolentor' ),
+                    'desc'    => __( 'How long to keep the notification. <span>( Pro )</span>', 'woolentor' ),
+                    'type'    => 'select',
+                    'default' => '5',
+                    'options' => array(
+                        '5'       =>esc_html__( '5 seconds','woolentor' ),
+                    ),
+                    'class' => 'proelement',
                 ),
 
                 array(

@@ -2,12 +2,12 @@
 Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.7
+Tested up to: 5.7.1
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-WooLentor is a Elementor Addons for WooCommerce Product. 
+WooLentor is a Elementor Addons for WooCommerce Product.
 
 == Description ==
 WooLentor is a WooCommerce Addons for Elementor Page Builder. WooCommerce Builder is included in this plugin to build custom product page and archive page.
@@ -236,6 +236,9 @@ WooLentor Pro allows us to customize the checkout page to reduce the bounce rate
 <strong>[customize WooCommerce single product template](https://hasthemes.com/how-to-build-a-custom-product-template-using-woolentor-plugin/)</strong>
 WooLentor allows us to create a custom single product template. Create a unique design for your product page. Free version has the option to create a common product page template, the pro version allows to create a different design for each product page.
 
+<strong>Multi-Step Checkout (Pro)</strong>
+The checkout process is the most important step in your customer’s journey, and it should be as easy and seamless as possible. That’s why we created our Multi-Step Checkout feature that allows you to create a more effective and organized checkout page by dividing the process into several simpler steps.
+
 == Extensions: ==
 
 <strong>❤️ [WishSuite](https://wordpress.org/plugins/wishsuite/)</strong>
@@ -318,6 +321,12 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.8.8 - Date: 2021-24-04 =
+* Form serialize data send from ajax single product add to cart request
+* Solved quick view add to cart button adding products without selecting variations issue.
+* Solved sale notification time intervel issue.
+* Compatible with Elementor latest version
 
 = Version: 1.8.7 - Date: 2021-7-04 =
 * Solved quickview variation data showing issue.

@@ -1,3 +1,6 @@
+h2.element_section_title.margin_0 {
+    margin: 0;
+}
 .woolentor-setting-area h2.nav-tab-wrapper{
   position: relative;
   padding: 15px 10px;
@@ -164,9 +167,6 @@
 #woolentor_elements_tabs h2 {
   display: none;
 }
-/*#woolentor_elements_tabs{
-  margin-top: 15px;
-}*/
 .wlopen-element-toggle {
   display: inline-block;
   padding: 7px 15px;
@@ -265,6 +265,41 @@
   color: #FF0000;
 }
 
+/* Dimensions Field */
+.htoption_dimensions li {
+    float: left;
+    width: 75px;
+}
+.htoption_dimensions li input {
+    display: block;
+    text-align: center;
+    width: 100%;
+    border-color: #d5dadf;
+    height: 30px;
+    border-left: none;
+    border-radius: 0;
+    padding: 4px 4px 4px 0;
+}
+.htoption_dimensions li input:focus{
+    outline: none;
+    box-shadow: none;
+    border:1px solid #007cba !important;
+}
+.htoption_dimensions li:first-child input {
+    border-left: 1px solid #d5dadf;
+    border-radius: 3px 0 0 3px;
+}
+.htoption_dimensions li:last-child input {
+    border-right: 1px solid #d5dadf;
+    border-radius: 0 3px 3px 0;
+}
+.htoption_dimensions li label {
+    display: block !important;
+    text-align: center;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
 /* Popup Box */
 .wldialog-content {
   text-align: center;
@@ -289,6 +324,13 @@
 .woolentor-document-section {
   overflow: hidden;
   margin-left: -15px;
+  display: flex;
+}
+.woolentor-general-tabs .woolentor-document-section .woolentor-column a{
+  display: block;
+}
+.woolentor-general-tabs .woolentor-document-section .woolentor-column a img{
+  width: 100%;
 }
 .different-pro-free {
     margin-left: -15px;
@@ -697,6 +739,12 @@ ul.htoption-feature li + li {
   .woolentor-single-theme {
     width: 50%;
   }
+  .htoption-action-btn a.htoption-btn .htoption-btn-icon{
+    display: none;
+  }
+  .htoption-action-btn a.htoption-btn{
+    padding: 5px 20px 5px 20px;
+  }
 
 }
 
@@ -742,6 +790,21 @@ ul.htoption-feature li + li {
     float: none;
     margin-top: 30px;
   }
+  .different-pro-free .woolentor-admin-row,.woolentor-document-section{
+    flex-flow: column;
+  }
+  .features-list-area {
+    margin: 0 0 15px;
+  }
+  .woolentor-style-tab-bottom img{
+    width: 100%;
+  }
+  .woolentor-setting-area h2.nav-tab-wrapper a {
+    margin-right: 0;
+  }
+  .woolentor-setting-area h2 {
+    padding: 0;
+  }
 
 }
 
@@ -750,6 +813,10 @@ ul.htoption-feature li + li {
    
   .woolentor-single-theme {
     width: 50%;
+  }
+
+  .woolentor-document-section{
+    flex-flow: row;
   }
 
 }

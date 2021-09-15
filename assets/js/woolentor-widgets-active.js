@@ -275,7 +275,7 @@
                     woolentorquickviewMainImageSlider();
                     woolentorquickviewThumb();
                     woolentor_render_variation_quick_view_data( $('.woolentorquickview-open') );
-                    woolentorquickviewAjaxCart( ".htwl-modal-content .single_add_to_cart_button" );
+                    woolentorquickviewAjaxCart( ".htwl-modal-content .single_add_to_cart_button:not(.disabled)" );
                 }, 300 );
             },
             complete: function () {

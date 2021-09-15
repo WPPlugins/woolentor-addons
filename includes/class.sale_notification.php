@@ -119,9 +119,10 @@ class Woolentor_Sale_Notification{
     // Ajax request
     function woolentor_ajax_request() {
 
-        $duration      = (int)woolentor_get_option( 'notification_loadduration','woolentor_sales_notification_tabs', '3' )*1000;
-        $notposition  = 'bottomleft';
-        $notlayout  = 'imageleft';
+        $duration       = (int)woolentor_get_option( 'notification_loadduration','woolentor_sales_notification_tabs', '3' )*1000;
+        $showing        = 5000;
+        $notposition    = 'bottomleft';
+        $notlayout      = 'imageleft';
 
         //Set Your Nonce
         $ajax_nonce = wp_create_nonce( "woolentor-ajax-request" );
@@ -139,34 +140,51 @@ class Woolentor_Sale_Notification{
                         security: '<?php echo $ajax_nonce; ?>',
                         whatever: 1234
                     };
+                    
                     var intervaltime = 4000,
-                        i = 0,
                         duration = <?php echo $duration; ?>,
+                        showing_time = <?php echo $showing; ?>,
                         inanimation = 'fadeInLeft',
-                        outanimation = 'fadeOutRight';
+                        outanimation = 'fadeOutRight',
+                        i = 0;
 
                     window.setTimeout( function(){
+                        setTimeout( function () { 
+                            $('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
+                            i++;
+                        }, showing_time );
                         $.post(
                             ajaxurl, 
                             data,
                             function( response ){
                                 var wlpobj = $.parseJSON( response );
                                 if( wlpobj.length > 0 ){
-                                    setInterval(function() {
-                                        if( i == wlpobj.length ){ i = 0; }
-                                        $('.woolentor-notification-content').html('');
-                                        $('.woolentor-notification-content').css('padding','15px');
-                                        var ordercontent = `<div class="wlnotification_image"><img src="${wlpobj[i].image}" alt="${wlpobj[i].name}" /></div><div class="wlnotification_content"><h4><a href="${wlpobj[i].url}">${wlpobj[i].name}</a></h4><p>${wlpobj[i].buyer.city + ' ' + wlpobj[i].buyer.state + ', ' + wlpobj[i].buyer.country }.</p><h6>Price : ${wlpobj[i].price}</h6><span class="woolentor-buyername">By ${wlpobj[i].buyer.fname + ' ' + wlpobj[i].buyer.lname}</span></div><span class="wlcross">&times;</span>`;
-                                        $('.woolentor-notification-content').append( ordercontent ).addClass('animated '+inanimation).removeClass(outanimation);
-                                        setTimeout(function() {
-                                            $('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
-                                        }, intervaltime-500 );
-                                        i++;
-                                    }, intervaltime );
+                                    woolentor_notification_loop_start( wlpobj );
                                 }
                             }
                         );
                     }, duration );
+
+                    function woolentor_notification_loop_start( wlpobj ){
+
+                        var interval = parseInt( intervaltime ) + parseInt( showing_time );
+                        setInterval(function ( wlpobj ) {
+                            if( i == wlpobj.length ){ i = 0; }
+
+                            $('.woolentor-notification-content').html('');
+                            $('.woolentor-notification-content').css('padding','15px');
+                            var ordercontent = `<div class="wlnotification_image"><img src="${wlpobj[i].image}" alt="${wlpobj[i].name}" /></div><div class="wlnotification_content"><h4><a href="${wlpobj[i].url}">${wlpobj[i].name}</a></h4><p>${wlpobj[i].buyer.city + ' ' + wlpobj[i].buyer.state + ', ' + wlpobj[i].buyer.country }.</p><h6>Price : ${wlpobj[i].price}</h6><span class="woolentor-buyername">By ${wlpobj[i].buyer.fname + ' ' + wlpobj[i].buyer.lname}</span></div><span class="wlcross">&times;</span>`;
+                            $('.woolentor-notification-content').append( ordercontent ).addClass('animated '+inanimation).removeClass(outanimation);
+
+                            var notification = wlpobj;
+                            if ( notification != undefined ) {
+                                setTimeout( function () { 
+                                    $('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
+                                    i++;
+                                }, showing_time );
+                            }
+                        }, interval, wlpobj );
+                    }
 
                     // Close Button
                     $('.woolentor-notification-content').on('click', '.wlcross', function(e){
