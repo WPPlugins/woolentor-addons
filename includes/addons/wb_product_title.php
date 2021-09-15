@@ -47,7 +47,7 @@ class WL_Product_Title_Element extends Widget_Base {
                     'label'   => __( 'Title HTML Tag', 'woolentor' ),
                     'type'    => Controls_Manager::SELECT,
                     'options' => woolentor_html_tag_lists(),
-                    'default' => 'h1',
+                    'default' => 'h2',
                 ]
             );
 
@@ -125,11 +125,14 @@ class WL_Product_Title_Element extends Widget_Base {
 
     protected function render( $instance = [] ) {
         $settings   = $this->get_settings_for_display();
+
+        $title_html_tag = woolentor_validate_html_tag( $settings['product_title_html_tag'] );
+
         if( Plugin::instance()->editor->is_edit_mode() ){
             $title = get_the_title( woolentor_get_last_product_id() );
-            echo sprintf( "<%s class='product_title entry-title'>%s</%s>", $settings['product_title_html_tag'], $title, $settings['product_title_html_tag'] );
+            echo sprintf( "<%s class='product_title entry-title'>%s</%s>", $title_html_tag, $title, $title_html_tag );
         }else{
-            echo sprintf( "<%s class='product_title entry-title'>%s</%s>", $settings['product_title_html_tag'], get_the_title(), $settings['product_title_html_tag']  );
+            echo sprintf( "<%s class='product_title entry-title'>%s</%s>", $title_html_tag, get_the_title(), $title_html_tag  );
         }
 
     }

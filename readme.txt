@@ -313,6 +313,10 @@ Elementor Pro is not required. But you can use wooLentor with Elementor free & P
 
 == Changelog ==
 
+= Version: 1.8.6 - Date: 2021-27-03 =
+* Solved HTML tags validation issue.
+
+
 = Version: 1.8.5 - Date: 2021-24-03 =
 * Added 5 extensions addon.
 

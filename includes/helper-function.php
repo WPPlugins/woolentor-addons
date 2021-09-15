@@ -233,6 +233,32 @@ function woolentor_html_tag_lists() {
     return $html_tag_list;
 }
 
+/*
+ * HTML Tag Validation
+ * return strig
+ */
+function woolentor_validate_html_tag( $tag ) {
+    $allowed_html_tags = [
+        'article',
+        'aside',
+        'footer',
+        'header',
+        'section',
+        'nav',
+        'main',
+        'div',
+        'h1',
+        'h2',
+        'h3',
+        'h4',
+        'h5',
+        'h6',
+        'p',
+        'span',
+    ];
+    return in_array( strtolower( $tag ), $allowed_html_tags ) ? $tag : 'div';
+}
+
 /* 
 * Category list
 * return first one
