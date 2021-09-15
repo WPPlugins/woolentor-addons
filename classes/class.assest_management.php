@@ -242,7 +242,7 @@ class Assets_Management{
             'woolentor-install-manager' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/js/install_manager.js',
                 'version' => WOOLENTOR_VERSION,
-                'deps'    => [ 'woolentor-templates', 'wp-util', 'updates' ]
+                'deps'    => [ 'wp-util', 'updates' ]
             ],
             
         ];
@@ -319,6 +319,7 @@ class Assets_Management{
                 ],
             ];
             wp_localize_script( 'woolentor-templates', 'WLTM', $localize_data );
+            wp_localize_script( 'woolentor-install-manager', 'WLIM', $localize_data );
         }
         
     }

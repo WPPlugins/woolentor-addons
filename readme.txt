@@ -296,6 +296,11 @@ Elementor Pro is not required. But you can use wooLentor with Elementor free & P
 
 == Changelog ==
 
+= Version: 1.8.4 - Date: 2021-18-03 =
+* Improved admin panel style.
+* Added extension menu.
+* Fixed minor bugs.
+
 = Version: 1.8.3 - Date: 2021-10-03 =
 * Product video description issue solved.
 * Solved quick view problem with ocean WP theme.

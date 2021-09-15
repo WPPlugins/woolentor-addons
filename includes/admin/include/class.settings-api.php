@@ -567,7 +567,7 @@ class Woolentor_Settings_API {
                         do_action( 'wsa_form_bottom_' . $form['id'], $form );
                         if ( isset( $this->settings_fields[ $form['id'] ] ) ):
                         ?>
-                        <div class="wl-submit-button" style="padding-left: 10px">
+                        <div class="wl-submit-button">
                             <?php submit_button(); ?>
                         </div>
                         <?php endif; ?>

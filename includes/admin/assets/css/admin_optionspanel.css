@@ -1,3 +1,68 @@
+.woolentor-setting-area h2.nav-tab-wrapper{
+  position: relative;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin-bottom: 40px;
+}
+
+.woolentor-setting-area h2.nav-tab-wrapper a{
+  display: block;
+  line-height: 30px;
+  padding: 7px 20px;
+  border-radius: 7px;
+  background-color: transparent;
+  font-weight: 500;
+  font-size: 16px;
+  text-transform: capitalize;
+  border: 0;
+  position: relative;
+}
+.woolentor-setting-area h2.nav-tab-wrapper a:before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: calc(100% + -1px);
+  width: calc(100% - 7px);
+  border-radius: 0 0 10px 10px;
+  height: 3px;
+  opacity: 0;
+}
+.woolentor-setting-area h2.nav-tab-wrapper a.nav-tab-active{
+  background-color: #fff;
+  color: #428bfa;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+}
+.woolentor-setting-area h2.nav-tab-wrapper a.nav-tab-active::before {
+    background-color: #428bfa;
+    opacity: 1;
+}
+
+.woolentor-setting-area .metabox-holder{
+  background-color: #fff;
+  border-radius: 7px;
+}
+
+.woolentor-setting-area .metabox-holder .group{
+  padding: 25px;
+}
+#wpbody-content .woolentor-setting-area .metabox-holder {
+    padding-top: 0;
+}
+.woolentor-setting-area p.submit {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.woolentor-setting-area h2{
+  margin-top: 0;
+}
+.woolentor-style-tab-title h3{
+  margin-top: 0;
+}
+
 #woolentor_woo_template_tabs .description span, #woolentor_rename_label_tabs .description span,#woolentor_sales_notification_tabs .description span{
   color: #ff0000;
 }
@@ -12,6 +77,9 @@
   float: left;
   margin-bottom: 30px;
   padding: 0 15px;
+  width: 33%;
+}
+.woolentor-pro .woolentor-single-theme{
   width: 25%;
 }
 .woolentor-single-theme img{
@@ -30,12 +98,14 @@
     color: #fff;
     border-color: #0085ba;
 }
-#woolentor_themes_library_tabs .wl-submit-button,#woolentor_template_library_tabs .wl-submit-button, #woolentor_general_tabs .wl-submit-button,#woolentor_buy_pro_tabs .wl-submit-button{
+#woolentor_themes_library_tabs .wl-submit-button,#woolentor_template_library_tabs .wl-submit-button, #woolentor_general_tabs .wl-submit-button,#woolentor_buy_pro_tabs .wl-submit-button, #woolentor_style_tabs .wl-submit-button{
     display: none;
 }
 .woolentor-themes-row {
   margin-left: -15px;
   overflow: hidden;
+  display: flex;
+  flex-flow: wrap;
 }
 .woolentor-template-area {
   overflow: hidden;
@@ -59,7 +129,7 @@
 }
 
 .woolentor-admin-tab-area {
-  margin: 30px 0 20px;
+  margin: 0 0 20px;
 }
 .woolentor-admin-tabs {
   list-style: outside none none;
@@ -91,9 +161,9 @@
 #woolentor_elements_tabs h2 {
   display: none;
 }
-#woolentor_elements_tabs{
+/*#woolentor_elements_tabs{
   margin-top: 15px;
-}
+}*/
 .wlopen-element-toggle {
   display: inline-block;
   padding: 7px 15px;
@@ -214,8 +284,11 @@
   padding: 0 15px;
 }
 .woolentor-document-section {
-  margin-top: 25px;
   overflow: hidden;
+  margin-left: -15px;
+}
+.different-pro-free {
+    margin-left: -15px;
 }
 .wooolentor-section-title {
   font-size: 20px;

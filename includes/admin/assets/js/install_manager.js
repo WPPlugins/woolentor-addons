@@ -31,7 +31,7 @@
             e.preventDefault();
             var $card = $( '.htwptemplata-plugin-' + args.slug ),
                 $button = $card.find( '.button' );
-                $button.text( WLTM.buttontxt.installing ).addClass( 'updating-message' );
+                $button.text( WLIM.buttontxt.installing ).addClass( 'updating-message' );
         },
 
         /**
@@ -70,11 +70,11 @@
 
             $message.removeClass( 'install-now installed button-disabled updated-message' )
                 .addClass( 'updating-message' )
-                .html( WLTM.buttontxt.activating );
+                .html( WLIM.buttontxt.activating );
 
             setTimeout( function() {
                 $.ajax( {
-                    url: WLTM.ajaxurl,
+                    url: WLIM.ajaxurl,
                     type: 'POST',
                     data: {
                         action   : 'woolentor_ajax_plugin_activation',
@@ -85,7 +85,7 @@
                         $message.removeClass( 'button-primary install-now activate-now updating-message' )
                             .attr( 'disabled', 'disabled' )
                             .addClass( 'disabled' )
-                            .text( WLTM.buttontxt.active );
+                            .text( WLIM.buttontxt.active );
 
                     } else {
                         $message.removeClass( 'updating-message' );
@@ -110,10 +110,10 @@
                 return;
             }
 
-            $button.addClass( 'updating-message button-primary' ).html( WLTM.buttontxt.activating );
+            $button.addClass( 'updating-message button-primary' ).html( WLIM.buttontxt.activating );
 
             $.ajax( {
-                url: WLTM.ajaxurl,
+                url: WLIM.ajaxurl,
                 type: 'POST',
                 data: {
                     action   : 'woolentor_ajax_plugin_activation',
@@ -124,7 +124,7 @@
                     $button.removeClass( 'button-primary install-now activate-now updating-message' )
                         .attr( 'disabled', 'disabled' )
                         .addClass( 'disabled' )
-                        .text( WLTM.buttontxt.active );
+                        .text( WLIM.buttontxt.active );
                 }
             });
 
@@ -163,7 +163,7 @@
             e.preventDefault();
             var $card = $( '.htwptemplata-theme-' + args.slug ),
                 $button = $card.find( '.button' );
-                $button.text( WLTM.buttontxt.installing ).addClass( 'updating-message' );
+                $button.text( WLIM.buttontxt.installing ).addClass( 'updating-message' );
         },
 
         /**
@@ -202,11 +202,11 @@
 
             $message.removeClass( 'install-now installed button-disabled updated-message' )
                 .addClass( 'updating-message' )
-                .html( WLTM.buttontxt.activating );
+                .html( WLIM.buttontxt.activating );
 
             setTimeout( function() {
                 $.ajax( {
-                    url: WLTM.ajaxurl,
+                    url: WLIM.ajaxurl,
                     type: 'POST',
                     data: {
                         action   : 'woolentor_ajax_theme_activation',
@@ -217,7 +217,7 @@
                         $message.removeClass( 'button-primary install-now activate-now updating-message' )
                             .attr( 'disabled', 'disabled' )
                             .addClass( 'disabled' )
-                            .text( WLTM.buttontxt.active );
+                            .text( WLIM.buttontxt.active );
 
                     } else {
                         $message.removeClass( 'updating-message' );
@@ -242,10 +242,10 @@
                 return;
             }
 
-            $button.addClass( 'updating-message button-primary' ).html( WLTM.buttontxt.activating );
+            $button.addClass( 'updating-message button-primary' ).html( WLIM.buttontxt.activating );
 
             $.ajax( {
-                url: WLTM.ajaxurl,
+                url: WLIM.ajaxurl,
                 type: 'POST',
                 data: {
                     action   : 'woolentor_ajax_theme_activation',
@@ -256,7 +256,7 @@
                     $button.removeClass( 'button-primary install-now activate-now updating-message' )
                         .attr( 'disabled', 'disabled' )
                         .addClass( 'disabled' )
-                        .text( WLTM.buttontxt.active );
+                        .text( WLIM.buttontxt.active );
                 }
             });
 

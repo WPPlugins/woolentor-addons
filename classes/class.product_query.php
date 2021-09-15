@@ -155,7 +155,7 @@ class WooLentorProductQuery{
                 if( isset( $_GET[$new_queries[1] ] ) && in_array( $taxonomy, $woo_taxonomies ) ){
                     $tax_query[] = array(
                         'taxonomy' => $taxonomy,
-                        'field' => 'name',
+                        'field' => 'slug',
                         'terms' => explode( ',', $_GET[$new_queries[1]] ),
                     );
                 }
@@ -188,17 +188,19 @@ class WooLentorProductQuery{
         }
 
         // Attributes Taxquery
-        if ( is_array( WC()->query->get_layered_nav_chosen_attributes() ) && count( WC()->query->get_layered_nav_chosen_attributes() ) > 0 ) {
-            foreach ( WC()->query->get_layered_nav_chosen_attributes() as $taxonomy => $data ) {
-                $tax_query[] = array(
-                    array(
-                        'taxonomy'         => $taxonomy,
-                        'field'            => 'slug',
-                        'terms'            => $data['terms'],
-                        'operator'         => 'and' === $data['query_type'] ? 'AND' : 'IN',
-                        'include_children' => false,
-                    )
-                );
+        if ( !isset( $_GET['wlfilter'] ) ) {
+            if ( is_array( WC()->query->get_layered_nav_chosen_attributes() ) && count( WC()->query->get_layered_nav_chosen_attributes() ) > 0 ) {
+                foreach ( WC()->query->get_layered_nav_chosen_attributes() as $taxonomy => $data ) {
+                    $tax_query[] = array(
+                        array(
+                            'taxonomy'         => $taxonomy,
+                            'field'            => 'slug',
+                            'terms'            => $data['terms'],
+                            'operator'         => 'and' === $data['query_type'] ? 'AND' : 'IN',
+                            'include_children' => false,
+                        )
+                    );
+                }
             }
         }
 

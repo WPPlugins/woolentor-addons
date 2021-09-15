@@ -15,6 +15,7 @@ class Woolentor_Admin_Setting{
     public function woolentor_admin_settings_page() {
         require_once('include/class.settings-api.php');
         require_once('include/template-library.php');
+        require_once('include/class.extension-manager.php');
         if( is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') ){
             require_once WOOLENTOR_ADDONS_PL_PATH_PRO.'includes/admin/admin-setting.php';
         }else{
