@@ -2,8 +2,8 @@
 Contributors: hasthemes, htplugins, devitemsllc
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.4
-Stable tag: 1.5.8
+Tested up to: 5.4.1
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,31 +74,43 @@ There are many special days like Black Friday, Chrismas Day, Haloween day. Disco
 * [How to use Universal Product Grid Layouts](https://hasthemes.com/how-to-use-universal-product-grid-layouts/)
 
 == Free WooCommerce Themes ==
-* 99Fy WooCommerce Theme
+* 99fy is a free WooCommerce theme. 99 demos for 24 niche categories are included in this theme.
 [More Details / Preview](https://hasthemes.com/99fy-free-woocommerce-wordpress-theme/)
 
 * Parlo WooCommerce Theme
 [More Details / Preview](http://bit.ly/2JVA6eR)
 
 == Premium WooCommerce Themes Included in The Pro Version ==
-* Flone - Minimal WooCommerce Theme
-* Homes - Multipurpose WooCommerce Theme
-[More Details](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/#themes)
+We have included a few premium WooCommerce themes in the WooLentor Pro Package to save money of our customers.
+[Flone](https://demo.hasthemes.com/flone-woo-preview/index.html)
+Flone is one of our most popular WooComemrce Themes using by 1000+ stores.
+[99Fy Pro](https://demo.hasthemes.com/99fy-preview/index.html)
+Pro version of 99fy is included in WooLentor pro. 99 demos for 24 niche categories are included in this theme.
+[Holmes](http://demo.hasthemes.com/wp/holmes-preview.html)
+Holmes is a multipurpose premium WooCommerce Theme.
+[Check all of the themes](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/#themes), included in the Woolentor Pro version.
 
 == Need Help? ==
 Is there any feature that you want to get in this plugin? 
 Needs assistance to use this plugin? 
 Feel free to [Contact us](https://hasthemes.com/contact-us/)
 
-> ## Ultimate Addons for Elementor Page Builder
-> Don't forgete to check our Unlimite mega addon for Elementor page Builder.
-> [HT Mega – Ultimate Addons for Elementor Page Builder](https://wordpress.org/plugins/ht-mega-for-elementor/)
+> ## Absolute Addons for Elementor Page Builder
+> Don't forgete to check our Absolute mega addon for Elementor page Builder.
+> [HT Mega – Absolute Addons for Elementor Page Builder](https://wordpress.org/plugins/ht-mega-for-elementor/)
 > Includes 360 Blocke & 15 Landing Pages.
 
 == <a href="https://wordpress.org/plugins/elementor/">Elementor</a> page builder is required for this plugin. ==
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.6.0 - Date: 2020-05-06 =
+* Editor Mode default data show.
+* 10 Home page added in template library.
+* Side Mini Cart added.
+* Cross Sale, Upsale Slider issue solved.
+* Default color setting add for universal layout.
 
 = Version: 1.5.8 - Date: 2020-04-24 =
 * Template Library Improve.

@@ -92,6 +92,21 @@ function woolentor_get_option_label_text( $option, $section, $default = '' ){
     return $default;
 }
 
+/**
+* Woocommerce Product last product id return
+*/
+function woolentor_get_last_product_id(){
+    global $wpdb;
+    
+    // Getting last Product ID (max value)
+    $results = $wpdb->get_col( "
+        SELECT MAX(ID) FROM {$wpdb->prefix}posts
+        WHERE post_type LIKE 'product'
+        AND post_status = 'publish'" 
+    );
+    return reset($results);
+}
+
 /*
  * HTML Tag list
  * return array

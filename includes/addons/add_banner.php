@@ -27,6 +27,10 @@ class Woolentor_Elementor_Widget_Add_Banner extends Widget_Base {
         ];
     }
 
+    public function get_keywords(){
+        return ['banner','image banner','adds','adds banner'];
+    }
+
     protected function _register_controls() {
 
         $this->start_controls_section(

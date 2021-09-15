@@ -39,6 +39,10 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
         ];
     }
 
+    public function get_keywords(){
+        return ['product tab','tab','tabs','tab with product','product'];
+    }
+
     protected function _register_controls() {
 
         $this->start_controls_section(
@@ -1031,7 +1035,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                 'type' => Scheme_Color::get_type(),
                                 'value' => Scheme_Color::COLOR_1,
                             ],
-                            'default' =>'#23252a',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .product-inner .content .title a' => 'color: {{VALUE}};',
                             ],
@@ -1055,7 +1058,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                 'type' => Scheme_Color::get_type(),
                                 'value' => Scheme_Color::COLOR_1,
                             ],
-                            'default' =>'#23252a',
                             'selectors' => [
                                 '{{WRAPPER}} .product-item .product-inner .content .price' => 'color: {{VALUE}};',
                             ],
@@ -1753,7 +1755,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                            <?php if ($k % $rows == 0 && ($products->post_count != $k)) { ?>
                             </div>
                             <div class="<?php echo esc_attr($collumval );?>">
-                                <?php } $k++; endwhile; wp_reset_postdata();  endif; ?>
+                                <?php } $k++; endwhile; wp_reset_query(); wp_reset_postdata();  endif; ?>
                             </div>
                     <?php if( $proslider == 'yes' ){ echo '</div>';} ?>
                 </div>

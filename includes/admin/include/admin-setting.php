@@ -14,6 +14,9 @@ class Woolentor_Admin_Settings {
         add_action( 'wsa_form_bottom_woolentor_general_tabs', [ $this, 'woolentor_html_general_tabs' ] );
         add_action( 'wsa_form_top_woolentor_elements_tabs', [ $this, 'woolentor_html_popup_box' ] );
         add_action( 'wsa_form_bottom_woolentor_themes_library_tabs', [ $this, 'woolentor_html_themes_library_tabs' ] );
+
+        add_action( 'wsa_form_top_woolentor_style_tabs', array( $this, 'style_tab_html' ) );
+        add_action( 'wsa_form_bottom_woolentor_style_tabs', array( $this, 'style_tab_bottom_html' ) );
         
         add_action( 'wsa_form_bottom_woolentor_buy_pro_tabs', [ $this, 'woolentor_html_buy_pro_tabs' ] );
 
@@ -91,6 +94,11 @@ class Woolentor_Admin_Settings {
             array(
                 'id'    => 'woolentor_others_tabs',
                 'title' => esc_html__( 'Other', 'woolentor' )
+            ),
+
+            array(
+                'id'    => 'woolentor_style_tabs',
+                'title' => esc_html__( 'Style', 'woolentor' )
             ),
 
             array(
@@ -211,8 +219,8 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'    => 'productquickviewp',
-                    'label'   => esc_html__( 'Quick View Template', 'woolentor-pro' ),
-                    'desc'    => __( 'You can select Custom quick view layout <span>( Pro )</span>', 'woolentor-pro' ),
+                    'label'   => esc_html__( 'Quick View Template', 'woolentor' ),
+                    'desc'    => __( 'You can select Custom quick view layout <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => array(
@@ -491,7 +499,7 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'  => 'wl_checkout_coupon_formp',
-                    'label'  => __( 'Checkout Co.. Form <span>( Pro )</span>', 'woolentor-pro' ),
+                    'label'  => __( 'Checkout Co.. Form <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
                     'class'=>'woolentor_table_row pro',
@@ -499,7 +507,7 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'  => 'wl_checkout_login_formp',
-                    'label'  => __( 'Checkout lo.. Form <span>( Pro )</span>', 'woolentor-pro' ),
+                    'label'  => __( 'Checkout lo.. Form <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
                     'class'=>'woolentor_table_row pro',
@@ -515,7 +523,7 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'  => 'wl_myaccount_accountp',
-                    'label'  => __( 'My Account <span>( Pro )</span>', 'woolentor-pro' ),
+                    'label'  => __( 'My Account <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
                     'class'=>'woolentor_table_row pro',
@@ -634,7 +642,7 @@ class Woolentor_Admin_Settings {
                 ),
                 array(
                     'name'  => 'wl_single_product_sale_schedulep',
-                    'label'  => __( 'Product Sale Schedule <span>( Pro )</span>', 'woolentor-pro' ),
+                    'label'  => __( 'Product Sale Schedule <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
                     'class'=>'woolentor_table_row pro',
@@ -1072,6 +1080,227 @@ class Woolentor_Admin_Settings {
                     'class'   => 'woolentor_table_row pro',
                 ),
 
+                array(
+                    'name'   => 'mini_side_cartp',
+                    'label'  => __( 'Side Mini Cart <span>( Pro )</span>', 'woolentor' ),
+                    'type'   => 'checkbox',
+                    'default'=> 'off',
+                    'class'  =>'woolentor_table_row pro',
+                ),
+
+                array(
+                    'name'    => 'mini_cart_positionp',
+                    'label'   => __( 'Mini Cart Position <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => esc_html__( 'Mini cart position on frontend.', 'woolentor' ),
+                    'type'    => 'select',
+                    'default' => 'left',
+                    'options' => array(
+                        'left'   => esc_html__( 'Left','woolentor' ),
+                    ),
+                    'class'  =>'woolentor_table_row proelement',
+                ),
+
+            ),
+
+            'woolentor_style_tabs' => array(
+
+                array(
+                    'name'  => 'content_area_bg',
+                    'label' => __( 'Content area background', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#ffffff',
+                ),
+
+                array(
+                    'name'      => 'section_title_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Title', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'title_color',
+                    'label' => __( 'Title color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#444444',
+                ),
+                array(
+                    'name'  => 'title_hover_color',
+                    'label' => __( 'Title hover color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#dc9a0e',
+                ),
+
+                array(
+                    'name'      => 'section_price_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Price', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'sale_price_color',
+                    'label' => __( 'Sale price color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#444444',
+                ),
+                array(
+                    'name'  => 'regular_price_color',
+                    'label' => __( 'Regular price color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#444444',
+                ),
+
+                array(
+                    'name'      => 'section_category_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Category', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'category_color',
+                    'label' => __( 'Category color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#444444',
+                ),
+                array(
+                    'name'  => 'category_hover_color',
+                    'label' => __( 'Category hover color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#dc9a0e',
+                ),
+
+                array(
+                    'name'      => 'section_short_description_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Short Description', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'desc_color',
+                    'label' => __( 'Description color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#444444',
+                ),
+
+                array(
+                    'name'      => 'section_rating_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Rating', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'empty_rating_color',
+                    'label' => __( 'Empty rating color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#aaaaaa',
+                ),
+                array(
+                    'name'  => 'rating_color',
+                    'label' => __( 'Rating color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#dc9a0e',
+                ),
+
+                array(
+                    'name'      => 'section_badge_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Product Badge', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'badge_color',
+                    'label' => __( 'Badge color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#444444',
+                ),
+
+                array(
+                    'name'      => 'section_action_btn_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Quick Action Button', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'tooltip_color',
+                    'label' => __( 'Tool tip color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#ffffff',
+                ),
+                array(
+                    'name'  => 'btn_color',
+                    'label' => __( 'Button color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#000000',
+                ),
+                array(
+                    'name'  => 'btn_hover_color',
+                    'label' => __( 'Button hover color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#dc9a0e',
+                ),
+
+                array(
+                    'name'      => 'section_action_list_btn_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Archive List View Action Button', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'list_btn_color',
+                    'label' => __( 'List View Button color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#000000',
+                ),
+                array(
+                    'name'  => 'list_btn_hover_color',
+                    'label' => __( 'List View Button Hover color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#dc9a0e',
+                ),
+                array(
+                    'name'  => 'list_btn_bg_color',
+                    'label' => __( 'List View Button background color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#ffffff',
+                ),
+                array(
+                    'name'  => 'list_btn_hover_bg_color',
+                    'label' => __( 'List View Button hover background color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#ff3535',
+                ),
+
+                array(
+                    'name'      => 'section_counter_timer_heading',
+                    'type'      => 'title',
+                    'headding'  => esc_html__( 'Counter Timer', 'woolentor' ),
+                    'size'      => 'woolentor_style_seperator',
+                ),
+                array(
+                    'name'  => 'counter_color',
+                    'label' => __( 'Counter timer color', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Default Color for universal layout.', 'woolentor' ),
+                    'type' => 'color',
+                    'default'=>'#ffffff',
+                ),
+
             ),
 
             'woolentor_buy_pro_tabs' => array(),
@@ -1103,6 +1332,29 @@ class Woolentor_Admin_Settings {
     }
 
     // Custom Markup
+    
+    // HTML Style tab Section
+    function style_tab_html(){
+        ob_start();
+        ?>
+        <div class="woolentor-style-tab-title">
+            <h3><?php esc_html_e( 'Universal layout style options', 'woolentor-pro' );?></h3>
+        </div>
+        <?php
+        echo ob_get_clean();
+    }
+    
+    // HTML Style tab bottom Section
+    function style_tab_bottom_html(){
+        ob_start();
+        ?>
+        <div class="woolentor-style-tab-bottom">
+            <h3><?php echo esc_html__( 'Helping Screenshot:', 'woolentor' ); ?></h3>
+            <img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/universal-layout-screen.png" alt="<?php echo esc_attr__( 'Universal layout', 'woolentor' ); ?>">
+        </div>
+        <?php
+        echo ob_get_clean();
+    }
 
     // General tab
     function woolentor_html_general_tabs(){
@@ -1227,45 +1479,67 @@ class Woolentor_Admin_Settings {
 
                     <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/99fy.png" alt="">
                         <div class="woolentor-theme-content">
-                            <h3><?php echo esc_html__( '99Fy - WooCommerce Theme', 'woolentor' ); ?></h3>
+                            <h3><?php echo esc_html__( '99Fy - Free', 'woolentor' ); ?></h3>
+                            <p><?php echo esc_html__( '99fy is a free WooCommerce theme. 99 demos for 24 niche categories are included in this theme.', 'woolentor' ); ?></p>
                             <a href="https://demo.hasthemes.com/99fy-preview/index.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
-                            <a href="https://downloads.wordpress.org/theme/99fy.3.1.2.zip" class="woolentor-button"><?php echo esc_html__( 'Download', 'woolentor' ); ?></a>
+                            <a href="https://hasthemes.com/download-99fy" class="woolentor-button"><?php echo esc_html__( 'Download', 'woolentor' ); ?></a>
                         </div>
                     </div>
-                    
+
                     <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/parlo.png" alt="">
                         <div class="woolentor-theme-content">
-                            <h3><?php echo esc_html__( 'Parlo - WooCommerce Theme', 'woolentor' ); ?></h3>
-                            <a href="http://demo.shrimpthemes.com/1/parlo/" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
+                            <h3><?php echo esc_html__( 'Parlo - Free', 'woolentor' ); ?></h3>
+                            <p><?php echo esc_html__( 'Parlo is a free WooCommerce theme developed by our team. You can use this for your store.', 'woolentor' );?></p>
+                            <a href="http://demo.hasthemes.com/wp/parlo-preview.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
                             <a href="https://freethemescloud.com/item/parlo-free-woocommerce-theme/" class="woolentor-button"><?php echo esc_html__( 'Download', 'woolentor' ); ?></a>
+                        </div>
+                    </div>
+
+                    <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/99fy-pro.png" alt="">
+                        <div class="woolentor-theme-content">
+                            <h3><?php echo esc_html__( '99Fy Pro - included in WooLentor Pro', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
+                            <p><?php echo esc_html__( 'Pro version of 99fy is included in WooLentor pro. It will save money for the WooLentor pro users.', 'woolentor' ); ?></p>
+                            <a href="https://demo.hasthemes.com/99fy-preview/index.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
                         </div>
                     </div>
 
                     <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/flone.png" alt="">
                         <div class="woolentor-theme-content">
-                            <h3><?php echo esc_html__( 'Flone – Minimal WooCommerce Theme', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
-                            <a href="http://demo.shrimpthemes.com/2/flone/" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
+                            <h3><?php echo esc_html__( 'Flone - included in WooLentor Pro', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
+                            <p><?php echo esc_html__( 'Flone is one of our most popular WooComemrce Themes using by 1000+ stores.', 'wooLentor' );?></p>
+                            <a href="https://demo.hasthemes.com/flone-woo-preview/index.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
+                        </div>
+                    </div>
+
+                    <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/parlo.png" alt="">
+                        <div class="woolentor-theme-content">
+                            <h3><?php echo esc_html__( 'Parlo Pro - included in WooLentor Pro', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
+                            <p><?php echo esc_html__( 'Pro version of Parlo is included in WooLentor pro. It will save money for the WooLentor pro users.', 'wooLentor' );?></p>
+                            <a href="http://demo.hasthemes.com/wp/parlo-preview.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
                         </div>
                     </div>
 
                     <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/holmes.png" alt="">
                         <div class="woolentor-theme-content">
-                            <h3><?php echo esc_html__( 'Homes - Multipurpose WooCommerce Theme', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
-                            <a href="http://demo.shrimpthemes.com/1/holmes/" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
+                            <h3><?php echo esc_html__( 'Holmes - included in WooLentor Pro', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
+                            <p><?php echo esc_html__( 'Holmes is a preimum woocommerce theme included in WooLentor pro. It will save money for the WooLentor pro users.', 'woolentor' );?></p>
+                            <a href="http://demo.hasthemes.com/wp/holmes-preview.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
                         </div>
                     </div>
                     
                     <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/daniel-home-1.png" alt="">
                         <div class="woolentor-theme-content">
-                            <h3><?php echo esc_html__( 'Daniel - WooCommerce Theme', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
-                            <a href="http://demo.shrimpthemes.com/2/daniel/" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
+                            <h3><?php echo esc_html__( 'Daniel - included in WooLentor Pro', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
+                            <p><?php echo esc_html__( 'Daniel is a preimum woocommerce theme included in WooLentor pro. It will save money for the WooLentor pro users.', 'woolentor' ); ?></p>
+                            <a href="http://demo.hasthemes.com/wp/daniel-preview.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
                         </div>
                     </div>
                     
                     <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/hurst-home-1.png" alt="">
                         <div class="woolentor-theme-content">
-                            <h3><?php echo esc_html__( 'Hurst - WooCommerce Theme', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
-                            <a href="http://demo.shrimpthemes.com/4/hurstem/" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
+                            <h3><?php echo esc_html__( 'Hurst - included in WooLentor Pro', 'woolentor' ); ?> <span><?php echo esc_html__( '( Pro )', 'woolentor' ); ?></span></h3>
+                            <p><?php echo esc_html__( 'Hurst is a preimum woocommerce theme included in WooLentor pro. It will save money for the WooLentor pro users.', 'woolentor' ); ?></p>
+                            <a href="http://demo.hasthemes.com/wp/hurst-preview.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
                         </div>
                     </div>
 

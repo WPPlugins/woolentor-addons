@@ -481,7 +481,7 @@
             },
             success:function(data) {
                 $(".htwptmessage").show();
-                var tmediturl = WLTM.adminURL+"/post.php?post="+ data.id +"&action=elementor";
+                var tmediturl = WLTM.adminURL+"post.php?post="+ data.id +"&action=elementor";
                 $('.htwpt-edit').html('<a href="'+ tmediturl +'" target="_blank">'+ data.edittxt +'</a>');
             },
             complete:function(data){

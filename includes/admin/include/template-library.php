@@ -51,8 +51,24 @@ class Woolentor_Template_Library{
         self::$templateapi = $templateapi;
     }
 
+    // Get Endpoint
+    public static function get_api_endpoint(){
+        if( is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && function_exists('woolentor_pro_template_endpoint') ){
+            self::$endpoint = woolentor_pro_template_endpoint();
+        }
+        return self::$endpoint;
+    }
+    
+    // Get Template API
+    public static function get_api_templateapi(){
+        if( is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && function_exists('woolentor_pro_template_endpoint') ){
+            self::$templateapi = woolentor_pro_template_url();
+        }
+        return self::$templateapi;
+    }
+
     // Plugins Library Register
-    function admin_menu() {
+    public function admin_menu() {
         add_submenu_page(
             'woolentor_page', 
             esc_html__( 'Templates Library', 'woolentor' ),
@@ -63,12 +79,12 @@ class Woolentor_Template_Library{
         );
     }
 
-    function library_render_html(){
+    public function library_render_html(){
         require_once WOOLENTOR_ADDONS_PL_PATH . 'includes/admin/include/templates_list.php';
     }
 
     // Get Buy Now link
-    function get_pro_link(){
+    public function get_pro_link(){
         return self::$buylink;
     }
 
@@ -76,7 +92,7 @@ class Woolentor_Template_Library{
         global $wp_version;
         $body_args = apply_filters( 'httemplates/api/get_templates/body_args', self::$api_args );
         $request = wp_remote_get(
-            self::$endpoint,
+            self::get_api_endpoint(),
             [
                 'timeout'    => $force_update ? 25 : 10,
                 'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url(),
@@ -98,6 +114,7 @@ class Woolentor_Template_Library{
             $info = self::request_remote_templates_info( $force_update );
             set_transient( self::TRANSIENT_KEY, $info, DAY_IN_SECONDS );
         }
+
     }
 
     /**
@@ -136,7 +153,7 @@ class Woolentor_Template_Library{
     /**
      * Ajax request.
      */
-    function templates_ajax_request(){
+    public function templates_ajax_request(){
 
         if ( isset( $_REQUEST ) ) {
 
@@ -145,10 +162,9 @@ class Woolentor_Template_Library{
             $template_title     = $_REQUEST['httitle'];
             $page_title         = $_REQUEST['pagetitle'];
 
-            $templateurl    = sprintf( self::$templateapi, $template_id );
+            $templateurl    = sprintf( self::get_api_templateapi(), $template_id );
             $response_data  = $this->templates_get_content_remote_request( $templateurl );
             $defaulttitle   = ucfirst( $template_parentid ) .' -> '.$template_title;
-
 
             $args = [
                 'post_type'    => !empty( $page_title ) ? 'page' : 'elementor_library',
@@ -178,7 +194,7 @@ class Woolentor_Template_Library{
         wp_die();
     }
 
-    function templates_get_content_remote_request( $templateurl ){
+    public function templates_get_content_remote_request( $templateurl ){
         $url = $templateurl;
         $response = wp_remote_get( $url, array(
             'timeout'   => 60,
@@ -346,7 +362,7 @@ class Woolentor_Template_Library{
     /*
     * Required Theme Activation Request
     */
-    function ajax_theme_activation() {
+    public function ajax_theme_activation() {
 
         if ( ! current_user_can( 'install_themes' ) || ! isset( $_POST['themeslug'] ) || ! $_POST['themeslug'] ) {
             wp_send_json_error(

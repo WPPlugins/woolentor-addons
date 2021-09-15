@@ -28,6 +28,10 @@ class WL_Product_Suggest_Price_Element extends Widget_Base {
         ];
     }
 
+    public function get_keywords(){
+        return ['suggest price','price'];
+    }
+
     protected function _register_controls() {
 
         $this->start_controls_section(
@@ -37,7 +41,7 @@ class WL_Product_Suggest_Price_Element extends Widget_Base {
             ]
         );
 
-             // input field plceholder text
+            // input field plceholder text
             $this->add_control(
                 'open_close_btn_text',
                 [

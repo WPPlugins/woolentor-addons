@@ -27,6 +27,10 @@ class WL_Product_Related_Element extends Widget_Base {
         ];
     }
 
+    public function get_keywords(){
+        return ['related','product','related product'];
+    }
+
     protected function _register_controls() {
 
 
@@ -190,7 +194,7 @@ class WL_Product_Related_Element extends Widget_Base {
         $product = wc_get_product();
 
         if( Plugin::instance()->editor->is_edit_mode() ){
-            echo '<div class="Related Product">'.__( 'Related Product','woolentor' ).'</div>';
+            echo \WooLentor_Default_Data::instance()->default( $this->get_name(), $settings );
         } else{
             if ( ! $product ) { return; }
             $args = [
