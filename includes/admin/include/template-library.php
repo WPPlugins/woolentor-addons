@@ -61,7 +61,7 @@ class Woolentor_Template_Library{
     
     // Get Template API
     public static function get_api_templateapi(){
-        if( is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && function_exists('woolentor_pro_template_endpoint') ){
+        if( is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && function_exists('woolentor_pro_template_url') ){
             self::$templateapi = woolentor_pro_template_url();
         }
         return self::$templateapi;

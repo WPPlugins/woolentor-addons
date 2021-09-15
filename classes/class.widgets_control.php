@@ -52,6 +52,8 @@ class Widgets_Control{
         );
         if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') ){
             $wl_element_manager[] = 'universal_product';
+            $wl_element_manager[] = 'wl_category';
+            $wl_element_manager[] = 'wl_brand';
         }
 
         // WooCommerce Builder

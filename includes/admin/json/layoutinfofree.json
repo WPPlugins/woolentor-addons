@@ -1494,6 +1494,167 @@
                 "woolentor-addons-pro//woolentor_addons_pro.php//WooLentor Pro//hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/"
             ],
             "requiredtheme": ""
+        },
+        {
+            "id": "brand_carousel",
+            "shareId": "others",
+            "title": "Brand Carousel",
+            "thumbnail": "https://api.hasthemes.com/api/woolentor/layout-img/brand_carousel.png",
+            "fullimage": "https://api.hasthemes.com/api/woolentor/layout-img/full/brand_carousel.png",
+            "author": "HasThemes",
+            "url": "#",
+            "demoUrl": "https://woolentor.com/brand-logo/",
+            "category": "others",
+            "tags": ["brand logo", "brand", "brand carousel", "logo"],
+            "isPro": "1",
+            "tmpType":"pro",
+            "builder": ["elementor"],
+            "demoType": "templates",
+            "freePlugins": [
+                "woolentor-addons//woolentor_addons_elementor.php//WooLentor"
+            ],
+            "proPlugins": [
+                "woolentor-addons-pro//woolentor_addons_pro.php//WooLentor Pro//hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/"
+            ],
+            "requiredtheme": ""
+        },
+        {
+            "id": "brand_grid_style_one",
+            "shareId": "others",
+            "title": "Brand Grid Style One",
+            "thumbnail": "https://api.hasthemes.com/api/woolentor/layout-img/brand_grid_style_one.png",
+            "fullimage": "https://api.hasthemes.com/api/woolentor/layout-img/full/brand_grid_style_one.png",
+            "author": "HasThemes",
+            "url": "#",
+            "demoUrl": "https://woolentor.com/brand-logo/",
+            "category": "others",
+            "tags": ["brand logo", "brand", "brand grid", "logo"],
+            "isPro": "1",
+            "tmpType":"pro",
+            "builder": ["elementor"],
+            "demoType": "templates",
+            "freePlugins": [
+                "woolentor-addons//woolentor_addons_elementor.php//WooLentor"
+            ],
+            "proPlugins": [
+                "woolentor-addons-pro//woolentor_addons_pro.php//WooLentor Pro//hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/"
+            ],
+            "requiredtheme": ""
+        },
+        {
+            "id": "brand_grid_style_two",
+            "shareId": "others",
+            "title": "Brand Grid Style Two",
+            "thumbnail": "https://api.hasthemes.com/api/woolentor/layout-img/brand_grid_style_two.png",
+            "fullimage": "https://api.hasthemes.com/api/woolentor/layout-img/full/brand_grid_style_two.png",
+            "author": "HasThemes",
+            "url": "#",
+            "demoUrl": "https://woolentor.com/brand-logo/",
+            "category": "others",
+            "tags": ["brand logo", "brand", "brand grid", "logo"],
+            "isPro": "1",
+            "tmpType":"pro",
+            "builder": ["elementor"],
+            "demoType": "templates",
+            "freePlugins": [
+                "woolentor-addons//woolentor_addons_elementor.php//WooLentor"
+            ],
+            "proPlugins": [
+                "woolentor-addons-pro//woolentor_addons_pro.php//WooLentor Pro//hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/"
+            ],
+            "requiredtheme": ""
+        },
+        {
+            "id": "category_horizontal_style_one",
+            "shareId": "others",
+            "title": "Category Horizontal Style One",
+            "thumbnail": "https://api.hasthemes.com/api/woolentor/layout-img/category_horizontal_style_one.png",
+            "fullimage": "https://api.hasthemes.com/api/woolentor/layout-img/full/category_horizontal_style_one.png",
+            "author": "HasThemes",
+            "url": "#",
+            "demoUrl": "https://woolentor.com/category-view/",
+            "category": "others",
+            "tags": ["category", "horizontal", "category horizontal"],
+            "isPro": "1",
+            "tmpType":"pro",
+            "builder": ["elementor"],
+            "demoType": "templates",
+            "freePlugins": [
+                "woolentor-addons//woolentor_addons_elementor.php//WooLentor"
+            ],
+            "proPlugins": [
+                "woolentor-addons-pro//woolentor_addons_pro.php//WooLentor Pro//hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/"
+            ],
+            "requiredtheme": ""
+        },
+        {
+            "id": "category_horizontal_style_two",
+            "shareId": "others",
+            "title": "Category Horizontal Style Two",
+            "thumbnail": "https://api.hasthemes.com/api/woolentor/layout-img/category_horizontal_style_two.png",
+            "fullimage": "https://api.hasthemes.com/api/woolentor/layout-img/full/category_horizontal_style_two.png",
+            "author": "HasThemes",
+            "url": "#",
+            "demoUrl": "https://woolentor.com/category-view/",
+            "category": "others",
+            "tags": ["category", "horizontal", "category horizontal"],
+            "isPro": "1",
+            "tmpType":"pro",
+            "builder": ["elementor"],
+            "demoType": "templates",
+            "freePlugins": [
+                "woolentor-addons//woolentor_addons_elementor.php//WooLentor"
+            ],
+            "proPlugins": [
+                "woolentor-addons-pro//woolentor_addons_pro.php//WooLentor Pro//hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/"
+            ],
+            "requiredtheme": ""
+        },
+        {
+            "id": "category_vertical_style_one",
+            "shareId": "others",
+            "title": "Category Vertical Style One",
+            "thumbnail": "https://api.hasthemes.com/api/woolentor/layout-img/category_vertical_style_one.png",
+            "fullimage": "https://api.hasthemes.com/api/woolentor/layout-img/full/category_vertical_style_one.png",
+            "author": "HasThemes",
+            "url": "#",
+            "demoUrl": "https://woolentor.com/category-view/",
+            "category": "others",
+            "tags": ["category", "vertical", "category vertical"],
+            "isPro": "1",
+            "tmpType":"pro",
+            "builder": ["elementor"],
+            "demoType": "templates",
+            "freePlugins": [
+                "woolentor-addons//woolentor_addons_elementor.php//WooLentor"
+            ],
+            "proPlugins": [
+                "woolentor-addons-pro//woolentor_addons_pro.php//WooLentor Pro//hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/"
+            ],
+            "requiredtheme": ""
+        },
+        {
+            "id": "category_vertical_style_two",
+            "shareId": "others",
+            "title": "Category Vertical Style Two",
+            "thumbnail": "https://api.hasthemes.com/api/woolentor/layout-img/category_vertical_style_two.png",
+            "fullimage": "https://api.hasthemes.com/api/woolentor/layout-img/full/category_vertical_style_two.png",
+            "author": "HasThemes",
+            "url": "#",
+            "demoUrl": "https://woolentor.com/category-view/",
+            "category": "others",
+            "tags": ["category", "vertical", "category vertical"],
+            "isPro": "1",
+            "tmpType":"pro",
+            "builder": ["elementor"],
+            "demoType": "templates",
+            "freePlugins": [
+                "woolentor-addons//woolentor_addons_elementor.php//WooLentor"
+            ],
+            "proPlugins": [
+                "woolentor-addons-pro//woolentor_addons_pro.php//WooLentor Pro//hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/"
+            ],
+            "requiredtheme": ""
         }
         
     ]

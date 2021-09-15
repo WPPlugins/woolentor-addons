@@ -324,6 +324,7 @@ final class Base {
         require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.assest_management.php' );
         require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.widgets_control.php' );
         require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.default_data.php' );
+        require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.icon-manager.php' );
 
         // Admin Setting file
         if( is_admin() ){

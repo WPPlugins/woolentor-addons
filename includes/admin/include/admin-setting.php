@@ -266,6 +266,22 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'  => 'wl_category',
+                    'label'  => __( 'Category List', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'wl_brand',
+                    'label'  => __( 'Brand Logo', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
                     'name'  => 'wb_archive_product',
                     'label'  => __( 'Product Archive', 'woolentor' ),
                     'type'  => 'checkbox',
