@@ -461,6 +461,14 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'  => 'wl_myaccount_accountp',
+                    'label'  => __( 'My Account <span>( Pro )</span>', 'woolentor-pro' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
+                ),
+
+                array(
                     'name'  => 'wl_myaccount_dashboardp',
                     'label'  => __( 'My Account Dashboard <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
@@ -478,7 +486,7 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'  => 'wl_myaccount_edit_accountp',
-                    'label'  => __( 'My Account <span>( Pro )</span>', 'woolentor' ),
+                    'label'  => __( 'My Account Edit<span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
                     'class'=>'woolentor_table_row pro',
@@ -1168,7 +1176,7 @@ class Woolentor_Admin_Settings {
                         <div class="woolentor-theme-content">
                             <h3><?php echo esc_html__( '99Fy - WooCommerce Theme', 'woolentor' ); ?></h3>
                             <a href="https://demo.hasthemes.com/99fy-preview/index.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
-                            <a href="https://downloads.wordpress.org/theme/99fy.3.1.1.zip" class="woolentor-button"><?php echo esc_html__( 'Download', 'woolentor' ); ?></a>
+                            <a href="https://downloads.wordpress.org/theme/99fy.3.1.2.zip" class="woolentor-button"><?php echo esc_html__( 'Download', 'woolentor' ); ?></a>
                         </div>
                     </div>
                     

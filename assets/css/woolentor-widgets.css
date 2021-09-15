@@ -2133,6 +2133,9 @@ span.wlvideo-button {
     .elementor-section .elementor-container {
       padding: 0 15px;
     }
+    .elementor-section.elementor-section-full_width .elementor-container {
+      padding: 0;
+    }
 }
 
 /* Tablet desktop :768px. */
@@ -2143,6 +2146,9 @@ span.wlvideo-button {
     }
     .elementor-section .elementor-container {
       padding: 0 15px;
+    }
+    .elementor-section.elementor-section-full_width .elementor-container {
+      padding: 0;
     }
 }
 
@@ -2162,6 +2168,9 @@ span.wlvideo-button {
     }
     .elementor-section .elementor-container {
       padding: 0 15px;
+    }
+    .elementor-section.elementor-section-full_width .elementor-container {
+      padding: 0;
     }
 
     .woolentor-notification-content {
