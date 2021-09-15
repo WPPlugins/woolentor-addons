@@ -63,6 +63,7 @@ class Widgets_Control{
             $wlb_element  = array(
                 'wb_archive_product',
                 'wl_product_filter',
+                'wl_product_horizontal_filter',
                 'wb_product_title',
                 'wb_product_related',
                 'wb_product_add_to_cart',

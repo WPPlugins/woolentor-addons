@@ -85,7 +85,7 @@ class WooLentorProductQuery{
                 $wp_query->set( 'meta_query', $meta_query );
             }
 
-            if(isset($new_queries[1])){
+            if( isset( $new_queries[1] ) && !in_array( $new_queries[1], [ 'wlsort', 'wlorder_by' ] ) ){
                 $attr_pre_str = substr( $new_queries[1], 0, 6 );
                 if( 'filter' === $attr_pre_str ){
                     $taxonomy = str_replace('filter', 'pa', $new_queries[1] );

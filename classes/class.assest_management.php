@@ -68,6 +68,10 @@ class Assets_Management{
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/font-awesome.min.css',
                 'version' => WOOLENTOR_VERSION
             ],
+            'woolentor-select2' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/select2.min.css',
+                'version' => WOOLENTOR_VERSION
+            ],
             'woolentor-widgets' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/woolentor-widgets.css',
                 'version' => WOOLENTOR_VERSION
@@ -119,6 +123,11 @@ class Assets_Management{
             ],
             'countdown-min' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/jquery.countdown.min.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'select2-min' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/select2.min.js',
                 'version' => WOOLENTOR_VERSION,
                 'deps'    => [ 'jquery' ]
             ],

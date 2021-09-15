@@ -70,6 +70,145 @@ You can see the plugin demo here : [Live Demo](https://hasthemes.com/plugins/woo
 ✓ Zoom/Skype/TeamViewer Support
 ✓ Free Store Setup (Maximum 2)
 
+== Available Widgets: ==
+
+<strong>General Widgets</strong>
+
+<strong>[Product Tabs](https://woolentor.com/product-tabs)</strong> – Display your products in a tabbed format based on different categories.
+
+<strong>[Add Banner](https://woolentor.com/add-banner)</strong> – Create a banner section and control the style and layout of the banner.
+
+<strong>[Special Day Offer Banner](https://woolentor.com/special-day-offer)</strong> – Create a banner for any special day offers like Black Friday, Cyber Monday, Christmas, etc.
+
+<strong>[Image marker](https://woolentor.com/image-marker/)</strong> – Describe a product by adding markers on different parts of that product’s image.
+
+<strong>[Universal Product Layout](https://woolentor.com/product-layout/)</strong> – Create your own customized layout to display your products from several different options available in this widget.
+
+<strong>[Category List](https://woolentor.com/category-view/)</strong> – Control the product category list style according to your requirements.
+
+<strong>[Brand](https://woolentor.com/brand-logo/)</strong> – Showcase brand logos within a grid or carousel layout.
+
+<strong>[Customer Review](https://woolentor.com/customer-review/)</strong> – Display customer reviews and control the style and layout of the reviews.
+
+<strong>[Product Curvy](https://woolentor.com/product-curvy/)</strong> – Showcase your products in an attractive card layout with circular images.
+
+<strong>[Product Image Accordion](https://woolentor.com/product-image-accordion/)</strong> – Add a stunning image accordion for your products to grab the attention of your customers.
+
+<strong>[Product Accordion](https://woolentor.com/product-accordion/)</strong> – Add a simple but effective product according to your store and customize as per your needs.
+
+<strong>[AJAX Search Form](https://woolentor.com/ajax-search-form/)</strong> –  Incorporate an AJAX search form to your store so that your customers can get live search suggestions when searching for a product.
+
+<strong>Template Selector</strong> –  Create a custom Elementor template by utilizing this very widget and use it anywhere you want.
+
+<strong>For Single Product Page:</strong>
+
+<strong>[Product Title](https://woolentor.com/product/ship-your-idea-3/)</strong> – Control the layout and styling of your product title.
+
+<strong>[Product Description](https://woolentor.com/product/ship-your-idea-3/)</strong> – Get control over the layout and style of your product description.
+
+<strong>[Product Short Description](https://woolentor.com/product/ship-your-idea-3/)</strong> – Manage the layout and style of your product short description.
+
+<strong>[Add to Cart](https://woolentor.com/product/ship-your-idea-3/)</strong> – Manage the style and layout of the Add to Cart button.
+
+<strong>[Additional Information](https://woolentor.com/product/ship-your-idea-3/)</strong> – Add additional information for your products.
+
+<strong>[Product Data Tabs](https://woolentor.com/product/ship-your-idea-3/)</strong> – Enables you to control the data tabs style.
+
+<strong>[Related Product](https://woolentor.com/product/ship-your-idea-3/)</strong> – Set the number of related products to display and change the style according to your needs.
+
+<strong>[Related Product Layout (Custom)](https://woolentor.com/product/ship-your-idea/)</strong> – Create a more customized layout to display the related products. (Pro)
+
+<strong>[Product Price](https://woolentor.com/product/ship-your-idea/)</strong> – Set the style for the product price of your product.
+
+<strong>[Product Rating](https://woolentor.com/product/ship-your-idea/)</strong> – Control the product rating style.
+
+<strong>[Product Reviews](https://woolentor.com/product/ship-your-idea/)</strong> – Display product reviews and a form for the customer to submit a review.
+
+<strong>[Product Image](https://woolentor.com/product/ninja-silhouette/)</strong> – Take control over the styling of your product image and thumbnails.
+
+<strong>[Advanced Product Thumbnails](https://woolentor.com/product/ship-your-idea-3/)</strong> – Control the product thumbnails layout and show/hide the sale badge. (Pro)
+
+<strong>[Advanced Product Thumbnails with Zoom](https://woolentor.com/product/image-zoom/)</strong> – Showcase your product thumbnails with a zoom effect.
+
+<strong>[Product Video Gallery](https://woolentor.com/product/video-in-product-gallery/)</strong> – Add videos to the product thumbnails gallery and get control over the gallery position.
+
+<strong>[Upsell Product](https://woolentor.com/product/ship-your-idea-3/)</strong> – Set the number of upsell products to display and change the style based on your needs.
+
+<strong>[Upsell Product Layout (Custom)](https://woolentor.com/product/ship-your-idea/)</strong> – Create a more personalized layout to display the upsell products.(Pro)
+
+<strong>[Product Stock](https://woolentor.com/product/stock-progress-bar/)</strong> – Control the style of your product stock status.
+
+<strong>[Product Meta](https://woolentor.com/product/ship-your-idea-3/)</strong> – Customize the style of your product metadata.
+
+<strong>[Call for Price](https://woolentor.com/product/call-for-price/)</strong> – Allows you to add a button using which your customers will be able to call you to know the price of your products.
+
+<strong>[Suggest Price](https://woolentor.com/product/suggest-price/)</strong> – Insert a button to get suggestions from your customers regarding the price of your products.
+
+<strong>[QR Code](https://woolentor.com/product/qr-code/)</strong> – Allow your customers to add any products to their cart just by scanning the QR code from their mobile phone.
+
+<strong>[Social Share](https://woolentor.com/product/ship-your-idea-3/)</strong> – Enable your customers to share your products on different social media platforms. (Pro)
+
+<strong>[Stock Progress Bar](https://woolentor.com/product/stock-progress-bar/)</strong> – Add a progress bar to display the number of ordered products and available products. (Pro)
+
+<strong>[Product Sale Schedule](https://woolentor.com/product/patient-ninja/)</strong> – Set up a discount scheduler for each product that is on sale. (Pro)
+
+<strong>Cart Page Widgets (Pro):</strong>
+
+<strong>[Cart Table](https://woolentor.com/cart/)</strong> – Control each and every element of the cart table and customize the action buttons.
+
+<strong>[Cart Total](https://woolentor.com/cart/)</strong> – Manage the style and layout of the cart total table.
+
+<strong>[Empty Cart Message](https://woolentor.com/cart/)</strong> – Change the empty cart message text and customize the style.
+
+<strong>[Empty Cart Redirect Button](https://woolentor.com/cart/)</strong> – Get full control over the redirect button of an empty Cart page.
+
+<strong>[Cross Sell Product](https://woolentor.com/cart/)</strong> – Set the number of cross sell products to display and control the style.
+
+<strong>[Cross Sell Product Layout (Custom)](https://woolentor.com/cart/)</strong> – Create a more personalized layout to display the upsell products.
+
+<strong>Checkout Page Widgets (Pro):</strong>
+
+<strong>[Checkout Additional Info Form](https://woolentor.com/checkout/)</strong> – Modify the fields and style of the additional information form.
+
+<strong>[Checkout Billing Form](https://woolentor.com/checkout/)</strong> – Get full control over the fields and styles of the billing form.
+
+<strong>[Checkout Shipping Form](https://woolentor.com/checkout/)</strong> – Manage all the fields and necessary styles of the shipping form.
+
+<strong>[Checkout Payment Method](https://woolentor.com/checkout/)</strong> – Set your own style for the payment method section of the Checkout page.
+
+<strong>[Checkout Coupon Form](https://woolentor.com/checkout/)</strong> – Control the layout and style of the coupon form effortlessly.
+
+<strong>[Checkout Login Form](https://woolentor.com/checkout/)</strong> – Customize the login form as per your requirements.
+
+<strong>[Checkout Order Review](https://woolentor.com/checkout/)</strong> – Change the style of the order review form exactly the way you want.
+
+<strong>My Account Page Widgets (Pro):</strong>
+
+<strong>[My Account](https://woolentor.com/my-account/)</strong> – Control the navigation menu items and style of the account page.
+
+<strong>[My Account Dashboard](https://woolentor.com/my-account/)</strong> – Display the dashboard options from the account page separately and set your own style.
+
+<strong>[My Account Download](https://woolentor.com/my-account/)</strong> – Display the download options from the account page separately.
+ 
+<strong>[My Account Edit](https://woolentor.com/my-account/)</strong> – Show a form for your customers to edit the account information and control the style of the form elements.
+
+<strong>[My Account Address](https://woolentor.com/my-account/)</strong> – Enable your customers to provide their billing and shipping details. 
+  
+<strong>[My Account Login Form](https://woolentor.com/my-account/)</strong> – Control the layout and style of the customer login form.
+
+<strong>[My Account Register Form](https://woolentor.com/my-account/)</strong> – Control the layout and style of the customer registration form.
+
+<strong>[My Account Logout](https://woolentor.com/my-account/)</strong> – Show a link to log out and customize the link based on your needs.
+
+<strong>[My Account Order](https://woolentor.com/my-account/)</strong> – Display the order details from the account page separately.
+
+<strong>Shop or Archive Page Widgets:</strong>
+
+<strong>[Product Archive Layout](https://woolentor.com/shop/)</strong> – Display your products using the theme style and customize the necessary styles if necessary.
+
+<strong>[Product Archive Layout (Custom)](https://woolentor.com/product-category/clothing/hoodies/)</strong> – Display your products using a more customized layout and get control over the styles of every element. (Pro)
+
+
 == Key Features: ==
 <strong>[Sales Notification](https://hasthemes.com/woocommerce-sales-notification-using-woolentor/)</strong>
 This feature allows showing the sales notification or popup to display real/fake orders. In the dashboard, there is option to manage the design of the notification. [Check the video](https://hasthemes.com/woocommerce-sales-notification-using-woolentor/) for more details.
@@ -154,6 +293,9 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+= Version: 1.7.5 - Date: 2020-12-05 =
+* Product Horizontal Filter Addon added.
+
 = Version: 1.7.4 - Date: 2020-11-25 =
 * Product Filter Addon added.
 

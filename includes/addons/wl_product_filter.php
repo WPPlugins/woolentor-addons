@@ -761,7 +761,7 @@ class WL_Product_Filter_Element extends Widget_Base {
                     <?php elseif( 'price_by' === $filter_type ):
                         $step = 10;
                         // Find min and max price in current result set.
-                        $prices    = $this->get_filtered_price();
+                        $prices    = function_exists('woolentor_get_minmax_price') ? woolentor_get_minmax_price() : array('min' => 10,'max' => 20); woolentor_get_minmax_price();
                         $min_price = $prices['min'];
                         $max_price = $prices['max'];
 
@@ -972,58 +972,6 @@ class WL_Product_Filter_Element extends Widget_Base {
             'link'  => $link,
             'class' => $active_class,
         ];
-
-    }
-
-    protected function get_filtered_price() {
-        global $wpdb;
-
-        if( is_shop() ){
-
-            $args       = wc()->query->get_main_query();
-
-            $tax_query  = isset( $args->tax_query->queries ) ? $args->tax_query->queries : array();
-            $meta_query = isset( $args->query_vars['meta_query'] ) ? $args->query_vars['meta_query'] : array();
-
-            foreach ( $meta_query + $tax_query as $key => $query ) {
-                if ( ! empty( $query['price_filter'] ) || ! empty( $query['rating_filter'] ) ) {
-                    unset( $meta_query[ $key ] );
-                }
-            }
-
-            $meta_query = new \WP_Meta_Query( $meta_query );
-            $tax_query  = new \WP_Tax_Query( $tax_query );
-
-            $meta_query_sql = $meta_query->get_sql( 'post', $wpdb->posts, 'ID' );
-            $tax_query_sql  = $tax_query->get_sql( $wpdb->posts, 'ID' );
-
-            $sql  = "SELECT min( FLOOR( price_meta.meta_value ) ) as min_price, max( CEILING( price_meta.meta_value ) ) as max_price FROM {$wpdb->posts} ";
-            $sql .= " LEFT JOIN {$wpdb->postmeta} as price_meta ON {$wpdb->posts}.ID = price_meta.post_id " . $tax_query_sql['join'] . $meta_query_sql['join'];
-            $sql .= "   WHERE {$wpdb->posts}.post_type IN ('product')
-                    AND {$wpdb->posts}.post_status = 'publish'
-                    AND price_meta.meta_key IN ('_price')
-                    AND price_meta.meta_value > '' ";
-            $sql .= $tax_query_sql['where'] . $meta_query_sql['where'];
-
-            if ( !Plugin::instance()->editor->is_edit_mode() ) {
-                $search = !empty( \WC_Query::get_main_search_query_sql() ) ? \WC_Query::get_main_search_query_sql() : '';
-                if ( $search ) {
-                    $sql .= ' AND ' . $search;
-                }
-            }
-
-            $prices = $wpdb->get_row( $sql ); // WPCS: unprepared SQL ok.
-
-            return [
-                'min' => floor( $prices->min_price ),
-                'max' => ceil( $prices->max_price )
-            ];
-        }else{
-            return [
-                'min' => 10,
-                'max' => 20
-            ];
-        }
 
     }
 
