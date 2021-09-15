@@ -39,6 +39,7 @@ class Woolentor_Extension_Manager{
         }
     }
 
+    // Extension Menu HTML
     public function render_html(){
 
     	if ( ! function_exists('plugins_api') ){ include_once( ABSPATH . 'wp-admin/includes/plugin-install.php' ); }
@@ -52,10 +53,6 @@ class Woolentor_Extension_Manager{
     	foreach ( $org_plugins_list as $key => $plugin ) {
     		$prepare_plugin[$plugin['slug']] = $plugin;
     	}
-
-    	// echo '<pre>';
-    	// 	var_dump( $prepare_plugin );
-    	// echo '</pre>';
 
     	$plugins_list = array(
 

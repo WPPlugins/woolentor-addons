@@ -181,6 +181,25 @@ function woolentor_get_option_label_text( $option, $section, $default = '' ){
 }
 
 /**
+ * Call a shortcode function by tag name.
+ *
+ * @param string $tag     The shortcode whose function to call.
+ * @param array  $atts    The attributes to pass to the shortcode function. Optional.
+ * @param array  $content The shortcode's content. Default is null (none).
+ *
+ * @return string|bool False on failure, the result of the shortcode on success.
+ */
+function woolentor_do_shortcode( $tag, array $atts = array(), $content = null ) {
+    global $shortcode_tags;
+
+    if ( ! isset( $shortcode_tags[ $tag ] ) ) {
+        return false;
+    }
+
+    return call_user_func( $shortcode_tags[ $tag ], $atts, $content, $tag );
+}
+
+/**
 * Woocommerce Product last product id return
 */
 function woolentor_get_last_product_id(){
@@ -599,18 +618,14 @@ function woolentor_compare_button( $button_arg = array() ){
  * @return [bool]
  */
 function woolentor_has_wishlist_plugin(){
-    if( \Elementor\Plugin::instance()->editor->is_edit_mode() ){
-        return false;
+    if( class_exists('WishSuite_Base') ){
+        return true;
+    }elseif( class_exists('YITH_WCWL') ){
+        return true;
+    }elseif( class_exists('TInvWL_Public_AddToWishlist') ){
+        return true;
     }else{
-        if( class_exists('WishSuite_Base') ){
-            return true;
-        }elseif( class_exists('YITH_WCWL') ){
-            return true;
-        }elseif( class_exists('TInvWL_Public_AddToWishlist') ){
-            return true;
-        }else{
-            return false;
-        }
+        return false;
     }
 }
 

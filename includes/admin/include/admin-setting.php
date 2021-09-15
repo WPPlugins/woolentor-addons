@@ -16,8 +16,8 @@ class Woolentor_Admin_Settings {
         add_action( 'wsa_form_top_woolentor_elements_tabs', [ $this, 'woolentor_html_popup_box' ] );
         add_action( 'wsa_form_bottom_woolentor_themes_library_tabs', [ $this, 'woolentor_html_themes_library_tabs' ] );
 
-        add_action( 'wsa_form_top_woolentor_style_tabs', array( $this, 'style_tab_html' ) );
-        add_action( 'wsa_form_bottom_woolentor_style_tabs', array( $this, 'style_tab_bottom_html' ) );
+        add_action( 'wsa_form_top_woolentor_style_tabs', [ $this, 'style_tab_html' ] );
+        add_action( 'wsa_form_bottom_woolentor_style_tabs', [ $this, 'style_tab_bottom_html' ] );
         
         add_action( 'wsa_form_bottom_woolentor_buy_pro_tabs', [ $this, 'woolentor_html_buy_pro_tabs' ] );
 
@@ -558,7 +558,7 @@ class Woolentor_Admin_Settings {
                     'name'  => 'wl_product_pgridp',
                     'label'  => __( 'Product Grid <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
-                    'default' => 'on',
+                    'default' => 'off',
                     'class'=>'woolentor_table_row pro',
                 ),
 
@@ -1503,6 +1503,61 @@ class Woolentor_Admin_Settings {
                     'options' => $post_types,
                 ];
             }
+        }
+
+        // Wishsuite Addons
+        if( is_plugin_active('wishsuite/wishsuite.php') ){
+            $settings_fields['woolentor_elements_tabs'][] = [
+                'name'   => 'wb_wishsuite_table',
+                'label'  => __( 'WishSuite Table', 'woolentor' ),
+                'type'   => 'checkbox',
+                'default' => 'on',
+                'class'   => 'woolentor_table_row',
+            ];
+        }
+
+        // Ever Compare Addons
+        if( is_plugin_active('ever-compare/ever-compare.php') ){
+            $settings_fields['woolentor_elements_tabs'][] = [
+                'name'   => 'wb_ever_compare_table',
+                'label'  => __( 'Ever Compare', 'woolentor' ),
+                'type'   => 'checkbox',
+                'default' => 'on',
+                'class'   => 'woolentor_table_row',
+            ];
+        }
+
+        // JustTable Addons
+        if( is_plugin_active('just-tables/just-tables.php') || is_plugin_active('just-tables-pro/just-tables-pro.php') ){
+            $settings_fields['woolentor_elements_tabs'][] = [
+                'name'   => 'wb_just_table',
+                'label'  => __( 'JustTable', 'woolentor' ),
+                'type'   => 'checkbox',
+                'default' => 'on',
+                'class'   => 'woolentor_table_row',
+            ];
+        }
+
+        // whols Addons
+        if( is_plugin_active('whols/whols.php') || is_plugin_active('whols-pro/whols-pro.php') ){
+            $settings_fields['woolentor_elements_tabs'][] = [
+                'name'   => 'wb_whols',
+                'label'  => __( 'Whols', 'woolentor' ),
+                'type'   => 'checkbox',
+                'default' => 'on',
+                'class'   => 'woolentor_table_row',
+            ];
+        }
+
+        // Multicurrency Addons
+        if( is_plugin_active('wc-multi-currency/wcmilticurrency.php') || is_plugin_active('multicurrencypro/multicurrencypro.php') ){
+            $settings_fields['woolentor_elements_tabs'][] = [
+                'name'   => 'wb_wc_multicurrency',
+                'label'  => __( 'Multi Currency', 'woolentor' ),
+                'type'   => 'checkbox',
+                'default' => 'on',
+                'class'   => 'woolentor_table_row',
+            ];
         }
         
         return array_merge( $settings_fields );

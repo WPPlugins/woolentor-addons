@@ -643,7 +643,7 @@ body {
 
 /* Scroll Top Top */
 .htwpt-scrollToTop, .htwpt-groupScrollToTop {
-  font-size: 12px;
+  font-size: 0;
   font-weight: 600;
   position: fixed;
   z-index: 99;

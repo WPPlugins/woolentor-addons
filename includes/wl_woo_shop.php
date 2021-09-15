@@ -66,7 +66,7 @@ class Woolentor_Woo_Custom_Template_Layout{
                 }
             }
         }else{
-            if ( ! WC()->cart->is_empty() && false !== $this->has_template( 'productcartpage' ) ) {
+            if ( is_cart() && ! WC()->cart->is_empty() && false !== $this->has_template( 'productcartpage' ) ) {
                 $classes[] = $class_prefix.$this->has_template( 'productcartpage' );
             }else{
                 if( false !== $this->has_template( 'productemptycartpage' ) ){

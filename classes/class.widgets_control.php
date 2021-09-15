@@ -55,6 +55,27 @@ class Widgets_Control{
             'wl_category_grid',
             'wl_onepage_slider',
         );
+
+        if( is_plugin_active('wishsuite/wishsuite.php') ){
+            $wl_element_manager[] = 'wb_wishsuite_table';
+        }
+
+        if( is_plugin_active('ever-compare/ever-compare.php') ){
+            $wl_element_manager[] = 'wb_ever_compare_table';
+        }
+
+        if( is_plugin_active('just-tables/just-tables.php') || is_plugin_active('just-tables-pro/just-tables-pro.php') ){
+            $wl_element_manager[] = 'wb_just_table';
+        }
+
+        if( is_plugin_active('whols/whols.php') || is_plugin_active('whols-pro/whols-pro.php') ){
+            $wl_element_manager[] = 'wb_whols';
+        }
+
+        if( is_plugin_active('wc-multi-currency/wcmilticurrency.php') || is_plugin_active('multicurrencypro/multicurrencypro.php') ){
+            $wl_element_manager[] = 'wb_wc_multicurrency';
+        }
+
         if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') ){
             $wl_element_manager[] = 'universal_product';
             $wl_element_manager[] = 'wl_category';

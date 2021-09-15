@@ -172,23 +172,24 @@ class WooLentorProductQuery{
             }           
         }
 
-        // Taxonomy Taxquery
-        $termobj = get_queried_object();
-        $get_all_taxonomies = woolentor_get_taxonomies();
-        if( isset( $termobj->taxonomy ) && is_tax( $termobj->taxonomy ) && array_key_exists( $termobj->taxonomy, $get_all_taxonomies ) ){
-            $term_id = $termobj->term_id;
-            $tax_query[] = array(
-                array(
-                    'taxonomy' => $termobj->taxonomy,
-                    'terms' => $term_id,
-                    'field' => 'term_id',
-                    'include_children' => true
-                )
-            );
-        }
-
-        // Attributes Taxquery
         if ( !isset( $_GET['wlfilter'] ) ) {
+
+            // Taxonomy Taxquery
+            $termobj = get_queried_object();
+            $get_all_taxonomies = woolentor_get_taxonomies();
+            if( isset( $termobj->taxonomy ) && is_tax( $termobj->taxonomy ) && array_key_exists( $termobj->taxonomy, $get_all_taxonomies ) ){
+                $term_id = $termobj->term_id;
+                $tax_query[] = array(
+                    array(
+                        'taxonomy' => $termobj->taxonomy,
+                        'terms' => $term_id,
+                        'field' => 'term_id',
+                        'include_children' => true
+                    )
+                );
+            }
+
+            // Attributes Taxquery
             if ( is_array( WC()->query->get_layered_nav_chosen_attributes() ) && count( WC()->query->get_layered_nav_chosen_attributes() ) > 0 ) {
                 foreach ( WC()->query->get_layered_nav_chosen_attributes() as $taxonomy => $data ) {
                     $tax_query[] = array(
@@ -202,6 +203,7 @@ class WooLentorProductQuery{
                     );
                 }
             }
+
         }
 
         return $tax_query; 
@@ -213,11 +215,10 @@ class WooLentorProductQuery{
      * @return [array] meta Query
      */
     public function get_meta_query(){
-
         $meta_query = WC()->query->get_meta_query();
-        $meta_query = array_merge( array('relation' => 'AND'), $meta_query );
 
         if( isset( $_GET['min_price'] ) || isset( $_GET['max_price'] ) ){
+            $meta_query = array_merge( array('relation' => 'AND'), $meta_query );
             $meta_query[] = array(
                 [
                     'key' => '_price',
