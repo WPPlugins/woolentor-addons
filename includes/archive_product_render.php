@@ -18,7 +18,6 @@ class Archive_Products_Render extends WC_Shortcode_Products {
             'cache' => false,
         ] );
         $this->query_args = $this->parse_query_args();
-
     }
 
     /**

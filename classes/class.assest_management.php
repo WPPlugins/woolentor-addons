@@ -80,6 +80,10 @@ class Assets_Management{
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/slick.css',
                 'version' => WOOLENTOR_VERSION
             ],
+            'magnific-popup' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/lib/css/magnific-popup.css',
+                'version' => WOOLENTOR_VERSION
+            ],
             'woolentor-widgets-rtl' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/woolentor-widgets-rtl.css',
                 'version' => WOOLENTOR_VERSION
@@ -100,6 +104,33 @@ class Assets_Management{
             'woolentor-temlibray-style' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/css/tmp-style.css',
                 'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-store-feature' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/store-feature.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-faq' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/faq.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-category-grid' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/category-grid.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-slider' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/slider.css',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'magnific-popup' ]
+            ],
+            'woolentor-testimonial' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/testimonial.css',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'slick' ]
+            ],
+            'woolentor-product-grid' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/product-grid.css',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'slick','simple-line-icons-wl' ]
             ],
             
 
@@ -126,10 +157,35 @@ class Assets_Management{
                 'version' => WOOLENTOR_VERSION,
                 'deps'    => [ 'jquery' ]
             ],
+            'woolentor-accordion-min' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/accordion.min.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
             'select2-min' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/select2.min.js',
                 'version' => WOOLENTOR_VERSION,
                 'deps'    => [ 'jquery' ]
+            ],
+            'wow' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/lib/js/wow.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'jarallax' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/lib/js/jarallax.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'magnific-popup' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/lib/js/magnific-popup.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'one-page-nav' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/lib/js/one-page-nav.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jarallax','magnific-popup','wow','jquery' ]
             ],
             'woolentor-widgets-scripts' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/woolentor-widgets-active.js',

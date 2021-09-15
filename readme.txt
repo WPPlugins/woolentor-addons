@@ -13,7 +13,7 @@ WooLentor is a Elementor Addons for WooCommerce Product.
 WooLentor is a WooCommerce Addons for Elementor Page Builder. WooCommerce Builder is included in this plugin to build custom product page and archive page.
 42 product layouts, awsome style options. It can show latest products, Best Selling products, On Sale Products, Featured products, Category products. This plugin has the options to add unlimited background colors and images to make your product slider/Tab more professional.
 
-[Live Demo](https://woolentor.com/demo/) | [Documentation](https://help.hasthemes.com/woolentor/documentation/) | [Purchase Pro](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?wporg)
+[Live Demo](https://woolentor.com/) | [Documentation](https://help.hasthemes.com/woolentor/documentation/) | [Purchase Pro](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?wporg)
 
 == WooCommerce Builder Includes ==
 🛍️ Single Product page builder.
@@ -295,6 +295,14 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+= Version: 1.7.7 - Date: 2020-12-08 =
+* Store Features addon added
+* Faq addon added
+* Testimonial addon added
+* One page slider addon added
+* Category Grid addon added
+* Minor Bug fixed addon added
+
 = Version: 1.7.6 - Date: 2020-12-08 =
 * Capability to customize the search results page.
 * SG Optimizer plugin Compatibility.

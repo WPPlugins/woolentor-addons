@@ -120,8 +120,8 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
                             'wl_filter_type' => 'order_by',
                         ],
                         [
-                            'wl_filter_title' => esc_html__( 'Priceing', 'woolentor' ),
-                            'wl_filter_placeholder' => esc_html__( 'Priceing', 'woolentor' ),
+                            'wl_filter_title' => esc_html__( 'Pricing', 'woolentor' ),
+                            'wl_filter_placeholder' => esc_html__( 'Pricing', 'woolentor' ),
                             'wl_filter_type' => 'price_by',
                         ],
                     ],
@@ -216,15 +216,6 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
                     'condition' => [
                         'show_search_form' => 'yes'
                     ],
-                ]
-            );
-
-            $this->add_control(
-                'show_filter_menu_area',
-                [
-                    'label' => esc_html__( 'Search Form', 'woolentor' ),
-                    'type' => Controls_Manager::SWITCHER,
-                    'default'=>'yes',
                 ]
             );
 

@@ -57,6 +57,7 @@ class WL_Product_Filter_Element extends Widget_Base {
                     'options'   => $filter_by + woolentor_get_taxonomies(),
                     'separator'   => 'before',
                     'label_block' => true,
+                    'default'=>'search_form',
                 ]
             );
 

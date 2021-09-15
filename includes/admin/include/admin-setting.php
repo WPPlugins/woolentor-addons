@@ -314,6 +314,46 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'  => 'wl_category_grid',
+                    'label'  => __( 'Category Grid', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'wl_onepage_slider',
+                    'label'  => __( 'One page slider', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'wl_testimonial',
+                    'label'  => __( 'Testimonial', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'wl_store_features',
+                    'label'  => __( 'Store Features', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'wl_faq',
+                    'label'  => __( 'Faq', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
                     'name'  => 'wl_brand',
                     'label'  => __( 'Brand Logo', 'woolentor' ),
                     'type'  => 'checkbox',
@@ -494,6 +534,14 @@ class Woolentor_Admin_Settings {
                     'label'  => __( 'Product Archive Layout <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
+                ),
+
+                array(
+                    'name'  => 'wl_product_pgridp',
+                    'label'  => __( 'Product Grid <span>( Pro )</span>', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
                     'class'=>'woolentor_table_row pro',
                 ),
 

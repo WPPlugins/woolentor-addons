@@ -1628,6 +1628,12 @@
   margin-right: 0;
   margin-left: 0;
 }
+
+[class*="wl-col-"]{
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
 .wl-row > [class*="col-"] {
   min-height: 1px;
   position: relative;
@@ -3777,6 +3783,7 @@ h2.wl_filter_title {
 .wl_product-accordion .woocommerce.product.compare-button a{
   font-size: 0;
   font-weight: 400;
+  position: absolute;
 }
 .wl_horizontal-hover-accordion .action .woocommerce.product.compare-button a {
     text-indent: -9999px;

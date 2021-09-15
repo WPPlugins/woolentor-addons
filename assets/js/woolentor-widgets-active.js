@@ -171,6 +171,55 @@
         });
     }
 
+    /* Quick View ajax Add to cart */
+    function woolentorquickviewAjaxCart( $selector ){
+
+        $(document).on('click', $selector, function (e) {
+            e.preventDefault();
+
+            var $thisbutton = $(this),
+                $form = $thisbutton.closest('form.cart'),
+                id = $thisbutton.val(),
+                product_qty = $form.find('input[name=quantity]').val() || 1,
+                product_id = $form.find('input[name=product_id]').val() || id,
+                variation_id = $form.find('input[name=variation_id]').val() || 0;
+
+            var data = {
+                action: 'quickview_ajax_add_to_cart',
+                product_id: product_id,
+                product_sku: '',
+                quantity: product_qty,
+                variation_id: variation_id,
+            };
+
+            $(document.body).trigger('adding_to_cart', [$thisbutton, data]);
+
+            $.ajax({
+                type: 'post',
+                url: wc_add_to_cart_params.ajax_url,
+                data: data,
+                beforeSend: function (response) {
+                    $thisbutton.removeClass('added').addClass('loading');
+                },
+                complete: function (response) {
+                    $thisbutton.addClass('added').removeClass('loading');
+                },
+                success: function (response) {
+                    if (response.error && response.product_url) {
+                        window.location = response.product_url;
+                        return;
+                    } else {
+                        $(document.body).trigger('added_to_cart', [response.fragments, response.cart_hash, $thisbutton]);
+                    }
+                },
+            });
+
+            return false;
+        });
+
+
+    }
+
     /*
     * Quick view
     */
@@ -199,6 +248,7 @@
                     $('#htwlquick-viewmodal .htcloseqv').show();
                     woolentorquickviewMainImageSlider();
                     woolentorquickviewThumb();
+                    woolentorquickviewAjaxCart( ".qwick-view-content .single_add_to_cart_button" );
                 }, 300 );
             },
             complete: function () {
@@ -229,10 +279,76 @@
         woolentor_tabs( $(".woolentor-product-video-tabs"), '.video-cus-tab-pane' );
     }
 
+    /**
+     * WoolentorAccordion
+     */
+    var WoolentorAccordion = function ( $scope, $ ){
+        var accordion_elem = $scope.find('.htwoolentor-faq').eq(0);
+
+        var data_opt = accordion_elem.data('settings');
+
+        if ( accordion_elem.length > 0 ) {
+            var $id = accordion_elem.attr('id');
+            new Accordion('#' + $id, {
+                duration: 500,
+                showItem: data_opt.showitem,
+                elementClass: 'htwoolentor-faq-card',
+                questionClass: 'htwoolentor-faq-head',
+                answerClass: 'htwoolentor-faq-body',
+            });
+        }
+        
+    };
+
+
+    /**
+     * WoolentorOnePageSlider
+     */
+    var WoolentorOnePageSlider = function ( $scope, $ ){
+
+        var slider_elem = $scope.find('.ht-full-slider-area').eq(0);
+
+        if ( slider_elem.length > 0 ) {
+
+            /* Jarallax active  */
+            $('.ht-parallax-active').jarallax({
+                speed: 0.4,
+            });
+            
+            $('#ht-nav').onePageNav({
+                currentClass: 'current',
+                changeHash: false,
+                scrollSpeed: 750,
+                scrollThreshold: 0.5,
+                filter: '',
+                easing: 'swing',
+            });
+            
+            /*------ Wow Active ----*/
+            new WOW().init();
+
+            /*---------------------
+            Video popup
+            --------------------- */
+            $('.ht-video-popup').magnificPopup({
+                type: 'iframe',
+                mainClass: 'mfp-fade',
+                removalDelay: 160,
+                preloader: false,
+                zoom: {
+                    enabled: true,
+                }
+            });
+    
+        }
+
+    };
+
     /*
     * Run this code under Elementor.
     */
     $(window).on('elementor/frontend/init', function () {
+
         elementorFrontend.hooks.addAction( 'frontend/element_ready/woolentor-product-tab.default', WidgetProductSliderHandler);
         elementorFrontend.hooks.addAction( 'frontend/element_ready/woolentor-product-tab.default', WidgetProducttabsHandler);
 
@@ -255,6 +371,13 @@
         elementorFrontend.hooks.addAction( 'frontend/element_ready/wl-product-video-gallery.default', WidgetProductVideoGallery );
         
         elementorFrontend.hooks.addAction( 'frontend/element_ready/wl-brand-logo.default', WidgetProductSliderHandler );
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/wl-faq.default', WoolentorAccordion );
+        
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/wl-category-grid.default', WidgetProductSliderHandler );
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/wl-testimonial.default', WidgetProductSliderHandler );
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/wl-product-grid.default', WidgetProductSliderHandler );
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/wl-onepage-slider.default', WoolentorOnePageSlider );
+
     });
 
 

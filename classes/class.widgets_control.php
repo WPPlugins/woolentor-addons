@@ -50,12 +50,17 @@ class Widgets_Control{
             'add_banner',
             'special_day_offer',
             'wb_image_marker',
+            'wl_store_features',
+            'wl_faq',
+            'wl_category_grid',
+            'wl_onepage_slider',
         );
         if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') ){
             $wl_element_manager[] = 'universal_product';
             $wl_element_manager[] = 'wl_category';
             $wl_element_manager[] = 'wl_brand';
             $wl_element_manager[] = 'wb_customer_review';
+            $wl_element_manager[] = 'wl_testimonial';
         }
 
         // WooCommerce Builder

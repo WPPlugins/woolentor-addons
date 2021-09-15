@@ -127,9 +127,9 @@ class WL_Product_Title_Element extends Widget_Base {
         $settings   = $this->get_settings_for_display();
         if( Plugin::instance()->editor->is_edit_mode() ){
             $title = get_the_title( woolentor_get_last_product_id() );
-            echo sprintf( '<%1$s class="product_title entry-title">' . __( $title, 'woolentor' ). '</%1$s>', $settings['product_title_html_tag'] );
+            echo sprintf( "<%s class='product_title entry-title'>%s</%s>", $settings['product_title_html_tag'], $title, $settings['product_title_html_tag'] );
         }else{
-            echo sprintf( the_title( '<%1$s class="product_title entry-title">', '</%1s>', false ), $settings['product_title_html_tag']  );
+            echo sprintf( "<%s class='product_title entry-title'>%s</%s>", $settings['product_title_html_tag'], get_the_title(), $settings['product_title_html_tag']  );
         }
 
     }

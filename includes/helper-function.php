@@ -11,6 +11,71 @@ function woolentor_is_elementor_version( $operator = '<', $version = '2.6.0' ) {
     return defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, $version, $operator );
 }
 
+/**
+ * [movepro_render_icon]
+ * @param  array  $settings 
+ * @param  string $new_icon  new icon id
+ * @param  string $old_icon  Old icon id
+ * @param  array  $attributes icon attributes
+ * @return [html]  html | false
+ */
+function woolentor_render_icon( $settings = [], $new_icon = 'selected_icon', $old_icon = 'icon', $attributes = [] ){
+
+    $migrated = isset( $settings['__fa4_migrated'][$new_icon] );
+    $is_new = empty( $settings[$old_icon] ) && \Elementor\Icons_Manager::is_migration_allowed();
+
+    $attributes['aria-hidden'] = 'true';
+    $output = '';
+
+    if ( woolentor_is_elementor_version( '>=', '2.6.0' ) && ( $is_new || $migrated ) ) {
+
+        if ( empty( $settings[$new_icon]['library'] ) ) {
+            return false;
+        }
+
+        $tag = 'i';
+        // handler SVG Icon
+        if ( 'svg' === $settings[$new_icon]['library'] ) {
+            if ( ! isset( $settings[$new_icon]['value']['id'] ) ) {
+                return '';
+            }
+            $output = Elementor\Core\Files\Assets\Svg\Svg_Handler::get_inline_svg( $settings[$new_icon]['value']['id'] );
+
+        } else {
+            $icon_types = \Elementor\Icons_Manager::get_icon_manager_tabs();
+            if ( isset( $icon_types[ $settings[$new_icon]['library'] ]['render_callback'] ) && is_callable( $icon_types[ $settings[$new_icon]['library'] ]['render_callback'] ) ) {
+                return call_user_func_array( $icon_types[ $settings[$new_icon]['library'] ]['render_callback'], [ $settings[$new_icon], $attributes, $tag ] );
+            }
+
+            if ( empty( $attributes['class'] ) ) {
+                $attributes['class'] = $settings[$new_icon]['value'];
+            } else {
+                if ( is_array( $attributes['class'] ) ) {
+                    $attributes['class'][] = $settings[$new_icon]['value'];
+                } else {
+                    $attributes['class'] .= ' ' . $settings[$new_icon]['value'];
+                }
+            }
+            $output = '<' . $tag . ' ' . \Elementor\Utils::render_html_attributes( $attributes ) . '></' . $tag . '>';
+        }
+
+    } else {
+        if ( empty( $attributes['class'] ) ) {
+            $attributes['class'] = $settings[ $old_icon ];
+        } else {
+            if ( is_array( $attributes['class'] ) ) {
+                $attributes['class'][] = $settings[ $old_icon ];
+            } else {
+                $attributes['class'] .= ' ' . $settings[ $old_icon ];
+            }
+        }
+        $output = sprintf( '<i %s></i>', \Elementor\Utils::render_html_attributes( $attributes ) );
+    }
+
+    return $output;
+ 
+}
+
 
 /**
  *  Taxonomy List
@@ -195,6 +260,20 @@ if( class_exists('WooCommerce') ){
         }
     }
 
+    /* Sale Flash for Single Product page */
+    function woolentor_show_product_sale_flash(){
+        global $product;
+        if( $product->is_on_sale() && $product->is_in_stock() ){
+            echo apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'woolentor-pro' ) . '</span>');
+        }else{
+            $out_of_stock = get_post_meta( get_the_ID(), '_stock_status', true );
+            $out_of_stock_text = apply_filters( 'woolentor_shop_out_of_stock_text', __( 'Out of stock', 'woolentor-pro' ) );
+            if ( 'outofstock' === $out_of_stock ) {
+                echo '<span class="outofstock onsale">'.esc_html( $out_of_stock_text ).'</span>';
+            }
+        }
+    }
+
     /* Sale badge */
     function woolentor_sale_flash( $offertype = 'default' ){
         global $product;
@@ -364,35 +443,11 @@ if( class_exists('WooCommerce') ){
         }
     }
 
-    // Quick View Markup
-    function woolentor_quick_view_html(){
-        echo '<div class="woocommerce" id="htwlquick-viewmodal"><div class="htwl-modal-dialog product"><div class="htwl-modal-content"><button type="button" class="htcloseqv"><span class="sli sli-close"></span></button><div class="htwl-modal-body"></div></div></div></div>';
-    }
-    add_action( 'woolentor_footer_render_content', 'woolentor_quick_view_html', 10 );
-
     // HTML Markup Render in footer
     function woolentor_html_render_infooter(){
         do_action( 'woolentor_footer_render_content' );
     }
     add_action( 'wp_footer', 'woolentor_html_render_infooter' );
-
-    // Quick view Ajax Callback
-    function woolentor_wc_quickview() {
-        // Get product from request.
-        if ( isset( $_POST['id'] ) && (int) $_POST['id'] ) {
-            global $post, $product, $woocommerce;
-            $id      = ( int ) $_POST['id'];
-            $post    = get_post( $id );
-            $product = get_product( $id );
-            if ( $product ) { 
-                include ( apply_filters( 'woolentor_quickview_tmp', WOOLENTOR_ADDONS_PL_PATH.'includes/quickview-content.php' ) ); 
-            }
-        }
-        wp_die();
-    }
-    add_action( 'wp_ajax_woolentor_quickview', 'woolentor_wc_quickview' );
-    add_action( 'wp_ajax_nopriv_woolentor_quickview', 'woolentor_wc_quickview' );
-
 
     /**
      * [woolentor_stock_status]
