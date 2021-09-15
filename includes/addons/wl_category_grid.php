@@ -142,6 +142,21 @@ class WL_Category_Grid_Element extends Widget_Base {
             );
 
             $this->add_control(
+                'show_count',
+                [
+                    'label' => __( 'Show Count', 'woolentor' ),
+                    'type' => Controls_Manager::SWITCHER,
+                    'label_on' => __( 'Yes', 'woolentor' ),
+                    'label_off' => __( 'No', 'woolentor' ),
+                    'return_value' => 'yes',
+                    'default' => 'yes',
+                    'condition'=>[
+                        'layout'=>['1','4']
+                    ]
+                ]
+            );
+
+            $this->add_control(
                 'slider_on',
                 [
                     'label' => __( 'Slider On', 'woolentor' ),
@@ -1026,7 +1041,11 @@ class WL_Category_Grid_Element extends Widget_Base {
 
                             <div class="ht-category-content">
                                 <h3><a href="<?php echo esc_url( $term_link ); ?>"><?php echo esc_html__( $prod_cat->name, 'woolentor' ); ?></a></h3>
-                                <span><?php echo esc_html__( $prod_cat->count, 'woolentor' ); ?></span>
+                                <?php 
+                                    if( $settings['show_count'] === 'yes' ){
+                                        echo '<span>'.esc_html__( $prod_cat->count, 'woolentor' ).'</span>';
+                                    }
+                                ?>
                             </div>
                         </div>
 
@@ -1074,7 +1093,14 @@ class WL_Category_Grid_Element extends Widget_Base {
                             </div>
                             <?php endif; ?>
                             <div class="ht-category-content-4">
-                                <h3><a href="<?php echo esc_url( $term_link ); ?>"><?php echo esc_html__( $prod_cat->name, 'woolentor' ); ?></a><span>(<?php echo esc_html__( $prod_cat->count, 'woolentor' ); ?>)</span></h3>
+                                <h3>
+                                    <a href="<?php echo esc_url( $term_link ); ?>"><?php echo esc_html__( $prod_cat->name, 'woolentor' ); ?></a>
+                                    <?php 
+                                        if( $settings['show_count'] === 'yes' ){
+                                            echo '<span>('.esc_html__( $prod_cat->count, 'woolentor' ).')</span>';
+                                        }
+                                    ?>
+                                </h3>
                             </div>
                         </div>
                     <?php else:?>

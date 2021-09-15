@@ -148,7 +148,7 @@ class WooLentor_Default_Data{
                             </div>
                         </div>
                     <?php else:?>
-                        <?php echo '<div class="wl-nodata">'.__('No Ratting Available','woolentor').'</div>';?>
+                        <?php echo '<div class="wl-nodata">'.__('No Rating Available','woolentor').'</div>';?>
                     <?php endif; 
                     break;
 

@@ -97,10 +97,12 @@ class Woolentor_Ajax_Action{
         $passed_validation  = apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, $quantity, $variation_id, $variations );
         $product_status     = get_post_status( $product_id );
 
+        $cart_item_data = $_POST;
+
         if ( $passed_validation && 'publish' === $product_status ) {
 
             if( count( $variations ) == 0 ){
-                \WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variations );
+                \WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variations, $cart_item_data );
             }
 
             do_action( 'woocommerce_ajax_added_to_cart', $product_id );

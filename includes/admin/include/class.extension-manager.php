@@ -33,9 +33,11 @@ class Woolentor_Extension_Manager{
 
     public function scripts( $hook ) {
         if( 'woolentor_page_woolentor_extension' == $hook ){
+        	
         	//JS
             wp_enqueue_script( 'woolentor-install-manager' );
             wp_enqueue_script( 'woolentor-admin-main' );
+
         }
     }
 
@@ -146,6 +148,10 @@ class Woolentor_Extension_Manager{
 					    border-bottom: 4px solid #646970;
 					    color: #1d2327;
 					}
+					.downloaded-count{
+                        display: block;
+                        margin-top:5px;
+                    }
     			</style>
     			<div class="extension-admin-tab-area wp-filter">
 	                <ul class="woolentor-admin-tabs filter-links">
@@ -291,6 +297,11 @@ class Woolentor_Extension_Manager{
 								</div>
 								<div class="column-downloaded">
 									<a href="<?php echo esc_url( admin_url() ) ?>/plugin-install.php?tab=plugin-information&plugin=<?php echo $data['slug']; ?>&TB_iframe=true&width=772&height=577" class="thickbox open-plugin-details-modal"><?php echo esc_html__( 'More Details', 'woolentor' ); ?></a>
+									<span class="downloaded-count">
+                                        <?php
+                                            printf( __( '%s Active Installations' ), $this->active_install_count( $prepare_plugin[$data['slug']]['active_installs'] ) );
+                                        ?>
+                                    </span>
 								</div>
 							</div>
 
@@ -306,6 +317,29 @@ class Woolentor_Extension_Manager{
 
         echo '</div>';
 
+
+    }
+
+    /**
+     * [active_install_count] Manage Active install count
+     * @param  [int] $active_installs
+     * @return [string]
+     */
+    public function active_install_count( $active_installs ){
+
+        if ( $active_installs >= 1000000 ) {
+            $active_installs_millions = floor( $active_installs / 1000000 );
+            $active_installs_text     = sprintf(
+                /* translators: %s: Number of millions. */
+                _nx( '%s+ Million', '%s+ Million', $active_installs_millions, 'Active plugin installations' ),
+                number_format_i18n( $active_installs_millions )
+            );
+        } elseif ( 0 === $active_installs ) {
+            $active_installs_text = _x( 'Less Than 10', 'Active plugin installations' );
+        } else {
+            $active_installs_text = number_format_i18n( $active_installs ) . '+';
+        }
+        return $active_installs_text;
 
     }
 

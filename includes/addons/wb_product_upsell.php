@@ -168,6 +168,7 @@ class WL_Product_Upsell_Element extends Widget_Base {
         if ( ! empty( $settings['order'] ) ) {
             $order = $settings['order'];
         }
+
         if( Plugin::instance()->editor->is_edit_mode() ){
             echo \WooLentor_Default_Data::instance()->default( $this->get_name(), $settings );
         }else{

@@ -266,7 +266,7 @@
     };
 
     /**
-     * Initialize WooLentortemplataPluginManager
+     * Initialize
      */
     $( document ).ready( function() {
         WooLentortemplataPluginManager.init();

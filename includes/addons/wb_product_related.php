@@ -63,7 +63,7 @@ class WL_Product_Related_Element extends Widget_Base {
                     'prefix_class' => 'woolentorducts-columns%s-',
                     'default' => 4,
                     'min' => 1,
-                    'max' => 12,
+                    'max' => 6,
                 ]
             );
 
@@ -214,6 +214,7 @@ class WL_Product_Related_Element extends Widget_Base {
             $args['related_products'] = array_filter( array_map( 'wc_get_product', wc_get_related_products( $product->get_id(), 
                 $args['posts_per_page'], $product->get_upsell_ids() ) ), 'wc_products_array_filter_visible' );
             $args['related_products'] = wc_products_array_orderby( $args['related_products'], $args['orderby'], $args['order'] );
+
             wc_get_template( 'single-product/related.php', $args );
         }
 

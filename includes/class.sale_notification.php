@@ -133,6 +133,11 @@ class Woolentor_Sale_Notification{
                     var notposition = '<?php echo $notposition; ?>',
                         notlayout = ' '+'<?php echo $notlayout; ?>';
 
+                    var other_text = {
+                        price:'<?php echo esc_html__('Price :','woolentor');?>',
+                        priceby:'<?php echo esc_html__('By','woolentor');?>',
+                    };
+
                     $('body').append('<div class="woolentor-sale-notification"><div class="woolentor-notification-content '+notposition+notlayout+'"></div></div>');
 
                     var data = {
@@ -173,7 +178,7 @@ class Woolentor_Sale_Notification{
 
                             $('.woolentor-notification-content').html('');
                             $('.woolentor-notification-content').css('padding','15px');
-                            var ordercontent = `<div class="wlnotification_image"><img src="${wlpobj[i].image}" alt="${wlpobj[i].name}" /></div><div class="wlnotification_content"><h4><a href="${wlpobj[i].url}">${wlpobj[i].name}</a></h4><p>${wlpobj[i].buyer.city + ' ' + wlpobj[i].buyer.state + ', ' + wlpobj[i].buyer.country }.</p><h6>Price : ${wlpobj[i].price}</h6><span class="woolentor-buyername">By ${wlpobj[i].buyer.fname + ' ' + wlpobj[i].buyer.lname}</span></div><span class="wlcross">&times;</span>`;
+                            var ordercontent = `<div class="wlnotification_image"><img src="${wlpobj[i].image}" alt="${wlpobj[i].name}" /></div><div class="wlnotification_content"><h4><a href="${wlpobj[i].url}">${wlpobj[i].name}</a></h4><p>${wlpobj[i].buyer.city + ' ' + wlpobj[i].buyer.state + ', ' + wlpobj[i].buyer.country }.</p><h6>${other_text.price+wlpobj[i].price}</h6><span class="woolentor-buyername">${other_text.priceby + ' ' + wlpobj[i].buyer.fname + ' ' + wlpobj[i].buyer.lname}</span></div><span class="wlcross">&times;</span>`;
                             $('.woolentor-notification-content').append( ordercontent ).addClass('animated '+inanimation).removeClass(outanimation);
 
                             var notification = wlpobj;
