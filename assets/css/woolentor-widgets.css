@@ -2355,6 +2355,22 @@ span.wlvideo-button {
    background-color: #ff4136;
 }
 
+/* Quickview Button Text */
+.ht-products .ht-product.ht-product-action-right .ht-product-inner .ht-product-action ul[class*="woolentor-btn-text"] li a{
+  margin-left: auto;
+}
+.ht-product-action ul[class*="woolentor-btn-text"] li.woolentor-cart a{
+  width: auto !important;
+  height: auto !important;
+  text-indent: 0;
+}
+.ht-product-action ul[class*="woolentor-btn-text"] li.woolentor-cart a:before{
+  display: none;
+}
+.ht-products .ht-product .ht-product-inner .ht-product-action ul[class*="woolentor-btn-text"] li a:hover .ht-product-action-tooltip, .ht-products .ht-product .ht-product-inner .ht-product-action ul[class*="woolentor-btn-text"] li:hover span.woolentor-tip{
+  z-index: 999;
+}
+
 
 /* Normal  :1366px. */
 @media (min-width: 1200px) and (max-width: 1400px) {

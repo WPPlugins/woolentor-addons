@@ -3,7 +3,7 @@ Contributors: hasthemes, htplugins, devitemsllc
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.4.1
-Stable tag: 1.6.5
+Stable tag: 1.6.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ There are many special days like Black Friday, Chrismas Day, Haloween day. Disco
 <strong>[WooCommerce Checkout Page Customization and Field Editor (Pro)](https://hasthemes.com/how-to-customize-woocommerce-checkout-page-and-field/)</strong>
 WooLentor Pro allows us to customize the checkout page to reduce the bounce rate and increase the conversion rate. Sometimes, a custom checkout page is necessary for an eCommerce store. WooLentor Pro makes it easy. Besides creating a custom checkout page, WooLentor allowing remove or edit checkout page fields (billing and shopping fields).
 
+<strong>[customize WooCommerce single product template](https://hasthemes.com/how-to-build-a-custom-product-template-using-woolentor-plugin/)</strong>
+WooLentor allows us to create a custom single product template. Create a unique design for your product page. Free version has the option to create a common product page template, the pro version allows to create a different design for each product page.
+
 == WooLentor Pro Features: ==
 * 41 Elements
 * WooCommerce Teplate Builder (Advance)
@@ -64,6 +67,9 @@ WooLentor Pro allows us to customize the checkout page to reduce the bounce rate
 
 [youtube https://youtu.be/_MOgvsZJ6uA]
 [youtube https://youtu.be/MKjhBO2xQzg]
+
+== How to customize woocommerce single product template ==
+[youtube https://youtu.be/yMWtnsufvJk]
 
 == Build Custom My Account Page (Pro Feature) ==
 [youtube https://youtu.be/b7tbEU1NUO8]
@@ -110,6 +116,9 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.6.6 - Date: 2020-07-04 =
+* Add to cart text showing option added in universal layout.
 
 = Version: 1.6.5 - Date: 2020-06-28 =
 * QR Code Generator Addon Added.

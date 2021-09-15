@@ -343,7 +343,7 @@ final class Base {
         // Builder File
         if( woolentor_get_option( 'enablecustomlayout', 'woolentor_woo_template_tabs', 'on' ) == 'on' ){
             require( WOOLENTOR_ADDONS_PL_PATH.'includes/wl_woo_shop.php' );
-            require( WOOLENTOR_ADDONS_PL_PATH.'includes/archive_product_render.php' );
+            require( WOOLENTOR_ADDONS_PL_PATH.'includes/archive_product_render.php' );            
             require( WOOLENTOR_ADDONS_PL_PATH.'includes/class.product_video_gallery.php' );
             if( !is_admin() && !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && woolentor_get_option( 'enablerenamelabel', 'woolentor_rename_label_tabs', 'off' ) == 'on' ){
                 require( WOOLENTOR_ADDONS_PL_PATH.'includes/rename_label.php' );

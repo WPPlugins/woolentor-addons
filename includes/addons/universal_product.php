@@ -435,10 +435,17 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                     ],
                     'default'     => is_rtl() ? 'left' : 'right',
                     'toggle'      => false,
-                    'label_block' => true,
                     'condition'=>[
                         'show_action_button'=>'yes',
                     ]
+                ]
+            );
+
+            $this->add_control(
+                'addtocart_button_txt',
+                [
+                    'label' => __( 'Show Cart Button Text', 'woolentor' ),
+                    'type' => Controls_Manager::SWITCHER,
                 ]
             );
 
@@ -2504,6 +2511,14 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         ];
         $slider_settings = array_merge( $slider_settings, $slider_responsive_settings );
 
+
+        // Action Button
+        $this->add_render_attribute( 'action_btn_attr', 'class', 'woolentor-action-btn-area' );
+
+        if( $settings['addtocart_button_txt'] == 'yes' ){
+            $this->add_render_attribute( 'action_btn_attr', 'class', 'woolentor-btn-text-cart' );
+        }
+
         ?>
             <?php if ( $settings['product_layout_style'] == 'tab' ) { ?>
                 <div class="product-tab-list ht-text-center">
@@ -2676,7 +2691,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
                                                 <?php if( $settings['show_action_button'] == 'yes' ){ if( $settings['action_button_position'] != 'contentbottom' ): ?>
                                                     <div class="ht-product-action">
-                                                        <ul>
+                                                        <ul <?php echo $this->get_render_attribute_string( 'action_btn_attr' ); ?>>
                                                             <li>
                                                                 <a href="javascript:void(0);" class="woolentorquickview" data-quick-id="<?php the_ID();?>" >
                                                                     <i class="sli sli-magnifier"></i>
@@ -2716,7 +2731,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
                                                     <?php if( $settings['show_action_button'] == 'yes' ){ if( $settings['action_button_position'] == 'contentbottom' ): ?>
                                                         <div class="ht-product-action">
-                                                            <ul>
+                                                            <ul <?php echo $this->get_render_attribute_string( 'action_btn_attr' ); ?>>
                                                                 <li>
                                                                     <a href="javascript:void(0);" class="woolentorquickview" data-quick-id="<?php the_ID();?>" >
                                                                         <i class="sli sli-magnifier"></i>
@@ -2863,7 +2878,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
                                         <?php if( $settings['show_action_button'] == 'yes' ){ if( $settings['action_button_position'] != 'contentbottom' ): ?>
                                             <div class="ht-product-action">
-                                                <ul>
+                                                <ul <?php echo $this->get_render_attribute_string( 'action_btn_attr' ); ?>>
                                                     <li>
                                                         <a href="javascript:void(0);" class="woolentorquickview" data-quick-id="<?php the_ID();?>" >
                                                             <i class="sli sli-magnifier"></i>
@@ -2903,7 +2918,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
                                             <?php if( $settings['show_action_button'] == 'yes' ){ if( $settings['action_button_position'] == 'contentbottom' ): ?>
                                                 <div class="ht-product-action">
-                                                    <ul>
+                                                    <ul <?php echo $this->get_render_attribute_string( 'action_btn_attr' ); ?>>
                                                         <li>
                                                             <a href="javascript:void(0);" class="woolentorquickview" data-quick-id="<?php the_ID();?>" >
                                                                 <i class="sli sli-magnifier"></i>
