@@ -4586,6 +4586,9 @@ h2.wl_filter_title {
   font-size: 15px;
   max-width: 100px;
   padding-right: 13px;
+  height: inherit;
+  line-height: inherit;
+  margin: 0;
 }
 
 .woolentor-horizontal-filter-wrap .htpt-label-for-checkbox {

@@ -149,6 +149,12 @@ class Archive_Products_Render extends WC_Shortcode_Products {
         
         // Always query only IDs.
         $query_args['fields'] = 'ids';
+
+        // Support WooLentor Filter
+        if ( isset( $_GET['q'] ) ) {
+            $query_args['s'] = !empty( $_GET['q'] ) ? $_GET['q'] : '';
+        }
+
         return $query_args;
     }
 

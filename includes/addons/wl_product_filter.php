@@ -60,6 +60,19 @@ class WL_Product_Filter_Element extends Widget_Base {
                 ]
             );
 
+            $this->add_control(
+                'redirect_form_url',
+                [
+                    'label'     => esc_html__( 'Redirect Custom URL', 'woolentor' ),
+                    'type'      => Controls_Manager::TEXT,
+                    'placeholder' => get_home_url( null, 'custom-search-page' ),
+                    'label_block'=>true,
+                    'condition' => [
+                        'wl_filter_type' => 'search_form'
+                    ],
+                ]
+            );
+
         $this->end_controls_section();
 
         // Additional Option
@@ -751,17 +764,32 @@ class WL_Product_Filter_Element extends Widget_Base {
                     echo !empty( $settings['wl_filter_area_title'] ) ? '<h2 class="wl_filter_title">'.$settings['wl_filter_area_title'].'</h2>' : '';
 
                     if( 'search_form' === $filter_type ):
+
+                        if ( isset( $_GET['q'] ) || isset( $_GET['s'] ) ) {
+                            $s = !empty( $_GET['s'] ) ? $_GET['s'] : '';
+                            $q = !empty( $_GET['q'] ) ? $_GET['q'] : '';
+                            $search_value = !empty( $q ) ? $q : $s;
+                        }else{
+                            $search_value = '';
+                        }
+
+                        if( !empty( $settings['redirect_form_url'] ) ){
+                            $form_action = $settings['redirect_form_url'];
+                        }else{
+                            $form_action = $current_url;
+                        }
+
                     ?>
-                        <form class="wl_product_search_form" role="search" method="get" action="<?php echo esc_url( $current_url ); ?>">
-                            <input type="search" placeholder="<?php echo esc_attr_x( 'Search Products&hellip;', 'placeholder', 'woolentor' ); ?>" value="<?php echo get_search_query(); ?>" name="s" title="<?php echo esc_attr_x( 'Search for:', 'label', 'woolentor' ); ?>" />
+                        <form class="wl_product_search_form" role="search" method="get" action="<?php echo esc_url( $form_action ); ?>">
+                            <input type="search" placeholder="<?php echo esc_attr_x( 'Search Products&hellip;', 'placeholder', 'woolentor' ); ?>" value="<?php echo esc_attr( $search_value ); ?>" name="q" title="<?php echo esc_attr_x( 'Search for:', 'label', 'woolentor' ); ?>" />
                             <button type="submit"><i class="fa fa-search"></i></button>
-                            <input type="hidden" name="post_type" value="product" />
                         </form>
 
                     <?php elseif( 'price_by' === $filter_type ):
-                        $step = 10;
+                        $step = 1;
                         // Find min and max price in current result set.
-                        $prices    = function_exists('woolentor_get_minmax_price') ? woolentor_get_minmax_price() : array('min' => 10,'max' => 20); woolentor_get_minmax_price();
+                        $prices    = function_exists('woolentor_minmax_price_limit') ? woolentor_minmax_price_limit() : array('min' => 10,'max' => 20);
+
                         $min_price = $prices['min'];
                         $max_price = $prices['max'];
 

@@ -40,6 +40,7 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
             'sort_by'      => esc_html__( 'Sort By', 'woolentor' ),
             'order_by'     => esc_html__( 'Order By', 'woolentor' )
         ];
+        $prices = function_exists('woolentor_minmax_price_limit') ? woolentor_minmax_price_limit() : array('min' => 10,'max' => 20);
 
         $this->start_controls_section(
             'section_content',
@@ -135,7 +136,7 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
                 [
                     'label'         => esc_html__( 'Min Price', 'woolentor' ),
                     'type'          => Controls_Manager::NUMBER,
-                    'default'       => 1,
+                    'default'       => floor( $prices['min'] ),
                 ]
             );
 
@@ -144,7 +145,7 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
                 [
                     'label'         => esc_html__( 'Max Price', 'woolentor' ),
                     'type'          => Controls_Manager::NUMBER,
-                    'default'       => 10,
+                    'default'       => ceil( $prices['max'] ),
                 ]
             );
 
@@ -167,8 +168,8 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
                     'separator'     => 'before',
                     'default'       => [
                         [
-                            'min_price' => 1,
-                            'max_price' => 10,
+                            'min_price' => floor( $prices['min'] ),
+                            'max_price' => ceil( $prices['max'] ),
                             'price_seprator' => esc_html__( 'to', 'woolentor' ),
                         ],
                     ],
@@ -202,6 +203,19 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
                     'label' => esc_html__( 'Search Form', 'woolentor' ),
                     'type' => Controls_Manager::SWITCHER,
                     'default'=>'yes',
+                ]
+            );
+
+            $this->add_control(
+                'redirect_form_url',
+                [
+                    'label'     => esc_html__( 'Redirect Custom URL', 'woolentor' ),
+                    'type'      => Controls_Manager::TEXT,
+                    'placeholder' => get_home_url( null, 'custom-search-page' ),
+                    'label_block'=>true,
+                    'condition' => [
+                        'show_search_form' => 'yes'
+                    ],
                 ]
             );
 
@@ -888,11 +902,27 @@ class WL_Product_Horizontal_Filter_Element extends Widget_Base {
                             ?>
                         </div>
                         <div class="woolentor-header-right-side">
-                            <?php if( $settings['show_search_form'] === 'yes' ): ?>
-                                <form class="woolentor-header-search-form" role="search" method="get" action="<?php echo esc_url( $current_url ); ?>">
+                            <?php 
+                            if( $settings['show_search_form'] === 'yes' ):
+
+                                if ( isset( $_GET['q'] ) || isset( $_GET['s'] ) ) {
+                                    $s = !empty( $_GET['s'] ) ? $_GET['s'] : '';
+                                    $q = !empty( $_GET['q'] ) ? $_GET['q'] : '';
+                                    $search_value = !empty( $q ) ? $q : $s;
+                                }else{
+                                    $search_value = '';
+                                }
+
+                                if( !empty( $settings['redirect_form_url'] ) ){
+                                    $form_action = $settings['redirect_form_url'];
+                                }else{
+                                    $form_action = $current_url;
+                                }
+
+                            ?>
+                                <form class="woolentor-header-search-form" role="search" method="get" action="<?php echo esc_url( $form_action ); ?>">
                                     <div class="woolentor-search-input-box">
-                                        <input class="input-box" type="search" placeholder="<?php echo esc_attr_x( $settings['form_field_placeholder'], 'placeholder', 'woolentor' ); ?>" value="<?php echo get_search_query(); ?>" name="s" title="<?php echo esc_attr_x( 'Search for:', 'label', 'woolentor' ); ?>" />
-                                        <input type="hidden" name="post_type" value="product" />
+                                        <input class="input-box" type="search" placeholder="<?php echo esc_attr_x( $settings['form_field_placeholder'], 'placeholder', 'woolentor' ); ?>" value="<?php echo esc_attr( $search_value ); ?>" name="q" title="<?php echo esc_attr_x( 'Search for:', 'label', 'woolentor' ); ?>" />
                                         <button class="input-inner-btn" type="submit"><?php echo $submit_btton_icon; ?></button>
                                     </div>
                                 </form>
