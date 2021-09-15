@@ -3,7 +3,7 @@ Contributors: hasthemes, htplugins, devitemsllc
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.4.1
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ WooLentor is a WooCommerce Addons for Elementor Page Builder. WooCommerce Builde
 * Option to select archive page template.
 * Option to build unlimited custom design for WooCommerce pages.
 
-You can see the plugin demo here : [Live Demo](https://woolentor.com/)
+You can see the plugin demo here : [Live Demo](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd)
 
 == Features: ==
 * WooCommerce Teplate Builder (Basic)
@@ -110,6 +110,9 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.6.5 - Date: 2020-06-28 =
+* QR Code Generator Addon Added.
 
 = Version: 1.6.4 - Date: 2020-06-27 =
 * Stock Management Progress Bar Option added in universal product layout.

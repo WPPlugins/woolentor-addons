@@ -77,6 +77,7 @@ class Widgets_Control{
                 'wb_product_meta',
                 'wb_product_call_for_price',
                 'wb_product_suggest_price',
+                'wb_product_qr_code',
             );
         }else{ $wlb_element  = array(); }
         $wl_element_manager = array_merge( $wl_element_manager, $wlb_element );

@@ -50,7 +50,7 @@ class WL_Category_List_Element extends Widget_Base {
                         'horizontal' => esc_html__('Horizontal','woolentor'),
                     ],
                     'label_block' => true,
-                    'description'   => wp_kses_post( 'Vertical layout are available in the pro version. (<a href="'.esc_url('https://hasthemes.com/1ziu').'" target="_blank">Get Pro</a>)', 'woolentor' ),
+                    'description'   => wp_kses_post( 'Vertical layout are available in the pro version. (<a href="'.esc_url('https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd').'" target="_blank">Get Pro</a>)', 'woolentor' ),
                 ]
             );
 
@@ -184,7 +184,7 @@ class WL_Category_List_Element extends Widget_Base {
                             <div class="elementor-nerd-box-message">' .
                                 __( 'Product counter, Custom icon, Category Description option are available in the pro version', 'woolentor' ) .
                             '</div>
-                            <a class="elementor-nerd-box-link elementor-button elementor-button-default elementor-go-pro" href="' . esc_url( 'https://hasthemes.com/1ziu' ) . '" target="_blank">' .
+                            <a class="elementor-nerd-box-link elementor-button elementor-button-default elementor-go-pro" href="' . esc_url( 'https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd' ) . '" target="_blank">' .
                                 __( 'Go Pro', 'woolentor' ) .
                             '</a>
                             </div>',

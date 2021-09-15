@@ -247,7 +247,7 @@ final class Base {
         $settings_link = '<a href="'.admin_url('admin.php?page=woolentor').'">'.esc_html__( 'Settings', 'woolentor' ).'</a>'; 
         array_unshift( $links, $settings_link );
         if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') ){
-            $links['woolentorgo_pro'] = sprintf('<a href="https://hasthemes.com/1ziu" target="_blank" style="color: #39b54a; font-weight: bold;">' . esc_html__('Go Pro','woolentor') . '</a>');
+            $links['woolentorgo_pro'] = sprintf('<a href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd" target="_blank" style="color: #39b54a; font-weight: bold;">' . esc_html__('Go Pro','woolentor') . '</a>');
         }
         return $links; 
     }

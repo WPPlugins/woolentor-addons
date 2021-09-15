@@ -426,6 +426,14 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'  => 'wb_product_qr_code',
+                    'label'  => __( 'Qr Code', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
                     'name'  => 'wl_custom_archive_layoutp',
                     'label'  => __( 'Product Archive Layout <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
@@ -1460,7 +1468,7 @@ class Woolentor_Admin_Settings {
                                 <li><?php echo esc_html__( 'My Account Page Builder', 'woolentor' ); ?></li>
                                 <li><?php echo esc_html__( 'My Account Login page Builder', 'woolentor' ); ?></li>
                             </ul>
-                            <a class="button button-primary" href="https://hasthemes.com/1ziu" target="_blank"><?php echo esc_html__( 'Buy Now', 'woolenror' ); ?></a>
+                            <a class="button button-primary" href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd" target="_blank"><?php echo esc_html__( 'Buy Now', 'woolenror' ); ?></a>
                         </div>
                     </div>
 
@@ -1480,7 +1488,7 @@ class Woolentor_Admin_Settings {
                     <span><i class="dashicons dashicons-warning"></i></span>
                     <p>
                         <?php
-                            echo __('Purchase our','woolentor').' <strong><a href="'.esc_url( 'https://hasthemes.com/1ziu' ).'" target="_blank" rel="nofollow">'.__( 'premium version', 'woolentor' ).'</a></strong> '.__('to unlock these pro elements!','woolentor');
+                            echo __('Purchase our','woolentor').' <strong><a href="'.esc_url( 'https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd' ).'" target="_blank" rel="nofollow">'.__( 'premium version', 'woolentor' ).'</a></strong> '.__('to unlock these pro elements!','woolentor');
                         ?>
                     </p>
                 </div>
@@ -1607,15 +1615,15 @@ class Woolentor_Admin_Settings {
                 <div class="woolentor-admin-row">
 
                     <div class="woolentor-price-plan">
-                        <a href="https://hasthemes.com/1ziu" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/one_year_single_website.png" alt="<?php echo esc_attr__( 'One Year Single Website','woolentor' );?>"></a>
+                        <a href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/one_year_single_website.png" alt="<?php echo esc_attr__( 'One Year Single Website','woolentor' );?>"></a>
                     </div>
 
                     <div class="woolentor-price-plan">
-                        <a href="https://hasthemes.com/1ziu" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/one_year_elementor_guru.png" alt="<?php echo esc_attr__( 'One Year Unlimited Website','woolentor' );?>"></a>
+                        <a href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/one_year_elementor_guru.png" alt="<?php echo esc_attr__( 'One Year Unlimited Website','woolentor' );?>"></a>
                     </div>
 
                     <div class="woolentor-price-plan">
-                        <a href="https://hasthemes.com/1ziu" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/one_year_wpbundle.png" alt="<?php echo esc_attr__( 'One Year Unlimited Websites','woolentor' );?>"></a>
+                        <a href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/one_year_wpbundle.png" alt="<?php echo esc_attr__( 'One Year Unlimited Websites','woolentor' );?>"></a>
                     </div>
 
                 </div>
@@ -1625,15 +1633,15 @@ class Woolentor_Admin_Settings {
                 
                 <div class="woolentor-admin-row">
                     <div class="woolentor-price-plan">
-                        <a href="https://hasthemes.com/1ziu" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/life_time_single_website.png" alt="<?php echo esc_attr__( 'Life Time Single Website','woolentor' );?>"></a>
+                        <a href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/life_time_single_website.png" alt="<?php echo esc_attr__( 'Life Time Single Website','woolentor' );?>"></a>
                     </div>
 
                     <div class="woolentor-price-plan">
-                        <a href="https://hasthemes.com/1ziu" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/life_time_elementor_guru.png" alt="<?php echo esc_attr__( 'Life time Unlimited Website','woolentor' );?>"></a>
+                        <a href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/life_time_elementor_guru.png" alt="<?php echo esc_attr__( 'Life time Unlimited Website','woolentor' );?>"></a>
                     </div>
 
                     <div class="woolentor-price-plan">
-                        <a href="https://hasthemes.com/1ziu" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/life_time_wpbundle.png" alt="<?php echo esc_attr__( 'Life Time Unlimited Websites','woolentor' );?>"></a>
+                        <a href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd" target="_blank"><img src="https://demo.hasthemes.com/pricing-plan/life_time_wpbundle.png" alt="<?php echo esc_attr__( 'Life Time Unlimited Websites','woolentor' );?>"></a>
                     </div>
                 </div>
 
