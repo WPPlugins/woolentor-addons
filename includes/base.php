@@ -290,7 +290,7 @@ final class Base {
         if ( get_option( 'woolentor_do_activation_redirect', FALSE ) ) {
             delete_option('woolentor_do_activation_redirect');
             if( !isset( $_GET['activate-multi'] ) ){
-                wp_redirect( admin_url("admin.php?page=woolentor") );
+                wp_redirect( admin_url("admin.php?page=woolentor_extension") );
             }
         }
     }

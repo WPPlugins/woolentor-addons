@@ -87,6 +87,12 @@
   border-radius: 100%;
   transition: all 0.5s ease 0s;
 }
+.ht-feature-style-3 .ht-feature-img img{
+  border-radius: 100%;
+}
+.woolentor-blocks.ht-feature-style-3 .ht-feature-img{
+  line-height: 48px;
+}
 .ht-feature-style-3 .ht-feature-img i{
   font-size: 20px;
   color: #000000;
