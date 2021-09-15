@@ -263,14 +263,16 @@ if( class_exists('WooCommerce') ){
 
     /* Sale Flash for Single Product page */
     function woolentor_show_product_sale_flash(){
-        global $product;
-        if( $product->is_on_sale() && $product->is_in_stock() ){
-            echo apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'woolentor' ) . '</span>');
-        }else{
-            $out_of_stock = get_post_meta( get_the_ID(), '_stock_status', true );
-            $out_of_stock_text = apply_filters( 'woolentor_shop_out_of_stock_text', __( 'Out of stock', 'woolentor' ) );
-            if ( 'outofstock' === $out_of_stock ) {
-                echo '<span class="outofstock onsale">'.esc_html( $out_of_stock_text ).'</span>';
+        global $post, $product;
+        if( is_a( $product, 'WC_Product' ) ){
+            if( $product->is_on_sale() && $product->is_in_stock() ){
+                echo apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'woolentor' ) . '</span>', $post, $product );
+            }else{
+                $out_of_stock = get_post_meta( get_the_ID(), '_stock_status', true );
+                $out_of_stock_text = apply_filters( 'woolentor_shop_out_of_stock_text', __( 'Out of stock', 'woolentor' ) );
+                if ( 'outofstock' === $out_of_stock ) {
+                    echo '<span class="outofstock onsale">'.esc_html( $out_of_stock_text ).'</span>';
+                }
             }
         }
     }

@@ -355,7 +355,7 @@
   display: block;
 }
 
-.slick-prev::before, .slick-next::before{
+[class*="elementor-widget-woolentor"] .slick-prev::before, [class*="elementor-widget-woolentor"] .slick-next::before,[class*="elementor-widget-wl"] .slick-prev::before, [class*="elementor-widget-wl"] .slick-next::before{
     display: none;
 }
 
@@ -5064,6 +5064,10 @@ div[class*="woolentor-single-select-drop"] .select2-results__option::before{
     }
     .product-slider .slick-arrow{
       left:0;
+    }
+
+    .content-woolentorquickview.entry-summary,.ht-qwick-view-left {
+      padding-right: 15px;
     }
 
 }

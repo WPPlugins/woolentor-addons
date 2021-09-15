@@ -278,6 +278,130 @@
   font-size: 16px;
 }
 
+/* Sidebar Add banner */
+.htoptions-area {
+  width: 75%;
+  float: left;
+}
+.htoptions-area + .htoptions-sidebar-adds-area {
+  width: 22%;
+  float: right;
+}
+
+.htoption-banner-area {
+  background: #fff;
+  font-size: 14px;
+  line-height: 24px;
+  color: #444444;
+  padding: 30px;
+  box-shadow: 0 0 28px rgba(0,0,0,0.1);
+}
+
+.htoption-banner-area .htoption-logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.htoption-logo img {
+  width: 90px;
+}
+.htoption-banner-area .htoption-intro {
+  text-align: center;
+  margin-bottom: 45px;
+}
+.htoption-banner-area .htoption-intro p {
+  line-height: 25px;
+}
+
+ul.htoption-feature{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+ul.htoption-feature li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 30px;
+}
+ul.htoption-feature li::before {
+  position: absolute;
+  content: url(../images/icon/check.png);
+  width: 15px;
+  height: 20px;
+  top: 4px;
+  left: 0;
+  margin: 0;
+}
+ul.htoption-feature li + li {
+  margin-top: 15px;
+}
+.htoption-action-btn {
+  text-align: center;
+  margin-top: 45px;
+}
+.htoption-action-btn a.htoption-btn {
+  background: #2bc48a;
+  font-size: 14px;
+  line-height: 24px;
+  color: #fff;
+  border: 1px solid #2bc48a;
+  padding: 5px 5px 5px 20px;
+  border-radius: 25px;
+  outline: 0;
+  transition: 0.4s;
+  display: inline-block;
+  text-decoration: none;
+  transition: 0.4s;
+}
+.htoption-action-btn a.htoption-btn:hover{
+  background: #3aab80;
+  box-shadow: 0 0 28px rgba(0,0,0,0.1);
+}
+.htoption-action-btn a.htoption-btn .htoption-btn-icon {
+  width: 40px;
+  height: 40px;
+  background-color: #fff;
+  border-radius: 100%;
+  display: inline-block;
+  text-align: center;
+  line-height: 40px;
+  margin-left: 15px;
+}
+
+.htoption-rating-area {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  font-size: 14px;
+  line-height: 24px;
+  color: #444444;
+  padding: 30px;
+  background: #fff;
+  box-shadow: 0 0 28px rgba(0,0,0,0.1);
+  margin-top: 45px;
+}
+.htoption-rating-area .htoption-rating-icon {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  padding-right: 20px;
+}
+.htoption-rating-area .htoption-rating-intro {
+  -ms-flex-preferred-size: 0;
+  flex-basis: 0;
+  -webkit-box-flex: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  width: 100%;
+  max-width: 100%;
+}
+
 /* 
 * Template Laibrary Start
 */
@@ -365,133 +489,9 @@
   margin: 20px 0 15px;
 }
 
-/*#tp-grid {
-  margin-left: 0 !important;
-  margin-top: 35px !important;
-}
-.tp-grid{
-  overflow: hidden !important;
-}
-#tp-grid li {
-  width: 20% !important;
-}
-#htmega-tmp-name {
-  text-transform: uppercase;
-}
-.tp-grid .httemplate-action{
-  display: none;
-}
-
-.htpackage-tp-title {
-  background: #fff;
-  display: block;
-  width: 100%;
-  padding: 15px;
-  position: absolute;
-  bottom: 20px;
-  left: 0;
-  box-sizing: border-box;
-  text-align: center;
-}
-.htpackage-tp-title h3{
-  text-transform: capitalize;
-  font-size: 16px;
-  font-weight: 700;
-  color: #000;
-  margin: 0;
-}
-.htpackage-tp-title p {
-  margin: 5px 0 0;
-}
-.htpackage-tp-title span {
-  margin-right: 5px;
-}
-
-.htmega-loader {
-  text-align: center;
-}
-#htmegaclose {
-  cursor: pointer;
-  font-size: 16px;
-  display: none;
-  transition: 0.4s;
-}
-#htmegaclose:hover{
-  color: #d30c5c;
-}
-.htmega-topbar {
-  display: none;
-  justify-content: space-between;
-  margin-right: 15px;
-  align-items: center;
-  background: #fff;
-  padding: 15px 16px;
-}
-.htmega-topbar h3{
-  margin: 0;
-}
-
-.httemplate-row .htsingle-templates-laibrary {
-  float: left;
-  margin-bottom: 30px;
-  padding: 0 15px;
-  width: 100%;
-}
-.httemplate-row .htsingle-templates-laibrary img{
-  width: 100%;
-}
-.httemplate-thumbnails {
-  overflow: hidden;
-  position: relative;
-}
-.httemplate-content {
-  background: #fff none repeat scroll 0 0;
-  padding: 15px;
-  text-align: center;
-}
-.httemplate-content h3 {
-  font-size: 16px;
-  margin: 0;
-}
-.httemplate-content span {
-  color: red;
-  display: none;
-}
-.httemplate-tags {
-  color: #888;
-  margin-top: 5px;
-}
-
-.httemplate-action {
-  background: #333 none repeat scroll 0 0;
-  bottom: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  left: 0;
-  position: absolute;
-  right: 0;
-  z-index: 2;
-  transition: 0.4s;
-}*/
 .httemplate-row .htsingle-templates-laibrary *, .httemplate-row .htsingle-templates-laibrary *::after, .httemplate-row .htsingle-templates-laibrary *::before,.httemplate-row .htsingle-templates-laibrary {
   box-sizing: border-box;
 }
-/*.httemplate-action a {
-  color: #fff;
-  flex: 0 0 50%;
-  font-size: 14px;
-  padding: 12px 20px;
-  text-align: center;
-  text-decoration: none;
-  transition: all 0.4s ease 0s;
-}
-.httemplate-action a:first-child:not(:last-child) {
-  border-right: 1px solid rgba(255,255,255, 0.2);
-}
-.httemplate-action a:hover{
-  background: #0085ba none repeat scroll 0 0;
-}*/
 
 /*Pop Up*/
 .httemplate-popupcontent {
@@ -608,10 +608,7 @@
 
 /* Large Device :1200px. */
 @media (min-width: 1200px) and (max-width: 1400px) {
-  
-  #tp-grid li {
-    width: 25% !important;
-  }
+
   .woolentor-single-theme {
     width: 33.333%;
   }
@@ -620,10 +617,7 @@
 
 /* Normal desktop :992px. */
 @media (min-width: 992px) and (max-width: 1199px) {
-  
-  #tp-grid li {
-    width: 40% !important;
-  }
+
   .woolentor-single-theme {
     width: 50%;
   }
@@ -633,10 +627,6 @@
  
 /* Tablet desktop :768px. */
 @media (min-width: 768px) and (max-width: 991px) {
-  
-  #tp-grid li {
-    width: 40% !important;
-  }
 
   .woolentor-single-theme {
     width: 50%;
@@ -645,14 +635,21 @@
     width: 33%;
   }
 
+  .htoptions-area {
+    width: 100%;
+    float: none;
+  }
+  .htoptions-area + .htoptions-sidebar-adds-area {
+    width: 100%;
+    float: none;
+    margin-top: 40px;
+  }
+
 }
 
 /* small mobile :320px. */
 @media (max-width: 767px) {
   
-  #tp-grid li {
-    width: 90% !important;
-  }
   .woolentor-single-theme {
     width: 100%;
   }
@@ -660,14 +657,21 @@
     width: 90%;
   }
 
+  .htoptions-area {
+    width: 100%;
+    float: none;
+  }
+  .htoptions-area + .htoptions-sidebar-adds-area {
+    width: 100%;
+    float: none;
+    margin-top: 30px;
+  }
+
 }
 
 /* Large Mobile :480px. */
 @media only screen and (min-width: 480px) and (max-width: 767px) {
    
-   #tp-grid li {
-    width: 40% !important;
-  }
   .woolentor-single-theme {
     width: 50%;
   }

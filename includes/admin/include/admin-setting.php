@@ -1264,6 +1264,14 @@ class Woolentor_Admin_Settings {
                     'class'  =>'woolentor_table_row proelement',
                 ),
 
+                array(
+                    'name'   => 'multi_step_checkoutp',
+                    'label'  => __( 'Multi Step Checkout <span>( Pro )</span>', 'woolentor' ),
+                    'type'   => 'checkbox',
+                    'default'=> 'off',
+                    'class'  =>'woolentor_table_row pro',
+                ),
+
             ),
 
             'woolentor_style_tabs' => array(
@@ -1504,10 +1512,17 @@ class Woolentor_Admin_Settings {
     function plugin_page() {
 
         echo '<div class="wrap">';
-            echo '<h2>'.esc_html__( 'WooLentor Settings','woolentor' ).'</h2>';
-            $this->save_message();
-            $this->settings_api->show_navigation();
-            $this->settings_api->show_forms();
+
+            echo '<div class="htoptions-area">';
+                echo '<h2>'.esc_html__( 'WooLentor Settings','woolentor' ).'</h2>';
+                $this->save_message();
+                $this->settings_api->show_navigation();
+                $this->settings_api->show_forms();
+            echo '</div>';
+
+            $side_banner_html = $this->sidebar_add_banner_html();
+            echo apply_filters( 'woolentor_sidebar_adds_banner', $side_banner_html );
+
         echo '</div>';
 
     }
@@ -1519,6 +1534,57 @@ class Woolentor_Admin_Settings {
             </div>
             <?php
         }
+    }
+
+    /**
+     * [sidebar_add_banner_html] Pro add sidebar banner
+     * @return [void]
+     */
+    function sidebar_add_banner_html(){
+
+        ob_start();
+        ?>
+        <div class="htoptions-sidebar-adds-area">
+
+            <div class="htoption-banner-area">
+                <div class="htoption-banner-head">
+                    <div class="htoption-logo">
+                        <img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/logo.png" alt="<?php echo esc_attr__( 'WooLentor', 'woolentor' ); ?>">
+                    </div>
+                    <div class="htoption-intro">
+                        <p><?php echo wp_kses_post( 'WooLentor is one of the most popular WooCommerce Elementor Addons on WordPress.org. It has been downloaded more than 392,032 times and 40,000 stores are using WooLentor plugin. Why not you?' ); ?></p>
+                    </div>
+                </div>
+
+                <ul class="htoption-feature">
+                    <li><?php echo esc_html__( '76 Elementor Elements', 'woolentor' ); ?></li>
+                    <li><?php echo esc_html__( '15 Product Custom Templates', 'woolentor' ); ?></li>
+                    <li><?php echo esc_html__( '10 Custom Shop Page Templates', 'woolentor' ); ?></li>
+                    <li><?php echo esc_html__( 'Cart Page, Checkout, My Account, Registration and Thank you page custom layout template', 'woolentor' ); ?></li>
+                    <li><?php echo esc_html__( '5 Premium WooCommerce Themes included. (Save $200)', 'woolentor' ); ?></li>
+                </ul>
+
+                <div class="htoption-action-btn">
+                    <a class="htoption-btn" href="<?php echo esc_url( 'https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?db' ); ?>" target="_blank">
+                        <span class="htoption-btn-text"><?php echo esc_html__( 'Get Pro Now', 'woolentor' ); ?></span>
+                        <span class="htoption-btn-icon"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/icon/plus.png" alt="<?php echo esc_attr__( 'Get pro now', 'woolentor' ); ?>"></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="htoption-rating-area">
+                <div class="htoption-rating-icon">
+                    <img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/icon/rating.png" alt="<?php echo esc_attr__( 'Rating icon', 'woolentor' ); ?>">
+                </div>
+                <div class="htoption-rating-intro">
+                    <?php echo esc_html__('If you’re loving how our product has helped your business, please let the WordPress community know by','woolentor'); ?> <a target="_blank" href="https://wordpress.org/support/plugin/woolentor-addons/reviews/?filter=5#new-post"><?php echo esc_html__( 'leaving us a review on our WP repository', 'woolentor' ); ?></a>. <?php echo esc_html__( 'Which will motivate us a lot.', 'woolentor' ); ?>
+                </div>
+            </div>
+
+        </div>
+        <?php
+        return ob_get_clean();
+
     }
 
     // Custom Markup

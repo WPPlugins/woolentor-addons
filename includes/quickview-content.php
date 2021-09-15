@@ -18,7 +18,7 @@ $attachment_ids = $product->get_gallery_image_ids();
     	<div class="ht-qwick-view-left">
             <div class="ht-quick-view-learg-img">
                 <?php if ( has_post_thumbnail() ): ?>
-                    <div class="ht-quick-view-single images">
+                    <div class="ht-quick-view-single">
                         <?php 
                             $html = wc_get_gallery_image_html( $post_thumbnail_id, true );
                             echo apply_filters( 'woocommerce_single_product_image_thumbnail_html', $html, $post_thumbnail_id );

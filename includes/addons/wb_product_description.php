@@ -102,7 +102,12 @@ class WL_Product_Description_Element extends Widget_Base {
             echo '<div class="woocommerce_product_description">'.\WooLentor_Default_Data::instance()->default( $this->get_name() ).'</div>';
         }else{
             if ( empty( $product ) ) { return; }
-            echo '<div class="woocommerce_product_description">'.$post->post_content.'</div>';
+            echo '<div class="woocommerce_product_description">';
+                the_content();
+            echo '</div>';
+            //echo '<div class="woocommerce_product_description">'.$post->post_content.'</div>';
+            //echo '<div class="woocommerce_product_description">'.$product->get_description().'</div>';
+
         }
     }
 

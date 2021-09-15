@@ -2,7 +2,7 @@
 Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.6
+Tested up to: 5.7
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -295,6 +295,12 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.8.3 - Date: 2021-10-03 =
+* Product video description issue solved.
+* Solved quick view problem with ocean WP theme.
+* Minor bug fixed.
+
 = Version: 1.8.2 - Date: 2021-02-03 =
 * Capability with ever compare and wishsuite plugins.
 * Added category before border hide option in universal layout.
