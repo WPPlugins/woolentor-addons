@@ -129,7 +129,7 @@ class WL_Product_Image_Element extends Widget_Base {
         $product = wc_get_product();
 
         if( Plugin::instance()->editor->is_edit_mode() ){
-            
+            esc_html_e( 'Product Image', 'woolentor' );
         } else{
             if ( empty( $product ) ) { return; }
             /**

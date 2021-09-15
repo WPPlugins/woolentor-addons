@@ -1905,6 +1905,10 @@ span.wlvideo-button {
   border-radius: 10px;
   z-index: 999;
 }
+.woolentor-notification-content .elementor{
+  width: 100%;
+}
+
 .woolentor-notification-content.topleft {
   left: 10px;
   top:10px;

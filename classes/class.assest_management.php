@@ -9,7 +9,16 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 */
 class Assets_Management{
     
+    /**
+     * [$instance]
+     * @var null
+     */
     private static $instance = null;
+
+    /**
+     * [instance] Initializes a singleton instance
+     * @return [Assets_Management]
+     */
     public static function instance() {
         if ( is_null( self::$instance ) ) {
             self::$instance = new self();
@@ -17,10 +26,17 @@ class Assets_Management{
         return self::$instance;
     }
 
+    /**
+     * [__construct] Class Constructor
+     */
     function __construct(){
         $this->init();
     }
 
+    /**
+     * [init] Init
+     * @return [void]
+     */
     public function init() {
 
         // Register Scripts
@@ -68,6 +84,21 @@ class Assets_Management{
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/addons/ajax-search/css/ajax-search.css',
                 'version' => WOOLENTOR_VERSION
             ],
+
+            'woolentor-admin' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/css/admin_optionspanel.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-selectric' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/lib/css/selectric.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-temlibray-style' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/css/tmp-style.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            
+
         ];
         return $style_list;
 
@@ -111,6 +142,43 @@ class Assets_Management{
                 'version' => WOOLENTOR_VERSION,
                 'deps'    => [ 'jquery' ]
             ],
+
+            'woolentor-admin-main' =>[
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/js/woolentor-admin.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+
+            'woolentor-modernizr' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/lib/js/modernizr.custom.63321.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'jquery-selectric' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/lib/js/jquery.selectric.min.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'jquery-ScrollMagic' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/lib/js/ScrollMagic.min.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'babel-min' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/lib/js/babel.min.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'woolentor-templates' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/js/template_library_manager.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'woolentor-install-manager' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/js/install_manager.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'woolentor-templates', 'wp-util', 'updates' ]
+            ],
             
         ];
 
@@ -145,6 +213,48 @@ class Assets_Management{
             'ajax_nonce'       => wp_create_nonce( 'woolentor_psa_nonce' ),
         );
         wp_localize_script( 'woolentor-widgets-scripts', 'woolentor_addons', $localizeargs );
+
+        // For Admin
+        if( is_admin() ){
+
+            $datalocalize = array(
+                'contenttype' => woolentor_get_option( 'notification_content_type','woolentor_sales_notification_tabs', 'actual' ),
+            );
+            wp_localize_script( 'woolentor-admin-main', 'admin_wllocalize_data', $datalocalize );
+
+            //Localize Scripts For template Library
+            $current_user  = wp_get_current_user();
+            $localize_data = [
+                'ajaxurl'          => admin_url( 'admin-ajax.php' ),
+                'adminURL'         => admin_url(),
+                'elementorURL'     => admin_url( 'edit.php?post_type=elementor_library' ),
+                'version'          => WOOLENTOR_VERSION,
+                'pluginURL'        => plugin_dir_url( __FILE__ ),
+                'alldata'          => ( !empty( \Woolentor_Template_Library::instance()->get_templates_info()['templates'] ) ? \Woolentor_Template_Library::instance()->get_templates_info()['templates']:array() ),
+                'prolink'          => ( !empty( \Woolentor_Template_Library::instance()->get_pro_link() ) ? \Woolentor_Template_Library::instance()->get_pro_link() : '#' ),
+                'prolabel'         => esc_html__( 'Pro', 'woolentor' ),
+                'loadingimg'       => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/images/loading.gif',
+                'message'          =>[
+                    'packagedesc'=> esc_html__( 'in this package', 'woolentor' ),
+                    'allload'    => esc_html__( 'All Items have been Loaded', 'woolentor' ),
+                    'notfound'   => esc_html__( 'Nothing Found', 'woolentor' ),
+                ],
+                'buttontxt'      =>[
+                    'tmplibrary' => esc_html__( 'Import to Library', 'woolentor' ),
+                    'tmppage'    => esc_html__( 'Import to Page', 'woolentor' ),
+                    'import'     => esc_html__( 'Import', 'woolentor' ),
+                    'buynow'     => esc_html__( 'Buy Now', 'woolentor' ),
+                    'preview'    => esc_html__( 'Preview', 'woolentor' ),
+                    'installing' => esc_html__( 'Installing..', 'woolentor' ),
+                    'activating' => esc_html__( 'Activating..', 'woolentor' ),
+                    'active'     => esc_html__( 'Active', 'woolentor' ),
+                ],
+                'user'           => [
+                    'email' => $current_user->user_email,
+                ],
+            ];
+            wp_localize_script( 'woolentor-templates', 'WLTM', $localize_data );
+        }
         
     }
 
@@ -172,6 +282,7 @@ class Assets_Management{
         }
 
     }
+
 
 
 }
