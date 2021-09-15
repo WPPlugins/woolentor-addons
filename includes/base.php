@@ -37,7 +37,7 @@ class Base {
     * Load Text Domain
     */
     public function i18n() {
-        load_plugin_textdomain( 'woolentor' );
+        load_plugin_textdomain( 'woolentor', false, dirname( plugin_basename( WOOLENTOR_ADDONS_PL_ROOT ) ) . '/languages/' );
     }
 
     /*

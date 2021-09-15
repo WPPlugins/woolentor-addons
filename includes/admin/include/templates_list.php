@@ -62,14 +62,22 @@
                         'message' => esc_html__( 'Successfully '.$httemplate['title'].' has been imported.', 'woolentor' ),
                         'htbtnlibrary' => esc_html__( 'Import to Library', 'woolentor' ),
                         'htbtnpage' => esc_html__( 'Import to Page', 'woolentor' ),
+                        'fullimage' => esc_url( $httemplate['thumbnail'] ),
                     ];
 
                 ?>
 
                     <li data-pile="<?php echo esc_attr( implode(' ', $allcat ) ); ?>">
+
+                        <!-- Preview PopUp Start -->
+                        <div id="httemplate-popup-prev-<?php echo $httemplate['id']; ?>" style="display: none;">
+                            <img src="<?php echo esc_url( $httemplate['thumbnail'] ); ?>" alt="<?php $httemplate['title']; ?>" style="width:100%;"/>
+                        </div>
+                        <!-- Preview PopUp End -->
+
                         <div class="htsingle-templates-laibrary">
                             <div class="httemplate-thumbnails">
-                                <img src="<?php echo esc_url( $httemplate['thumbnail'] ); ?>" alt="<?php echo esc_attr( $httemplate['title'] ); ?>">
+                                <img data-preview='<?php echo wp_json_encode( $htimp_btn_atr );?>' src="<?php echo esc_url( $httemplate['thumbnail'] ); ?>" src="<?php echo esc_url( $httemplate['thumbnail'] ); ?>" alt="<?php echo esc_attr( $httemplate['title'] ); ?>">
                                 <div class="httemplate-action">
                                     <?php if( $httemplate['is_pro'] == 1 ):?>
                                         <a href="http://bit.ly/2HObEeB" target="_blank">

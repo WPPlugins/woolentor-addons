@@ -3,7 +3,7 @@ Contributors: hasthemes, htplugins, devitemsllc
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.3.2
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ There are many special days like Black Friday, Chrismas Day, Haloween day. Disco
 * [How to use Universal Product Grid Layouts](https://hasthemes.com/how-to-use-universal-product-grid-layouts/)
 
 == Free WooCommerce Themes ==
+* 99Fy WooCommerce Theme
+[More Details / Preview](https://hasthemes.com/99fy-free-woocommerce-wordpress-theme/)
+
 * Parlo WooCommerce Theme
 [More Details / Preview](http://bit.ly/2JVA6eR)
 
@@ -92,6 +95,11 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.5.2 - Date: 2020-01-11 =
+* QuickView Loader Added
+* Tab Menu Ordering Issue solved
+* Template Library QuickView Added
 
 = Version: 1.5.1 - Date: 2019-12-29 =
 * TI Wishlist Compatibility

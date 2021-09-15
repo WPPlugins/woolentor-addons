@@ -2,8 +2,6 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly.
 
-if ( ! function_exists('is_plugin_active')){ include_once( ABSPATH . 'wp-admin/includes/plugin.php' ); }
-
 class Woolentor_Admin_Settings {
 
     private $settings_api;
@@ -11,13 +9,13 @@ class Woolentor_Admin_Settings {
     function __construct() {
         $this->settings_api = new Woolentor_Settings_API();
 
-        add_action( 'admin_init', array( $this, 'admin_init' ) );
-        add_action( 'admin_menu', array( $this, 'admin_menu' ), 220 );
-        add_action( 'wsa_form_bottom_woolentor_general_tabs', array( $this, 'woolentor_html_general_tabs' ) );
-        add_action( 'wsa_form_top_woolentor_elements_tabs', array( $this, 'woolentor_html_popup_box' ) );
-        add_action( 'wsa_form_bottom_woolentor_themes_library_tabs', array( $this, 'woolentor_html_themes_library_tabs' ) );
+        add_action( 'admin_init', [ $this, 'admin_init' ] );
+        add_action( 'admin_menu', [ $this, 'admin_menu' ], 220 );
+        add_action( 'wsa_form_bottom_woolentor_general_tabs', [ $this, 'woolentor_html_general_tabs' ] );
+        add_action( 'wsa_form_top_woolentor_elements_tabs', [ $this, 'woolentor_html_popup_box' ] );
+        add_action( 'wsa_form_bottom_woolentor_themes_library_tabs', [ $this, 'woolentor_html_themes_library_tabs' ] );
         
-        add_action( 'wsa_form_bottom_woolentor_buy_pro_tabs', array( $this, 'woolentor_html_buy_pro_tabs' ) );
+        add_action( 'wsa_form_bottom_woolentor_buy_pro_tabs', [ $this, 'woolentor_html_buy_pro_tabs' ] );
 
     }
 
@@ -37,8 +35,8 @@ class Woolentor_Admin_Settings {
         $menu = 'add_menu_' . 'page';
         $menu(
             'woolentor_panel',
-            __( 'WooLentor', 'woolentor' ),
-            __( 'WooLentor', 'woolentor' ),
+            esc_html__( 'WooLentor', 'woolentor' ),
+            esc_html__( 'WooLentor', 'woolentor' ),
             'woolentor_page',
             NULL,
             WOOLENTOR_ADDONS_PL_URL.'includes/admin/assets/images/menu-icon.png',
@@ -47,8 +45,8 @@ class Woolentor_Admin_Settings {
         
         add_submenu_page(
             'woolentor_page', 
-            __( 'Settings', 'woolentor' ),
-            __( 'Settings', 'woolentor' ), 
+            esc_html__( 'Settings', 'woolentor' ),
+            esc_html__( 'Settings', 'woolentor' ), 
             'manage_options', 
             'woolentor', 
             array ( $this, 'plugin_page' ) 
@@ -566,6 +564,37 @@ class Woolentor_Admin_Settings {
                     'class'=>'woolentor_table_row pro',
                 ),
 
+                array(
+                    'name'  => 'wl_stock_progress_barp',
+                    'label'  => __( 'Stock Progressbar <span>( Pro )</span>', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
+                ),
+                array(
+                    'name'  => 'wl_single_product_sale_schedulep',
+                    'label'  => __( 'Product Sale Schedule <span>( Pro )</span>', 'woolentor-pro' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
+                ),
+
+                array(
+                    'name'  => 'wl_cartempty_messagep',
+                    'label'  => __( 'Empty Cart Message <span>( Pro )</span>', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
+                ),
+
+                array(
+                    'name'  => 'wl_cartempty_shopredirectp',
+                    'label'  => __( 'Cart Redirect Button <span>( Pro )</span>', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
+                ),
+
             ),
 
             'woolentor_themes_library_tabs' => array(),
@@ -973,12 +1002,13 @@ class Woolentor_Admin_Settings {
                     'default' => 'off',
                     'class'=>'woolentor_table_row',
                 ),
+                
                 array(
                     'name'  => 'single_product_sticky_add_to_cartp',
                     'label'  => __( 'Single Product Sticky Add To Cart <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
-                    'class'   => 'proelement',
+                    'class'   => 'woolentor_table_row pro',
                 ),
 
             ),
@@ -1133,6 +1163,14 @@ class Woolentor_Admin_Settings {
             <p><?php echo esc_html__( 'Use Our WooCommerce Theme for your online Store.', 'woolentor' ); ?></p>
             <div class="woolentor-themes-area">
                 <div class="woolentor-themes-row">
+
+                    <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/99fy.png" alt="">
+                        <div class="woolentor-theme-content">
+                            <h3><?php echo esc_html__( '99Fy - WooCommerce Theme', 'woolentor' ); ?></h3>
+                            <a href="https://demo.hasthemes.com/99fy-preview/index.html" class="woolentor-button" target="_blank"><?php echo esc_html__( 'Preview', 'woolentor' ); ?></a>
+                            <a href="https://downloads.wordpress.org/theme/99fy.3.1.1.zip" class="woolentor-button"><?php echo esc_html__( 'Download', 'woolentor' ); ?></a>
+                        </div>
+                    </div>
                     
                     <div class="woolentor-single-theme"><img src="<?php echo WOOLENTOR_ADDONS_PL_URL; ?>/includes/admin/assets/images/parlo.png" alt="">
                         <div class="woolentor-theme-content">

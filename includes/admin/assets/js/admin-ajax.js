@@ -48,6 +48,30 @@ jQuery(document).ready(function($) {
 
     });
 
+    // Preview PopUp
+    jQuery('body').on( 'click','.httemplate-thumbnails img', function(e){
+        e.preventDefault();
+
+        var $this = $(this),
+            preview_opt = $this.data('preview');
+
+        // dialog header
+        $( "#httemplate-popup-prev-"+preview_opt.templpateid ).attr( "title", preview_opt.templpattitle );
+        $( ".ui-dialog-title" ).html( preview_opt.templpattitle );
+
+        $( "#httemplate-popup-prev-"+preview_opt.templpateid ).dialog({
+            modal: true,
+            width: 'auto',
+            maxHeight: ( $(window).height()-50 ),
+            buttons: {
+                Close: function() {
+                  $( this ).dialog( "close" );
+                }
+            }
+        });
+
+    });
+
 
     // Import data request
     jQuery('body').on('click', 'a.wlimpbtn', function(e) {

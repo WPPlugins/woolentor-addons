@@ -2349,7 +2349,14 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                     
                     <?php
                     $z=0;
-                    foreach( $product_cats as $cats ):
+                    $tabcatargs = array(
+                        'orderby'    => 'name',
+                        'order'      => 'ASC',
+                        'hide_empty' => true,
+                        'slug'       => $product_cats,
+                    );
+                    $tabcat_fach = get_terms( 'product_cat', $tabcatargs );
+                    foreach( $tabcat_fach as $cats ):
                         $z++;
                         $field_name = is_numeric( $product_cats[0] ) ? 'term_id' : 'slug';
                         $args['tax_query'] = array(
@@ -2390,6 +2397,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                     if ( has_post_thumbnail() ){
                                         array_unshift( $gallery_images_ids, $product->get_image_id() );
                                     }
+                                    
                                 ?>
 
                                     <!--Product Start-->
