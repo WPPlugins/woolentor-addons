@@ -46,8 +46,8 @@ class Woolentor_Extension_Manager{
 
     	if ( ! function_exists('plugins_api') ){ include_once( ABSPATH . 'wp-admin/includes/plugin-install.php' ); }
 
-    	$htplugins_plugins_list = $this->get_plugins();
-    	$palscode_plugins_list = $this->get_plugins( 'palscode' );
+    	$htplugins_plugins_list = !empty( $this->get_plugins() ) ? $this->get_plugins() : array();
+    	$palscode_plugins_list = !empty( $this->get_plugins( 'palscode' ) ) ? $this->get_plugins( 'palscode' ) : array();
 
     	$org_plugins_list = array_merge( $htplugins_plugins_list, $palscode_plugins_list );
 

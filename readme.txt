@@ -3,7 +3,7 @@ Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.8
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ WooLentor is a Elementor Addons for WooCommerce Product.
 WooLentor is a WooCommerce Addons plugin for Elementor Page Builder. WooCommerce Builder is included in this plugin to build custom product page and archive pages.
 Equipped with 42 product layouts, awesome style options, it can show latest products, Best Selling products, On Sale Products, Featured products, Category products. This plugin has the options to add unlimited background colors and images to make your product slider/Tab more professional.
 
-[Live Demo](https://woolentor.com/) | [Documentation](https://help.hasthemes.com/woolentor/documentation/) | [Purchase Pro](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?wporg)
+[Live Demo](https://woolentor.com/?utm_source=wprepo&utm_medium=freeplugin&utm_campaign=demo) | [Documentation](https://woolentor.com/documentation/?utm_source=wprepo&utm_medium=freeplugin&utm_campaign=doc) | [Purchase Pro](https://woolentor.com/pricing/?utm_source=wprepo&utm_medium=freeplugin&utm_campaign=purchasepro)
 
 == WooCommerce Builder Includes ==
 🛍️ Single Product page builder.
@@ -22,7 +22,7 @@ Equipped with 42 product layouts, awesome style options, it can show latest prod
 🛍️ Individual Archive Page Builder (pro).
 🛍️ Cart / Checkout / My account / Thankyou page builder (Pro)
 
-You can see the plugin demo here : [Live Demo](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd)
+You can see the plugin demo here : [Live Demo](https://woolentor.com/?utm_source=wprepo&utm_medium=freeplugin&utm_campaign=demo)
 
 == Free Features (25): ==
 
@@ -263,7 +263,7 @@ Multi-Currency for WooCommerce is a prominent currency switcher plugin for WooCo
 * Cart, Checkout, My Account, Registration Page Builder. 
 * Individual and Default Archieve Template Builder.
 
-== <a href="https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?wporg">Purchase WooLentor Pro</a>==
+== <a href="https://woolentor.com/pricing/?utm_source=wprepo&utm_medium=freeplugin&utm_campaign=purchasepro">Purchase WooLentor Pro</a>==
 
 == Video Tutorials: ==
 
@@ -321,6 +321,12 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.9.3 - Date: 2021-27-07 =
+* Added Title tag change option in universal layout
+* Added Product Archive page template override global option
+* Solved Variation image showing issue in QuickView
+* Solved Slick slider console error
 
 = Version: 1.9.2 - Date: 2021-24-07 =
 * Compatibility With WordPress Latest Version
@@ -574,19 +580,25 @@ This section describes how to install the WooLentor - WooCommerce Addons for Ele
 4. Create new Product slider or product tab and relax!
 
 == Screenshots ==
-1. Sales Notification
-2. Pro VS Free
-3. Widgets Controller Options
-4. Template Library
-5. Universal Layout
-6. Product Tab - Style 1
-7. Product Tab - Style 2
-8. Product Tab - Style 3
-9. Product Slider - Style 1
-10. Product Slider - Style 2
-11. Product Slider - Style 3
-12. Product tab Settings
-13. Product slider Settings
-14. Product tab Menu Style
-15. Product Style Options
-16. Product Slider Controller Style
+1. Custom Product Page Builder
+2. Custom Cart Page Builder
+3. Custom Checkout Page Builder
+4. Checkout Page Field Editor
+5. Custom My Account Page
+6. Wishlist
+7. Product Compare Table
+8. Product Quick View
+9. Horizontal Product Filter
+10. Vertical Product Filter
+11. Sales Notification
+12. Universal Product Layout
+13. Product Slider - Style 1
+14. Product Slider - Style 2
+15. Product Slider - Style 3
+16. Product Tab - Style 1
+17. Product Tab - Style 2
+18. Product Tab - Style 3
+19. Template Library
+20. Widgets Control Panel
+21. WC Template Settings
+22. Additional Settings
