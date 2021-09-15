@@ -146,43 +146,51 @@ class Woolentor_Template_Library{
      */
     public function templates_ajax_request(){
 
-        if ( isset( $_REQUEST ) ) {
-
-            $template_id        = $_REQUEST['httemplateid'];
-            $template_parentid  = $_REQUEST['htparentid'];
-            $template_title     = $_REQUEST['httitle'];
-            $page_title         = $_REQUEST['pagetitle'];
-
-            $templateurl    = sprintf( self::get_api_templateapi(), $template_id );
-            $response_data  = $this->templates_get_content_remote_request( $templateurl );
-            $defaulttitle   = ucfirst( $template_parentid ) .' -> '.$template_title;
-
-
-            $args = [
-                'post_type'    => !empty( $page_title ) ? 'page' : 'elementor_library',
-                'post_status'  => !empty( $page_title ) ? 'draft' : 'publish',
-                'post_title'   => !empty( $page_title ) ? $page_title : $defaulttitle,
-                'post_content' => '',
-            ];
-
-            $new_post_id = wp_insert_post( $args );
-
-            update_post_meta( $new_post_id, '_elementor_data', $response_data['content']['content'] );
-            update_post_meta( $new_post_id, '_elementor_template_type', $response_data['type'] );
-            update_post_meta( $new_post_id, '_elementor_edit_mode', 'builder' );
-            
-            update_post_meta( $new_post_id, '_elementor_page_settings', $response_data['page_settings'] );
-
-            if ( $new_post_id && ! is_wp_error( $new_post_id ) ) {
-                update_post_meta( $new_post_id, '_wp_page_template', !empty( $response_data['page_template'] ) ? $response_data['page_template'] : 'elementor_canvas' );
-            }
-
+        if ( ! current_user_can( 'manage_options') ) {
             echo json_encode(
-                array( 
-                    'id'      => $new_post_id,
-                    'edittxt' => !empty( $page_title ) ? esc_html__( 'Edit Page', 'move-pro' ) : esc_html__( 'Edit Template', 'move-pro' )
+                array(
+                    'message' => esc_html__( 'You are not permitted to import the template.', 'woolentor' )
                 )
             );
+        }else{
+            if ( isset( $_REQUEST ) ) {
+
+                $template_id        = sanitize_text_field( $_REQUEST['httemplateid'] );
+                $template_parentid  = sanitize_text_field( $_REQUEST['htparentid'] );
+                $template_title     = sanitize_text_field( $_REQUEST['httitle'] );
+                $page_title         = sanitize_text_field( $_REQUEST['pagetitle'] );
+
+                $templateurl    = sprintf( self::get_api_templateapi(), $template_id );
+                $response_data  = $this->templates_get_content_remote_request( $templateurl );
+                $defaulttitle   = ucfirst( $template_parentid ) .' -> '.$template_title;
+
+
+                $args = [
+                    'post_type'    => !empty( $page_title ) ? 'page' : 'elementor_library',
+                    'post_status'  => !empty( $page_title ) ? 'draft' : 'publish',
+                    'post_title'   => !empty( $page_title ) ? $page_title : $defaulttitle,
+                    'post_content' => '',
+                ];
+
+                $new_post_id = wp_insert_post( $args );
+
+                update_post_meta( $new_post_id, '_elementor_data', $response_data['content']['content'] );
+                update_post_meta( $new_post_id, '_elementor_template_type', $response_data['type'] );
+                update_post_meta( $new_post_id, '_elementor_edit_mode', 'builder' );
+                
+                update_post_meta( $new_post_id, '_elementor_page_settings', $response_data['page_settings'] );
+
+                if ( $new_post_id && ! is_wp_error( $new_post_id ) ) {
+                    update_post_meta( $new_post_id, '_wp_page_template', !empty( $response_data['page_template'] ) ? $response_data['page_template'] : 'elementor_canvas' );
+                }
+
+                echo json_encode(
+                    array( 
+                        'id'      => $new_post_id,
+                        'edittxt' => !empty( $page_title ) ? esc_html__( 'Edit Page', 'move-pro' ) : esc_html__( 'Edit Template', 'move-pro' )
+                    )
+                );
+            }
         }
 
         wp_die();
@@ -210,9 +218,9 @@ class Woolentor_Template_Library{
     */
     public function ajax_plugin_data(){
         if ( isset( $_POST ) ) {
-            $freeplugins = explode( ',', $_POST['freeplugins'] );
-            $proplugins = explode( ',', $_POST['proplugins'] );
-            $themeinfo = explode( ',', $_POST['requiredtheme'] );
+            $freeplugins = explode( ',', sanitize_text_field( $_POST['freeplugins'] ) );
+            $proplugins = explode( ',', sanitize_text_field( $_POST['proplugins'] ) );
+            $themeinfo = explode( ',', sanitize_text_field( $_POST['requiredtheme'] ) );
             if(!empty($_POST['freeplugins'])){$this->required_plugins( $freeplugins, 'free' );}
             if(!empty($_POST['proplugins'])){ $this->required_plugins( $proplugins, 'pro' );}
             if(!empty($_POST['requiredtheme'])){ $this->required_theme( $themeinfo, 'free' );}

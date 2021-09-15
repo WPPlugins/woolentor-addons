@@ -897,6 +897,9 @@
   display: -ms-flexbox;
   display: flex;
 }
+.ht-products .woocommerce .ht-product-ratting-wrap .star-rating{
+  float: none;
+}
 
 .ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-ratting-wrap .ht-product-ratting {
   display: -webkit-box;
@@ -1432,6 +1435,10 @@
   opacity: 1;
 }
 
+.product-slider .ht-product.col-1, .ht-product.col.first{
+  clear: unset;
+}
+
 /* Ads Banner */
 .woolentor-banner {
   align-items: center;
@@ -1862,7 +1869,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 99999;
+  z-index: 9999;
   opacity: 0;
   visibility: hidden;
   background-color: transparent;

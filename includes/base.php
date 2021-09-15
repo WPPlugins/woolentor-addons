@@ -340,6 +340,8 @@ final class Base {
         require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.default_data.php' );
         require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.icon-manager.php' );
         require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.quickview_manage.php' );
+        require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.icon_list.php' );
+        require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.ajax_actions.php' );
 
         // Admin Setting file
         if( is_admin() ){

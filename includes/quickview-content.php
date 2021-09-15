@@ -12,7 +12,7 @@ $post_thumbnail_id = $product->get_image_id();
 $attachment_ids = $product->get_gallery_image_ids();
 
 ?>
-<div class="ht-row">
+<div <?php wc_product_class( 'ht-row' ); ?>>
 
     <div class="ht-col-md-5 ht-col-sm-5 ht-col-xs-12">
     	<div class="ht-qwick-view-left">
@@ -27,7 +27,6 @@ $attachment_ids = $product->get_gallery_image_ids();
                 <?php endif; 
                     if ( $attachment_ids ) {
                         foreach ( $attachment_ids as $attachment_id ) {
-                            $i++;
                             ?>
                                 <div class="ht-quick-view-single">
                                     <?php 
@@ -39,7 +38,6 @@ $attachment_ids = $product->get_gallery_image_ids();
                         }
                     }
                 ?>
-                
             </div>
 
             <div class="ht-quick-view-thumbnails">

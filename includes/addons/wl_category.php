@@ -422,7 +422,7 @@ class WL_Category_List_Element extends Widget_Base {
                 <?php endif; ?>
                 <div class="wlcategorie-content">
                     <h4><a href="<?php echo esc_url( $term_link ); ?>"><?php echo esc_html__( $prod_cat->name, 'woolentor' ); ?></a><sup>(<?php echo esc_html__( $prod_cat->count, 'woolentor' ); ?>)</sup></h4>
-                    <p><?php echo wp_trim_words( $prod_cat->description, $settings['length'] ); ?></p>
+                    <p><?php echo wp_trim_words( $prod_cat->description ); ?></p>
                 </div>
             </div>
         </div>

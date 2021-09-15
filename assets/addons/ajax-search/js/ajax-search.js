@@ -21,6 +21,18 @@
 			$(this).siblings('input[type="search"]').val('');
 		});
 
+		// Click Outside
+		$(document).mouseup(function(e){
+		    var container = $(".woolentor_widget_psa");
+		    var hidecontainer = $('#woolentor_psa_results_wrapper');
+		    // if the target of the click isn't the container nor a descendant of the container
+		    if (!container.is(e.target) && container.has(e.target).length === 0){
+		        hidecontainer.hide();
+		    }else{
+		    	hidecontainer.show();
+		    }
+		});
+
 	});
 
 	function doSearch( $this = '' ) {
@@ -51,9 +63,6 @@
 		    		$this.siblings('#woolentor_psa_results_wrapper').css({'width': wrapper_width});
 		    		$this.siblings('#woolentor_psa_results_wrapper').html(response);
 		    		$this.parents('.woolentor_widget_psa').removeClass('woolentor_widget_psa_loading');
-
-		    		// nice scroll
-		    		$(".woolentor_psa_inner_wrapper").niceScroll({cursorborder:"",cursorcolor:"#666"});
 		    	},
 		    	error: function(errorThrown){
 		    	    console.log(errorThrown);

@@ -238,19 +238,19 @@ WooLentor allows us to create a custom single product template. Create a unique 
 
 == Extensions: ==
 
-<strong>[WishSuite](https://wordpress.org/plugins/wishsuite/)</strong>
+<strong>❤️ [WishSuite](https://wordpress.org/plugins/wishsuite/)</strong>
 WishSuite is a fantastic WordPress plugin that enables you to integrate the wishlist feature on your WooCommerce store. With the help of this extraordinary Wishlist plugin, you can provide a seamless shopping experience to your potential customers by allowing them to create a wishlist and add their desired products to that wishlist so that they find all their items in one place later.
 
-<strong>[EverCompare](https://wordpress.org/plugins/ever-compare/)</strong>
+<strong>⚖️ [EverCompare](https://wordpress.org/plugins/ever-compare/)</strong>
 EverCompare is a wonderful WordPress plugin that lets you add a product comparison option to your WooCommerce store using which your store visitors will be able to compare different products in a table layout or a popup window. This allows them to check the differences among the products based on several attributes while helping them make the buying decision easier at the same time.
 
-<strong>[Whols](https://wordpress.org/plugins/whols/)</strong>
+<strong>💰 [Whols](https://wordpress.org/plugins/whols/)</strong>
 Whols is an outstanding WordPress plugin for WooCommerce that allows store owners to set wholesale prices for the products of their online stores. This plugin enables you to show special wholesale prices to the wholesaler.
 
-<strong>[JustTables](https://wordpress.org/plugins/just-tables/)</strong>
+<strong>📋 [JustTables](https://wordpress.org/plugins/just-tables/)</strong>
 JustTables is an incredible WordPress plugin that lets you showcase all your WooCommerce products in a sortable and filterable table view. It allows your customers to easily navigate through different attributes of the products and compare them on a single page.
 
-<strong>[Multi Currency](https://wordpress.org/plugins/wc-multi-currency/)</strong>
+<strong>💷 [Multi Currency](https://wordpress.org/plugins/wc-multi-currency/)</strong>
 Multi-Currency for WooCommerce is a prominent currency switcher plugin for WooCommerce. This plugin allows your website or online store visitors to switch to their preferred currency or their country’s currency.
 
 == WooLentor Pro Features: ==
@@ -275,6 +275,12 @@ Multi-Currency for WooCommerce is a prominent currency switcher plugin for WooCo
 
 <strong>[WooCommerce Checkout Field Editor (Pro Feature)](https://hasthemes.com/how-to-customize-woocommerce-checkout-page-and-field/)</strong>
 [youtube https://youtu.be/qRRAECqyquU]
+
+<strong>WooCommerce Multistep Checkout (Pro Feature)</strong>
+[youtube https://youtu.be/a4fhaPKSEFQ]
+
+<strong>Product Filters</strong>
+[youtube https://youtu.be/-AXka-sc8hY]
 
 == <a href="https://hasthemes.com/blog-category/woolentor/">More Video</a> ==
 * [Stock Progress bar for WooCommerce Product using WooLentor](https://hasthemes.com/stock-progress-bar-for-woocommerce-product-using-woolentor/)
@@ -312,6 +318,13 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.8.7 - Date: 2021-7-04 =
+* Solved quickview variation data showing issue.
+* Added quickview variation product ajax add to cart.
+* Added ajax search widget close option after click outside.
+* Solved quickview z-index issue.
+* Solved universal product layout slider issue for OceanWP theme.
 
 = Version: 1.8.6 - Date: 2021-27-03 =
 * Solved HTML tags validation issue.

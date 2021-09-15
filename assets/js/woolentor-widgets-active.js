@@ -178,25 +178,51 @@
             e.preventDefault();
 
             var $thisbutton = $(this),
-                $form = $thisbutton.closest('form.cart'),
-                id = $thisbutton.val(),
-                product_qty = $form.find('input[name=quantity]').val() || 1,
-                product_id = $form.find('input[name=product_id]').val() || id,
-                variation_id = $form.find('input[name=variation_id]').val() || 0;
+                $form           = $thisbutton.closest('form.cart'),
+                product_qty     = $form.find('input[name=quantity]').val() || 1,
+                product_id      = $form.find('input[name=product_id]').val() || $thisbutton.val(),
+                variation_id    = $form.find('input[name=variation_id]').val() || 0;
+
+            /* For Variation product */    
+            var item = {},
+                variations = $form.find( 'select[name^=attribute]' );
+                if ( !variations.length) {
+                    variations = $form.find( '[name^=attribute]:checked' );
+                }
+                if ( !variations.length) {
+                    variations = $form.find( 'input[name^=attribute]' );
+                }
+
+                variations.each( function() {
+                    var $thisitem = $( this ),
+                        attributeName = $thisitem.attr( 'name' ),
+                        attributevalue = $thisitem.val(),
+                        index,
+                        attributeTaxName;
+                        $thisitem.removeClass( 'error' );
+                    if ( attributevalue.length === 0 ) {
+                        index = attributeName.lastIndexOf( '_' );
+                        attributeTaxName = attributeName.substring( index + 1 );
+                        $thisitem.addClass( 'required error' );
+                    } else {
+                        item[attributeName] = attributevalue;
+                    }
+                });
 
             var data = {
-                action: 'quickview_ajax_add_to_cart',
+                action: 'woolentor_insert_to_cart',
                 product_id: product_id,
                 product_sku: '',
                 quantity: product_qty,
                 variation_id: variation_id,
+                variations: item,
             };
 
             $(document.body).trigger('adding_to_cart', [$thisbutton, data]);
 
             $.ajax({
                 type: 'post',
-                url: wc_add_to_cart_params.ajax_url,
+                url: woolentor_addons.woolentorajaxurl,
                 data: data,
                 beforeSend: function (response) {
                     $thisbutton.removeClass('added').addClass('loading');
@@ -248,7 +274,8 @@
                     $('#htwlquick-viewmodal .htcloseqv').show();
                     woolentorquickviewMainImageSlider();
                     woolentorquickviewThumb();
-                    woolentorquickviewAjaxCart( ".qwick-view-content .single_add_to_cart_button" );
+                    woolentor_render_variation_quick_view_data( $('.woolentorquickview-open') );
+                    woolentorquickviewAjaxCart( ".htwl-modal-content .single_add_to_cart_button" );
                 }, 300 );
             },
             complete: function () {
@@ -266,6 +293,11 @@
         $('body').removeClass('woolentorquickview');
         $('.htwl-modal-dialog').css("background-color","transparent");
     });
+
+    function woolentor_render_variation_quick_view_data( $product ) {
+        $product.find('.variations_form').wc_variation_form().find('.variations select:eq(0)').change();
+        $product.find('.variations_form').trigger('wc_variation_form');
+    }
 
     /*
     * Product Tab

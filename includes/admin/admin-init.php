@@ -30,13 +30,46 @@ class Woolentor_Admin_Setting{
 
         if( $hook === 'woolentor_page_woolentor' or $hook === 'woolentor_page_woolentor_templates' ){
 
+            wp_enqueue_style( 'simple-line-icons-wl' );
+
+            wp_enqueue_style(
+                'fonticonpicker',
+                WOOLENTOR_ADDONS_PL_URL . 'assets/lib/iconpicker/css/jquery.fonticonpicker.min.css', 
+                array(),
+                WOOLENTOR_VERSION 
+            );
+
+            wp_enqueue_style(
+                'fonticonpicker-bootstrap',
+                WOOLENTOR_ADDONS_PL_URL . 'assets/lib/iconpicker/css/jquery.fonticonpicker.bootstrap.min.css', 
+                array(),
+                WOOLENTOR_VERSION 
+            );
+
             wp_enqueue_style( 'woolentor-admin' );
             // wp core styles
             wp_enqueue_style( 'wp-jquery-ui-dialog' );
+
             // wp core scripts
             wp_enqueue_script( 'jquery-ui-dialog' );
 
+            wp_enqueue_script( 
+                'fonticonpicker', 
+                WOOLENTOR_ADDONS_PL_URL . 'assets/lib/iconpicker/js/jquery.fonticonpicker.min.js', 
+                array( 'jquery' ), 
+                WOOLENTOR_VERSION, 
+                TRUE
+            );
+
             wp_enqueue_script( 'woolentor-admin-main' );
+
+            wp_localize_script( 
+                'woolentor-admin-main', 
+                'woolentor_fields', 
+                [
+                    'iconset' => Woolentor_Icon_List::icon_sets(),
+                ]
+            );
 
         }
 

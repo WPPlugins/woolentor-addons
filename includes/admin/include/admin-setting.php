@@ -1038,7 +1038,7 @@ class Woolentor_Admin_Settings {
                     'default' => 'actual',
                     'options' => array(
                         'actual' => __('Real','woolentor'),
-                        'fakes'  => __('Fakes','woolentor'),
+                        'fakes'  => __('Manual','woolentor'),
                     ),
                     'class'=>'proelement',
                 ),

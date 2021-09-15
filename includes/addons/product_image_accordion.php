@@ -745,13 +745,18 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
 
                             $btna_class .= $product->supports( 'ajax_add_to_cart' ) && $product->is_purchasable() && $product->is_in_stock() ? ' ajax_add_to_cart' : '';
 
-                            $image_attributes = wp_get_attachment_image_src(get_post_thumbnail_id(get_the_id()),'full' );
+                            $post_thumbnail_id = $product->get_image_id();
+                            if ( $post_thumbnail_id ) {
+                                $image_url = wp_get_attachment_image_url( $post_thumbnail_id,'full' );
+                            }else{
+                                $image_url = wc_placeholder_img_src( 'full' );
+                            }
 
                     
               ?>
 
         
-                <li style="background-image: url('<?php echo $image_attributes[0]; ?>');">
+                <li style="background-image: url('<?php echo $image_url; ?>');">
                     <div class="accordion-product-content">
                         <div class="accordion-product-item">
                             <div class="product-content">

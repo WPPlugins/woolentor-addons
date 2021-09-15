@@ -13,26 +13,37 @@
     }
     woolentor_admin_tabs( $(".woolentor-admin-tabs"), '.woolentor-admin-tab-pane' );
 
-    var contenttypeval = admin_wllocalize_data.contenttype;
-    if( contenttypeval == 'fakes' ){
-        $(".notification_fake").show();
-        $(".notification_real").hide();
-    }else{
-        $(".notification_fake").hide();
-        $(".notification_real").show();
+    // Check Save data wise
+    WooLentorConditionField( admin_wllocalize_data.option_data['contenttype'], 'fakes', '.notification_fake' );
+    WooLentorConditionField( admin_wllocalize_data.option_data['contenttype'], 'actual', '.notification_real' );
+    WooLentorConditionField( admin_wllocalize_data.option_data['side_mini_cart'], 'on', '.side_mini_cart_field' );
+
+    // After On change
+    WooLentorOnChangeField('.notification_content_type .radio', 'radio', '.notification_fake', 'fakes' );
+    WooLentorOnChangeField('.notification_content_type .radio', 'radio', '.notification_real', 'actual' );
+    WooLentorOnChangeField('.side_mini_cart .checkbox', 'radio', '.side_mini_cart_field', 'on' );
+
+    function WooLentorOnChangeField( field, type = 'select', selector, condition_value ){
+        $(field).on('change',function(){
+            var change_value = '';
+            if( type === 'radio' ){
+                if( $(this).is(":checked") ){
+                    change_value = $(this).val();
+                }
+            }else{
+                change_value = $(this).val();
+            }
+            WooLentorConditionField( change_value, condition_value, selector );
+        });
     }
-    // When Change radio button
-    $(".notification_content_type .radio").on('change',function(){
-        if( $(this).is(":checked") ){
-            contenttypeval = $(this).val();
-        }
-        if( contenttypeval == 'fakes' ){
-            $(".notification_fake").show();
-            $(".notification_real").hide();
+
+    // Hide || Show
+    function WooLentorConditionField( value, condition_value, selector ){
+        if( value === condition_value ){
+            $(selector).show();
         }else{
-            $(".notification_fake").hide();
-            $(".notification_real").show();
+            $(selector).hide();
         }
-    });
+    }
     
 })(jQuery);

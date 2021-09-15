@@ -18,13 +18,13 @@ class Woolentor_Sale_Notification{
         add_action('wp_head',[ $this, 'woolentor_ajaxurl' ] );
 
         // ajax function
-        add_action('wp_ajax_nopriv_woolentor_purchased_products', [ $this, 'woolentor_purchased_new_products' ] );
-        add_action('wp_ajax_woolentor_purchased_products', [ $this, 'woolentor_purchased_new_products' ] );
+        add_action('wp_ajax_nopriv_woolentor_purchased_products', [ $this, 'purchased_new_products' ] );
+        add_action('wp_ajax_woolentor_purchased_products', [ $this, 'purchased_new_products' ] );
 
         add_action( 'wp_footer', [ $this, 'woolentor_ajax_request' ] );
     }
 
-    public function woolentor_purchased_new_products(){
+    public function purchased_new_products(){
 
         $cachekey = 'woolentor-new-products';
         $products = get_transient( $cachekey );

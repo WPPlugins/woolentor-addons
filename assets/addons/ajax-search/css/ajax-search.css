@@ -60,8 +60,30 @@
 	position: absolute;
 	background: #fff;
 	z-index: 999;
-	overflow: auto;
 	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.176);
+}
+/* Scrollbar */
+.woolentor_psa_inner_wrapper{
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+.woolentor_psa_inner_wrapper::-webkit-scrollbar {
+  width: 10px;
+}
+
+.woolentor_psa_inner_wrapper::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.woolentor_psa_inner_wrapper::-webkit-scrollbar-thumb {
+  background-color: #d6dee1;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.woolentor_psa_inner_wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: #a8bbbf;
 }
 
 .widget.woolentor_widget_psa.woolentor_widget_psa_clear #woolentor_psa_results_wrapper {

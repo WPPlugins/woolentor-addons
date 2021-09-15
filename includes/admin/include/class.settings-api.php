@@ -663,7 +663,16 @@ class Woolentor_Settings_API {
                     // Finally, open the modal
                     file_frame.open();
                 });
-        });
+
+                // Icon Picker
+                $('.woolentor_icon_picker .regular-text').fontIconPicker({
+                    source: woolentor_fields.iconset,
+                    emptyIcon: true,
+                    hasSearch: true,
+                    theme: 'fip-bootstrap'
+                });
+
+            });
         </script>
         <?php
     }

@@ -1,18 +1,18 @@
 .woolentor-setting-area h2.nav-tab-wrapper{
   position: relative;
-  padding: 20px;
+  padding: 15px 10px;
   border: 1px solid #ccc;
   border-radius: 7px;
   display: flex;
   flex-wrap: wrap;
   list-style: none;
-  margin-bottom: 40px;
+  margin-bottom: 25px;
 }
 
 .woolentor-setting-area h2.nav-tab-wrapper a{
   display: block;
   line-height: 30px;
-  padding: 7px 20px;
+  padding: 5px 15px;
   border-radius: 7px;
   background-color: transparent;
   font-weight: 500;
@@ -20,6 +20,9 @@
   text-transform: capitalize;
   border: 0;
   position: relative;
+}
+.woolentor-setting-area h2.nav-tab-wrapper a:first-child {
+    margin-left: 0;
 }
 .woolentor-setting-area h2.nav-tab-wrapper a:before {
   content: "";
@@ -98,7 +101,7 @@
     color: #fff;
     border-color: #0085ba;
 }
-#woolentor_themes_library_tabs .wl-submit-button,#woolentor_template_library_tabs .wl-submit-button, #woolentor_general_tabs .wl-submit-button,#woolentor_buy_pro_tabs .wl-submit-button, #woolentor_style_tabs .wl-submit-button{
+#woolentor_themes_library_tabs .wl-submit-button,#woolentor_template_library_tabs .wl-submit-button, #woolentor_general_tabs .wl-submit-button,#woolentor_buy_pro_tabs .wl-submit-button{
     display: none;
 }
 .woolentor-themes-row {

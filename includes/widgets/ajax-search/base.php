@@ -15,10 +15,6 @@ class WooLentor_Ajax_Search_Base{
 	 */
 	public function __construct() {
 
-		// ajax callback
-		add_action( 'wp_ajax_woolentor_ajax_search', [ $this, 'ajax_search_callback' ] );
-		add_action( 'wp_ajax_nopriv_woolentor_ajax_search', [ $this, 'ajax_search_callback' ] );
-
 		//Register Shortcode
 		add_shortcode( 'woolentorsearch', [ $this, 'shortcode' ] );
 
@@ -84,7 +80,9 @@ class WooLentor_Ajax_Search_Base{
 					<?php endif; ?>
 					<div class="woolentor_psa_content">
 						<h3><?php echo wp_trim_words( get_the_title(), 5 ); ?></h3>
-						<?php woocommerce_template_single_price() ?>
+						<div class="woolentor_psa_price">
+							<?php woocommerce_template_single_price() ?>
+						</div>
 					</div>
 				</a>
 			</div>
@@ -100,7 +98,6 @@ class WooLentor_Ajax_Search_Base{
 	public function shortcode( $atts = array(), $content = '' ) {
 		
 		wp_enqueue_style( 'woolentor-ajax-search' );
-        wp_enqueue_script( 'jquery-nicescroll' );
         wp_enqueue_script( 'woolentor-ajax-search' );
 
 		extract( shortcode_atts( array(

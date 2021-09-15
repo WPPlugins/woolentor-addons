@@ -18,11 +18,11 @@ class WooLentor_Product_Search_Ajax_Widget extends WP_Widget{
     * Output
     */
     public function widget( $args, $instance ) {
-        $title = apply_filters( 'widget_title', $instance[ 'title' ] );
+        $title = apply_filters( 'widget_title', ( !empty( $instance[ 'title' ] ) ? $instance[ 'title' ] : '' ) );
         echo $args['before_widget'];
         if( !empty( $instance['title'] ) ){ echo $args['before_title'] . $title . $args['after_title']; }
         $shortcode_atts = [
-            'limit' => 'limit="'.$instance[ 'limit' ].'"',
+            'limit' => 'limit="'.( !empty( $instance[ 'limit' ] ) ? $instance[ 'limit' ]:'' ).'"',
         ];
         echo do_shortcode( sprintf( '[woolentorsearch %s]', implode(' ', $shortcode_atts ) ) );
         echo $args['after_widget'];
