@@ -295,6 +295,14 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+= Version: 1.8.2 - Date: 2021-02-03 =
+* Capability with ever compare and wishsuite plugins.
+* Added category before border hide option in universal layout.
+* Increase sale badge style option.
+* Template wise class added in the body for template global style option.
+* Reduce API call.
+* Minor bug fixed.
+
 = Version: 1.8.1 - Date: 2021-02-03 =
 * Fixed Repeater field console error issue.
 * Minor bug fixed.

@@ -13,6 +13,12 @@ final class Base {
     const MINIMUM_ELEMENTOR_VERSION = '2.0.0';
 
     /**
+     * [$template_info]
+     * @var array
+     */
+    public static $template_info = [];
+
+    /**
      * [$_instance]
      * @var null
      */
@@ -90,10 +96,18 @@ final class Base {
         // After Active Plugin then redirect to setting page
         $this->plugin_redirect_option_page();
 
+        /**
+         * [$template_info] Assign template data
+         * @var [type]
+         */
+        if( is_admin() && class_exists('\Woolentor_Template_Library') ){
+            self::$template_info = \Woolentor_Template_Library::instance()->get_templates_info();
+        }
+
         // Promo Banner
         if( is_admin() ){
-            if( isset( \Woolentor_Template_Library::instance()->get_templates_info()['notices'][0]['status'] ) ){
-                if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && ( \Woolentor_Template_Library::instance()->get_templates_info()['notices'][0]['status'] == 1 ) ){
+            if( isset( self::$template_info['notices'][0]['status'] ) ){
+                if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && ( self::$template_info['notices'][0]['status'] == 1 ) ){
                     add_action( 'wp_ajax_woolentor_pro_notice', [ $this, 'ajax_dismiss' ] );
                     add_action( 'admin_notices', [ $this, 'admin_promo_notice' ] );
                     return;
@@ -194,7 +208,7 @@ final class Base {
             return;
         }
 
-        if( \Woolentor_Template_Library::instance()->get_templates_info()['notices'] ){
+        if( self::$template_info['notices'] ){
             ?>
             <style type="text/css">
                 .woolentor-admin-notice.notice {
@@ -223,7 +237,7 @@ final class Base {
                 });
             </script>
             <?php
-            printf( '<div class="woolentor-admin-notice is-dismissible notice notice-warning"><a href="%1$s" target="_blank"><img src="%2$s" alt="%3$s"></a><p>%4$s</p></div>', \Woolentor_Template_Library::instance()->get_templates_info()['notices'][0]['bannerlink'], \Woolentor_Template_Library::instance()->get_templates_info()['notices'][0]['bannerimage'], \Woolentor_Template_Library::instance()->get_templates_info()['notices'][0]['title'], \Woolentor_Template_Library::instance()->get_templates_info()['notices'][0]['description'] );
+            printf( '<div class="woolentor-admin-notice is-dismissible notice notice-warning"><a href="%1$s" target="_blank"><img src="%2$s" alt="%3$s"></a><p>%4$s</p></div>', self::$template_info['notices'][0]['bannerlink'], self::$template_info['notices'][0]['bannerimage'], self::$template_info['notices'][0]['title'], self::$template_info['notices'][0]['description'] );
            
         }
     }

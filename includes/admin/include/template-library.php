@@ -9,8 +9,6 @@ class Woolentor_Template_Library{
     public static $endpoint = 'https://woolentor.com/library/wp-json/woolentor/v1/templates';
     public static $templateapi = 'https://woolentor.com/library/wp-json/woolentor/v1/templates/%s';
 
-    public static $api_args = [];
-
     // Get Instance
     private static $_instance = null;
     public static function instance(){
@@ -31,11 +29,6 @@ class Woolentor_Template_Library{
         }
         
         add_action( 'admin_enqueue_scripts', [ $this, 'scripts' ] );
-
-        self::$api_args = [
-            'plugin_version' => WOOLENTOR_VERSION,
-            'url'            => home_url(),
-        ];
 
     }
 
@@ -83,18 +76,23 @@ class Woolentor_Template_Library{
 
     public static function request_remote_templates_info( $force_update ) {
         global $wp_version;
-        $body_args = apply_filters( 'httemplates/api/get_templates/body_args', self::$api_args );
+
+        $timeout = ( $force_update ) ? 25 : 8;
         $request = wp_remote_get(
             self::get_api_endpoint(),
             [
-                'timeout'    => $force_update ? 25 : 10,
-                'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url(),
-                'body'       => $body_args,
-                'sslverify'  => false,
+                'timeout'    => $timeout,
+                'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url()
             ]
         );
+
+        if ( is_wp_error( $request ) || 200 !== (int) wp_remote_retrieve_response_code( $request ) ) {
+            return [];
+        }
+
         $response = json_decode( wp_remote_retrieve_body( $request ), true );
         return $response;
+
     }
 
     /**
@@ -102,12 +100,12 @@ class Woolentor_Template_Library{
      */
     public static function set_templates_info( $force_update = false ) {
         $transient = get_transient( self::TRANSIENT_KEY );
-
         if ( ! $transient || $force_update ) {
-            $info = self::request_remote_templates_info( $force_update );
-            set_transient( self::TRANSIENT_KEY, $info, DAY_IN_SECONDS );
+            if( isset( $_GET['page'] ) && 'woolentor_templates' === $_GET['page'] ){
+                $info = self::request_remote_templates_info( $force_update );
+                set_transient( self::TRANSIENT_KEY, $info, DAY_IN_SECONDS );
+            }
         }
-
     }
 
     /**
@@ -191,13 +189,20 @@ class Woolentor_Template_Library{
     }
 
     public function templates_get_content_remote_request( $templateurl ){
-        $url = $templateurl;
-        $response = wp_remote_get( $url, array(
-            'timeout'   => 60,
-            'sslverify' => false
+        global $wp_version;
+
+        $response = wp_remote_get( $templateurl, array(
+            'timeout'    => 25,
+            'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url()
         ) );
+
+        if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+            return [];
+        }
+
         $result = json_decode( wp_remote_retrieve_body( $response ), true );
         return $result;
+
     }
 
     /*

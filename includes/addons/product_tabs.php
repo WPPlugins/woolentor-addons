@@ -1454,11 +1454,8 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                             </a>
                                             <?php
                                                 if( $settings['woolentor_product_style'] == 1){
-                                                    if ( class_exists( 'YITH_WCWL' ) ) {
+                                                    if( true === woolentor_has_wishlist_plugin() ){
                                                         echo woolentor_add_to_wishlist_button();
-                                                    }
-                                                    if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                        \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                     }
                                                 }
                                             ?>
@@ -1502,11 +1499,8 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                     <div class="actions style_two">
                                                         <?php
                                                             woocommerce_template_loop_add_to_cart();
-                                                            if ( class_exists( 'YITH_WCWL' ) ) {
+                                                            if( true === woolentor_has_wishlist_plugin() ){
                                                                 echo woolentor_add_to_wishlist_button();
-                                                            }
-                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                             }
                                                         ?>
                                                     </div>
@@ -1523,17 +1517,16 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                     <?php
                                                         if( $settings['woolentor_product_style'] == 2){
                                                             woocommerce_template_loop_add_to_cart();
-                                                            if ( class_exists( 'YITH_WCWL' ) ) {
+                                                            if( true === woolentor_has_wishlist_plugin() ){
                                                                 echo woolentor_add_to_wishlist_button();
-                                                            }
-                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                             }
                                                         }else{
                                                             woocommerce_template_loop_add_to_cart(); 
-                                                            if( function_exists('woolentor_compare_button') && !Plugin::instance()->editor->is_edit_mode() ){
+
+                                                            if( function_exists('woolentor_compare_button') && !Plugin::instance()->editor->is_edit_mode() && true === woolentor_exist_compare_plugin() ){
                                                                 woolentor_compare_button();
                                                             }
+
                                                         }
                                                     ?>
                                                 </div>
@@ -1552,7 +1545,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
 
                            <?php if ($k % $rows == 0 && ($products->post_count != $k)) { ?>
                             </div>
-                            <div class="<?php echo esc_attr($collumval );?>">
+                            <div class="<?php echo esc_attr($collumval);?>">
                                 <?php } $k++; endwhile; wp_reset_postdata(); ?>
                             </div>
                         </div>
@@ -1587,11 +1580,8 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                             </a>
                                             <?php
                                                 if( $settings['woolentor_product_style'] == 1 ){
-                                                    if ( class_exists( 'YITH_WCWL' ) ) {
+                                                    if( true === woolentor_has_wishlist_plugin() ){
                                                         echo woolentor_add_to_wishlist_button();
-                                                    }
-                                                    if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                        \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                     }
                                                 }
                                             ?>
@@ -1635,11 +1625,8 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                     <div class="actions style_two">
                                                         <?php
                                                             woocommerce_template_loop_add_to_cart();
-                                                            if ( class_exists( 'YITH_WCWL' ) ) {
+                                                            if( true === woolentor_has_wishlist_plugin() ){
                                                                 echo woolentor_add_to_wishlist_button();
-                                                            }
-                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                             }
                                                         ?>
                                                     </div>
@@ -1656,15 +1643,12 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                     <?php
                                                         if( $settings['woolentor_product_style'] == 2){
                                                             woocommerce_template_loop_add_to_cart();
-                                                            if ( class_exists( 'YITH_WCWL' ) ) {
+                                                            if( true === woolentor_has_wishlist_plugin() ){
                                                                 echo woolentor_add_to_wishlist_button();
-                                                            }
-                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                             }
                                                         }else{
                                                             woocommerce_template_loop_add_to_cart(); 
-                                                            if( function_exists('woolentor_compare_button') && !Plugin::instance()->editor->is_edit_mode() ){
+                                                            if( function_exists('woolentor_compare_button') && !Plugin::instance()->editor->is_edit_mode() && true === woolentor_exist_compare_plugin() ){
                                                                 woolentor_compare_button();
                                                             }
                                                         }
@@ -1685,7 +1669,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
 
                            <?php if ($k % $rows == 0 && ($products->post_count != $k)) { ?>
                             </div>
-                            <div class="<?php echo esc_attr($collumval );?>">
+                            <div class="<?php echo esc_attr($collumval);?>">
                                 <?php } $k++; endwhile; wp_reset_query(); wp_reset_postdata();  endif; ?>
                             </div>
                     <?php if( $proslider == 'yes' ){ echo '</div>';} ?>

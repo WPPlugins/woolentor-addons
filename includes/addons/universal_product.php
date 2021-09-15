@@ -272,6 +272,18 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             );
 
             $this->add_control(
+                'hide_category_before_border',
+                [
+                    'label'     => __( 'Hide category before border', 'woolentor-pro' ),
+                    'type'      => Controls_Manager::SWITCHER,
+                    'selectors' => [
+                        '{{WRAPPER}} .ht-product-inner .ht-product-categories::before' => 'display: none !important;',
+                        '{{WRAPPER}} .ht-product-inner .ht-product-categories' => 'padding-left: 0 !important;',
+                    ],
+                ]
+            );
+
+            $this->add_control(
                 'hide_product_ratting',
                 [
                     'label'     => __( 'Hide Rating', 'woolentor' ),
@@ -279,75 +291,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                     'selectors' => [
                         '{{WRAPPER}} .ht-product-inner .ht-product-ratting-wrap' => 'display: none !important;',
                     ],
-                ]
-            );
-
-            $this->add_control(
-                'stock_progress_bar',
-                [
-                    'label'     => __( 'Show Product Stock Progress Bar', 'woolentor-pro' ),
-                    'type'      => Controls_Manager::SWITCHER,
-                ]
-            );
-
-        $this->end_controls_section();
-
-        $this->start_controls_section(
-            'section_stock_progressbar',
-            [
-                'label' => __( 'Stock Progressbar', 'woolentor-pro' ),
-                'tab' => Controls_Manager::TAB_CONTENT,
-                'condition'=>[
-                    'stock_progress_bar'=>'yes',
-                ],
-            ]
-        );
-            
-            $this->add_control(
-                'hide_order_counter',
-                [
-                    'label'     => __( 'Hide Order Counter', 'woolentor-pro' ),
-                    'type'      => Controls_Manager::SWITCHER,
-                    'selectors' => [
-                        '{{WRAPPER}} .wltotal-sold' => 'display: none !important;',
-                    ],
-                ]
-            );
-
-            $this->add_control(
-                'hide_available_counter',
-                [
-                    'label'     => __( 'Hide Available Counter', 'woolentor-pro' ),
-                    'type'      => Controls_Manager::SWITCHER,
-                    'selectors' => [
-                        '{{WRAPPER}} .wlcurrent-stock' => 'display: none !important;',
-                    ],
-                ]
-            );
-
-            $this->add_control(
-                'order_custom_text',
-                [
-                    'label' => __( 'Ordered Custom Text', 'woolentor-pro' ),
-                    'type' => Controls_Manager::TEXT,
-                    'placeholder' => __( 'Ordered', 'woolentor-pro' ),
-                    'condition' => [
-                        'hide_order_counter!' => 'yes',
-                    ],
-                    'label_block' => true,
-                ]
-            );
-
-            $this->add_control(
-                'available_custom_text',
-                [
-                    'label' => __( 'Available Custom Text', 'woolentor-pro' ),
-                    'type' => Controls_Manager::TEXT,
-                    'placeholder' => __( 'Items available', 'woolentor-pro' ),
-                    'condition' => [
-                        'hide_available_counter!' => 'yes',
-                    ],
-                    'label_block' => true,
                 ]
             );
 
@@ -995,12 +938,35 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 ]
             );
 
+            $this->add_control(
+                'product_badge_bg_color',
+                [
+                    'label' => __( 'Badge Background Color', 'woolentor-pro' ),
+                    'type' => Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-image-wrap .ht-product-label' => 'background-color: {{VALUE}};',
+                    ],
+                ]
+            );
+
             $this->add_group_control(
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'product_badge_typography',
                     'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-image-wrap .ht-product-label',
+                ]
+            );
+
+            $this->add_responsive_control(
+                'product_badge_padding',
+                [
+                    'label' => __( 'Padding', 'woolentor-pro' ),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', '%', 'em' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-image-wrap .ht-product-label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
                 ]
             );
 
@@ -2068,130 +2034,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
         $this->end_controls_section(); // Tab option end
 
-        // Progressbar Style
-        $this->start_controls_section(
-            'section_stock_progressbar_style',
-            [
-                'label' => __( 'Stock Progressbar', 'woolentor-pro' ),
-                'tab' => Controls_Manager::TAB_STYLE,
-                'condition'=>[
-                    'stock_progress_bar'=>'yes',
-                ],
-            ]
-        );
-
-            $this->add_control(
-                'progressbar_heading',
-                [
-                    'label' => __( 'Progressbar', 'woolentor-pro' ),
-                    'type' => Controls_Manager::HEADING,
-                    'separator' => 'before',
-                ]
-            );
-
-            $this->add_control(
-                'progressbar_height',
-                [
-                    'label' => __( 'Height', 'woolentor-pro' ),
-                    'type' => Controls_Manager::SLIDER,
-                    'size_units' => [ 'px', '%' ],
-                    'range' => [
-                        'px' => [
-                            'min' => 0,
-                            'max' => 1000,
-                            'step' => 1,
-                        ],
-                        '%' => [
-                            'min' => 0,
-                            'max' => 100,
-                        ],
-                    ],
-                    'default' => [
-                        'unit' => 'px',
-                        'size' => 10,
-                    ],
-                    'selectors' => [
-                        '{{WRAPPER}} .woolentor-stock-progress-bar .wlprogress-area' => 'height: {{SIZE}}{{UNIT}};',
-                    ],
-                ]
-            );
-
-            $this->add_control(
-                'progressbar_bg_color',
-                [
-                    'label' => __( 'Background Color', 'woolentor-pro' ),
-                    'type' => Controls_Manager::COLOR,
-                    'selectors' => [
-                        '{{WRAPPER}} .woolentor-stock-progress-bar .wlprogress-area' => 'background-color: {{VALUE}}',
-                    ],
-                ]
-            );
-
-            $this->add_control(
-                'progressbar_active_bg_color',
-                [
-                    'label' => __( 'Sell Progress Background Color', 'woolentor-pro' ),
-                    'type' => Controls_Manager::COLOR,
-                    'selectors' => [
-                        '{{WRAPPER}} .woolentor-stock-progress-bar .wlprogress-bar' => 'background-color: {{VALUE}}',
-                    ],
-                ]
-            );
-
-            $this->add_control(
-                'progressbar_area',
-                [
-                    'label' => __( 'Margin', 'woolentor-pro' ),
-                    'type' => Controls_Manager::DIMENSIONS,
-                    'size_units' => [ 'px', '%', 'em' ],
-                    'selectors' => [
-                        '{{WRAPPER}} .woolentor-stock-progress-bar' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    ],
-                ]
-            );
-
-            $this->add_control(
-                'progressbar_order_heading',
-                [
-                    'label' => __( 'Order & Ability Counter', 'woolentor-pro' ),
-                    'type' => Controls_Manager::HEADING,
-                    'separator' => 'before',
-                ]
-            );
-
-            $this->add_group_control(
-                Group_Control_Typography::get_type(),
-                [
-                    'name' => 'order_ability_typography',
-                    'label' => __( 'Typography', 'woolentor-pro' ),
-                    'selector' => '{{WRAPPER}} .woolentor-stock-progress-bar .wlstock-info',
-                ]
-            );
-
-            $this->add_control(
-                'order_ability_color',
-                [
-                    'label' => __( 'Label Color', 'woolentor-pro' ),
-                    'type' => Controls_Manager::COLOR,
-                    'selectors' => [
-                        '{{WRAPPER}} .woolentor-stock-progress-bar .wlstock-info' => 'color: {{VALUE}}',
-                    ],
-                ]
-            );
-
-            $this->add_control(
-                'counter_number_color',
-                [
-                    'label' => __( 'Counter Number Color', 'woolentor-pro' ),
-                    'type' => Controls_Manager::COLOR,
-                    'selectors' => [
-                        '{{WRAPPER}} .woolentor-stock-progress-bar .wlstock-info span' => 'color: {{VALUE}}',
-                    ],
-                ]
-            );
-
-        $this->end_controls_section();
-
 
     }
 
@@ -2205,10 +2047,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         $order              = $this->get_settings_for_display('order');
         $tabuniqid          = $this->get_id();
         $columns            = $this->get_settings_for_display('woolentor_product_grid_column');
-
-        // Stock Progress Bar data
-        $order_text     = $settings['order_custom_text'] ? $settings['order_custom_text'] : esc_html__('Ordered:','woolentor-pro');
-        $available_text = $settings['available_custom_text'] ? $settings['available_custom_text'] : esc_html__( 'Items available:','woolentor-pro' );
 
         // Query Argument
         $args = array(
@@ -2579,19 +2417,20 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                                 </a>
                                                             </li>
                                                             <?php
-                                                                if ( class_exists( 'YITH_WCWL' ) ) {
+                                                                if( true === woolentor_has_wishlist_plugin() ){
                                                                     echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
-                                                                }
-                                                                if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                                    echo '<li>';
-                                                                        \TInvWL_Public_AddToWishlist::instance()->htmloutput();
-                                                                    echo '</li>';
                                                                 }
                                                             ?>
                                                             <?php
-                                                                if( function_exists('woolentor_compare_button') && class_exists('YITH_Woocompare_Frontend') ){
+                                                                if( function_exists('woolentor_compare_button') && true === woolentor_exist_compare_plugin() ){
                                                                     echo '<li>';
-                                                                        woolentor_compare_button(2);
+                                                                        woolentor_compare_button(
+                                                                            array(
+                                                                                'style'=>2,
+                                                                                'btn_text'=>'<i class="sli sli-refresh"></i>',
+                                                                                'btn_added_txt'=>'<i class="sli sli-check"></i>'
+                                                                            )
+                                                                        );
                                                                     echo '</li>';
                                                                 }
                                                             ?>
@@ -2619,19 +2458,20 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                                     </a>
                                                                 </li>
                                                                 <?php
-                                                                    if ( class_exists( 'YITH_WCWL' ) ) {
+                                                                    if( true === woolentor_has_wishlist_plugin() ){
                                                                         echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
-                                                                    }
-                                                                    if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                                        echo '<li>';
-                                                                            \TInvWL_Public_AddToWishlist::instance()->htmloutput();
-                                                                        echo '</li>';
                                                                     }
                                                                 ?>
                                                                 <?php
-                                                                    if( function_exists('woolentor_compare_button') && class_exists('YITH_Woocompare_Frontend') ){
+                                                                    if( function_exists('woolentor_compare_button') && true === woolentor_exist_compare_plugin() ){
                                                                         echo '<li>';
-                                                                            woolentor_compare_button(2);
+                                                                            woolentor_compare_button(
+                                                                                array(
+                                                                                    'style'=>2,
+                                                                                    'btn_text'=>'<i class="sli sli-refresh"></i>',
+                                                                                    'btn_added_txt'=>'<i class="sli sli-check"></i>'
+                                                                                )
+                                                                            );
                                                                         echo '</li>';
                                                                     }
                                                                 ?>
@@ -2639,12 +2479,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                             </ul>
                                                         </div>
                                                     <?php endif; } ?>
-
-                                                    <?php
-                                                        if( $settings['stock_progress_bar'] == 'yes'){
-                                                            woolentor_stock_status( $order_text, $available_text, get_the_ID() );
-                                                        }
-                                                    ?>
 
                                                 </div>
                                                 <?php 
@@ -2701,7 +2535,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
                                     <div class="ht-product-image-wrap">
                                         <?php
-                                            if( class_exists('WooCommerce') ){ 
+                                            if( class_exists('WooCommerce') ){
                                                 woolentor_custom_product_badge(); 
                                                 woolentor_sale_flash();
                                             }
@@ -2766,19 +2600,20 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                         </a>
                                                     </li>
                                                     <?php
-                                                        if ( class_exists( 'YITH_WCWL' ) ) {
+                                                        if( true === woolentor_has_wishlist_plugin() ){
                                                             echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
-                                                        }
-                                                        if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                            echo '<li>';
-                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
-                                                            echo '</li>';
                                                         }
                                                     ?>
                                                     <?php
-                                                        if( function_exists('woolentor_compare_button') && class_exists('YITH_Woocompare_Frontend') ){
+                                                        if( function_exists('woolentor_compare_button') && true === woolentor_exist_compare_plugin() ){
                                                             echo '<li>';
-                                                                woolentor_compare_button(2);
+                                                                woolentor_compare_button(
+                                                                    array(
+                                                                        'style'=>2,
+                                                                        'btn_text'=>'<i class="sli sli-refresh"></i>',
+                                                                        'btn_added_txt'=>'<i class="sli sli-check"></i>'
+                                                                    )
+                                                                );
                                                             echo '</li>';
                                                         }
                                                     ?>
@@ -2806,19 +2641,20 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                             </a>
                                                         </li>
                                                         <?php
-                                                            if ( class_exists( 'YITH_WCWL' ) ) {
+                                                            if( true === woolentor_has_wishlist_plugin() ){
                                                                 echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
-                                                            }
-                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                                                echo '<li>';
-                                                                    \TInvWL_Public_AddToWishlist::instance()->htmloutput();
-                                                                echo '</li>';
                                                             }
                                                         ?>
                                                         <?php
-                                                            if( function_exists('woolentor_compare_button') && class_exists('YITH_Woocompare_Frontend') ){
+                                                            if( function_exists('woolentor_compare_button') && true === woolentor_exist_compare_plugin() ){
                                                                 echo '<li>';
-                                                                    woolentor_compare_button(2);
+                                                                    woolentor_compare_button(
+                                                                        array(
+                                                                            'style'=>2,
+                                                                            'btn_text'=>'<i class="sli sli-refresh"></i>',
+                                                                            'btn_added_txt'=>'<i class="sli sli-check"></i>'
+                                                                        )
+                                                                    );
                                                                 echo '</li>';
                                                             }
                                                         ?>
@@ -2826,11 +2662,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                     </ul>
                                                 </div>
                                             <?php endif; } ?>
-                                            <?php
-                                                if( $settings['stock_progress_bar'] == 'yes'){
-                                                    woolentor_stock_status( $order_text, $available_text, get_the_ID() );
-                                                }
-                                            ?>
                                         </div>
                                         <?php 
                                             if( $settings['show_countdown'] == 'yes' && $settings['product_countdown_position'] == 'contentbottom' && $offer_end_date != ''  ):
@@ -2855,7 +2686,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
             <?php if ( Plugin::instance()->editor->is_edit_mode() ) { ?>
                 <script>
-                    jQuery(document).ready(function($) {
+                    ;jQuery(document).ready(function($) {
                         'use strict';
                         $(".ht-product-image-thumbnaisl-<?php echo $tabuniqid; ?>").slick({
                             dots: true,

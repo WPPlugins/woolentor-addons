@@ -78,10 +78,12 @@ class WooLentorProductQuery{
     }
 
     public function woocommerce_shortcode_products_query( $query_args, $attr, $type = "" ) {
+
+        $query_args['meta_query'] = array_merge( $query_args['meta_query'], $this->get_meta_query() );
+        $query_args['tax_query'] = array_merge( $query_args['tax_query'], $this->get_tax_query() );
+            
         if ( isset( $_GET['wlfilter'] ) ) {
 
-            $query_args['tax_query'] = array_merge( $query_args['tax_query'], $this->get_tax_query() );
-            $query_args['meta_query'] = array_merge( $query_args['meta_query'], $this->get_meta_query() );
             $query_args = apply_filters('woolentor_products_query', $query_args);
 
             if ( isset( $_GET['paged'] ) ) {
@@ -125,21 +127,6 @@ class WooLentorProductQuery{
             $query_args['s'] = !empty( $q ) ? $q : $s;
         }
 
-        // Taxonomy Taxquery
-        $termobj = get_queried_object();
-        $get_all_taxonomies = woolentor_get_taxonomies();
-        if( isset( $termobj->taxonomy ) && is_tax( $termobj->taxonomy ) && array_key_exists( $termobj->taxonomy, $get_all_taxonomies ) ){
-            $term_id = $termobj->term_id;
-            $query_args['tax_query'] = array(
-                array(
-                    'taxonomy' => $termobj->taxonomy,
-                    'terms' => $term_id,
-                    'field' => 'term_id',
-                    'include_children' => true
-                )
-            );
-        }
-
         return $query_args;
     }
 
@@ -148,6 +135,9 @@ class WooLentorProductQuery{
      * @return [array]
      */
     public function get_tax_query(){
+
+        $tax_query = WC()->query->get_tax_query();
+
         if ( isset( $_GET['wlfilter'] ) ) {
 
             $queries =[];
@@ -158,8 +148,6 @@ class WooLentorProductQuery{
             }
 
             $woo_taxonomies = get_object_taxonomies( 'product' );
-
-            $tax_query = array();
             if( isset( $new_queries[1] ) && !in_array( $new_queries[1], [ 'wlsort', 'wlorder_by' ] ) ){
                 $attr_pre_str = substr( $new_queries[1], 0, 6 );
 
@@ -181,10 +169,40 @@ class WooLentorProductQuery{
                     'terms'    => explode( ',', $_GET['wlorder_by'] ),
                     'operator' => ( $_GET['wlorder_by'] === 'exclude-from-catalog' ? 'NOT IN' : 'IN' ),
                 ];
-            }
-
-            return $tax_query;            
+            }           
         }
+
+        // Taxonomy Taxquery
+        $termobj = get_queried_object();
+        $get_all_taxonomies = woolentor_get_taxonomies();
+        if( isset( $termobj->taxonomy ) && is_tax( $termobj->taxonomy ) && array_key_exists( $termobj->taxonomy, $get_all_taxonomies ) ){
+            $term_id = $termobj->term_id;
+            $tax_query[] = array(
+                array(
+                    'taxonomy' => $termobj->taxonomy,
+                    'terms' => $term_id,
+                    'field' => 'term_id',
+                    'include_children' => true
+                )
+            );
+        }
+
+        // Attributes Taxquery
+        if ( is_array( WC()->query->get_layered_nav_chosen_attributes() ) && count( WC()->query->get_layered_nav_chosen_attributes() ) > 0 ) {
+            foreach ( WC()->query->get_layered_nav_chosen_attributes() as $taxonomy => $data ) {
+                $tax_query[] = array(
+                    array(
+                        'taxonomy'         => $taxonomy,
+                        'field'            => 'slug',
+                        'terms'            => $data['terms'],
+                        'operator'         => 'and' === $data['query_type'] ? 'AND' : 'IN',
+                        'include_children' => false,
+                    )
+                );
+            }
+        }
+
+        return $tax_query; 
 
     }
 

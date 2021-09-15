@@ -147,7 +147,7 @@ function woolentor_elementor_template() {
     }
     $types = array();
     if ( empty( $templates ) ) {
-        $template_lists = [ '0' => __( 'Do not Saved Templates.', 'woolentor' ) ];
+        $template_lists = [ '0' => __( 'No saved templates found.', 'woolentor' ) ];
     } else {
         $template_lists = [ '0' => __( 'Select Template', 'woolentor' ) ];
         foreach ( $templates as $template ) {
@@ -265,10 +265,10 @@ if( class_exists('WooCommerce') ){
     function woolentor_show_product_sale_flash(){
         global $product;
         if( $product->is_on_sale() && $product->is_in_stock() ){
-            echo apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'woolentor-pro' ) . '</span>');
+            echo apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'woolentor' ) . '</span>');
         }else{
             $out_of_stock = get_post_meta( get_the_ID(), '_stock_status', true );
-            $out_of_stock_text = apply_filters( 'woolentor_shop_out_of_stock_text', __( 'Out of stock', 'woolentor-pro' ) );
+            $out_of_stock_text = apply_filters( 'woolentor_shop_out_of_stock_text', __( 'Out of stock', 'woolentor' ) );
             if ( 'outofstock' === $out_of_stock ) {
                 echo '<span class="outofstock onsale">'.esc_html( $out_of_stock_text ).'</span>';
             }
@@ -455,12 +455,11 @@ if( class_exists('WooCommerce') ){
      */
     function woolentor_stock_status( $order_text, $available_text, $product_id ){
 
-        $product_id  = $product_id;
         if ( get_post_meta( $product_id, '_manage_stock', true ) == 'yes' ) {
 
             $total_stock = get_post_meta( $product_id, 'woolentor_total_stock_quantity', true );
 
-            if ( ! $total_stock ) { echo '<div class="stock-management-progressbar">'.__('Do not set stock amount for progress bar','woolentor-pro').'</div>'; return; }
+            if ( ! $total_stock ) { echo '<div class="stock-management-progressbar">'.__( 'Set the initial stock amount from', 'woolentor' ).' <a href="'.get_edit_post_link( $product_id ).'" target="_blank">'.__( 'here', 'woolentor' ).'</a></div>'; return; }
 
             $current_stock = round( get_post_meta( $product_id, '_stock', true ) );
 
@@ -470,15 +469,15 @@ if( class_exists('WooCommerce') ){
             if ( $current_stock > 0 ) {
                 echo '<div class="woolentor-stock-progress-bar">';
                     echo '<div class="wlstock-info">';
-                        echo '<div class="wltotal-sold">' . __( $order_text, 'woolentor-pro' ) . '<span>' . esc_html( $total_sold ) . '</span></div>';
-                        echo '<div class="wlcurrent-stock">' . __( $available_text, 'woolentor-pro' ) . '<span>' . esc_html( $current_stock ) . '</span></div>';
+                        echo '<div class="wltotal-sold">' . __( $order_text, 'woolentor' ) . '<span>' . esc_html( $total_sold ) . '</span></div>';
+                        echo '<div class="wlcurrent-stock">' . __( $available_text, 'woolentor' ) . '<span>' . esc_html( $current_stock ) . '</span></div>';
                     echo '</div>';
-                    echo '<div class="wlprogress-area" title="' . __( 'Sold', 'woolentor-pro' ) . ' ' . esc_attr( $percentage ) . '%">';
+                    echo '<div class="wlprogress-area" title="' . __( 'Sold', 'woolentor' ) . ' ' . esc_attr( $percentage ) . '%">';
                         echo '<div class="wlprogress-bar"style="width:' . esc_attr( $percentage ) . '%;"></div>';
                     echo '</div>';
                 echo '</div>';
             }else{
-                echo '<div class="stock-management-progressbar">'.__('Do not set stock amount for progress bar','woolentor-pro').'</div>';
+                echo '<div class="stock-management-progressbar">'.__( 'Set the initial stock amount from', 'woolentor' ).' <a href="'.get_edit_post_link( $product_id ).'" target="_blank">'.__( 'here', 'woolentor' ).'</a></div>';
             }
 
         }
@@ -542,24 +541,75 @@ function woolentor_order_by_opts() {
 }
 
 /**
+ * [woolentor_exist_compare_plugin]
+ * @return [bool]
+ */
+function woolentor_exist_compare_plugin(){
+    if( class_exists('Ever_Compare') ){
+        return true;
+    }elseif( class_exists('YITH_Woocompare') ){
+        return true;
+    }else{
+        return false;
+    }
+}
+
+/**
 * Usages: Compare button shortcode [yith_compare_button] From "YITH WooCommerce Compare" plugins.
 * Plugins URL: https://wordpress.org/plugins/yith-woocommerce-compare/
 * File Path: yith-woocommerce-compare/includes/class.yith-woocompare-frontend.php
 * The Function "woolentor_compare_button" Depends on YITH WooCommerce Compare plugins. If YITH WooCommerce Compare is installed and actived, then it will work.
 */
-function woolentor_compare_button( $buttonstyle = 1 ){
-    if( !class_exists('YITH_Woocompare') ) return;
+function woolentor_compare_button( $button_arg = array() ){
+
     global $product;
     $product_id = $product->get_id();
-    $comp_link = home_url() . '?action=yith-woocompare-add-product';
-    $comp_link = add_query_arg('id', $product_id, $comp_link);
 
-    if( $buttonstyle == 1 ){
-        echo do_shortcode('[yith_compare_button]');
+    $button_style       = !empty( $button_arg['style'] ) ? $button_arg['style'] : 1;
+    
+    $button_title       = !empty( $button_arg['title'] ) ? $button_arg['title'] : esc_html__('Add to Compare','woolentor');
+    $button_text        = !empty( $button_arg['btn_text'] ) ? $button_arg['btn_text'] : esc_html__('Add to Compare','woolentor');
+    $button_added_text  = !empty( $button_arg['btn_added_txt'] ) ? $button_arg['btn_added_txt'] : esc_html__( 'Product Added','woolentor' );
+
+    if( class_exists('Ever_Compare') ){
+        $comp_link = \EverCompare\Frontend\Manage_Compare::instance()->get_compare_page_url();
+        echo '<a title="'.esc_attr( $button_title ).'" href="'.esc_url( $comp_link ).'" class="htcompare-btn woolentor-compare" data-added-text="'.esc_attr( $button_added_text ).'" data-product_id="'.esc_attr( $product_id ).'">'.$button_text.'</a>';
+
+    }elseif( class_exists('YITH_Woocompare') ){
+        $comp_link = home_url() . '?action=yith-woocompare-add-product';
+        $comp_link = add_query_arg('id', $product_id, $comp_link);
+
+        if( $button_style == 1 ){
+            echo do_shortcode('[yith_compare_button]');
+        }else{
+            echo '<a title="'. esc_attr__('Add to Compare', 'woolentor') .'" href="'. esc_url( $comp_link ) .'" class="woolentor-compare compare" data-product_id="'. esc_attr( $product_id ) .'" rel="nofollow">'.esc_html__( 'Compare', 'woolentor' ).'</a>';
+        }
     }else{
-        echo '<a title="'. esc_attr__('Add to Compare', 'woolentor') .'" href="'. esc_url( $comp_link ) .'" class="woolentor-compare compare" data-product_id="'. esc_attr( $product_id ) .'" rel="nofollow">'.esc_html__( 'Compare', 'woolentor' ).'</a>';
+        return 0;
     }
 
+}
+
+
+
+/**
+ * [woolentor_has_wishlist_plugin]
+ * @return [bool]
+ */
+function woolentor_has_wishlist_plugin(){
+    if( \Elementor\Plugin::instance()->editor->is_edit_mode() ){
+        return false;
+    }else{
+        if( class_exists('WishSuite_Base') ){
+            return true;
+        }elseif( class_exists('YITH_WCWL') ){
+            return true;
+        }elseif( class_exists('TInvWL_Public_AddToWishlist') ){
+            return true;
+        }else{
+            return false;
+        }
+    }
 }
 
 /**
@@ -570,31 +620,73 @@ function woolentor_compare_button( $buttonstyle = 1 ){
 */
 
 function woolentor_add_to_wishlist_button( $normalicon = '<i class="fa fa-heart-o"></i>', $addedicon = '<i class="fa fa-heart"></i>', $tooltip = 'no' ) {
-    global $product, $yith_wcwl;
+    global $product;
 
-    if ( ! class_exists( 'YITH_WCWL' ) || empty(get_option( 'yith_wcwl_wishlist_page_id' ))) return;
-
-    $url          = YITH_WCWL()->get_wishlist_url();
-    $product_type = $product->get_type();
-    $exists       = $yith_wcwl->is_product_in_wishlist( $product->get_id() );
-    $classes      = 'class="add_to_wishlist"';
-    $add          = get_option( 'yith_wcwl_add_to_wishlist_text' );
-    $browse       = get_option( 'yith_wcwl_browse_wishlist_text' );
-    $added        = get_option( 'yith_wcwl_product_added_text' );
+    $product_id = $product->get_id();
 
     $output = '';
 
-    $output  .= '<div class="'.( $tooltip == 'yes' ? '' : 'tooltip_no' ).' wishlist button-default yith-wcwl-add-to-wishlist add-to-wishlist-' . esc_attr( $product->get_id() ) . '">';
-        $output .= '<div class="yith-wcwl-add-button';
-            $output .= $exists ? ' hide" style="display:none;"' : ' show"';
-            $output .= '><a href="' . esc_url( htmlspecialchars( YITH_WCWL()->get_wishlist_url() ) ) . '" data-product-id="' . esc_attr( $product->get_id() ) . '" data-product-type="' . esc_attr( $product_type ) . '" ' . $classes . ' >'.$normalicon.'<span class="ht-product-action-tooltip">'.esc_html( $add ).'</span></a>';
-            $output .= '<i class="fa fa-spinner fa-pulse ajax-loading" style="visibility:hidden"></i>';
+    if( class_exists('WishSuite_Base') ){
+
+        $button_text        = wishsuite_get_option( 'button_text','wishsuite_settings_tabs', 'Wishlist' );
+        $button_added_text  = wishsuite_get_option( 'added_button_text','wishsuite_settings_tabs', 'Product Added' );
+        $button_exist_text  = wishsuite_get_option( 'exist_button_text','wishsuite_settings_tabs', 'Product already added' );
+        
+        $button_text = $normalicon.'<span class="wishsuite-btn-text">'.$button_text.'</span>';
+        $button_added_text = $addedicon.'<span class="wishsuite-btn-text">'.$button_added_text.'</span>';
+        $button_exist_text = $addedicon.'<span class="wishsuite-btn-text">'.$button_exist_text.'</span>';
+        
+        $button_class = 'wishsuite-btn wishsuite-button wishlist'.( $tooltip == 'yes' ? '' : ' wltooltip_no' );
+
+        $button_args = [
+            'btn_class' => $button_class,
+            'btn_text' => $button_text,
+            'btn_added_text' => $button_added_text,
+            'btn_exist_text' => $button_exist_text,
+        ];
+        
+        add_filter( 'wishsuite_button_arg', function( $button_arg ) use ( $button_args ) {
+
+            $button_arg['button_class'] = $button_args['btn_class'];
+
+            return $button_arg;
+        }, 90, 1 );
+
+        $output .= do_shortcode('[wishsuite_button]');
+        return $output;
+
+    }elseif( class_exists('TInvWL_Public_AddToWishlist') ){
+        ob_start();
+        TInvWL_Public_AddToWishlist::instance()->htmloutput();
+        $output .= ob_get_clean();
+        return $output;
+
+    }elseif( class_exists( 'YITH_WCWL' ) || !empty( get_option( 'yith_wcwl_wishlist_page_id' ) ) ){
+        global $yith_wcwl;
+        $url          = YITH_WCWL()->get_wishlist_url();
+        $product_type = $product->get_type();
+        $exists       = $yith_wcwl->is_product_in_wishlist( $product->get_id() );
+        $classes      = 'class="add_to_wishlist"';
+        $add          = get_option( 'yith_wcwl_add_to_wishlist_text' );
+        $browse       = get_option( 'yith_wcwl_browse_wishlist_text' );
+        $added        = get_option( 'yith_wcwl_product_added_text' );
+
+        $output  .= '<div class="'.( $tooltip == 'yes' ? '' : 'tooltip_no' ).' wishlist button-default yith-wcwl-add-to-wishlist add-to-wishlist-' . esc_attr( $product->get_id() ) . '">';
+            $output .= '<div class="yith-wcwl-add-button';
+                $output .= $exists ? ' hide" style="display:none;"' : ' show"';
+                $output .= '><a href="' . esc_url( htmlspecialchars( YITH_WCWL()->get_wishlist_url() ) ) . '" data-product-id="' . esc_attr( $product->get_id() ) . '" data-product-type="' . esc_attr( $product_type ) . '" ' . $classes . ' >'.$normalicon.'<span class="ht-product-action-tooltip">'.esc_html( $add ).'</span></a>';
+                $output .= '<i class="fa fa-spinner fa-pulse ajax-loading" style="visibility:hidden"></i>';
+            $output .= '</div>';
+
+            $output .= '<div class="yith-wcwl-wishlistaddedbrowse hide" style="display:none;"><a class="" href="' . esc_url( $url ) . '">'.$addedicon.'<span class="ht-product-action-tooltip">'.esc_html( $browse ).'</span></a></div>';
+            $output .= '<div class="yith-wcwl-wishlistexistsbrowse ' . ( $exists ? 'show' : 'hide' ) . '" style="display:' . ( $exists ? 'block' : 'none' ) . '"><a href="' . esc_url( $url ) . '" class="">'.$addedicon.'<span class="ht-product-action-tooltip">'.esc_html( $added ).'</span></a></div>';
         $output .= '</div>';
 
-        $output .= '<div class="yith-wcwl-wishlistaddedbrowse hide" style="display:none;"><a class="" href="' . esc_url( $url ) . '">'.$addedicon.'<span class="ht-product-action-tooltip">'.esc_html( $browse ).'</span></a></div>';
-        $output .= '<div class="yith-wcwl-wishlistexistsbrowse ' . ( $exists ? 'show' : 'hide' ) . '" style="display:' . ( $exists ? 'block' : 'none' ) . '"><a href="' . esc_url( $url ) . '" class="">'.$addedicon.'<span class="ht-product-action-tooltip">'.esc_html( $added ).'</span></a></div>';
-    $output .= '</div>';
-    return $output;
+        return $output;
+
+    }else{
+        return 0;
+    }
 
 
 }

@@ -66,6 +66,7 @@ class Archive_Products_Render extends WC_Shortcode_Products {
             $this->is_added_product_filter = true;
             
         }elseif ( 'current_query' === $this->settings['query_post_type'] ) {
+            
             if ( !is_page( wc_get_page_id( 'shop' ) ) && $this->settings['editor_mode'] != true ) {
                 $query_args = $GLOBALS['wp_query']->query_vars;
             }

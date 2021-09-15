@@ -21,6 +21,9 @@ class Woolentor_Woo_Custom_Template_Layout{
 
     public function init(){
 
+        // Manage Body classes
+        add_filter( 'body_class',array( $this, 'body_classes' ) );
+
         // Product details page
         add_filter( 'wc_get_template_part', array( $this, 'wl_get_product_page_template' ), 99, 3 );
         add_filter( 'template_include', array( $this, 'wl_get_product_elementor_template' ), 100 );
@@ -31,6 +34,63 @@ class Woolentor_Woo_Custom_Template_Layout{
         add_action('template_redirect', array( $this, 'woolentor_product_archive_template' ), 999 );
         add_filter('template_include', array( $this, 'woolentor_redirect_product_archive_template' ), 999 );
         add_action( 'woolentor_woocommerce_archive_product_content', array( $this, 'woolentor_archive_product_page_content' ) );
+    }
+
+    /**
+     * [body_classes]
+     * @param  [array] $classes
+     * @return [array] 
+     */
+    public function body_classes( $classes ){
+
+        $class_prefix = 'elementor-page-';
+
+        if ( is_product() && false !== $this->has_template( 'singleproductpage' ) ) {
+
+            $classes[] = $class_prefix.$this->has_template( 'singleproductpage' );
+
+        }elseif( is_checkout() && false !== $this->has_template( 'productcheckoutpage' ) ){
+
+            $classes[] = $class_prefix.$this->has_template( 'productcheckoutpage' );
+
+        }elseif( is_shop() && false !== $this->has_template( 'productarchivepage' ) ){
+
+            $classes[] = $class_prefix.$this->has_template( 'productarchivepage' );
+
+        }elseif ( is_account_page() ) {
+            if ( is_user_logged_in() && false !== $this->has_template( 'productmyaccountpage' ) ) {
+                $classes[] = $class_prefix.$this->has_template( 'productmyaccountpage' );
+            }else{
+                if( false !== $this->has_template( 'productmyaccountloginpage' ) ){
+                    $classes[] = $class_prefix.$this->has_template( 'productmyaccountloginpage' );
+                }
+            }
+        }else{
+            if ( ! WC()->cart->is_empty() && false !== $this->has_template( 'productcartpage' ) ) {
+                $classes[] = $class_prefix.$this->has_template( 'productcartpage' );
+            }else{
+                if( false !== $this->has_template( 'productemptycartpage' ) ){
+                    $classes[] = $class_prefix.$this->has_template( 'productemptycartpage' );
+                }
+            }
+        }
+
+        return $classes;
+
+    }
+
+    /**
+     * [has_template]
+     * @param  [string]  $field_key
+     * @return boolean | int
+     */
+    public function has_template( $field_key ){
+        $template_id = woolentor_get_option( $field_key, 'woolentor_woo_template_tabs', '0' );
+        if( '0' !== $template_id ){
+            return $template_id;
+        }else{
+            return false;
+        }
     }
 
     public function wl_get_product_page_template( $template, $slug, $name ) {

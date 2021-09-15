@@ -978,19 +978,20 @@ class Woolentor_Product_Curvy_Layout_Widget extends Widget_Base {
                                 <a href="<?php echo $product->add_to_cart_url(); ?>" data-quantity="1" class="action-item <?php echo $btn_class; ?>" data-product_id="<?php echo $product->get_id(); ?>"><?php echo __( $cart_btn, 'woolentor' );?></a>
                             </li>
                             <?php
-                                if ( class_exists( 'YITH_WCWL' ) ) {
-                                    echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
-                                }
-                                if( class_exists('TInvWL_Public_AddToWishlist') ){
-                                    echo '<li>';
-                                        \TInvWL_Public_AddToWishlist::instance()->htmloutput();
-                                    echo '</li>';
+                                if( true === woolentor_has_wishlist_plugin() ){
+                                    echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>').'</li>';
                                 }
                             ?>                                    
                             <?php
-                                if( function_exists('woolentor_compare_button') && class_exists('YITH_Woocompare_Frontend') ){
+                                if( function_exists('woolentor_compare_button') && true === woolentor_exist_compare_plugin() ){
                                     echo '<li>';
-                                        woolentor_compare_button(2);
+                                        woolentor_compare_button(
+                                            array(
+                                                'style'=>2,
+                                                'btn_text'=>'<i class="fas fa-exchange-alt"></i>',
+                                                'btn_added_txt'=>'<i class="fas fa-exchange-alt"></i>' 
+                                            )
+                                        );
                                    echo '</li>';
                                 }
                             ?>

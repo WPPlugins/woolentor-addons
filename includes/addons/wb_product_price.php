@@ -37,7 +37,7 @@ class WL_Product_Price_Element extends Widget_Base {
         $this->start_controls_section(
             'product_price_regular_style_section',
             array(
-                'label' => __( 'Regular Price', 'woolentor' ),
+                'label' => __( 'Price', 'woolentor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             )
         );
@@ -47,18 +47,18 @@ class WL_Product_Price_Element extends Widget_Base {
                     'label'     => __( 'Price Color', 'woolentor' ),
                     'type'      => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .price del' => 'color: {{VALUE}} !important;',
+                        '{{WRAPPER}} .price' => 'color: {{VALUE}} !important;',
                     ],
                 ]
             );
 
             $this->add_group_control(
                 Group_Control_Typography::get_type(),
-                array(
+                [
                     'name'      => 'product_price_typography',
                     'label'     => __( 'Typography', 'woolentor' ),
-                    'selector'  => '{{WRAPPER}} .price del, {{WRAPPER}} .price del .amount',
-                )
+                    'selector'  => '{{WRAPPER}} .price .amount',
+                ]
             );
 
             $this->add_control(
@@ -77,10 +77,10 @@ class WL_Product_Price_Element extends Widget_Base {
 
         $this->start_controls_section(
             'product_price_sale_style_section',
-            array(
-                'label' => __( 'Sale Price', 'woolentor' ),
+            [
+                'label' => __( 'Old Price', 'woolentor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
-            )
+            ]
         );
             $this->add_control(
                 'product_sale_price_color',
@@ -88,7 +88,7 @@ class WL_Product_Price_Element extends Widget_Base {
                     'label'     => __( 'Price Color', 'woolentor' ),
                     'type'      => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .price' => 'color: {{VALUE}} !important;',
+                        '{{WRAPPER}} .price del' => 'color: {{VALUE}} !important;',
                     ],
                 ]
             );
@@ -98,7 +98,7 @@ class WL_Product_Price_Element extends Widget_Base {
                 array(
                     'name'      => 'product_sale_price_typography',
                     'label'     => __( 'Typography', 'woolentor' ),
-                    'selector'  => '{{WRAPPER}} .price, {{WRAPPER}} .price .amount',
+                    'selector'  => '{{WRAPPER}} .price del, {{WRAPPER}} .price del .amount',
                 )
             );
 
