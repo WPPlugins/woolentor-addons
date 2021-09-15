@@ -745,7 +745,7 @@
 
 @media only screen and (min-width: 75em) {
   .ht-container {
-    width: 76rem;
+    width: 1200px;
   }
 
   .ht-col-lg,

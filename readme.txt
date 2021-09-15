@@ -2,8 +2,8 @@
 Contributors: hasthemes, htplugins, devitemsllc
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.3
-Stable tag: 1.5.0
+Tested up to: 5.3.2
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,17 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.5.1 - Date: 2019-12-29 =
+* TI Wishlist Compatibility
+* QuickView Loader Added
+* Universal Layout Pagination and Navigation Position Options added
+* QuickView Uniqe Classes
+* Universal Layout a Features product showing issue solved
+* QuickView Content Overlapping issue Solved
+* Action Button style option added in WL: Product Tab Addons
+* Product Tab layout a features product showing issue solved
+* Options page responsive issue solved
 
 = Version: 1.5.0 - Date: 2019-12-08 =
 * Universal layout Hide options ( Title, Price, ratting ) 

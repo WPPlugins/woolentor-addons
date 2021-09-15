@@ -973,6 +973,13 @@ class Woolentor_Admin_Settings {
                     'default' => 'off',
                     'class'=>'woolentor_table_row',
                 ),
+                array(
+                    'name'  => 'single_product_sticky_add_to_cartp',
+                    'label'  => __( 'Single Product Sticky Add To Cart <span>( Pro )</span>', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'   => 'proelement',
+                ),
 
             ),
 

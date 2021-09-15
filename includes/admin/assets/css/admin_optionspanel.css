@@ -607,6 +607,10 @@
   #tp-grid li {
     width: 25% !important;
   }
+  .woolentor-single-theme {
+    width: 33.333%;
+  }
+
 }
 
 /* Normal desktop :992px. */
@@ -614,6 +618,9 @@
   
   #tp-grid li {
     width: 40% !important;
+  }
+  .woolentor-single-theme {
+    width: 50%;
   }
 
 }
@@ -626,6 +633,13 @@
     width: 40% !important;
   }
 
+  .woolentor-single-theme {
+    width: 50%;
+  }
+  #woolentor_elements_tabs table tr.woolentor_table_row {
+    width: 33%;
+  }
+
 }
 
 /* small mobile :320px. */
@@ -633,6 +647,12 @@
   
   #tp-grid li {
     width: 90% !important;
+  }
+  .woolentor-single-theme {
+    width: 100%;
+  }
+  #woolentor_elements_tabs table tr.woolentor_table_row {
+    width: 90%;
   }
 
 }
@@ -642,6 +662,9 @@
    
    #tp-grid li {
     width: 40% !important;
+  }
+  .woolentor-single-theme {
+    width: 50%;
   }
 
 }

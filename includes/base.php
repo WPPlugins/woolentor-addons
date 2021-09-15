@@ -25,14 +25,8 @@ class Base {
         add_action( 'init', [ $this, 'i18n' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
 
-        // After Active Plugin then redirect setting page
-        if ( did_action( 'elementor/loaded' ) && is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
-            register_activation_hook( WOOLENTOR_ADDONS_PL_ROOT, [ $this, 'plugin_activate_hook'] );
-            add_action('admin_init', [ $this, 'plugin_redirect_option_page' ] );
-        }
-
-        // Init Hook
-        add_action( 'init', [ $this, 'init_hooks' ] );
+        // Register Plugin Active Hook
+        register_activation_hook( WOOLENTOR_ADDONS_PL_ROOT, [ $this, 'plugin_activate_hook' ] );
 
         // Support WooCommerce
         add_action( 'after_setup_theme', [ $this, 'woocommerce_setup' ] );
@@ -75,8 +69,11 @@ class Base {
         // Include File
         $this->include_files();
 
+        // After Active Plugin then redirect to setting page
+        $this->plugin_redirect_option_page();
+
         // Promo Banner
-        if( is_admin() && isset( \Woolentor_Template_Library::instance()->get_templates_info( true )['notices'][0]['status'] ) ){
+        if( is_admin() ){
             if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && ( \Woolentor_Template_Library::instance()->get_templates_info( true )['notices'][0]['status'] == 1 ) ){
                 if ( isset( $_GET['woolentor-dismiss'] ) && check_admin_referer( 'woolentor-dismiss-' . get_current_user_id() ) ) {
                     add_action( 'admin_head', [ $this, 'dismiss' ] );
@@ -278,6 +275,11 @@ class Base {
             require( WOOLENTOR_ADDONS_PL_PATH. 'includes/widgets/ajax-search/base.php' );
         }
 
+        // Sale Notification
+        if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && woolentor_get_option( 'enableresalenotification', 'woolentor_sales_notification_tabs', 'off' ) == 'on' ){
+            require( WOOLENTOR_ADDONS_PL_PATH. 'includes/class.sale_notification.php' );
+        }
+
         // Single Product Ajax cart
         if( woolentor_get_option( 'ajaxcart_singleproduct', 'woolentor_others_tabs', 'off' ) == 'on' ){
             require( WOOLENTOR_ADDONS_PL_PATH. 'classes/class.single_product_ajax_add_to_cart.php' );
@@ -285,19 +287,6 @@ class Base {
 
 
     }
-
-    /*
-    * Include File Under Init Hook
-    */
-    public function init_hooks(){
-
-        // Required File
-        if( function_exists('woolentor_get_option') ){
-            if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && woolentor_get_option( 'enableresalenotification', 'woolentor_sales_notification_tabs', 'off' ) == 'on' ){
-                require( WOOLENTOR_ADDONS_PL_PATH. 'includes/class.sale_notification.php' );
-            }
-        }
-        
-    }
+    
 
 }

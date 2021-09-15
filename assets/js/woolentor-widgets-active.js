@@ -1,7 +1,9 @@
 (function($){
 "use strict";
 
-   
+   /* 
+    * Product Slider 
+    */
     var WidgetProductSliderHandler = function ($scope, $) {
 
         var slider_elem = $scope.find('.product-slider').eq(0);
@@ -60,7 +62,9 @@
         };
     };
 
-    // Custom Tab
+    /*
+    * Custom Tab
+    */
     function woolentor_tabs( $tabmenus, $tabpane ){
         $tabmenus.on('click', 'a', function(e){
             e.preventDefault();
@@ -109,8 +113,10 @@
 
     }
 
-    // Quickview slider
-    function quickViewMainImageSlider(){
+    /*
+    * woolentorquickview slider
+    */
+    function woolentorquickviewMainImageSlider(){
         $('.ht-quick-view-learg-img').slick({
             slidesToShow: 1,
             slidesToScroll: 1,
@@ -119,7 +125,7 @@
             asNavFor: '.ht-quick-view-thumbnails'
         });
     }
-    function quickViewThumb(){
+    function woolentorquickviewThumb(){
         $('.ht-quick-view-thumbnails').slick({
             slidesToShow: 3,
             slidesToScroll: 1,
@@ -132,15 +138,17 @@
         });
     }
 
-    //Tool-tips
+    /*
+    * Tool Tip
+    */
     function woolentor_tool_tips(element, content) {
-        if (content == 'html') {
+        if ( content == 'html' ) {
             var tipText = element.html();
         } else {
             var tipText = element.attr('title');
         }
         element.on('mouseover', function() {
-            if ($('.woolentor-tip').length == 0) {
+            if ( $('.woolentor-tip').length == 0 ) {
                 element.before('<span class="woolentor-tip">' + tipText + '</span>');
                 $('.woolentor-tip').css('transition', 'all 0.5s ease 0s');
                 $('.woolentor-tip').css('margin-left', 0);
@@ -151,58 +159,79 @@
         });
     }
 
-    //Tooltip
+    /*
+    * Tooltip Render
+    */
     var WidgetWoolentorTooltipHandler = function woolentor_tool_tip(){
         $('a.woolentor-compare').each(function() {
-            woolentor_tool_tips($(this), 'title');
+            woolentor_tool_tips( $(this), 'title' );
         });
         $('.woolentor-cart a.add_to_cart_button,.woolentor-cart a.added_to_cart,.woolentor-cart a.button').each(function() {
-            woolentor_tool_tips($(this), 'html');
+            woolentor_tool_tips( $(this), 'html');
         });
     }
 
-    //Add quick view box
-    $('body').append('<div class="woocommerce" id="ht-quick-viewmodal"><div class="ht-modal-dialog product"><div class="ht-modal-content"><button type="button" class="htcloseqv"><span class="sli sli-close"></span></button><div class="ht-modal-body"></div></div></div></div>');
-    //show quick view
-    $('.quickview').each(function(){
-        var quickviewLink = $(this);
-        var productID = quickviewLink.attr('data-quick-id');
-        quickviewLink.on('click', function(event){
-            event.preventDefault();
-            $('.ht-modal-body').html(''); /*clear content*/
-            $('body').addClass('quickview');
-            $('#ht-quick-viewmodal').addClass('quickview-open');
-            window.setTimeout(function(){
-                $.post(
-                    woolentor_addons.woolentorajaxurl, 
-                    {
-                      'action': 'woolentor_product_quickview',
-                      'data':   productID
-                    },
-                    function(response){
-                        $('.ht-modal-body').html(response);
-                        quickViewMainImageSlider();
-                        quickViewThumb();
-                    }
-                );
-            }, 100);
+    /*
+    * Quick view
+    */
+    $(document).on('click', '.woolentorquickview', function (event) {
+        event.preventDefault();
 
+        var $this = $(this);
+        var productID = $this.data('quick-id');
+
+        $('.htwl-modal-body').html(''); /*clear content*/
+        $('#htwlquick-viewmodal').addClass('woolentorquickview-open wlloading');
+        $('#htwlquick-viewmodal .htcloseqv').hide();
+        $('.htwl-modal-body').html('<div class="woolentor-loading"><div class="wlds-css"><div style="width:100%;height:100%" class="wlds-ripple"><div></div><div></div></div>');
+
+        var data = {
+            id: productID,
+            action: "woolentor_quickview",
+        };
+        $.ajax({
+            url: woolentor_addons.woolentorajaxurl,
+            data: data,
+            method: 'POST',
+            success: function (response) {
+                setTimeout(function () {
+                    $('.htwl-modal-body').html(response);
+                    $('#htwlquick-viewmodal .htcloseqv').show();
+                    woolentorquickviewMainImageSlider();
+                    woolentorquickviewThumb();
+                }, 300 );
+            },
+            complete: function () {
+                $('#htwlquick-viewmodal').removeClass('wlloading');
+                $('.htwl-modal-dialog').css("background-color","#ffffff");
+            },
+            error: function () {
+                console.log("Quick View Not Loaded");
+            },
         });
+
     });
     $('.htcloseqv').on('click', function(event){
-        $('#ht-quick-viewmodal').removeClass('quickview-open');
-        window.setTimeout(function(){
-            $('body').removeClass('quickview');
-        }, 500);
+        $('#htwlquick-viewmodal').removeClass('woolentorquickview-open');
+        $('body').removeClass('woolentorquickview');
+        $('.htwl-modal-dialog').css("background-color","transparent");
     });
 
+    /*
+    * Product Tab
+    */
     var  WidgetProducttabsHandler = woolentor_tabs( $(".ht-tab-menus"),'.ht-tab-pane' );
 
-    // Product Video Gallery
+    /*
+    * Single Product Video Gallery tab
+    */
     var WidgetProductVideoGallery = function thumbnailsvideogallery(){
         woolentor_tabs( $(".woolentor-product-video-tabs"), '.video-cus-tab-pane' );
     }
-    // Run this code under Elementor.
+
+    /*
+    * Run this code under Elementor.
+    */
     $(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction( 'frontend/element_ready/woolentor-product-tab.default', WidgetProductSliderHandler);
         elementorFrontend.hooks.addAction( 'frontend/element_ready/woolentor-product-tab.default', WidgetProducttabsHandler);
@@ -211,7 +240,6 @@
         elementorFrontend.hooks.addAction( 'frontend/element_ready/woolentor-universal-product.default', WidgetThumbnaisImagesHandler);
         elementorFrontend.hooks.addAction( 'frontend/element_ready/wl-product-video-gallery.default', WidgetProductVideoGallery );
     });
-
 
 
 })(jQuery);

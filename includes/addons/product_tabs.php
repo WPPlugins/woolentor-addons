@@ -185,7 +185,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                     'type' => Controls_Manager::SWITCHER,
                     'return_value' => 'yes',
                     'default' => 'no',
-                    'description' => esc_html__('When product tab is off then task slider.','woolentor'),
+                    'description' => esc_html__('When product tab is off, Then working slider.','woolentor'),
                 ]
             );
 
@@ -1149,7 +1149,126 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
 
             $this->end_controls_tabs();
 
+        $this->end_controls_section();
 
+        // Action Button Style
+        $this->start_controls_section(
+            'product_action_button_style',
+            [
+                'label' => __( 'Action Button', 'woolentor' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+            $this->start_controls_tabs('action_button_style_tabs');
+
+                // Normal style tab
+                $this->start_controls_tab(
+                    'action_button_style_normal_tab',
+                    [
+                        'label' => __( 'Normal', 'woolentor' ),
+                    ]
+                );
+                    
+                    $this->add_control(
+                        'action_button_color',
+                        [
+                            'label' => __( 'Color', 'woolentor' ),
+                            'type' => Controls_Manager::COLOR,
+                            'scheme' => [
+                                'type' => Scheme_Color::get_type(),
+                                'value' => Scheme_Color::COLOR_1,
+                            ],
+                            'selectors' => [
+                                '{{WRAPPER}} .product-item .actions a, {{WRAPPER}} .product-item .woocommerce.compare-button a.button, {{WRAPPER}} .product-item .actions a::before' => 'color: {{VALUE}};',
+                            ],
+                        ]
+                    );
+
+                    $this->add_control(
+                        'action_button_bg_color',
+                        [
+                            'label' => __( 'Backgournd Color', 'woolentor' ),
+                            'type' => Controls_Manager::COLOR,
+                            'scheme' => [
+                                'type' => Scheme_Color::get_type(),
+                                'value' => Scheme_Color::COLOR_1,
+                            ],
+                            'selectors' => [
+                                '{{WRAPPER}} .product-item .actions' => 'background-color: {{VALUE}};',
+                            ],
+                        ]
+                    );
+
+                    $this->add_control(
+                        'action_button_font_size',
+                        [
+                            'label' => __( 'Font Size', 'woolentor' ),
+                            'type' => Controls_Manager::SLIDER,
+                            'size_units' => [ 'px', '%' ],
+                            'range' => [
+                                'px' => [
+                                    'min' => 0,
+                                    'max' => 1000,
+                                    'step' => 5,
+                                ],
+                                '%' => [
+                                    'min' => 0,
+                                    'max' => 100,
+                                ],
+                            ],
+                            'default' => [
+                                'unit' => 'px',
+                                'size' => 16,
+                            ],
+                            'selectors' => [
+                                '{{WRAPPER}} .product-item .actions a::before,{{WRAPPER}} .product-item .actions a' => 'font-size: {{SIZE}}{{UNIT}};',
+                            ],
+                        ]
+                    );
+
+                $this->end_controls_tab();
+
+                // Hover style tab
+                $this->start_controls_tab(
+                    'action_button_style_hover_tab',
+                    [
+                        'label' => __( 'Hover', 'woolentor' ),
+                    ]
+                );
+                    $this->add_control(
+                        'action_button_hover_color',
+                        [
+                            'label' => __( 'Color', 'woolentor' ),
+                            'type' => Controls_Manager::COLOR,
+                            'scheme' => [
+                                'type' => Scheme_Color::get_type(),
+                                'value' => Scheme_Color::COLOR_1,
+                            ],
+                            'selectors' => [
+                                '{{WRAPPER}} .product-item .actions a:hover, {{WRAPPER}} .product-item .woocommerce.compare-button a.button:hover, {{WRAPPER}} .product-item .actions a:hover::before' => 'color: {{VALUE}};',
+                            ],
+                        ]
+                    );
+
+                    $this->add_control(
+                        'action_button_hover_bg_color',
+                        [
+                            'label' => __( 'Backgournd Color', 'woolentor' ),
+                            'type' => Controls_Manager::COLOR,
+                            'scheme' => [
+                                'type' => Scheme_Color::get_type(),
+                                'value' => Scheme_Color::COLOR_1,
+                            ],
+                            'selectors' => [
+                                '{{WRAPPER}} .product-item .actions:hover' => 'background-color: {{VALUE}};',
+                            ],
+                        ]
+                    );
+
+                $this->end_controls_tab();
+
+            $this->end_controls_tabs();
 
         $this->end_controls_section();
 
@@ -1253,7 +1372,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
         if ( "0" != $get_product_categories) {
             if( is_array($product_cats) && count($product_cats) > 0 ){
                 $field_name = is_numeric($product_cats[0])?'term_id':'slug';
-                $args['tax_query'] = array(
+                $args['tax_query'][] = array(
                     array(
                         'taxonomy' => 'product_cat',
                         'terms' => $product_cats,
@@ -1304,11 +1423,32 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
 
                                 foreach( $prod_categories as $prod_cats ){
                                     $m++;
-                                    ?>
-                                        <li><a class="<?php if($m==1){ echo 'htactive';}?>" href="#woolentortab<?php echo $tabuniqid.esc_attr($m);?>">
-                                            <?php echo esc_attr( $prod_cats->name,'woolentor' );?>
-                                        </a></li>
-                                    <?php
+                                    $field_name = is_numeric( $product_cats[0] ) ? 'term_id' : 'slug';
+                                    $args['tax_query'] = array(
+                                        array(
+                                            'taxonomy' => 'product_cat',
+                                            'terms' => $prod_cats,
+                                            'field' => $field_name,
+                                            'include_children' => false
+                                        ),
+                                    );
+                                    if( 'featured' == $product_type ){
+                                        $args['tax_query'][] = array(
+                                            'taxonomy' => 'product_visibility',
+                                            'field'    => 'name',
+                                            'terms'    => 'featured',
+                                            'operator' => 'IN',
+                                        );
+                                    }
+                                    $fetchproduct = new \WP_Query( $args );
+
+                                    if( $fetchproduct->have_posts() ){
+                                        ?>
+                                            <li><a class="<?php if($m==1){ echo 'htactive';}?>" href="#woolentortab<?php echo $tabuniqid.esc_attr($m);?>">
+                                                <?php echo esc_attr( $prod_cats->name,'woolentor' );?>
+                                            </a></li>
+                                        <?php
+                                    }
                                 }
                             }
                         ?>
@@ -1331,7 +1471,17 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                             'include_children' => false
                         )
                     );
+                    if( 'featured' == $product_type ){
+                        $args['tax_query'][] = array(
+                            'taxonomy' => 'product_visibility',
+                            'field'    => 'name',
+                            'terms'    => 'featured',
+                            'operator' => 'IN',
+                        );
+                    }
                     $products = new \WP_Query( $args );
+
+                    if( $products->have_posts() ):
                     ?>
                     <div class="ht-tab-pane <?php if($j==1){echo 'htactive';} ?>" id="<?php echo 'woolentortab'.$tabuniqid.$j;?>">
                         
@@ -1339,8 +1489,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                             <div class="<?php echo esc_attr( $collumval );?>">
                                 <?php
                                     $k=1;
-                                    if( $products->have_posts() ):
-                                        while( $products->have_posts() ): $products->the_post();
+                                    while( $products->have_posts() ): $products->the_post();
                                 ?>
 
                                 <div class="product-item <?php if ( $rows > 1 && ($k % $rows != 0)){ echo 'mb-30 ';} if( $settings['woolentor_product_style'] == 3){echo 'product_style_three'; }?> ">
@@ -1357,6 +1506,9 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                 if( $settings['woolentor_product_style'] == 1){
                                                     if ( class_exists( 'YITH_WCWL' ) ) {
                                                         echo woolentor_add_to_wishlist_button();
+                                                    }
+                                                    if( class_exists('TInvWL_Public_AddToWishlist') ){
+                                                        \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                     }
                                                 }
                                             ?>
@@ -1403,6 +1555,9 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                             if ( class_exists( 'YITH_WCWL' ) ) {
                                                                 echo woolentor_add_to_wishlist_button();
                                                             }
+                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
+                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
+                                                            }
                                                         ?>
                                                     </div>
 
@@ -1420,6 +1575,9 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                             woocommerce_template_loop_add_to_cart();
                                                             if ( class_exists( 'YITH_WCWL' ) ) {
                                                                 echo woolentor_add_to_wishlist_button();
+                                                            }
+                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
+                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                             }
                                                         }else{
                                                             woocommerce_template_loop_add_to_cart(); 
@@ -1445,12 +1603,12 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                            <?php if ($k % $rows == 0 && ($products->post_count != $k)) { ?>
                             </div>
                             <div class="<?php echo esc_attr($collumval );?>">
-                                <?php } $k++; endwhile; wp_reset_postdata();  endif; ?>
+                                <?php } $k++; endwhile; wp_reset_postdata(); ?>
                             </div>
                         </div>
 
                     </div>
-                <?php endforeach;?>
+                <?php endif; endforeach;?>
 
             <?php else:?>
                 <div class="ht-row">
@@ -1482,6 +1640,9 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                     if ( class_exists( 'YITH_WCWL' ) ) {
                                                         echo woolentor_add_to_wishlist_button();
                                                     }
+                                                    if( class_exists('TInvWL_Public_AddToWishlist') ){
+                                                        \TInvWL_Public_AddToWishlist::instance()->htmloutput();
+                                                    }
                                                 }
                                             ?>
                                             <?php if( $settings['woolentor_product_style'] == 3):?>
@@ -1527,6 +1688,9 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                             if ( class_exists( 'YITH_WCWL' ) ) {
                                                                 echo woolentor_add_to_wishlist_button();
                                                             }
+                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
+                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
+                                                            }
                                                         ?>
                                                     </div>
 
@@ -1544,6 +1708,9 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                                                             woocommerce_template_loop_add_to_cart();
                                                             if ( class_exists( 'YITH_WCWL' ) ) {
                                                                 echo woolentor_add_to_wishlist_button();
+                                                            }
+                                                            if( class_exists('TInvWL_Public_AddToWishlist') ){
+                                                                \TInvWL_Public_AddToWishlist::instance()->htmloutput();
                                                             }
                                                         }else{
                                                             woocommerce_template_loop_add_to_cart(); 

@@ -111,7 +111,10 @@ function woolentor_html_tag_lists() {
     return $html_tag_list;
 }
 
-/* Category list */
+/* 
+* Category list
+* return first one
+*/
 function woolentor_get_product_category_list( $id = null, $taxonomy = 'product_cat', $limit = 1 ) { 
     $terms = get_the_terms( $id, $taxonomy );
     $i = 0;
@@ -134,6 +137,9 @@ function woolentor_get_product_category_list( $id = null, $taxonomy = 'product_c
     }
 }
 
+/*
+* If Active WooCommerce
+*/
 if( class_exists('WooCommerce') ){
 
     /* Custom product badge */
@@ -151,7 +157,7 @@ if( class_exists('WooCommerce') ){
         }
     }
 
-    /* Sale flash*/
+    /* Sale badge */
     function woolentor_sale_flash( $offertype = 'default' ){
         global $product;
         if( $product->is_on_sale() && $product->is_in_stock() ){
@@ -194,7 +200,7 @@ if( class_exists('WooCommerce') ){
 
     }
 
-    // Result Count
+    // Shop page header result count
     function woolentor_product_result_count( $total, $perpage, $paged ){
         wc_set_loop_prop( 'total', $total );
         wc_set_loop_prop( 'per_page', $perpage );
@@ -312,20 +318,32 @@ if( class_exists('WooCommerce') ){
         }
     }
 
-    // Quickview Ajax request
+    // Quick View Markup
+    function woolentor_quick_view_html(){
+        echo '<div class="woocommerce" id="htwlquick-viewmodal"><div class="htwl-modal-dialog product"><div class="htwl-modal-content"><button type="button" class="htcloseqv"><span class="sli sli-close"></span></button><div class="htwl-modal-body"></div></div></div></div>';
+    }
+    add_action( 'woolentor_footer_render_content', 'woolentor_quick_view_html', 10 );
+
+    // HTML Markup Render in footer
+    function woolentor_html_render_infooter(){
+        do_action( 'woolentor_footer_render_content' );
+    }
+    add_action( 'wp_footer', 'woolentor_html_render_infooter' );
+
+    // Quick view Ajax Callback
     function woolentor_wc_quickview() {
         // Get product from request.
-        if ( isset( $_POST['data'] ) && (int) $_POST['data'] ) {
+        if ( isset( $_POST['id'] ) && (int) $_POST['id'] ) {
             global $post, $product, $woocommerce;
-            $id      = ( int ) $_POST['data'];
+            $id      = ( int ) $_POST['id'];
             $post    = get_post( $id );
             $product = get_product( $id );
             if ( $product ) { include WOOLENTOR_ADDONS_PL_PATH.'includes/quickview-content.php'; }
         }
         wp_die();
     }
-    add_action( 'wp_ajax_woolentor_product_quickview', 'woolentor_wc_quickview' );
-    add_action( 'wp_ajax_nopriv_woolentor_product_quickview', 'woolentor_wc_quickview' );
+    add_action( 'wp_ajax_woolentor_quickview', 'woolentor_wc_quickview' );
+    add_action( 'wp_ajax_nopriv_woolentor_quickview', 'woolentor_wc_quickview' );
 
 }
 
