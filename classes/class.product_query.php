@@ -79,9 +79,18 @@ class WooLentorProductQuery{
 
     public function woocommerce_shortcode_products_query( $query_args, $attr, $type = "" ) {
 
-        $query_args['meta_query'] = array_merge( $query_args['meta_query'], $this->get_meta_query() );
-        $query_args['tax_query'] = array_merge( $query_args['tax_query'], $this->get_tax_query() );
-            
+        if( isset( $query_args['meta_query'] ) && is_array( $query_args['meta_query'] ) ){
+            $query_args['meta_query'] = array_merge( $query_args['meta_query'], $this->get_meta_query() );
+        }else{
+            $query_args['meta_query'] = $this->get_meta_query();
+        }
+
+        if( isset( $query_args['tax_query'] ) && is_array( $query_args['tax_query'] ) ){
+            $query_args['tax_query'] = array_merge( $query_args['tax_query'], $this->get_tax_query() );
+        }else{
+            $query_args['tax_query'] = $this->get_tax_query();
+        }
+ 
         if ( isset( $_GET['wlfilter'] ) ) {
 
             $query_args = apply_filters('woolentor_products_query', $query_args);
@@ -228,6 +237,7 @@ class WooLentorProductQuery{
                 ],
             );
         }
+        
         return $meta_query;
 
     }

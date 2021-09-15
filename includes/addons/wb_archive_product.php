@@ -336,7 +336,6 @@ class Woolentor_Elementor_Widget_Archive_Product extends Widget_Base {
                         Group_Control_Typography::get_type(),
                         [
                             'name' => 'product_title_typography',
-                            'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                             'selector' => '{{WRAPPER}}.elementor-widget-woolentor-product-archive-addons ul.products li.product .woocommerce-loop-product__title',
                             'selector' => '{{WRAPPER}}.elementor-widget-woolentor-product-archive-addons .woocommerce-loop-product__title',
                         ]
@@ -434,7 +433,6 @@ class Woolentor_Elementor_Widget_Archive_Product extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'product_price_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}}.elementor-widget-woolentor-product-archive-addons ul.products li.product .price,{{WRAPPER}}.elementor-widget-woolentor-product-archive-addons .price',
                 ]
             );
@@ -467,7 +465,6 @@ class Woolentor_Elementor_Widget_Archive_Product extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'product_regular_price_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}}.elementor-widget-woolentor-product-archive-addons ul.products li.product .price del .amount, {{WRAPPER}}.elementor-widget-woolentor-product-archive-addons ul.products li.product .price del, {{WRAPPER}}.elementor-widget-woolentor-product-archive-addons .price del',
                 ]
             );
@@ -603,7 +600,6 @@ class Woolentor_Elementor_Widget_Archive_Product extends Widget_Base {
                         Group_Control_Typography::get_type(),
                         [
                             'name' => 'atc_button_typography',
-                            'scheme' => Scheme_Typography::TYPOGRAPHY_4,
                             'selector' => '{{WRAPPER}}.elementor-widget-woolentor-product-archive-addons ul.products li.product .button,{{WRAPPER}}.elementor-widget-woolentor-product-archive-addons .button',
                         ]
                     );

@@ -347,7 +347,6 @@ class Woolentor_Elementor_Widget_Special_day_Banner extends Widget_Base {
                 [
                     'name' => 'banner_title_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_4,
                     'selector' => '{{WRAPPER}} .wlspcial-banner .banner-content h2',
                 ]
             );
@@ -407,7 +406,6 @@ class Woolentor_Elementor_Widget_Special_day_Banner extends Widget_Base {
                 [
                     'name' => 'banner_sub_title_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_4,
                     'selector' => '{{WRAPPER}} .wlspcial-banner .banner-content h6',
                 ]
             );
@@ -467,7 +465,6 @@ class Woolentor_Elementor_Widget_Special_day_Banner extends Widget_Base {
                 [
                     'name' => 'banner_description_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_4,
                     'selector' => '{{WRAPPER}} .wlspcial-banner .banner-content p',
                 ]
             );
@@ -527,7 +524,6 @@ class Woolentor_Elementor_Widget_Special_day_Banner extends Widget_Base {
                 [
                     'name' => 'banner_offer_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_4,
                     'selector' => '{{WRAPPER}} .wlspcial-banner .banner-content h5',
                 ]
             );
@@ -587,7 +583,6 @@ class Woolentor_Elementor_Widget_Special_day_Banner extends Widget_Base {
                 [
                     'name' => 'banner_offer_tag_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_4,
                     'selector' => '{{WRAPPER}} .wlspcial-banner .banner-content h5 span',
                 ]
             );
@@ -655,7 +650,6 @@ class Woolentor_Elementor_Widget_Special_day_Banner extends Widget_Base {
                         [
                             'name' => 'button_typography',
                             'label' => __( 'Typography', 'woolentor' ),
-                            'scheme' => Scheme_Typography::TYPOGRAPHY_4,
                             'selector' => '{{WRAPPER}} .wlspcial-banner .banner-content a',
                         ]
                     );

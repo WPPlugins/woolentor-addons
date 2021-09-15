@@ -338,7 +338,6 @@ class WL_Category_List_Element extends Widget_Base {
                 [
                     'name' => 'title_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .wlsingle-categorie .wlcategorie-content h4',
                 ]
             );

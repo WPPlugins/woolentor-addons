@@ -178,7 +178,6 @@ class Woolentor_Elementor_Widget_Add_Banner extends Widget_Base {
                 [
                     'name' => 'title_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .woolentor-banner .banner_title',
                 ]
             );
@@ -209,7 +208,6 @@ class Woolentor_Elementor_Widget_Add_Banner extends Widget_Base {
                 [
                     'name' => 'sub_title_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .woolentor-banner .banner_subtitle',
                 ]
             );
@@ -264,7 +262,6 @@ class Woolentor_Elementor_Widget_Add_Banner extends Widget_Base {
                 [
                     'name' => 'button_typography',
                     'label' => __( 'Typography', 'woolentor' ),
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .woolentor-banner .banner_button',
                 ]
             );

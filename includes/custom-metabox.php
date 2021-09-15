@@ -9,7 +9,7 @@
                 'class'    => '',
                 'priority' => 80,
             );
-            $tabs[] = $woolentor_tab;
+            $tabs['woolentor_product_badge'] = $woolentor_tab;
             return $tabs;
         }
         add_filter( 'woocommerce_product_data_tabs', 'woolentor_add_wc_extra_metabox_tab' );

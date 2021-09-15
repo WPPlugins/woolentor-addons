@@ -475,6 +475,7 @@ class WL_Category_Grid_Element extends Widget_Base {
                     'selectors' => [
                         '{{WRAPPER}} .ht-category-wrap .ht-category-image a.ht-category-border::before' => 'border-color: {{VALUE}}',
                         '{{WRAPPER}} .ht-category-wrap-2:hover::before' => 'border-color: {{VALUE}}',
+                        '{{WRAPPER}} .ht-category-wrap .ht-category-image a.ht-category-border-2::before' => 'border-color: {{VALUE}}',
                     ],
                 ]
             );
@@ -995,6 +996,8 @@ class WL_Category_Grid_Element extends Widget_Base {
         $counter = $bgc = 0;
         $thumbnails = '';
 
+        $placeholder_image = sprintf( '<img src="%s" alt="%s" />', esc_url( wc_placeholder_img_src( 'woocommerce_single' ) ), esc_html__( 'Awaiting category image', 'woolentor' ) );
+
         echo '<div class="wl-row '.( $settings['no_gutters'] === 'yes' ? 'wlno-gutters' : '' ).' '.( $settings['slider_on'] === 'yes' ? 'product-slider' : '' ).' " data-settings='.wp_json_encode( $slider_settings ).'>';
             foreach ( $prod_categories as $key => $prod_cat ):
                 $counter++;
@@ -1043,12 +1046,18 @@ class WL_Category_Grid_Element extends Widget_Base {
 
                     <?php elseif( '3' === $layout ):?>
                         <div class="ht-category-wrap">
-                            <?php if( !empty( $thumbnails ) ):?>
+                            <?php if( !empty( $thumbnails ) ): ?>
                             <div class="ht-category-image ht-category-image-zoom">
                                 <a class="ht-category-border-2" href="<?php echo esc_url( $term_link ); ?>">
                                     <?php echo $thumbnails; ?>
                                 </a>
                             </div>
+                            <?php else: ?>
+                                <div class="ht-category-image ht-category-image-zoom">
+                                    <a class="ht-category-border-2" href="<?php echo esc_url( $term_link ); ?>">
+                                        <?php echo $placeholder_image; ?>
+                                    </a>
+                                </div>
                             <?php endif; ?>
                             <div class="ht-category-content-3 ht-category-content-3-bg<?php echo $bgc; ?>">
                                 <h3><a href="<?php echo esc_url( $term_link ); ?>"><?php echo esc_html__( $prod_cat->name, 'woolentor' ); ?></a></h3>
@@ -1086,7 +1095,7 @@ class WL_Category_Grid_Element extends Widget_Base {
 
                 </div>
                 <?php
-                if( $bgc == 4 ){ $bgc = 1; }
+                if( $bgc == 4 ){ $bgc = 0; }
                 if( $counter == $limitcount ) { break; }
             endforeach;
         echo '</div>';

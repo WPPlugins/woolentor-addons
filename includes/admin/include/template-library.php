@@ -189,7 +189,7 @@ class Woolentor_Template_Library{
                 echo json_encode(
                     array( 
                         'id'      => $new_post_id,
-                        'edittxt' => !empty( $page_title ) ? esc_html__( 'Edit Page', 'move-pro' ) : esc_html__( 'Edit Template', 'move-pro' )
+                        'edittxt' => !empty( $page_title ) ? esc_html__( 'Edit Page', 'woolentor' ) : esc_html__( 'Edit Template', 'woolentor' )
                     )
                 );
             }

@@ -46,6 +46,21 @@ class Assets_Management{
         // Frontend Scripts
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_frontend_scripts' ] );
 
+        add_filter( 'body_class', [ $this, 'body_classes' ] );
+
+    }
+
+    /**
+     * [body_classes]
+     * @param  [array] $classes
+     * @return [array] 
+     */    
+    public function body_classes( $classes ){
+
+        $current_theme = wp_get_theme();
+        $classes[] = 'woolentor_current_theme_'.$current_theme->get( 'TextDomain' );
+
+        return $classes;
     }
 
     /**

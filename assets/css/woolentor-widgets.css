@@ -194,11 +194,11 @@
   font-size: 14px;
   font-weight: 500;
   left: 15px;
+  top: 15px;
   line-height: 1;
   min-height: inherit;
   min-width: inherit;
   padding: 5px 10px;
-  top: 15px;
   position: absolute;
 }
 .product-item a.button.added {
@@ -1652,6 +1652,9 @@
 .elementor-widget-woolentor-custom-product-archive .woocommerce[class*='columns-'] .product {
     /*max-width: inherit;*/
     margin: 0;
+}
+.elementor-widget-woolentor-custom-product-archive .woocommerce[class*='columns-'] .woolentor_current_theme_layout .product{
+  margin-right: 20px;
 }
 .wl-row{
   display: -ms-flexbox;
@@ -4860,6 +4863,31 @@ div[class*="woolentor-single-select-drop"] .select2-results__option::before{
 }
 /* Product Horizontal Filter End */
 
+/**
+ * Theme support
+ */
+
+/* Hello Elementor */
+.woolentor_current_theme_hello-elementor.woocommerce .quantity .qty {
+    padding-left: inherit;
+    padding-right: inherit;
+    text-align: center;
+}
+
+/* twentytwentyone */
+.woolentor_current_theme_twentytwentyone.woocommerce span.onsale, .woolentor_current_theme_twentytwentyone span.onsale{
+  left: auto;
+}
+
+/**
+ * Thirdparty plugin support
+ */
+.woocommerce-cart .woolentor-page-template .woocommerce {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
+}
 
 /* Normal  :1366px. */
 @media (min-width: 1200px) and (max-width: 1400px) {

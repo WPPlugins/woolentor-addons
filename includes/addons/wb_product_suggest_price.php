@@ -225,7 +225,6 @@ class WL_Product_Suggest_Price_Element extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'input_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .wl-suggest-form-input input',
                 ]
             );
@@ -325,7 +324,6 @@ class WL_Product_Suggest_Price_Element extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'textarea_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .wl-suggest-form-input textarea',
                 ]
             );
@@ -424,7 +422,6 @@ class WL_Product_Suggest_Price_Element extends Widget_Base {
                         Group_Control_Typography::get_type(),
                         [
                             'name' => 'submitbutton_typography',
-                            'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                             'selector' => '{{WRAPPER}} .wl-suggest-form-input input[type="submit"]',
                         ]
                     );

@@ -269,7 +269,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         Group_Control_Typography::get_type(),
                         [
                             'name' => 'tabmenutypography',
-                            'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                             'selector' => '{{WRAPPER}} .ht-tab-menus li a',
                         ]
                     );
@@ -979,7 +978,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         Group_Control_Typography::get_type(),
                         [
                             'name' => 'typography',
-                            'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                             'selector' => '{{WRAPPER}} .product-item .product-inner .content .title',
                         ]
                     );
@@ -1021,7 +1019,6 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                         Group_Control_Typography::get_type(),
                         [
                             'name' => 'pricetypography',
-                            'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                             'selector' => '{{WRAPPER}} .product-item .product-inner .content .price ',
                         ]
                     );

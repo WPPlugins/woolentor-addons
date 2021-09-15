@@ -76,6 +76,124 @@ function woolentor_render_icon( $settings = [], $new_icon = 'selected_icon', $ol
  
 }
 
+/**
+ * [woolentor_product_query]
+ * @param  array  $query_args
+ * @return [array] Generate query
+ */
+function woolentor_product_query( $query_args = [] ){
+    
+    $meta_query = $tax_query = array();
+
+    $per_page = !empty( $query_args['per_page'] ) ? $query_args['per_page'] : 3;
+
+    // Tex Query
+    // 
+    // Categories wise
+    if( isset( $query_args['categories'] ) ){
+        $field_name = 'slug';
+        $tax_query[] = array(
+            'taxonomy' => 'product_cat',
+            'terms' => $query_args['categories'],
+            'field' => $field_name,
+            'include_children' => false
+        );
+    }
+
+    // Tag wise
+    if( isset( $query_args['tags'] ) ){
+        $field_name = 'slug';
+        $tax_query[] = array(
+            'taxonomy' => 'product_tag',
+            'terms' => $query_args['tags'],
+            'field' => $field_name,
+            'include_children' => false
+        );
+    }
+
+    // Feature Product
+    if( $query_args['product_type'] == 'featured' ){
+        $tax_query[] = array(
+            'taxonomy' => 'product_visibility',
+            'field'    => 'name',
+            'terms'    => 'featured',
+            'operator' => 'IN',
+        );
+    }
+
+    // Meta Query
+    /**
+     * [$hide_out_of_stock] Check ( WooCommerce > Settings > Products > Inventory )
+     */
+    $hide_out_of_stock = get_option( 'woocommerce_hide_out_of_stock_items', 'no' );
+    if( 'yes' === $hide_out_of_stock ){
+        $meta_query[] = array(
+            'key'     => '_stock_status',
+            'value'   => 'instock',
+            'compare' => '==',
+        );
+    }
+
+    $args = array(
+        'post_type'             => 'product',
+        'post_status'           => 'publish',
+        'ignore_sticky_posts'   => 1,
+        'posts_per_page'        => $per_page,
+        'meta_query'            => $meta_query,
+        'tax_query'             => $tax_query,
+    );
+
+    // Product Type Check
+    switch( $query_args['product_type'] ){
+
+        case 'sale':
+            $args['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
+        break;
+
+        case 'best_selling':
+            $args['meta_key']   = 'total_sales';
+            $args['orderby']    = 'meta_value_num';
+            $args['order']      = 'desc';
+        break;
+
+        case 'top_rated': 
+            $args['meta_key']   = '_wc_average_rating';
+            $args['orderby']    = 'meta_value_num';
+            $args['order']      = 'desc';          
+        break;
+
+        case 'mixed_order':
+            $args['orderby']    = 'rand';
+        break;
+
+        case 'show_byid':
+            $args['post__in'] = $query_args['product_ids'];
+            $args['orderby']  = $query_args['product_ids'];
+        break;
+
+        case 'show_byid_manually':
+            $args['post__in'] = $query_args['product_ids'];
+            $args['orderby']  = $query_args['product_ids'];
+        break;
+
+        default: /* Recent */
+            $args['orderby']    = 'date';
+            $args['order']      = 'desc';
+        break;
+
+    }
+
+    /**
+     * Custom Order
+     */
+    if( isset( $query_args['custom_order'] ) ){
+        $args['orderby'] = $query_args['custom_order']['orderby'];
+        $args['order'] = $query_args['custom_order']['order'];
+    }
+
+    return $args;
+
+}
 
 /**
  *  Taxonomy List
@@ -627,7 +745,9 @@ function woolentor_compare_button( $button_arg = array() ){
         $comp_link = add_query_arg('id', $product_id, $comp_link);
 
         if( $button_style == 1 ){
-            echo do_shortcode('[yith_compare_button]');
+            if( class_exists('YITH_Woocompare_Frontend') ){
+                echo do_shortcode('[yith_compare_button]');
+            }
         }else{
             echo '<a title="'. esc_attr__('Add to Compare', 'woolentor') .'" href="'. esc_url( $comp_link ) .'" class="woolentor-compare compare" data-product_id="'. esc_attr( $product_id ) .'" rel="nofollow">'.esc_html__( 'Compare', 'woolentor' ).'</a>';
         }

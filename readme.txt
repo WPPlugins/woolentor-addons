@@ -2,7 +2,7 @@
 Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.7.1
+Tested up to: 5.7.2
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -321,6 +321,17 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.8.9 - Date: 2021-24-05 =
+* Added WooLentor product option tab index.
+* Added hide out of stock item option.
+* Solved product column issue ( For JetBuilder plugin )
+* Solved Tax Query conflick issue (For YITH WooCommerce Auctions premium )
+* Solved feature product showing issue.
+* Solved Quantity field value showing issue for Hello Elementor theme.
+* Solved Elementor editor load issue with page layout theme.
+* Solved current theme product style item specing issue.
+* Solved sale badge style issue for twentytwentyone theme.
 
 = Version: 1.8.8 - Date: 2021-24-04 =
 * Form serialize data send from ajax single product add to cart request

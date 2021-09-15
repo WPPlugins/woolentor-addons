@@ -957,7 +957,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'product_badge_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-image-wrap .ht-product-label',
                 ]
             );
@@ -988,7 +987,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'product_category_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-categories a',
                 ]
             );
@@ -1044,7 +1042,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'product_title_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-title a',
                 ]
             );
@@ -1111,7 +1108,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'product_sale_price_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-price span',
                 ]
             );
@@ -1133,7 +1129,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 Group_Control_Typography::get_type(),
                 [
                     'name' => 'product_regular_price_typography',
-                    'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                     'selector' => '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-price span del span',
                 ]
             );
@@ -1900,7 +1895,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                         Group_Control_Typography::get_type(),
                         [
                             'name' => 'tabmenutypography',
-                            'scheme' => Scheme_Typography::TYPOGRAPHY_1,
                             'selector' => '{{WRAPPER}} .ht-tab-menus li a',
                         ]
                     );
@@ -2053,79 +2047,38 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         $columns            = $this->get_settings_for_display('woolentor_product_grid_column');
 
         // Query Argument
-        $args = array(
-            'post_type'             => 'product',
-            'post_status'           => 'publish',
-            'ignore_sticky_posts'   => 1,
-            'posts_per_page'        => $per_page,
+        $query_args = array(
+            'per_page' => $per_page,
+            'product_type' => $product_type,
+            'product_ids' => $product_type === '' ? : $settings['woolentor_product_id'],
         );
 
-        switch( $product_type ){
+        // Category Wise
+        $product_cats = $settings['woolentor_product_grid_categories'];
+        if( is_array( $product_cats ) && count( $product_cats ) > 0 ){
+            $query_args['categories'] = $product_cats;
+        }
 
-            case 'sale':
-                $args['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
-            break;
-
-            case 'featured':
-                $args['tax_query'][] = array(
-                    'taxonomy' => 'product_visibility',
-                    'field'    => 'name',
-                    'terms'    => 'featured',
-                    'operator' => 'IN',
-                );
-            break;
-
-            case 'best_selling':
-                $args['meta_key']   = 'total_sales';
-                $args['orderby']    = 'meta_value_num';
-                $args['order']      = 'desc';
-            break;
-
-            case 'top_rated': 
-                $args['meta_key']   = '_wc_average_rating';
-                $args['orderby']    = 'meta_value_num';
-                $args['order']      = 'desc';          
-            break;
-
-            case 'mixed_order':
-                $args['orderby']    = 'rand';
-            break;
-
-            case 'show_byid':
-                $args['post__in'] = $settings['woolentor_product_id'];
-            break;
-
-            case 'show_byid_manually':
-                $args['post__in'] = explode( ',', $settings['woolentor_product_ids_manually'] );
-            break;
-
-            default: /* Recent */
-                $args['orderby']    = 'date';
-                $args['order']      = 'desc';
-            break;
+        /**
+         * Show by IDs
+         */
+        if( 'show_byid' == $product_type ){
+            $query_args['product_ids'] = $settings['woolentor_product_id'];
+        }elseif( 'show_byid_manually' == $product_type ){
+            $query_args['product_ids'] = explode( ',', $settings['woolentor_product_ids_manually'] );
+        }else{
+            $query_args['product_ids'] = array();
         }
 
         // Custom Order
         if( $custom_order_ck == 'yes' ){
-            $args['orderby'] = $orderby;
-            $args['order'] = $order;
+            $query_args['custom_order'] = array(
+                'orderby' => $orderby,
+                'order' => $order,
+            );
         }
 
-        $get_product_categories = $settings['woolentor_product_grid_categories']; // get custom field value
-        $product_cats = str_replace(' ', '', $get_product_categories);
-        if ( "0" != $get_product_categories) {
-            if( is_array($product_cats) && count($product_cats) > 0 ){
-                $field_name = is_numeric($product_cats[0])?'term_id':'slug';
-                $args['tax_query'][] = array(
-                    array(
-                        'taxonomy' => 'product_cat',
-                        'terms' => $product_cats,
-                        'field' => $field_name,
-                        'include_children' => false
-                    )
-                );
-            }
-        }
+        $args = woolentor_product_query( $query_args );
 
         $products = new \WP_Query( $args );
 
