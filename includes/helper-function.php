@@ -385,6 +385,42 @@ if( class_exists('WooCommerce') ){
     add_action( 'wp_ajax_woolentor_quickview', 'woolentor_wc_quickview' );
     add_action( 'wp_ajax_nopriv_woolentor_quickview', 'woolentor_wc_quickview' );
 
+
+    /**
+     * [woolentor_stock_status]
+     */
+    function woolentor_stock_status( $order_text, $available_text, $product_id ){
+
+        $product_id  = $product_id;
+        if ( get_post_meta( $product_id, '_manage_stock', true ) == 'yes' ) {
+
+            $total_stock = get_post_meta( $product_id, 'woolentor_total_stock_quantity', true );
+
+            if ( ! $total_stock ) { echo '<div class="stock-management-progressbar">'.__('Do not set stock amount for progress bar','woolentor-pro').'</div>'; return; }
+
+            $current_stock = round( get_post_meta( $product_id, '_stock', true ) );
+
+            $total_sold = $total_stock > $current_stock ? $total_stock - $current_stock : 0;
+            $percentage = $total_sold > 0 ? round( $total_sold / $total_stock * 100 ) : 0;
+
+            if ( $current_stock > 0 ) {
+                echo '<div class="woolentor-stock-progress-bar">';
+                    echo '<div class="wlstock-info">';
+                        echo '<div class="wltotal-sold">' . __( $order_text, 'woolentor-pro' ) . '<span>' . esc_html( $total_sold ) . '</span></div>';
+                        echo '<div class="wlcurrent-stock">' . __( $available_text, 'woolentor-pro' ) . '<span>' . esc_html( $current_stock ) . '</span></div>';
+                    echo '</div>';
+                    echo '<div class="wlprogress-area" title="' . __( 'Sold', 'woolentor-pro' ) . ' ' . esc_attr( $percentage ) . '%">';
+                        echo '<div class="wlprogress-bar"style="width:' . esc_attr( $percentage ) . '%;"></div>';
+                    echo '</div>';
+                echo '</div>';
+            }else{
+                echo '<div class="stock-management-progressbar">'.__('Do not set stock amount for progress bar','woolentor-pro').'</div>';
+            }
+
+        }
+
+    }
+
 }
 
 /**
@@ -441,4 +477,6 @@ function woolentor_add_to_wishlist_button( $normalicon = '<i class="fa fa-heart-
         $output .= '<div class="yith-wcwl-wishlistexistsbrowse ' . ( $exists ? 'show' : 'hide' ) . '" style="display:' . ( $exists ? 'block' : 'none' ) . '"><a href="' . esc_url( $url ) . '" class="">'.$addedicon.'<span class="ht-product-action-tooltip">'.esc_html( $added ).'</span></a></div>';
     $output .= '</div>';
     return $output;
+
+
 }

@@ -768,7 +768,7 @@
   position: relative;
 }
 
-.ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner > * {
+.ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner > *:not(.woolentor-stock-progress-bar,.stock-management-progressbar) {
   margin-top: 0;
 }
 
@@ -2323,6 +2323,36 @@ span.wlvideo-button {
 .woolentor-sticky-btn-area .stock.in-stock {
   margin: 0;
   margin-right: 10px;
+}
+
+/* Stock Progressbar Style */
+.woolentor-stock-progress-bar,.stock-management-progressbar {
+  margin-top: 15px;
+}
+.woolentor-stock-progress-bar .wlstock-info {
+  color: #777;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.woolentor-stock-progress-bar .wlstock-info span {
+  color: #333;
+  font-weight: 600;
+  margin-left: 3px;
+}
+.woolentor-stock-progress-bar .wlprogress-area {
+  background-color: #444444;
+  width: 100%;
+}
+.woolentor-stock-progress-bar .wlprogress-area{
+  height: 10px;
+}
+.woolentor-stock-progress-bar .wlprogress-bar{
+  height: 100%;
+}
+.woolentor-stock-progress-bar .wlprogress-bar{
+   background-color: #ff4136;
 }
 
 
