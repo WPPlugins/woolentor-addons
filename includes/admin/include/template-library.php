@@ -71,8 +71,8 @@ class Woolentor_Template_Library{
     public function admin_menu() {
         add_submenu_page(
             'woolentor_page', 
-            esc_html__( 'Templates Library', 'woolentor' ),
-            esc_html__( 'Templates Library', 'woolentor' ), 
+            esc_html__( 'Template Library', 'woolentor' ),
+            esc_html__( 'Template Library', 'woolentor' ), 
             'manage_options', 
             'woolentor_templates', 
             [ $this, 'library_render_html' ] 

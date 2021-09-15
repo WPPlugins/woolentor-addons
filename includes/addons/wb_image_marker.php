@@ -111,7 +111,7 @@ class WL_Image_Marker_Element extends Widget_Base {
             $repeater->add_control(
                 'marker_x_position',
                 [
-                    'label' => __( 'X Postion', 'woolentor' ),
+                    'label' => __( 'X Position', 'woolentor' ),
                     'type' => Controls_Manager::SLIDER,
                     'default' => [
                         'size' => 66,
@@ -132,7 +132,7 @@ class WL_Image_Marker_Element extends Widget_Base {
             $repeater->add_control(
                 'marker_y_position',
                 [
-                    'label' => __( 'Y Postion', 'woolentor' ),
+                    'label' => __( 'Y Position', 'woolentor' ),
                     'type' => Controls_Manager::SLIDER,
                     'default' => [
                         'size' => 15,
@@ -271,7 +271,7 @@ class WL_Image_Marker_Element extends Widget_Base {
             $this->add_responsive_control(
                 'image_marker_content_area_border_radius',
                 [
-                    'label' => esc_html__( 'Content area border radius', 'woolentor' ),
+                    'label' => esc_html__( 'Border Radius', 'woolentor' ),
                     'type' => Controls_Manager::DIMENSIONS,
                     'selectors' => [
                         '{{WRAPPER}} .wlb-marker-wrapper .wlb_image_pointer .wlb_pointer_box' => 'border-radius: {{TOP}}px {{RIGHT}}px {{BOTTOM}}px {{LEFT}}px;',
@@ -282,7 +282,7 @@ class WL_Image_Marker_Element extends Widget_Base {
             $this->add_responsive_control(
                 'image_marker_content_area_padding',
                 [
-                    'label' => __( 'Content area padding', 'woolentor' ),
+                    'label' => __( 'Padding', 'woolentor' ),
                     'type' => Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', '%', 'em' ],
                     'selectors' => [

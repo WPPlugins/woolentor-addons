@@ -1,5 +1,5 @@
 ﻿=== WooLentor - WooCommerce Elementor Addons + Builder ===
-Contributors: hasthemes, htplugins, devitemsllc
+Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.5.1
@@ -13,24 +13,62 @@ WooLentor is a Elementor Addons for WooCommerce Product.
 WooLentor is a WooCommerce Addons for Elementor Page Builder. WooCommerce Builder is included in this plugin to build custom product page and archive page.
 42 product layouts, awsome style options. It can show latest products, Best Selling products, On Sale Products, Featured products, Category products. This plugin has the options to add unlimited background colors and images to make your product slider/Tab more professional.
 
+[Live Demo](https://woolentor.com/) | [Documentation](https://help.hasthemes.com/woolentor/documentation/) | [Purchase Pro](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?wporg)
+
 == WooCommerce Builder Includes ==
-* Option to select single product layout.
-* Three product page layout included.
-* Option to select archive page template.
-* Option to build unlimited custom design for WooCommerce pages.
+🛍️ Single Product page builder.
+🛍️ Custom Product Template Builder for Individual Product(Pro).
+🛍️ Shop / Archive page builder.
+🛍️ Individual Archive Page Builder (pro).
+🛍️ Cart / Checkout / My account / Thankyou page builder (Pro)
 
 You can see the plugin demo here : [Live Demo](https://hasthemes.com/plugins/woolentor-pro-woocommerce-page-builder/?fd)
 
-== Features: ==
-* WooCommerce Teplate Builder (Basic)
-* WooCommerce Featured, Recent, Best Selling, On Sale, Top Rated, Category Wise products slider / Tab.
-* 42 product styles.
+== Free Features (25): ==
+
+* WooCommerce Template Builder (Basic)
+* Product Grid
+* Product Slider
+* Product Tab
 * Action Buttons in different Positions
 * Sale / Discount Schedule Counter
 * Enable / Disable Product Gallery
 * Unlimited Color and font Variations.
-* Slider Control Options 
-* Product Grid in a Tab option.
+* Slider Control Options
+* Sales Notification (Real)
+* Sales Notification (Custom)
+* Rename labels
+* Call for Price
+* Suggest Price
+* Special Day offer banner
+* Product QR Code
+* Custom Product Template Builder
+* Product Grid (Curvy)
+* Product Accordion Listing
+* Product Image Accordion
+* Shop Page Builder
+* Ajax Search Widget
+* Ajax Add to Cart (In Product Detail Page)
+* Template Library (Basic)
+* Free WooCommerce Themes
+
+
+== Premium Features (14): ==
+
+✓ Rename Label (Advanced)
+✓ Custom Product Template Builder for Individual Product
+✓ Individual Archive Page Builder
+✓ Custom Cart Page Builder
+✓ Custom Checkout Page Builder
+✓ Custom My Account Page Builder
+✓ Sticky Add to cart
+✓ Template Library (Premium)
+✓ 5 Premium WooCommerce Themes
+✓ WooCommerce Template Builder (Advanced)
+✓ Phone Call Support
+✓ Premium Support
+✓ Zoom/Skype/TeamViewer Support
+✓ Free Store Setup (Maximum 2)
 
 == Key Features: ==
 <strong>[Sales Notification](https://hasthemes.com/woocommerce-sales-notification-using-woolentor/)</strong>
@@ -116,6 +154,10 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.7.1 - Date: 2020-10-11 =
+* Capability With the latest WordPress and WooCommerce.
+* Spelling improve
 
 = Version: 1.7.0 - Date: 2020-09-15 =
 * Product Curvy addon added

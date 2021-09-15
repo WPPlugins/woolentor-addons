@@ -88,7 +88,7 @@ class Woolentor_Elementor_Widget_Special_day_Banner extends Widget_Base {
             $this->add_control(
                 'banner_sub_title',
                 [
-                    'label' => __( 'Sub Title', 'woolentor' ),
+                    'label' => __( 'Subtitle', 'woolentor' ),
                     'type' => Controls_Manager::TEXT,
                     'placeholder' => __( 'Banner Sub Title', 'woolentor' ),
                 ]

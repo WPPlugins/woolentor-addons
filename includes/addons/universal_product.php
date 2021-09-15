@@ -110,7 +110,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                         'sale' => esc_html__( 'Sale Products', 'woolentor' ),
                         'top_rated' => esc_html__( 'Top Rated Products', 'woolentor' ),
                         'mixed_order' => esc_html__( 'Random Products', 'woolentor' ),
-                        'show_byid' => esc_html__( 'Show By Id', 'woolentor' ),
+                        'show_byid' => esc_html__( 'Show By ID', 'woolentor' ),
                         'show_byid_manually' => esc_html__( 'Add ID Manually', 'woolentor' ),
                     ],
                 ]
@@ -169,7 +169,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'woolentor_custom_order',
                 [
-                    'label' => esc_html__( 'Custom order', 'woolentor' ),
+                    'label' => esc_html__( 'Custom Order', 'woolentor' ),
                     'type' => Controls_Manager::SWITCHER,
                     'return_value' => 'yes',
                     'default' => 'no',
@@ -179,7 +179,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'orderby',
                 [
-                    'label' => esc_html__( 'Orderby', 'woolentor' ),
+                    'label' => esc_html__( 'Order by', 'woolentor' ),
                     'type' => Controls_Manager::SELECT,
                     'default' => 'none',
                     'options' => [
@@ -200,7 +200,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'order',
                 [
-                    'label' => esc_html__( 'order', 'woolentor' ),
+                    'label' => esc_html__( 'Order', 'woolentor' ),
                     'type' => Controls_Manager::SELECT,
                     'default' => 'DESC',
                     'options' => [
@@ -241,7 +241,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'hide_product_title',
                 [
-                    'label'     => __( 'Title Hide', 'woolentor' ),
+                    'label'     => __( 'Hide Title', 'woolentor' ),
                     'type'      => Controls_Manager::SWITCHER,
                     'selectors' => [
                         '{{WRAPPER}} .ht-product-inner .ht-product-title' => 'display: none !important;',
@@ -252,7 +252,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'hide_product_price',
                 [
-                    'label'     => __( 'Price Hide', 'woolentor' ),
+                    'label'     => __( 'Hide Price', 'woolentor' ),
                     'type'      => Controls_Manager::SWITCHER,
                     'selectors' => [
                         '{{WRAPPER}} .ht-product-inner .ht-product-price' => 'display: none !important;',
@@ -263,7 +263,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'hide_product_category',
                 [
-                    'label'     => __( 'Category Hide', 'woolentor' ),
+                    'label'     => __( 'Hide Category', 'woolentor' ),
                     'type'      => Controls_Manager::SWITCHER,
                     'selectors' => [
                         '{{WRAPPER}} .ht-product-inner .ht-product-categories' => 'display: none !important;',
@@ -274,7 +274,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'hide_product_ratting',
                 [
-                    'label'     => __( 'Rating Hide', 'woolentor' ),
+                    'label'     => __( 'Hide Rating', 'woolentor' ),
                     'type'      => Controls_Manager::SWITCHER,
                     'selectors' => [
                         '{{WRAPPER}} .ht-product-inner .ht-product-ratting-wrap' => 'display: none !important;',
@@ -393,7 +393,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'action_button_show_on',
                 [
-                    'label'   => __( 'Show On', 'woolentor' ),
+                    'label'   => __( 'Show on', 'woolentor' ),
                     'type'    => Controls_Manager::SELECT,
                     'default' => 'normal',
                     'options' => [
@@ -444,7 +444,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'addtocart_button_txt',
                 [
-                    'label' => __( 'Show Cart Button Text', 'woolentor' ),
+                    'label' => __( 'Show Add to Cart Button Text', 'woolentor' ),
                     'type' => Controls_Manager::SWITCHER,
                 ]
             );
@@ -574,7 +574,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         $this->start_controls_section(
             'woolentor-products-countdown-setting',
             [
-                'label' => esc_html__( 'Offer Price Counter Settings', 'woolentor' ),
+                'label' => esc_html__( 'Countdown Settings', 'woolentor' ),
             ]
         );
             
@@ -1332,7 +1332,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 $this->add_control(
                     'product_tooltip_color',
                     [
-                        'label' => __( 'Tool Tip Color', 'woolentor' ),
+                        'label' => __( 'Tooltip Color', 'woolentor' ),
                         'type' => Controls_Manager::COLOR,
                         'scheme' => [
                             'type' => Scheme_Color::get_type(),
@@ -1602,7 +1602,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         $this->start_controls_section(
             'universal_product_counter_style_section',
             [
-                'label' => __( 'Offer Price Counter', 'woolentor' ),
+                'label' => __( 'Offer Price Countdown', 'woolentor' ),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition'=>[
                     'show_countdown'=>'yes',

@@ -55,13 +55,13 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
             $this->add_control(
                 'woolentor_product_style',
                 [
-                    'label' => esc_html__( 'Product style', 'woolentor' ),
+                    'label' => esc_html__( 'Product Style', 'woolentor' ),
                     'type' => Controls_Manager::SELECT,
                     'default' => '1',
                     'options' => [
-                        '1' => esc_html__( 'Product style One', 'woolentor' ),
-                        '2' => esc_html__( 'Product style Two', 'woolentor' ),
-                        '3' => esc_html__( 'Product style Three', 'woolentor' ),
+                        '1' => esc_html__( 'Style One', 'woolentor' ),
+                        '2' => esc_html__( 'Style Two', 'woolentor' ),
+                        '3' => esc_html__( 'Style Three', 'woolentor' ),
                     ],
                 ]
             );
@@ -115,7 +115,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
             $this->add_control(
               'woolentor_product_grid_products_count',
               [
-                 'label'   => __( 'Products Count', 'woolentor' ),
+                 'label'   => __( 'Number of Products', 'woolentor' ),
                  'type'    => Controls_Manager::NUMBER,
                  'default' => 4,
                  'min'     => 1,
@@ -138,7 +138,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
             $this->add_control(
                 'custom_order',
                 [
-                    'label' => esc_html__( 'Custom order', 'woolentor' ),
+                    'label' => esc_html__( 'Custom Order', 'woolentor' ),
                     'type' => Controls_Manager::SWITCHER,
                     'return_value' => 'yes',
                     'default' => 'no',
@@ -169,7 +169,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
             $this->add_control(
                 'order',
                 [
-                    'label' => esc_html__( 'order', 'woolentor' ),
+                    'label' => esc_html__( 'Order', 'woolentor' ),
                     'type' => Controls_Manager::SELECT,
                     'default' => 'DESC',
                     'options' => [
@@ -195,7 +195,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
             $this->add_control(
                 'proslider',
                 [
-                    'label' => esc_html__( 'Product slider', 'woolentor' ),
+                    'label' => esc_html__( 'Product Slider', 'woolentor' ),
                     'type' => Controls_Manager::SWITCHER,
                     'return_value' => 'yes',
                     'default' => 'no',
@@ -926,7 +926,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                     $this->add_responsive_control(
                         'product_image_padding',
                         [
-                            'label' => __( 'Product image area padding', 'woolentor' ),
+                            'label' => __( 'Product Image Area Padding', 'woolentor' ),
                             'type' => Controls_Manager::DIMENSIONS,
                             'size_units' => [ 'px', '%', 'em' ],
                             'selectors' => [
@@ -938,7 +938,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                     $this->add_control(
                         'product_image_bg_color',
                         [
-                            'label' => __( 'Product image background', 'woolentor' ),
+                            'label' => __( 'Product Image Background', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
                             'scheme' => [
                                 'type' => Scheme_Color::get_type(),
@@ -954,7 +954,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                     $this->add_responsive_control(
                         'product_content_padding',
                         [
-                            'label' => __( 'Product content area padding', 'woolentor' ),
+                            'label' => __( 'Product Content Area Padding', 'woolentor' ),
                             'type' => Controls_Manager::DIMENSIONS,
                             'size_units' => [ 'px', '%', 'em' ],
                             'selectors' => [
@@ -966,7 +966,7 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                     $this->add_control(
                         'product_content_bg_color',
                         [
-                            'label' => __( 'Product content background', 'woolentor' ),
+                            'label' => __( 'Product Content Background', 'woolentor' ),
                             'type' => Controls_Manager::COLOR,
                             'scheme' => [
                                 'type' => Scheme_Color::get_type(),

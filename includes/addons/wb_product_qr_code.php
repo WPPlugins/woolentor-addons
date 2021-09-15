@@ -6,11 +6,11 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 class Woolentor_Elementor_Widget_QR_code extends Widget_Base {
 
     public function get_name() {
-        return 'woolentor-addbanner-addons';
+        return 'woolentor-qrcode-addons';
     }
     
     public function get_title() {
-        return __( 'WL: Qr Code', 'woolentor' );
+        return __( 'WL: QR Code', 'woolentor' );
     }
 
     public function get_icon() {

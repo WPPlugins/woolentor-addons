@@ -883,7 +883,6 @@
 .ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-ratting-wrap .ht-product-ratting i {
   font-size: 13px;
   line-height: 14px;
-  font-weight: 400;
   padding-left: 3px;
   padding-right: 3px;
   color: #aaaaaa;
@@ -1369,8 +1368,12 @@
   right: 0;
   bottom: 0;
   margin: 0;
+  width: 100%;
 }
-
+.ht-product-content .woocommerce-product-details__short-description {
+  padding: 10px 0;
+  overflow: hidden;
+}
 .ht-products .ht-product.ht-product-ratting-top-right .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-price {
   margin: 0;
 }
@@ -3327,6 +3330,9 @@ span.wlvideo-button {
 /* Large Mobile :480px. */
 @media only screen and (min-width: 480px) and (max-width: 767px) {
 
+}
+.woolentor-qrcode img{
+  display:inline-block;
 }
 
 /*=============================================

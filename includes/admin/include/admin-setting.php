@@ -130,7 +130,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'shoppageproductlimit',
                     'label' => __( 'Product Limit', 'woolentor' ),
-                    'desc' => wp_kses_post( 'You can Handle Shop page product limit', 'woolentor' ),
+                    'desc' => wp_kses_post( 'You can handle the product limit for the Shop page', 'woolentor' ),
                     'min'               => 1,
                     'max'               => 100,
                     'step'              => '1',
@@ -142,7 +142,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'singleproductpage',
                     'label'   => __( 'Single Product Template', 'woolentor' ),
-                    'desc'    => __( 'You can select Custom Product details layout', 'woolentor' ),
+                    'desc'    => __( 'You can select a custom template for the product details page layout', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => woolentor_elementor_template()
@@ -151,7 +151,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'productarchivepage',
                     'label'   => __( 'Product Archive Page Template', 'woolentor' ),
-                    'desc'    => __( 'You can select Custom Product Shop page layout', 'woolentor' ),
+                    'desc'    => __( 'You can select a custom template for the Shop page layout', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => woolentor_elementor_template()
@@ -160,11 +160,11 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'productcartpagep',
                     'label'   => __( 'Cart Page Template', 'woolentor' ),
-                    'desc'    => __( 'You can select Custom cart page layout <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'You can select a template for the Cart page layout <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => array(
-                        'select'=>'Select Template',
+                        'select'=>'Select a template for the cart page layout',
                     ),
                     'class'=>'proelement',
                 ),
@@ -172,11 +172,11 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'productcheckoutpagep',
                     'label'   => __( 'Checkout Page Template', 'woolentor' ),
-                    'desc'    => __( 'You can select Custom checkout page layout <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'You can select a template for the Checkout page layout <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => array(
-                        'select'=>'Select Template',
+                        'select'=>'Select a template for the Checkout page layout',
                     ),
                     'class'=>'proelement',
                 ),
@@ -184,11 +184,11 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'productthankyoupagep',
                     'label'   => __( 'Thank You Page Template', 'woolentor' ),
-                    'desc'    => __( 'You can select Custom thank you page layout <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Select a template for the Thank you page layout <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => array(
-                        'select'=>'Select Template',
+                        'select'=>'Select a template for the Thank you page layout',
                     ),
                     'class'=>'proelement',
                 ),
@@ -196,7 +196,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'productmyaccountpagep',
                     'label'   => __( 'My Account Page Template', 'woolentor' ),
-                    'desc'    => __( 'You can select Custom my account page layout <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Select a template for the My Account page layout <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => array(
@@ -208,7 +208,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'productmyaccountloginpagep',
                     'label'   => __( 'My Account Login page Template', 'woolentor' ),
-                    'desc'    => __( 'You can select Custom my account login page layout <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Select a template for the Login page layout <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => array(
@@ -220,7 +220,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'productquickviewp',
                     'label'   => esc_html__( 'Quick View Template', 'woolentor' ),
-                    'desc'    => __( 'You can select Custom quick view layout <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Select a template for the product\'s quick view layout <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '0',
                     'options' => array(
@@ -347,7 +347,7 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'  => 'wb_product_add_to_cart',
-                    'label'  => __( 'Add To Cart Button', 'woolentor' ),
+                    'label'  => __( 'Add to Cart Button', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'on',
                     'class'=>'woolentor_table_row',
@@ -451,7 +451,7 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'  => 'wb_product_call_for_price',
-                    'label'  => __( 'Call For Price', 'woolentor' ),
+                    'label'  => __( 'Call for Price', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'on',
                     'class'=>'woolentor_table_row',
@@ -467,7 +467,7 @@ class Woolentor_Admin_Settings {
 
                 array(
                     'name'  => 'wb_product_qr_code',
-                    'label'  => __( 'Qr Code', 'woolentor' ),
+                    'label'  => __( 'QR Code', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'on',
                     'class'=>'woolentor_table_row',
@@ -759,7 +759,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_shop_add_to_cart_txt',
                     'label'       => __( 'Add to Cart Button Text', 'woolentor' ),
-                    'desc'        => __( 'You Can change the Add to Cart button text.', 'woolentor' ),
+                    'desc'        => __( 'Change the Add to Cart button text for the Shop page.', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Add to Cart', 'woolentor' )
                 ),
@@ -773,7 +773,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_add_to_cart_txt',
                     'label'       => __( 'Add to Cart Button Text', 'woolentor' ),
-                    'desc'        => __( 'You Can change the Add to Cart button text.', 'woolentor' ),
+                    'desc'        => __( 'Change the Add to Cart button text for the Product details page.', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Add to Cart', 'woolentor' )
                 ),
@@ -781,7 +781,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_description_tab_menu_titlep',
                     'label'       => __( 'Description', 'woolentor' ),
-                    'desc'        => __( 'You Can change the description tab title. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the tab title for the product description. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Description', 'woolentor' ),
                     'class'=>'proelement',
@@ -790,7 +790,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_additional_information_tab_menu_titlep',
                     'label'       => __( 'Additional Information', 'woolentor' ),
-                    'desc'        => __( 'You Can change the additional information tab title. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the tab title for the product additional information <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Additiona information', 'woolentor' ),
                     'class'=>'proelement',
@@ -799,7 +799,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_reviews_tab_menu_titlep',
                     'label'       => __( 'Reviews', 'woolentor' ),
-                    'desc'        => __( 'You Can change the review tab title. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the tab title for the product review <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Reviews', 'woolentor' ),
                     'class'=>'proelement',
@@ -814,7 +814,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_firstname_labelp',
                     'label'       => __( 'First name', 'woolentor' ),
-                    'desc'        => __( 'You can change the First name field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the First name field <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'First name', 'woolentor' ),
                     'class'=>'proelement',
@@ -823,7 +823,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_lastname_labelp',
                     'label'       => __( 'Last name', 'woolentor' ),
-                    'desc'        => __( 'You can change the Last name field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Last name field <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Last name', 'woolentor' ),
                     'class'=>'proelement',
@@ -832,7 +832,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_company_labelp',
                     'label'       => __( 'Company name', 'woolentor' ),
-                    'desc'        => __( 'You can change the company field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Company field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Company name', 'woolentor' ),
                     'class'=>'proelement',
@@ -841,7 +841,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_address_1_labelp',
                     'label'       => __( 'Street address', 'woolentor' ),
-                    'desc'        => __( 'You can change the Street address field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Street address field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Street address', 'woolentor' ),
                     'class'=>'proelement',
@@ -850,7 +850,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_address_2_labelp',
                     'label'       => __( 'Address Optional', 'woolentor' ),
-                    'desc'        => __( 'You can change the Address Optional field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Optional address field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Address Optional', 'woolentor' ),
                     'class'=>'proelement',
@@ -859,7 +859,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_city_labelp',
                     'label'       => __( 'Town / City', 'woolentor' ),
-                    'desc'        => __( 'You can change the City field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Town/City field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Town / City', 'woolentor' ),
                     'class'=>'proelement',
@@ -868,7 +868,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_postcode_labelp',
                     'label'       => __( 'Postcode / ZIP', 'woolentor' ),
-                    'desc'        => __( 'You can change the Postcode / ZIP field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Postcode / ZIP field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Postcode / ZIP', 'woolentor' ),
                     'class'=>'proelement',
@@ -877,7 +877,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_state_labelp',
                     'label'       => __( 'State', 'woolentor' ),
-                    'desc'        => __( 'You can change the state field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the State field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'State', 'woolentor' ),
                     'class'=>'proelement',
@@ -886,7 +886,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_phone_labelp',
                     'label'       => __( 'Phone', 'woolentor' ),
-                    'desc'        => __( 'You can change the phone field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Phone field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Phone', 'woolentor' ),
                     'class'=>'proelement',
@@ -895,7 +895,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_email_labelp',
                     'label'       => __( 'Email address', 'woolentor' ),
-                    'desc'        => __( 'You can change the email address field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Email address field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Email address', 'woolentor' ),
                     'class'=>'proelement',
@@ -904,7 +904,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_country_labelp',
                     'label'       => __( 'Country', 'woolentor' ),
-                    'desc'        => __( 'You can change the Country field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Country field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Country', 'woolentor' ),
                     'class'=>'proelement',
@@ -913,7 +913,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_ordernote_labelp',
                     'label'       => __( 'Order Note', 'woolentor' ),
-                    'desc'        => __( 'You can change the Order notes field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Order notes field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Order notes', 'woolentor' ),
                     'class'=>'proelement',
@@ -922,7 +922,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'        => 'wl_checkout_placeorder_btn_txtp',
                     'label'       => __( 'Place order', 'woolentor' ),
-                    'desc'        => __( 'You can change the Place order field label. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'        => __( 'Change the label for the Place order field. <span>( Pro )</span>', 'woolentor' ),
                     'type'        => 'text',
                     'placeholder' => __( 'Place order', 'woolentor' ),
                     'class'=>'proelement',
@@ -957,7 +957,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'notification_posp',
                     'label'   => __( 'Position', 'woolentor' ),
-                    'desc'    => __( 'Sale Notification Position on frontend.( Top Left, Top Right, Bottom Right option are pro features ) <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Set the position of the Sales Notification.( Top Left, Top Right, Bottom Right option are pro features ) <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => 'bottomleft',
                     'options' => array(
@@ -969,7 +969,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'notification_layoutp',
                     'label'   => __( 'Image Position', 'woolentor' ),
-                    'desc'    => __( 'Notification Layout. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Set the image position of the notification. <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => 'imageleft',
                     'options' => array(
@@ -981,7 +981,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'notification_loadduration',
                     'label'   => __( 'Loading Time', 'woolentor' ),
-                    'desc'    => __( 'Notification Loading duration.', 'woolentor' ),
+                    'desc'    => __( 'Set the time duration to load the notifications.', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '3',
                     'options' => array(
@@ -1007,7 +1007,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'notification_time_intp',
                     'label'   => __( 'Time Interval', 'woolentor' ),
-                    'desc'    => __( 'Time between notifications. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Set the interval time between notifications. <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '4',
                     'options' => array(
@@ -1033,7 +1033,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'              => 'notification_limit',
                     'label'             => __( 'Limit', 'woolentor' ),
-                    'desc'              => __( 'Order Limit for notification.', 'woolentor' ),
+                    'desc'              => __( 'Set the number of notifications to display.', 'woolentor' ),
                     'min'               => 1,
                     'max'               => 100,
                     'default'           => '5',
@@ -1046,7 +1046,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'notification_uptodatep',
                     'label'   => __( 'Order Upto', 'woolentor' ),
-                    'desc'    => __( 'Do not show purchases older than.( More Options are Pro features ) <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Do not show purchases older than.( More Options are available in the Pro version ) <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => '7',
                     'options' => array(
@@ -1058,7 +1058,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'notification_inanimationp',
                     'label'   => __( 'Animation In', 'woolentor' ),
-                    'desc'    => __( 'Notification Enter Animation. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Choose entrance animation. <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => 'fadeInLeft',
                     'options' => array(
@@ -1070,7 +1070,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'notification_outanimationp',
                     'label'   => __( 'Animation Out', 'woolentor' ),
-                    'desc'    => __( 'Notification Out Animation. <span>( Pro )</span>', 'woolentor' ),
+                    'desc'    => __( 'Choose exit animation. <span>( Pro )</span>', 'woolentor' ),
                     'type'    => 'select',
                     'default' => 'fadeOutRight',
                     'options' => array(
@@ -1082,7 +1082,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'background_colorp',
                     'label' => __( 'Background Color', 'woolentor' ),
-                    'desc' => wp_kses_post( 'Notification Background Color. <span>( Pro )</span>', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Set the background color of the notification. <span>( Pro )</span>', 'woolentor' ),
                     'type' => 'color',
                     'class'       => 'notification_real proelement',
                 ),
@@ -1090,7 +1090,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'heading_colorp',
                     'label' => __( 'Heading Color', 'woolentor' ),
-                    'desc' => wp_kses_post( 'Notification Heading Color. <span>( Pro )</span>', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Set the heading color of the notification. <span>( Pro )</span>', 'woolentor' ),
                     'type' => 'color',
                     'class'       => 'notification_real proelement',
                 ),
@@ -1098,7 +1098,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'content_colorp',
                     'label' => __( 'Content Color', 'woolentor' ),
-                    'desc' => wp_kses_post( 'Notification Content Color. <span>( Pro )</span>', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Set the content color of the notification. <span>( Pro )</span>', 'woolentor' ),
                     'type' => 'color',
                     'class'       => 'notification_real proelement',
                 ),
@@ -1106,7 +1106,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'cross_colorp',
                     'label' => __( 'Cross Icon Color', 'woolentor' ),
-                    'desc' => wp_kses_post( 'Notification Cross Icon Color. <span>( Pro )</span>', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Set the cross icon color of the notification. <span>( Pro )</span>', 'woolentor' ),
                     'type' => 'color',
                     'class'       => 'proelement',
                 ),
@@ -1118,7 +1118,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'loadproductlimit',
                     'label' => __( 'Load Products in Elementor Addons', 'woolentor' ),
-                    'desc' => wp_kses_post( 'Load Products in Elementor Addons', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Set the number of products to load in Elementor Addons', 'woolentor' ),
                     'min'               => 1,
                     'max'               => 100,
                     'step'              => '1',
@@ -1131,6 +1131,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'ajaxsearch',
                     'label'  => __( 'Ajax Search Widget', 'woolentor' ),
+                    'desc' => wp_kses_post( 'AJAX Search Widget', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
                     'class'=>'woolentor_table_row',
@@ -1139,6 +1140,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'ajaxcart_singleproduct',
                     'label'  => __( 'Single Product Ajax Add To Cart', 'woolentor' ),
+                    'desc' => wp_kses_post( 'AJAX Add to Cart on Single Product page', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
                     'class'=>'woolentor_table_row',
@@ -1147,6 +1149,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'  => 'single_product_sticky_add_to_cartp',
                     'label'  => __( 'Single Product Sticky Add To Cart <span>( Pro )</span>', 'woolentor' ),
+                    'desc' => wp_kses_post( 'Sticky Add to Cart on Single Product page', 'woolentor' ),
                     'type'  => 'checkbox',
                     'default' => 'off',
                     'class'   => 'woolentor_table_row pro',
@@ -1163,7 +1166,7 @@ class Woolentor_Admin_Settings {
                 array(
                     'name'    => 'mini_cart_positionp',
                     'label'   => __( 'Mini Cart Position <span>( Pro )</span>', 'woolentor' ),
-                    'desc'    => esc_html__( 'Mini cart position on frontend.', 'woolentor' ),
+                    'desc'    => esc_html__( 'Set the position of the Mini Cart.', 'woolentor' ),
                     'type'    => 'select',
                     'default' => 'left',
                     'options' => array(
@@ -1412,7 +1415,7 @@ class Woolentor_Admin_Settings {
     function plugin_page() {
 
         echo '<div class="wrap">';
-            echo '<h2>'.esc_html__( 'Woolentor Settings','woolentor' ).'</h2>';
+            echo '<h2>'.esc_html__( 'WooLentor Settings','woolentor' ).'</h2>';
             $this->save_message();
             $this->settings_api->show_navigation();
             $this->settings_api->show_forms();
