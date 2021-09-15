@@ -6,8 +6,8 @@ class Woolentor_Template_Library{
 
     const TRANSIENT_KEY = 'woolentor_template_info';
 
-    public static $endpoint = 'https://demo.hasthemes.com/api/woolentor/layouts-free-89123/layoutinfofree.json';
-    public static $templateapi = 'https://demo.hasthemes.com/api/woolentor/layouts-free-89123/%s.json';
+    public static $endpoint = WOOLENTOR_ADDONS_PL_URL.'includes/admin/json/layoutinfofree.json';
+    public static $templateapi = 'https://api.hasthemes.com/api/woolentor/layouts-free-89123/%s.json';
 
     public static $api_args = [];
 
@@ -70,6 +70,7 @@ class Woolentor_Template_Library{
                 'timeout'    => $force_update ? 25 : 10,
                 'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url(),
                 'body'       => $body_args,
+                'sslverify'  => false,
             ]
         );
         $response = json_decode( wp_remote_retrieve_body( $request ), true );
@@ -79,7 +80,7 @@ class Woolentor_Template_Library{
     /**
      * Retrieve template library and save as a transient.
      */
-    public static function set_templates_info( $force_update = true ) {
+    public static function set_templates_info( $force_update = false ) {
         $transient = get_transient( self::TRANSIENT_KEY );
 
         if ( ! $transient || $force_update ) {
@@ -91,8 +92,8 @@ class Woolentor_Template_Library{
     /**
      * Get template info.
      */
-    public function get_templates_info( $force_update = true ) {
-        if ( ! get_transient( self::TRANSIENT_KEY ) || $force_update ) {
+    public function get_templates_info( $force_update = false ) {
+        if ( !get_transient( self::TRANSIENT_KEY ) || $force_update ) {
             self::set_templates_info( true );
         }
         return get_transient( self::TRANSIENT_KEY );

@@ -83,7 +83,7 @@ class Assets_Management{
         wp_register_script(
             'woolentor-widgets-scripts',
             WOOLENTOR_ADDONS_PL_URL . 'assets/js/woolentor-widgets-active.js',
-            array('jquery'),
+            array( 'jquery', 'slick' ),
             WOOLENTOR_VERSION,
             TRUE
         );

@@ -28,7 +28,7 @@
                 <div class="htbanner-desc">
                     <h3><?php esc_html_e( 'WooLentor Templates Library', 'woolentor' ); ?></h3>
                     <?php
-                        $alltemplates = sizeof( Woolentor_Template_Library::instance()->get_templates_info( true )['templates'] ) ? sizeof( Woolentor_Template_Library::instance()->get_templates_info( true )['templates'] ) : 0;
+                        $alltemplates = sizeof( Woolentor_Template_Library::instance()->get_templates_info()['templates'] ) ? sizeof( Woolentor_Template_Library::instance()->get_templates_info()['templates'] ) : 0;
                     ?>
                     <?php if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') ){ ?>
                         <p><?php esc_html_e( '7 Templates are Free and 27 Templates are Premium', 'woolentor' ); ?></p>
@@ -43,7 +43,7 @@
         </div>
         <!-- Top banner area end -->
 
-        <?php if( Woolentor_Template_Library::instance()->get_templates_info( true )['templates'] ): ?>
+        <?php if( Woolentor_Template_Library::instance()->get_templates_info()['templates'] ): ?>
             
             <div class="htmega-topbar">
                 <span id="htmegaclose">&larr; <?php esc_html_e( 'Back to Library', 'woolentor' ); ?></span>
@@ -52,7 +52,7 @@
 
             <ul id="tp-grid" class="tp-grid">
 
-                <?php foreach ( Woolentor_Template_Library::instance()->get_templates_info( true )['templates'] as $httemplate ): 
+                <?php foreach ( Woolentor_Template_Library::instance()->get_templates_info(false)['templates'] as $httemplate ): 
                     
                     $allcat = explode( ' ', $httemplate['category'] );
 

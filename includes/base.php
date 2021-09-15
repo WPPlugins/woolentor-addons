@@ -74,7 +74,7 @@ class Base {
 
         // Promo Banner
         if( is_admin() ){
-            if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && ( \Woolentor_Template_Library::instance()->get_templates_info( true )['notices'][0]['status'] == 1 ) ){
+            if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && ( \Woolentor_Template_Library::instance()->get_templates_info()['notices'][0]['status'] == 1 ) ){
                 if ( isset( $_GET['woolentor-dismiss'] ) && check_admin_referer( 'woolentor-dismiss-' . get_current_user_id() ) ) {
                     add_action( 'admin_head', [ $this, 'dismiss' ] );
                 }
@@ -172,11 +172,11 @@ class Base {
         if( get_user_meta( get_current_user_id(), 'woolentor_dismissed_notice_id', true ) ){
             return;
         }
-        if( \Woolentor_Template_Library::instance()->get_templates_info( true )['notices'] ){
+        if( \Woolentor_Template_Library::instance()->get_templates_info()['notices'] ){
             $dismissbtn = '<a href="'.esc_url( wp_nonce_url( add_query_arg( 'woolentor-dismiss', 'dismiss_admin_notices' ), 'woolentor-dismiss-' . get_current_user_id() ) ).'">
                 <button type="button" class="notice-dismiss"><span class="screen-reader-text">'.esc_html__( 'Dismiss this notice.', 'woolentor' ).'</span></button>
             </a>';
-            foreach ( \Woolentor_Template_Library::instance()->get_templates_info( true )['notices'] as $notices ) {
+            foreach ( \Woolentor_Template_Library::instance()->get_templates_info()['notices'] as $notices ) {
                printf( '<div class="woolentor-admin-notice notice notice-warning"><a href="%1$s" target="_blank"><img src="%2$s" alt="%3$s"></a><p>%4$s</p>%5$s</div>', $notices['bannerlink'], $notices['bannerimage'], $notices['title'], $notices['description'], $dismissbtn );
             }
         }
