@@ -154,7 +154,7 @@ class WL_Image_Marker_Element extends Widget_Base {
                 'image_marker_list',
                 [
                     'type'    => Controls_Manager::REPEATER,
-                    'fields'  => array_values( $repeater->get_controls() ),
+                    'fields'  => $repeater->get_controls(),
                     'default' => [
                         [
                             'marker_title' => __( 'Marker #1', 'woolentor' ),

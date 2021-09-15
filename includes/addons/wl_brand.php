@@ -104,7 +104,7 @@ class WL_Brand_Element extends Widget_Base {
                 'brand_list',
                 [
                     'type'    => Controls_Manager::REPEATER,
-                    'fields'  => array_values( $repeater->get_controls() ),
+                    'fields'  => $repeater->get_controls(),
                     'default' => [
                         [
                             'brand_title' => esc_html__( 'Brand Title', 'woolentor' ),

@@ -11,6 +11,7 @@ class Woolentor_Admin_Settings {
 
         add_action( 'admin_init', [ $this, 'admin_init' ] );
         add_action( 'admin_menu', [ $this, 'admin_menu' ], 220 );
+        
         add_action( 'wsa_form_bottom_woolentor_general_tabs', [ $this, 'woolentor_html_general_tabs' ] );
         add_action( 'wsa_form_top_woolentor_elements_tabs', [ $this, 'woolentor_html_popup_box' ] );
         add_action( 'wsa_form_bottom_woolentor_themes_library_tabs', [ $this, 'woolentor_html_themes_library_tabs' ] );
@@ -527,6 +528,22 @@ class Woolentor_Admin_Settings {
                     'type'  => 'checkbox',
                     'default' => 'on',
                     'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'wl_product_expanding_gridp',
+                    'label'  => __( 'Product Expanding Grid <span>( Pro )</span>', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
+                ),
+
+                array(
+                    'name'  => 'wl_product_filterable_gridp',
+                    'label'  => __( 'Product Filterable Grid <span>( Pro )</span>', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
                 ),
 
                 array(

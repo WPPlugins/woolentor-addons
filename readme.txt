@@ -295,6 +295,10 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+= Version: 1.8.1 - Date: 2021-02-03 =
+* Fixed Repeater field console error issue.
+* Minor bug fixed.
+
 = Version: 1.8.0 - Date: 2021-01-9 =
 * Fixed product shortcode issue.
 

@@ -463,7 +463,7 @@ class WL_OnePage_Slider_Element extends Widget_Base {
                 'slider_list',
                 [
                     'type'    => Controls_Manager::REPEATER,
-                    'fields'  => array_values( $repeater->get_controls() ),
+                    'fields'  => $repeater->get_controls(),
                     'default' => [
                         [
                             'slider_title' => esc_html__( 'Boho Dreams', 'woolentor' ),

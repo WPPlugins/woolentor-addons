@@ -238,6 +238,7 @@ function woolentor_get_product_category_list( $id = null, $taxonomy = 'product_c
             break;
         }else{ continue; }
     }
+    
 }
 
 /*

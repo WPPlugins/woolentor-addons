@@ -143,7 +143,7 @@ class WL_Faq_Element extends Widget_Base {
                 'accordion_list',
                 [
                     'type'    => Controls_Manager::REPEATER,
-                    'fields'  => array_values( $repeater->get_controls() ),
+                    'fields'  => $repeater->get_controls(),
                     'default' => [
                         [
                             'title' => esc_html__( 'Words To Live By', 'woolentor' ),

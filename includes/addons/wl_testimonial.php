@@ -134,7 +134,7 @@ class WL_Testimonial_Element extends Widget_Base {
                     'condition'=>[
                         'testimonial_type' => 'custom',
                     ],
-                    'fields'  => array_values( $repeater->get_controls() ),
+                    'fields'  => $repeater->get_controls(),
                     'default' => [
 
                         [
