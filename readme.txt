@@ -295,6 +295,14 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+= Version: 1.8.0 - Date: 2021-01-9 =
+* Fixed product shortcode issue.
+
+= Version: 1.7.9 - Date: 2021-01-7 =
+* Fixed archive page broken issue.
+* Fixed search results page issue.
+* Fixed product ordering issue on the shop page.
+
 = Version: 1.7.8 - Date: 2020-12-27 =
 * Minor Bug fixed addon added
 

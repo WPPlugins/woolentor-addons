@@ -48,6 +48,6 @@ global $post;
 			do_action( 'woolentor_woocommerce_product_content', $post );
 		?>
 	</div>
-</div><!-- #product-<?php the_ID(); ?> -->
+</div><!-- #product-<?php //the_ID(); ?> -->
 
 <?php do_action( 'woocommerce_after_single_product' ); ?>

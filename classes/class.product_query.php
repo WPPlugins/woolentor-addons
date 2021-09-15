@@ -88,17 +88,6 @@ class WooLentorProductQuery{
                 $query_args['paged'] = intval( $_GET['paged'] );
             }
 
-            if ( isset( $_GET['orderby'] ) ) {
-                $ordering_args = WC()->query->get_catalog_ordering_args();
-            } else {
-                $ordering_args = WC()->query->get_catalog_ordering_args( $query_args['orderby'], $query_args['order'] );
-            }
-            $query_args['orderby'] = $ordering_args['orderby'];
-            $query_args['order'] = $ordering_args['order'];
-            if ( $ordering_args['meta_key'] ) {
-                $query_args['meta_key'] = $ordering_args['meta_key'];
-            }
-
             if( isset( $_GET['wlorder_by'] ) ){
                 if( in_array( $_GET['wlorder_by'], [ '_price', 'total_sales', '_wc_average_rating' ] ) ) {
                     
@@ -117,6 +106,18 @@ class WooLentorProductQuery{
 
         }
 
+        if ( isset( $_GET['orderby'] ) ) {
+            $ordering_args = WC()->query->get_catalog_ordering_args();
+        } else {
+            $ordering_args = WC()->query->get_catalog_ordering_args( $query_args['orderby'], $query_args['order'] );
+        }
+        $query_args['orderby'] = $ordering_args['orderby'];
+        $query_args['order'] = $ordering_args['order'];
+
+        if ( $ordering_args['meta_key'] ) {
+            $query_args['meta_key'] = $ordering_args['meta_key'];
+        }
+
         // Search Result
         if ( isset( $_GET['q'] ) || isset( $_GET['s'] ) ) {
             $s = !empty( $_GET['s'] ) ? $_GET['s'] : '';
@@ -126,7 +127,8 @@ class WooLentorProductQuery{
 
         // Taxonomy Taxquery
         $termobj = get_queried_object();
-        if( isset( $termobj->taxonomy ) ){
+        $get_all_taxonomies = woolentor_get_taxonomies();
+        if( isset( $termobj->taxonomy ) && is_tax( $termobj->taxonomy ) && array_key_exists( $termobj->taxonomy, $get_all_taxonomies ) ){
             $term_id = $termobj->term_id;
             $query_args['tax_query'] = array(
                 array(

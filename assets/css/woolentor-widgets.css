@@ -1615,6 +1615,10 @@
 }
 
 /* Category List */
+.elementor-widget-woolentor-custom-product-archive .woocommerce[class*=' columns-'] .product {
+    max-width: inherit;
+    margin: 0;
+}
 .wl-row{
   display: -ms-flexbox;
   display: -webkit-box;

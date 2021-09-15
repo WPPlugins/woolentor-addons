@@ -78,7 +78,7 @@ final class Base {
         // Check WooCommerce
         if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
             add_action('admin_notices', [ $this, 'admin_notic_missing_woocommerce' ] );
-            return ;
+            return;
         }
 
         // Plugins Setting Page
@@ -96,7 +96,7 @@ final class Base {
                 if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && ( \Woolentor_Template_Library::instance()->get_templates_info()['notices'][0]['status'] == 1 ) ){
                     add_action( 'wp_ajax_woolentor_pro_notice', [ $this, 'ajax_dismiss' ] );
                     add_action( 'admin_notices', [ $this, 'admin_promo_notice' ] );
-                    return ;
+                    return;
                 }
             }
         }
