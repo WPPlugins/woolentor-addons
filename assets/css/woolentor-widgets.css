@@ -1157,7 +1157,9 @@
       -ms-flex-pack: start;
           justify-content: flex-start;
   position: static;
-  margin-top: 20px;
+}
+.ht-products .ht-product.ht-product-action-bottom-content .ht-product-inner .ht-product-ratting-wrap + .ht-product-action {
+  margin-top: 20px !important;
 }
 
 .ht-products .ht-product.ht-product-action-bottom-content .ht-product-inner .ht-product-action ul {
@@ -1367,7 +1369,7 @@
 .ht-products .ht-product.ht-product-category-right-bottom .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-categories {
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: 55px;
   margin: 0;
   width: 100%;
 }
@@ -2016,6 +2018,10 @@
   width: auto;
   display: inline-block;
   height: auto;
+}
+
+.woolentor-myaccount-form-login .form-row{
+  display: block;
 }
 
 /* Product Video Gallery */
@@ -3813,6 +3819,11 @@ h2.wl_filter_title {
     height: 37px;
     line-height: 35px;
     border-radius: 50%;
+    text-align: center;
+}
+
+.wl_product-accordion-content .price ins{
+  background: transparent;
 }
 /*=================================
 =          Product Css            =

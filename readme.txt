@@ -295,7 +295,10 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
-= Version: 1.7.7 - Date: 2020-12-08 =
+= Version: 1.7.8 - Date: 2020-12-27 =
+* Minor Bug fixed addon added
+
+= Version: 1.7.7 - Date: 2020-12-26 =
 * Store Features addon added
 * Faq addon added
 * Testimonial addon added
@@ -303,7 +306,7 @@ Elementor Pro is not required. But you can use wooLentor with Elementor free & P
 * Category Grid addon added
 * Minor Bug fixed addon added
 
-= Version: 1.7.6 - Date: 2020-12-08 =
+= Version: 1.7.6 - Date: 2020-12-25 =
 * Capability to customize the search results page.
 * SG Optimizer plugin Compatibility.
 * Product filter issue solved.

@@ -117,8 +117,25 @@ class WooLentorProductQuery{
 
         }
 
-        if ( isset( $_GET['q'] ) ) {
-            $query_args['s'] = !empty( $_GET['q'] ) ? $_GET['q'] : '';
+        // Search Result
+        if ( isset( $_GET['q'] ) || isset( $_GET['s'] ) ) {
+            $s = !empty( $_GET['s'] ) ? $_GET['s'] : '';
+            $q = !empty( $_GET['q'] ) ? $_GET['q'] : '';
+            $query_args['s'] = !empty( $q ) ? $q : $s;
+        }
+
+        // Taxonomy Taxquery
+        $termobj = get_queried_object();
+        if( isset( $termobj->taxonomy ) ){
+            $term_id = $termobj->term_id;
+            $query_args['tax_query'] = array(
+                array(
+                    'taxonomy' => $termobj->taxonomy,
+                    'terms' => $term_id,
+                    'field' => 'term_id',
+                    'include_children' => true
+                )
+            );
         }
 
         return $query_args;
