@@ -80,6 +80,9 @@ class Widgets_Control{
                 'wb_product_call_for_price',
                 'wb_product_suggest_price',
                 'wb_product_qr_code',
+                'product_curvy',
+                'product_image_accordion',
+                'product_accordion',
             );
         }else{ $wlb_element  = array(); }
         $wl_element_manager = array_merge( $wl_element_manager, $wlb_element );

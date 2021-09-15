@@ -250,6 +250,30 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'  => 'product_curvy',
+                    'label'  => __( 'WL: Product Curvy', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'product_image_accordion',
+                    'label'  => __( 'WL: Product Image Accordion', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'product_accordion',
+                    'label'  => __( 'WL: Product Accordion', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
                     'name'  => 'add_banner',
                     'label'  => __( 'Ads Banner', 'woolentor' ),
                     'type'  => 'checkbox',

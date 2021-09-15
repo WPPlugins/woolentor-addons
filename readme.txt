@@ -117,6 +117,12 @@ Elementor Pro is not required. But you can use wooLentor with Elementor free & P
 
 == Changelog ==
 
+= Version: 1.7.0 - Date: 2020-09-15 =
+* Product Curvy addon added
+* Product accordion addon added
+* Product image with accordion added
+* Capability With the latest WordPress and WooCommerce.
+
 = Version: 1.6.9 - Date: 2020-01-02 =
 * Capability With the latest WordPress and WooCommerce.
 * Bug Fixing
