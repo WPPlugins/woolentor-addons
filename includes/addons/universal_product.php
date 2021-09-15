@@ -22,6 +22,16 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         return [ 'woolentor-addons' ];
     }
 
+    public function get_style_depends(){
+        return [
+            'htflexboxgrid',
+            'font-awesome',
+            'simple-line-icons',
+            'slick',
+            'woolentor-widgets',
+        ];
+    }
+
     public function get_script_depends() {
         return [
             'slick',

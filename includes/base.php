@@ -282,7 +282,9 @@ class Base {
 
         // Single Product Ajax cart
         if( woolentor_get_option( 'ajaxcart_singleproduct', 'woolentor_others_tabs', 'off' ) == 'on' ){
-            require( WOOLENTOR_ADDONS_PL_PATH. 'classes/class.single_product_ajax_add_to_cart.php' );
+            if ( 'yes' === get_option('woocommerce_enable_ajax_add_to_cart') ) {
+                require( WOOLENTOR_ADDONS_PL_PATH. 'classes/class.single_product_ajax_add_to_cart.php' );
+            }
         }
 
 

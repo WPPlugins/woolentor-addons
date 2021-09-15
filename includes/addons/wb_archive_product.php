@@ -21,6 +21,12 @@ class Woolentor_Elementor_Widget_Archive_Product extends Widget_Base {
         return [ 'woolentor-addons' ];
     }
 
+    public function get_style_depends(){
+        return [
+            'woolentor-widgets',
+        ];
+    }
+
     protected function _register_controls() {
 
         $this->start_controls_section(

@@ -1685,6 +1685,9 @@
   font-weight: normal;
   line-height: 1;
 }
+#htwlquick-viewmodal.woocommerce .ht-qwick-view-left .images{
+  float: left !important;
+}
 .ht-quick-view-thumbnails .ht-quick-thumb-single {
   cursor: pointer;
   padding: 0 2px;

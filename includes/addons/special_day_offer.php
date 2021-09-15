@@ -16,8 +16,15 @@ class Woolentor_Elementor_Widget_Special_day_Banner extends Widget_Base {
     public function get_icon() {
         return 'eicon-image';
     }
+
     public function get_categories() {
         return [ 'woolentor-addons' ];
+    }
+
+    public function get_style_depends(){
+        return [
+            'woolentor-widgets',
+        ];
     }
 
     protected function _register_controls() {

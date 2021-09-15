@@ -22,6 +22,12 @@ class WL_Product_Video_Gallery_ELement extends Widget_Base {
         return array( 'woolentor-addons' );
     }
 
+    public function get_style_depends(){
+        return [
+            'woolentor-widgets',
+        ];
+    }
+
     public function get_script_depends() {
         return [
             'woolentor-widgets-scripts',

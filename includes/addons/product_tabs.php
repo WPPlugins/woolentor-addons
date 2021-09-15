@@ -22,6 +22,16 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
         return [ 'woolentor-addons' ];
     }
 
+    public function get_style_depends(){
+        return [
+            'htflexboxgrid',
+            'font-awesome',
+            'simple-line-icons',
+            'slick',
+            'woolentor-widgets',
+        ];
+    }
+
     public function get_script_depends() {
         return [
             'woolentor-widgets-scripts',
@@ -1460,7 +1470,14 @@ class Woolentor_Product_Tabs_Widget extends Widget_Base {
                 
             <?php
                 $j=0;
-                foreach( $product_cats as $cats ):
+                $tabcatargs = array(
+                    'orderby'    => 'name',
+                    'order'      => 'ASC',
+                    'hide_empty' => true,
+                    'slug'       => $product_cats,
+                );
+                $tabcat_fach = get_terms( 'product_cat', $tabcatargs );
+                foreach( $tabcat_fach as $cats ):
                     $j++;
                     $field_name = is_numeric($product_cats[0])?'term_id':'slug';
                     $args['tax_query'] = array(

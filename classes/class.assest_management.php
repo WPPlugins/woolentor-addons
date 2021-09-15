@@ -24,82 +24,119 @@ class Assets_Management{
     public function init() {
 
         // Register Scripts
-        add_action( 'wp_enqueue_scripts', [ $this, 'register_scripts' ] );
+        add_action( 'wp_enqueue_scripts', [ $this, 'register_assets' ] );
+        add_action( 'admin_enqueue_scripts', [ $this, 'register_assets' ] );
 
         // Frontend Scripts
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_frontend_scripts' ] );
 
     }
 
-    // Register frontend scripts
-    public function register_scripts(){
-        
-        // Register Css file
-        wp_register_style(
-            'htflexboxgrid',
-            WOOLENTOR_ADDONS_PL_URL . 'assets/css/htflexboxgrid.css',
-            array(),
-            WOOLENTOR_VERSION
-        );
-        
-        wp_register_style(
-            'simple-line-icons',
-            WOOLENTOR_ADDONS_PL_URL . 'assets/css/simple-line-icons.css',
-            array(),
-            WOOLENTOR_VERSION
-        );
+    /**
+     * All available styles
+     *
+     * @return array
+     */
+    public function get_styles() {
 
-        wp_register_style(
-            'woolentor-widgets',
-            WOOLENTOR_ADDONS_PL_URL . 'assets/css/woolentor-widgets.css',
-            array(),
-            WOOLENTOR_VERSION
-        );
-
-        wp_register_style(
-            'slick',
-            WOOLENTOR_ADDONS_PL_URL . 'assets/css/slick.css',
-            array(),
-            WOOLENTOR_VERSION
-        );
-
-        // Register JS file
-        wp_register_script(
-            'slick',
-            WOOLENTOR_ADDONS_PL_URL . 'assets/js/slick.min.js',
-            array('jquery'),
-            WOOLENTOR_VERSION,
-            TRUE
-        );
-
-        wp_register_script(
-            'countdown-min',
-            WOOLENTOR_ADDONS_PL_URL . 'assets/js/jquery.countdown.min.js',
-            array('jquery'),
-            WOOLENTOR_VERSION,
-            TRUE
-        );
-
-        wp_register_script(
-            'woolentor-widgets-scripts',
-            WOOLENTOR_ADDONS_PL_URL . 'assets/js/woolentor-widgets-active.js',
-            array( 'jquery', 'slick' ),
-            WOOLENTOR_VERSION,
-            TRUE
-        );
+        $style_list = [
+            'htflexboxgrid' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/htflexboxgrid.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'simple-line-icons-wl' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/simple-line-icons.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'font-awesome-four' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/font-awesome.min.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-widgets' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/woolentor-widgets.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'slick' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/slick.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-widgets-rtl' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/woolentor-widgets-rtl.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+            'woolentor-ajax-search' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/addons/ajax-search/css/ajax-search.css',
+                'version' => WOOLENTOR_VERSION
+            ],
+        ];
+        return $style_list;
 
     }
 
-    // Enqueue frontend scripts
-    public function enqueue_frontend_scripts() {
-        // CSS File
-        wp_enqueue_style( 'htflexboxgrid' );
-        wp_enqueue_style( 'font-awesome' );
-        wp_enqueue_style( 'simple-line-icons' );
-        wp_enqueue_style( 'slick' );
-        wp_enqueue_style( 'woolentor-widgets' );
-        if ( is_rtl() ) {
-          wp_enqueue_style(  'woolentor-widgets-rtl',  WOOLENTOR_ADDONS_PL_URL . 'assets/css/woolentor-widgets-rtl.css', array(), WOOLENTOR_VERSION );
+    /**
+     * All available scripts
+     *
+     * @return array
+     */
+    public function get_scripts() {
+
+        $script_list = [
+            'slick' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/slick.min.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'countdown-min' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/jquery.countdown.min.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'woolentor-widgets-scripts' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/woolentor-widgets-active.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery','slick' ]
+            ],
+            'jquery-nicescroll' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/addons/ajax-search/js/jquery.nicescroll.min.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            'woolentor-ajax-search' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/addons/ajax-search/js/ajax-search.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'woolentor-widgets-scripts' ]
+            ],
+            'jquery-single-product-ajax-cart' =>[
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/single_product_ajax_add_to_cart.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery' ]
+            ],
+            
+        ];
+
+        return $script_list;
+
+    }
+
+    /**
+     * Register scripts and styles
+     *
+     * @return void
+     */
+    public function register_assets() {
+        $scripts = $this->get_scripts();
+        $styles  = $this->get_styles();
+
+        // Register Scripts
+        foreach ( $scripts as $handle => $script ) {
+            $deps = ( isset( $script['deps'] ) ? $script['deps'] : false );
+            wp_register_script( $handle, $script['src'], $deps, $script['version'], true );
+        }
+
+        // Register Styles
+        foreach ( $styles as $handle => $style ) {
+            $deps = ( isset( $style['deps'] ) ? $style['deps'] : false );
+            wp_register_style( $handle, $style['src'], $deps, $style['version'] );
         }
 
         //Localize Scripts
@@ -107,42 +144,31 @@ class Assets_Management{
             'woolentorajaxurl' => admin_url( 'admin-ajax.php' ),
             'ajax_nonce'       => wp_create_nonce( 'woolentor_psa_nonce' ),
         );
-        wp_localize_script( 'jquery', 'woolentor_addons', $localizeargs );
+        wp_localize_script( 'woolentor-widgets-scripts', 'woolentor_addons', $localizeargs );
+        
+    }
 
-        // Ajax Search
-        if( woolentor_get_option( 'ajaxsearch', 'woolentor_others_tabs', 'off' ) == 'on' ){
-            wp_enqueue_style(
-                'woolentor-ajax-search',
-                WOOLENTOR_ADDONS_PL_URL . 'assets/addons/ajax-search/css/ajax-search.css',
-                WOOLENTOR_VERSION
-            );
-            wp_enqueue_script(
-                'jquery-nicescroll',
-                WOOLENTOR_ADDONS_PL_URL . 'assets/addons/ajax-search/js/jquery.nicescroll.min.js',
-                array( 'jquery' ),
-                WOOLENTOR_VERSION,
-                TRUE
-            );
-            wp_enqueue_script(
-                'woolentor-ajax-search',
-                WOOLENTOR_ADDONS_PL_URL . 'assets/addons/ajax-search/js/ajax-search.js',
-                array('jquery'),
-                WOOLENTOR_VERSION,
-                TRUE
-            );
+    /**
+     * [enqueue_frontend_scripts Load frontend scripts]
+     * @return [void]
+     */
+    public function enqueue_frontend_scripts() {
+
+        $current_theme = wp_get_theme( 'oceanwp' );
+        // CSS File
+        if ( $current_theme->exists() ){
+            wp_enqueue_style( 'font-awesome-four' );
+        }else{
+            wp_enqueue_style( 'font-awesome' );
         }
-
-        // Single Product Ajax Add to Cart
-        if( woolentor_get_option( 'ajaxcart_singleproduct', 'woolentor_others_tabs', 'off' ) == 'on' ){
-            if ( 'yes' === get_option('woocommerce_enable_ajax_add_to_cart') ) {
-                wp_enqueue_script(
-                    'jquery-single-product-ajax-cart',
-                    WOOLENTOR_ADDONS_PL_URL . 'assets/js/single_product_ajax_add_to_cart.js',
-                    array( 'jquery' ),
-                    WOOLENTOR_VERSION,
-                    TRUE
-                );
-            }
+        wp_enqueue_style( 'simple-line-icons-wl' );
+        wp_enqueue_style( 'htflexboxgrid' );
+        wp_enqueue_style( 'slick' );
+        wp_enqueue_style( 'woolentor-widgets' );
+        
+        // If RTL
+        if ( is_rtl() ) {
+            wp_enqueue_style(  'woolentor-widgets-rtl' );
         }
 
     }

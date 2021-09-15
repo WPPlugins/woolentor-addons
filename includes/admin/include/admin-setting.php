@@ -209,6 +209,18 @@ class Woolentor_Admin_Settings {
                     'class'=>'proelement',
                 ),
 
+                array(
+                    'name'    => 'productquickviewp',
+                    'label'   => esc_html__( 'Quick View Template', 'woolentor-pro' ),
+                    'desc'    => __( 'You can select Custom quick view layout <span>( Pro )</span>', 'woolentor-pro' ),
+                    'type'    => 'select',
+                    'default' => '0',
+                    'options' => array(
+                        'select'=>'Select Template',
+                    ),
+                    'class'=>'proelement',
+                ),
+
             ),
 
             'woolentor_elements_tabs' => array(

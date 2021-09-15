@@ -21,6 +21,12 @@ class WL_Product_Image_Element extends Widget_Base {
         return array( 'woolentor-addons' );
     }
 
+    public function get_style_depends(){
+        return [
+            'woolentor-widgets',
+        ];
+    }
+
     protected function _register_controls() {
 
         // Product Image Style

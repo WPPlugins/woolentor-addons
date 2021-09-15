@@ -21,6 +21,12 @@ class Woolentor_Elementor_Widget_Add_Banner extends Widget_Base {
         return [ 'woolentor-addons' ];
     }
 
+    public function get_style_depends(){
+        return [
+            'woolentor-widgets',
+        ];
+    }
+
     protected function _register_controls() {
 
         $this->start_controls_section(

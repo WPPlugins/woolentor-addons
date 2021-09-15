@@ -338,7 +338,9 @@ if( class_exists('WooCommerce') ){
             $id      = ( int ) $_POST['id'];
             $post    = get_post( $id );
             $product = get_product( $id );
-            if ( $product ) { include WOOLENTOR_ADDONS_PL_PATH.'includes/quickview-content.php'; }
+            if ( $product ) { 
+                include ( apply_filters( 'woolentor_quickview_tmp', WOOLENTOR_ADDONS_PL_PATH.'includes/quickview-content.php' ) ); 
+            }
         }
         wp_die();
     }

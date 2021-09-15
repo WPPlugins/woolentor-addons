@@ -98,6 +98,10 @@ class WooLentor_Ajax_Search_Base{
 	 */
 	public function shortcode( $atts = array(), $content = '' ) {
 		
+		wp_enqueue_style( 'woolentor-ajax-search' );
+        wp_enqueue_script( 'jquery-nicescroll' );
+        wp_enqueue_script( 'woolentor-ajax-search' );
+
 		extract( shortcode_atts( array(
 			'limit' => 10,
 			'placeholder' => 'Search Products',

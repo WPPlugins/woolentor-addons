@@ -21,6 +21,12 @@ class WL_Product_Product_Data_Tabs_Element extends Widget_Base {
         return array( 'woolentor-addons' );
     }
 
+    public function get_style_depends(){
+        return [
+            'woolentor-widgets',
+        ];
+    }
+
     protected function _register_controls() {
 
         // Product Style
