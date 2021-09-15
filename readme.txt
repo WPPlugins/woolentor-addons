@@ -2,8 +2,8 @@
 Contributors: hasthemes, htplugins, devitemsllc
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.5
-Stable tag: 1.6.8
+Tested up to: 5.5.1
+Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,10 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.6.9 - Date: 2020-01-02 =
+* Capability With the latest WordPress and WooCommerce.
+* Bug Fixing
 
 = Version: 1.6.8 - Date: 2020-08-13 =
 * Capability With the latest WordPress and WooCommerce.

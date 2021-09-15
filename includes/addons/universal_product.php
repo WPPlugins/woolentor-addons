@@ -274,7 +274,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $this->add_control(
                 'hide_product_ratting',
                 [
-                    'label'     => __( 'Ratting Hide', 'woolentor' ),
+                    'label'     => __( 'Rating Hide', 'woolentor' ),
                     'type'      => Controls_Manager::SWITCHER,
                     'selectors' => [
                         '{{WRAPPER}} .ht-product-inner .ht-product-ratting-wrap' => 'display: none !important;',

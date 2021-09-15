@@ -666,6 +666,14 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'  => 'wl_product_advance_thumbnails_zoom_p',
+                    'label'  => __( 'Product Zoom<span>( Pro )</span>', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'woolentor_table_row pro',
+                ),
+
+                array(
                     'name'  => 'wl_social_sherep',
                     'label'  => __( 'Product Social Share <span>( Pro )</span>', 'woolentor' ),
                     'type'  => 'checkbox',

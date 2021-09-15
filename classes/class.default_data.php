@@ -1,6 +1,6 @@
 <?php
 /**
-* 
+* WooLentor_Default_Data
 */
 class WooLentor_Default_Data{
 
@@ -153,9 +153,6 @@ class WooLentor_Default_Data{
 
             case 'wl-single-product-image':
                 ob_start();
-                if ( $product->is_on_sale() ) { 
-                    echo apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'woolentor' ) . '</span>', $post, $product ); 
-                }
                 $columns = apply_filters( 'woocommerce_product_thumbnails_columns', 4 );
                 $thumbnail_id = $product->get_image_id();
                 $wrapper_classes = apply_filters( 'woocommerce_single_product_image_gallery_classes', array(
