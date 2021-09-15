@@ -330,6 +330,14 @@ final class Base {
         if( is_admin() ){
             require( WOOLENTOR_ADDONS_PL_PATH.'includes/custom-metabox.php' );
             require( WOOLENTOR_ADDONS_PL_PATH.'includes/admin/admin-init.php' );
+
+            // Post Duplicator
+            if( !is_plugin_active('ht-mega-for-elementor/htmega_addons_elementor.php') ){
+                if( woolentor_get_option( 'postduplicator', 'woolentor_others_tabs', 'off' ) === 'on' ){
+                    require_once ( WOOLENTOR_ADDONS_PL_PATH.'classes/class.post-duplicator.php' );
+                }
+            }
+
         }
 
         // Builder File

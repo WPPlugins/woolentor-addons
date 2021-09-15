@@ -1322,6 +1322,32 @@ class Woolentor_Admin_Settings {
             'woolentor_buy_pro_tabs' => array(),
 
         );
+
+        // Post Duplicator Condition
+        if( !is_plugin_active('ht-mega-for-elementor/htmega_addons_elementor.php') ){
+            $settings_fields['woolentor_others_tabs'][] = [
+                'name'  => 'postduplicator',
+                'label'  => esc_html__( 'Post Duplicator', 'woolentor-pro' ),
+                'type'  => 'checkbox',
+                'default'=>'off',
+                'class'=>'woolentor_table_row',
+            ];
+
+            if( woolentor_get_option( 'postduplicator', 'woolentor_others_tabs', 'off' ) === 'on' ){
+                $post_types = woolentor_get_post_types( array('defaultadd'=>'all') );
+                if ( did_action( 'elementor/loaded' ) && defined( 'ELEMENTOR_VERSION' ) ) {
+                    $post_types['elementor_library'] = esc_html__( 'Templates', 'woolentor' );
+                }
+                $settings_fields['woolentor_others_tabs'][] = [
+                    'name'    => 'postduplicate_condition',
+                    'label'   => __( 'Post Duplicator Condition', 'woolentor' ),
+                    'desc'    => __( 'You can enable duplicator for individual post.', 'woolentor' ),
+                    'type'    => 'multiselect',
+                    'default' => '',
+                    'options' => $post_types,
+                ];
+            }
+        }
         
         return array_merge( $settings_fields );
     }

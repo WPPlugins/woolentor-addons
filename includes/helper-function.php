@@ -29,6 +29,29 @@ function woolentor_taxonomy_list( $taxonomy = 'product_cat' ){
     }
 }
 
+/*
+ * Get Post Type
+ * return array
+ */
+function woolentor_get_post_types( $args = [] ) {
+    $post_type_args = [
+        'show_in_nav_menus' => true,
+    ];
+    if ( ! empty( $args['post_type'] ) ) {
+        $post_type_args['name'] = $args['post_type'];
+    }
+    $_post_types = get_post_types( $post_type_args , 'objects' );
+
+    $post_types  = [];
+    if( !empty( $args['defaultadd'] ) ){
+        $post_types[ strtolower($args['defaultadd']) ] = ucfirst($args['defaultadd']);
+    }
+    foreach ( $_post_types as $post_type => $object ) {
+        $post_types[ $post_type ] = $object->label;
+    }
+    return $post_types;
+}
+
 
 /**
  * Get Post List
