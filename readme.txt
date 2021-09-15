@@ -2,8 +2,8 @@
 Contributors: hasthemes, htplugins, devitemsllc
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.4.1
-Stable tag: 1.6.6
+Tested up to: 5.4.2
+Stable tag: 1.6.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,10 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 1.6.7 - Date: 2020-07-22 =
+* Image marker addon added.
+* Customer Review addon added.
 
 = Version: 1.6.6 - Date: 2020-07-04 =
 * Add to cart text showing option added in universal layout.

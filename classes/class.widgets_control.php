@@ -48,12 +48,14 @@ class Widgets_Control{
         $wl_element_manager = array(
             'product_tabs',
             'add_banner',
-            'special_day_offer'
+            'special_day_offer',
+            'wb_image_marker',
         );
         if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') ){
             $wl_element_manager[] = 'universal_product';
             $wl_element_manager[] = 'wl_category';
             $wl_element_manager[] = 'wl_brand';
+            $wl_element_manager[] = 'wb_customer_review';
         }
 
         // WooCommerce Builder

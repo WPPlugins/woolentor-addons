@@ -266,6 +266,22 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'  => 'wb_customer_review',
+                    'label'  => __( 'Customer Review', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
+                    'name'  => 'wb_image_marker',
+                    'label'  => __( 'Image Marker', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'on',
+                    'class'=>'woolentor_table_row',
+                ),
+
+                array(
                     'name'  => 'wl_category',
                     'label'  => __( 'Category List', 'woolentor' ),
                     'type'  => 'checkbox',
