@@ -2220,6 +2220,9 @@ span.wlvideo-button {
 }
 
 /* Sale Notification */
+.notifake{
+  max-width: 550px; 
+}
 .woolentor-notification-content {
   position: fixed;
   bottom: 10px;
@@ -4156,6 +4159,7 @@ h2.wl_filter_title {
 .wl_single-product-item.wl_left-item .product-thumbnail .images {
   height: 100%;
   width: 100%;
+  line-height: initial;
   -webkit-box-shadow: 0 0px 6px rgba(112, 112, 112, 0.2);
           box-shadow: 0 0px 6px rgba(112, 112, 112, 0.2);
   border-radius: 50%;

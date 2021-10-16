@@ -375,7 +375,7 @@ final class Base {
             require( WOOLENTOR_ADDONS_PL_PATH.'includes/wl_woo_shop.php' );
             require( WOOLENTOR_ADDONS_PL_PATH.'includes/archive_product_render.php' );           
             require( WOOLENTOR_ADDONS_PL_PATH.'includes/class.product_video_gallery.php' );
-            if( !is_admin() && !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && woolentor_get_option( 'enablerenamelabel', 'woolentor_rename_label_tabs', 'off' ) == 'on' ){
+            if( !is_admin() && woolentor_get_option( 'enablerenamelabel', 'woolentor_rename_label_tabs', 'off' ) == 'on' ){
                 require( WOOLENTOR_ADDONS_PL_PATH.'includes/rename_label.php' );
             }
             require( WOOLENTOR_ADDONS_PL_PATH.'classes/class.product_query.php' );
@@ -387,8 +387,17 @@ final class Base {
         }
 
         // Sale Notification
-        if( !is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') && woolentor_get_option( 'enableresalenotification', 'woolentor_sales_notification_tabs', 'off' ) == 'on' ){
-            require( WOOLENTOR_ADDONS_PL_PATH. 'includes/class.sale_notification.php' );
+        if( woolentor_get_option( 'enableresalenotification', 'woolentor_sales_notification_tabs', 'off' ) == 'on' && woolentor_get_option( 'notification_content_type', 'woolentor_sales_notification_tabs', 'actual' ) != 'fakes'){
+            
+        }
+
+        // Sale Notification
+        if( woolentor_get_option( 'enableresalenotification', 'woolentor_sales_notification_tabs', 'off' ) == 'on' ){
+            if( woolentor_get_option( 'notification_content_type', 'woolentor_sales_notification_tabs', 'actual' ) == 'fakes' ){
+                include( WOOLENTOR_ADDONS_PL_PATH. 'includes/class.sale_notification_fake.php' );
+            }else{
+                require( WOOLENTOR_ADDONS_PL_PATH. 'includes/class.sale_notification.php' );
+            }
         }
 
         // Single Product Ajax cart

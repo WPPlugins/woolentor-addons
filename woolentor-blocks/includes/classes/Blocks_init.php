@@ -17,6 +17,7 @@ class Blocks_init {
      * @var null
      */
     private static $_instance = null;
+    public static $blocksList = [];
 
     /**
      * [instance] Initializes a singleton instance
@@ -40,11 +41,24 @@ class Blocks_init {
      * Load Dynamic blocks
      */
     public function dynamic_blocks_include(){
-        foreach ( glob( WOOLENTOR_BLOCK_PATH . '/src/blocks/*/index.php' ) as $woolentor_block ) {
-            if( file_exists( $woolentor_block ) ){
-                require_once ( $woolentor_block );
+
+        $blockList = self::block_list();
+		$blockDir = WOOLENTOR_BLOCK_PATH . '/src/blocks/';
+
+		foreach ( $blockList as $key => $block ) {
+
+			$blockDirName = str_replace('woolentor/', '', trim(preg_replace('/\(.+\)/', '', $block['name'])));
+			$blockFilepath = $blockDir . $blockDirName . '/index.php';
+
+            if( $block['active'] === true ){
+                array_push( self::$blocksList, $blockDirName );
+                if( file_exists( $blockFilepath ) ){
+                    require_once ( $blockFilepath );
+                }
             }
-        }
+			
+		}
+
     }
 
     /**
@@ -53,47 +67,47 @@ class Blocks_init {
     public static function block_list(){
 
         $blockList = [
-            array(
+            'brand_logo' => array(
                 'label'  => 'Brand Logo',
                 'name'   => 'woolentor/brand-logo',
                 'active' => true,
             ),
-            array(
+            'category_grid' => array(
                 'label'  => 'Category Grid',
                 'name'   => 'woolentor/category-grid',
                 'active' => true,
             ),
-            array(
+            'image_marker' => array(
                 'label'  => 'Image Marker',
                 'name'   => 'woolentor/image-marker',
                 'active' => true,
             ),
-            array(
+            'special_day_offer' => array(
                 'label'  => 'Special Day Offer',
                 'name'   => 'woolentor/special-day-offer',
                 'active' => true,
             ),
-            array(
+            'store_feature' => array(
                 'label'  => 'Store Feature',
                 'name'   => 'woolentor/store-feature',
                 'active' => true,
             ),
-            array(
+            'product_tab' => array(
                 'label'  => 'Product tab',
                 'name'   => 'woolentor/product-tab',
                 'active' => true,
             ),
-            array(
+            'promo_banner' => array(
                 'label'  => 'Promo Banner',
                 'name'   => 'woolentor/promo-banner',
                 'active' => true,
             ),
-            array(
+            'faq' => array(
                 'label'  => 'FAQ',
                 'name'   => 'woolentor/faq',
                 'active' => true,
             ),
-            array(
+            'product_curvy' => array(
                 'label'  => 'Product Curvy',
                 'name'   => 'woolentor/product-curvy',
                 'active' => true,

@@ -2,8 +2,8 @@
 Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.8
-Stable tag: 1.9.7
+Tested up to: 5.8.1
+Stable tag: 1.9.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -241,19 +241,19 @@ The checkout process is the most important step in your customer’s journey, an
 
 == Extensions: ==
 
-<strong>❤️ [WishSuite](https://wordpress.org/plugins/wishsuite/)</strong>
+<strong>❤️ [WishSuite for WooCommerce Wishlist](https://wordpress.org/plugins/wishsuite/)</strong>
 WishSuite is a fantastic WordPress plugin that enables you to integrate the wishlist feature on your WooCommerce store. With the help of this extraordinary Wishlist plugin, you can provide a seamless shopping experience to your potential customers by allowing them to create a wishlist and add their desired products to that wishlist so that they find all their items in one place later.
 
-<strong>⚖️ [EverCompare](https://wordpress.org/plugins/ever-compare/)</strong>
+<strong>⚖️ [EverCompare for Product Compare](https://wordpress.org/plugins/ever-compare/)</strong>
 EverCompare is a wonderful WordPress plugin that lets you add a product comparison option to your WooCommerce store using which your store visitors will be able to compare different products in a table layout or a popup window. This allows them to check the differences among the products based on several attributes while helping them make the buying decision easier at the same time.
 
-<strong>💰 [Whols](https://wordpress.org/plugins/whols/)</strong>
+<strong>💰 [Whols for WooCommerce Wholesale](https://wordpress.org/plugins/whols/)</strong>
 Whols is an outstanding WordPress plugin for WooCommerce that allows store owners to set wholesale prices for the products of their online stores. This plugin enables you to show special wholesale prices to the wholesaler.
 
-<strong>📋 [JustTables](https://wordpress.org/plugins/just-tables/)</strong>
+<strong>📋 [JustTables for WooCommerce Product Table](https://wordpress.org/plugins/just-tables/)</strong>
 JustTables is an incredible WordPress plugin that lets you showcase all your WooCommerce products in a sortable and filterable table view. It allows your customers to easily navigate through different attributes of the products and compare them on a single page.
 
-<strong>💷 [Multi Currency](https://wordpress.org/plugins/wc-multi-currency/)</strong>
+<strong>💷 [Multi Currency for WooCommerce Currency Switcher](https://wordpress.org/plugins/wc-multi-currency/)</strong>
 Multi-Currency for WooCommerce is a prominent currency switcher plugin for WooCommerce. This plugin allows your website or online store visitors to switch to their preferred currency or their country’s currency.
 
 == WooLentor Pro Features: ==
@@ -322,14 +322,12 @@ Elementor Pro is not required. But you can use wooLentor with Elementor free & P
 
 == Changelog ==
 
-= Version: 1.9.7 - Date: 2021-09-15 =
-* Added responsive column option in some blocks.
-* Added image size option in category grid block.
-* Capability with polylang multi language plugin.
-* Solved product column issue.
-* Solved alignment icon showing issue.
-* Solved default data showing issue in elementor editor mode.
-* Improved category grid addon style option.
+= Version: 1.9.8 - Date: 2021-09-27 =
+* Added: Advance Rename Label Options.
+* Added: Advance Sale notifications.
+* Updated: Documentation link.
+* Removed: Unnecessary fields from Polylang config file.
+* Removed: Gutenberg blocks if Classic Editor is installed.
 
 = Version: 1.9.6 - Date: 2021-08-30 =
 * Added FAQ Block, Product Curvy Block.

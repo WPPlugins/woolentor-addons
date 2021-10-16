@@ -16,6 +16,7 @@ class Woolentor_Sale_Notification{
     function __construct(){
 
         add_action('wp_head',[ $this, 'woolentor_ajaxurl' ] );
+        add_action( 'wp_enqueue_scripts', [ $this, 'woolentor_inline_styles' ] );
 
         // ajax function
         add_action('wp_ajax_nopriv_woolentor_purchased_products', [ $this, 'purchased_new_products' ] );
@@ -32,12 +33,12 @@ class Woolentor_Sale_Notification{
         if ( ! $products ) {
             $args = array(
                 'post_type' => 'shop_order',
-                'post_status' => 'wc-completed, wc-pending, wc-processing, wc-on-hold',
+                'post_status' => array('wc-completed', 'wc-pending', 'wc-processing', 'wc-on-hold'),
                 'orderby' => 'ID',
                 'order' => 'DESC',
                 'posts_per_page' => woolentor_get_option( 'notification_limit','woolentor_sales_notification_tabs','5' ),
                 'date_query' => array(
-                    'after' => date('Y-m-d', strtotime('-'.'7'.' days'))
+                    'after' => date('Y-m-d', strtotime('-'.woolentor_get_option('notification_uptodate','woolentor_sales_notification_tabs','5' ).' days'))
                 )
             );
             $posts = get_posts($args);
@@ -116,19 +117,45 @@ class Woolentor_Sale_Notification{
         <?php
     }
 
+    // Inline CSS
+    function woolentor_inline_styles() {
+        wp_enqueue_style( 'woolentor-animate' );
+        $bgcolor = woolentor_get_option( 'background_color','woolentor_sales_notification_tabs', '#ffffff' );
+        $headingcolor = woolentor_get_option( 'heading_color','woolentor_sales_notification_tabs', '#000000' );
+        $contentcolor = woolentor_get_option( 'content_color','woolentor_sales_notification_tabs', '#7e7e7e' );
+        $crosscolor = woolentor_get_option( 'cross_color','woolentor_sales_notification_tabs', '#000000' );
+        $custom_css = "
+            .woolentor-notification-content{
+                background: {$bgcolor} !important;
+            }
+            .wlnotification_content h4,.wlnotification_content h6{
+                color: {$headingcolor} !important;
+            }
+            .wlnotification_content p,.woolentor-buyername{
+                color: {$contentcolor} !important;
+            }
+            .wlcross{
+                color: {$crosscolor} !important;
+            }";
+        wp_add_inline_style( 'woolentor-widgets', $custom_css );
+    }
+
     // Ajax request
     function woolentor_ajax_request() {
 
-        $duration       = (int)woolentor_get_option( 'notification_loadduration','woolentor_sales_notification_tabs', '3' )*1000;
-        $showing        = 5000;
-        $notposition    = 'bottomleft';
-        $notlayout      = 'imageleft';
+        $intervaltime  = (int)woolentor_get_option( 'notification_time_int','woolentor_sales_notification_tabs', '4' )*1000;
+        $duration      = (int)woolentor_get_option( 'notification_loadduration','woolentor_sales_notification_tabs', '3' )*1000;
+        $showing       = (int)woolentor_get_option( 'notification_time_showing','woolentor_sales_notification_tabs', '5' )*1000;
+        $inanimation   = woolentor_get_option( 'notification_inanimation','woolentor_sales_notification_tabs', 'fadeInLeft' );
+        $outanimation  = woolentor_get_option( 'notification_outanimation','woolentor_sales_notification_tabs', 'fadeOutRight' );
+        $notposition   = woolentor_get_option( 'notification_pos','woolentor_sales_notification_tabs', 'bottomleft' );
+        $notlayout     = woolentor_get_option( 'notification_layout','woolentor_sales_notification_tabs', 'imageleft' );
 
-        //Set Your Nonce
+        // Set Nonce
         $ajax_nonce = wp_create_nonce( "woolentor-ajax-request" );
         ?>
             <script>
-                jQuery( document ).ready( function( $ ) {
+                ;jQuery( document ).ready( function( $ ) {
 
                     var notposition = '<?php echo $notposition; ?>',
                         notlayout = ' '+'<?php echo $notlayout; ?>';
@@ -146,11 +173,11 @@ class Woolentor_Sale_Notification{
                         whatever: 1234
                     };
                     
-                    var intervaltime = 4000,
+                    var intervaltime = <?php echo $intervaltime; ?>,
                         duration = <?php echo $duration; ?>,
                         showing_time = <?php echo $showing; ?>,
-                        inanimation = 'fadeInLeft',
-                        outanimation = 'fadeOutRight',
+                        inanimation = '<?php echo $inanimation; ?>',
+                        outanimation = '<?php echo $outanimation; ?>',
                         i = 0;
 
                     window.setTimeout( function(){
@@ -201,7 +228,6 @@ class Woolentor_Sale_Notification{
             </script>
         <?php 
     }
-
 
 
 }

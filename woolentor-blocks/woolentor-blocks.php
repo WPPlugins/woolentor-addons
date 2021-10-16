@@ -80,6 +80,8 @@ endif;
 function woolentorblocks() {
 	if ( ! empty( $_REQUEST['action'] ) && 'elementor' === $_REQUEST['action'] ) {
 		return;
+	}elseif( class_exists( 'Classic_Editor' ) ){
+		return;
 	}else{
 		return WooLentorBlocks::instance();
 	}

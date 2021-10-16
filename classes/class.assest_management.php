@@ -87,6 +87,10 @@ class Assets_Management{
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/select2.min.css',
                 'version' => WOOLENTOR_VERSION
             ],
+            'woolentor-animate' => [
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/animate.css',
+                'version' => WOOLENTOR_VERSION
+            ],
             'woolentor-widgets' => [
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/css/woolentor-widgets.css',
                 'version' => WOOLENTOR_VERSION

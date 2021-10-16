@@ -81,6 +81,7 @@ class Scripts {
 			'url' 		=> WOOLENTOR_BLOCK_URL,
 			'ajax' 		=> admin_url('admin-ajax.php'),
 			'security' 	=> wp_create_nonce('woolentorblock-nonce'),
+			'options'	=> Blocks_init::$blocksList,
 		));
 
 	}
@@ -156,6 +157,7 @@ class Scripts {
 	public function block_attribute_css(){
 
 		$get_blocks = array_unique( woolentorBlocks_get_blocks(), SORT_REGULAR );
+		$blockList = Blocks_init::block_list();
     	$blocks_css = "";
 
 		foreach( $get_blocks as $block ){

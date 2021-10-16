@@ -80,7 +80,7 @@ class WooLentorBlocks_Faq{
 
 					<?php
 						foreach ( $settings['faqList'] as $item ):
-
+							
 							$title = ( !empty( $item['title'] ) ? '<span class="htwoolentor-faq-head-text">'.$item['title'].'</span>' : '' );
 
 						?>
