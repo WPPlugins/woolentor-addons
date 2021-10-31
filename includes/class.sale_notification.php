@@ -15,7 +15,7 @@ class Woolentor_Sale_Notification{
     
     function __construct(){
 
-        add_action('wp_head',[ $this, 'woolentor_ajaxurl' ] );
+        add_action( 'wp_head',[ $this, 'woolentor_ajaxurl' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'woolentor_inline_styles' ] );
 
         // ajax function
@@ -52,24 +52,48 @@ class Woolentor_Sale_Notification{
                 $order_items = $order->get_items();
 
                 if( !empty( $order_items ) ) {
-                    $first_item = array_values( $order_items )[0];
-                    $product_id = $first_item['product_id'];
-                    $product = wc_get_product( $product_id );
 
-                    if( !empty( $product ) ){
-                        preg_match( '/src="(.*?)"/', $product->get_image( 'thumbnail' ), $imgurl );
-                        $p = array(
-                            'id'    => $first_item['order_id'],
-                            'name'  => $product->get_title(),
-                            'url'   => $product->get_permalink(),
-                            'date'  => $post->post_date_gmt,
-                            'image' => count($imgurl) === 2 ? $imgurl[1] : null,
-                            'price' => $this->woolentor_productprice($check_wc_version ? $product->get_display_price() : wc_get_price_to_display($product) ),
-                            'buyer' => $this->woolentor_buyer_info($order)
-                        );
-                        $p = apply_filters( 'woolentor_product_data',$p );
-                        array_push( $products, $p);
+                    if( woolentor_get_option( 'showallproduct','woolentor_sales_notification_tabs','off' ) == 'on' ){
+
+                        foreach( $order_items as $item ){
+                            $product = wc_get_product( $item['product_id'] );
+                            if( !empty( $product ) ){
+                                preg_match( '/src="(.*?)"/', $product->get_image( 'thumbnail' ), $imgurl );
+                                $p = array(
+                                    'id'    => $item['order_id'],
+                                    'name'  => $product->get_title(),
+                                    'url'   => $product->get_permalink(),
+                                    'date'  => $post->post_date_gmt,
+                                    'image' => count($imgurl) === 2 ? $imgurl[1] : null,
+                                    'price' => $this->woolentor_productprice($check_wc_version ? $product->get_display_price() : wc_get_price_to_display($product) ),
+                                    'buyer' => $this->woolentor_buyer_info($order)
+                                );
+                                $p = apply_filters( 'woolentor_product_data',$p );
+                                array_push( $products, $p);
+                            }
+                        }
+
+                    }else{
+                        $first_item = array_values( $order_items )[0];
+                        $product_id = $first_item['product_id'];
+
+                        $product = wc_get_product( $product_id );
+                        if( !empty( $product ) ){
+                            preg_match( '/src="(.*?)"/', $product->get_image( 'thumbnail' ), $imgurl );
+                            $p = array(
+                                'id'    => $first_item['order_id'],
+                                'name'  => $product->get_title(),
+                                'url'   => $product->get_permalink(),
+                                'date'  => $post->post_date_gmt,
+                                'image' => count($imgurl) === 2 ? $imgurl[1] : null,
+                                'price' => $this->woolentor_productprice($check_wc_version ? $product->get_display_price() : wc_get_price_to_display($product) ),
+                                'buyer' => $this->woolentor_buyer_info($order)
+                            );
+                            $p = apply_filters( 'woolentor_product_data',$p );
+                            array_push( $products, $p);
+                        }
                     }
+
                 }
 
             }
@@ -124,19 +148,60 @@ class Woolentor_Sale_Notification{
         $headingcolor = woolentor_get_option( 'heading_color','woolentor_sales_notification_tabs', '#000000' );
         $contentcolor = woolentor_get_option( 'content_color','woolentor_sales_notification_tabs', '#7e7e7e' );
         $crosscolor = woolentor_get_option( 'cross_color','woolentor_sales_notification_tabs', '#000000' );
-        $custom_css = "
-            .woolentor-notification-content{
-                background: {$bgcolor} !important;
-            }
-            .wlnotification_content h4,.wlnotification_content h6{
-                color: {$headingcolor} !important;
-            }
-            .wlnotification_content p,.woolentor-buyername{
-                color: {$contentcolor} !important;
-            }
-            .wlcross{
-                color: {$crosscolor} !important;
-            }";
+        $width = woolentor_get_option( 'notification_width','woolentor_sales_notification_tabs', '550px' );
+        $mobile_width = woolentor_get_option( 'notification_mobile_width','woolentor_sales_notification_tabs', '90%' );
+
+        $custom_css = "";
+
+        if( $width ){
+            $custom_css .= "
+                .woolentor-notification-content{
+                    width: {$width} !important;
+                }
+            ";
+        }
+        if( $bgcolor ){
+            $custom_css .= "
+                .woolentor-notification-content{
+                    background: {$bgcolor} !important;
+                }
+            ";
+        }
+
+        if( $headingcolor ){
+            $custom_css .= "
+                .wlnotification_content h4,.wlnotification_content h6{
+                    color: {$headingcolor} !important;
+                }
+            ";
+        }
+
+        if( $contentcolor ){
+            $custom_css .= "
+                .wlnotification_content p,.woolentor-buyername{
+                    color: {$contentcolor} !important;
+                }
+            ";
+        }
+
+        if( $crosscolor ){
+            $custom_css .= "
+                .wlcross{
+                    color: {$crosscolor} !important;
+                }
+            ";
+        }
+
+        if( $mobile_width ){
+            $custom_css .= "
+                @media (max-width: 767px) {
+                    .woolentor-notification-content{
+                        width: {$mobile_width} !important;
+                    }
+                }
+            ";
+        }
+
         wp_add_inline_style( 'woolentor-widgets', $custom_css );
     }
 
@@ -180,42 +245,54 @@ class Woolentor_Sale_Notification{
                         outanimation = '<?php echo $outanimation; ?>',
                         i = 0;
 
-                    window.setTimeout( function(){
-                        setTimeout( function () { 
-                            $('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
-                            i++;
-                        }, showing_time );
+                    
+                    function woolentor_get_order_data() {
                         $.post(
                             ajaxurl, 
                             data,
                             function( response ){
-                                var wlpobj = $.parseJSON( response );
-                                if( wlpobj.length > 0 ){
-                                    woolentor_notification_loop_start( wlpobj );
+                                var wcpobj = $.parseJSON( response );
+                                if( wcpobj.length > 0 ){
+                                    woolentor_start_notification( wcpobj );
                                 }
                             }
                         );
-                    }, duration );
+                    }
 
-                    function woolentor_notification_loop_start( wlpobj ){
+                    function woolentor_start_notification ( wcpobj ) {
+                        window.setTimeout( function(){
+                            woolentor_notification_content( wcpobj, i );
+                            setTimeout( function () { 
+                                $('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
+                                i++;
+                            }, showing_time );
+                            woolenor_notification_loop_start( wcpobj );
+                        }, duration );
 
+                    }
+
+                    function woolentor_notification_content( wlpobj, i ){
+                        $('.woolentor-notification-content').html('');
+                        $('.woolentor-notification-content').css('padding','15px');
+                        var ordercontent = `<div class="wlnotification_image"><img src="${wlpobj[i].image}" alt="${wlpobj[i].name}" /></div><div class="wlnotification_content"><h4><a href="${wlpobj[i].url}">${wlpobj[i].name}</a></h4><p>${wlpobj[i].buyer.city + ' ' + wlpobj[i].buyer.state + ', ' + wlpobj[i].buyer.country }.</p><h6>${other_text.price+wlpobj[i].price}</h6><span class="woolentor-buyername">${other_text.priceby + ' ' + wlpobj[i].buyer.fname + ' ' + wlpobj[i].buyer.lname}</span></div><span class="wlcross">&times;</span>`;
+                        $('.woolentor-notification-content').append( ordercontent ).addClass('animated '+inanimation).removeClass(outanimation);
+                    }
+
+                    function woolenor_notification_loop_start( wcpobj ){
                         var interval = parseInt( intervaltime ) + parseInt( showing_time );
-                        setInterval(function ( wlpobj ) {
-                            if( i == wlpobj.length ){ i = 0; }
+                        setInterval(function ( wcpobj ) {
+                            if( i == wcpobj.length ){ i = 0; }
 
-                            $('.woolentor-notification-content').html('');
-                            $('.woolentor-notification-content').css('padding','15px');
-                            var ordercontent = `<div class="wlnotification_image"><img src="${wlpobj[i].image}" alt="${wlpobj[i].name}" /></div><div class="wlnotification_content"><h4><a href="${wlpobj[i].url}">${wlpobj[i].name}</a></h4><p>${wlpobj[i].buyer.city + ' ' + wlpobj[i].buyer.state + ', ' + wlpobj[i].buyer.country }.</p><h6>${other_text.price+wlpobj[i].price}</h6><span class="woolentor-buyername">${other_text.priceby + ' ' + wlpobj[i].buyer.fname + ' ' + wlpobj[i].buyer.lname}</span></div><span class="wlcross">&times;</span>`;
-                            $('.woolentor-notification-content').append( ordercontent ).addClass('animated '+inanimation).removeClass(outanimation);
+                            woolentor_notification_content( wcpobj, i );
 
-                            var notification = wlpobj;
+                            var notification = wcpobj;
                             if ( notification != undefined ) {
                                 setTimeout( function () { 
                                     $('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
                                     i++;
                                 }, showing_time );
                             }
-                        }, interval, wlpobj );
+                        }, interval, wcpobj );
                     }
 
                     // Close Button
@@ -223,6 +300,8 @@ class Woolentor_Sale_Notification{
                         e.preventDefault()
                         $(this).closest('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
                     });
+
+                    woolentor_get_order_data();
 
                 });
             </script>

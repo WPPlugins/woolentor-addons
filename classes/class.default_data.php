@@ -152,7 +152,7 @@ class WooLentor_Default_Data{
                         </div>
                     <?php else:?>
                         <?php echo '<div class="wl-nodata">'.__('No Rating Available','woolentor').'</div>';?>
-                    <?php endif; 
+                    <?php endif;
                     break;
 
                 case 'wl-single-product-image':

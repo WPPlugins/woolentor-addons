@@ -1,5 +1,8 @@
+tr.element_section_title_area {
+  background: #eeeeee;
+}
 h2.element_section_title.margin_0 {
-    margin: 0;
+  margin: 0;
 }
 .woolentor-setting-area h2.nav-tab-wrapper{
   position: relative;

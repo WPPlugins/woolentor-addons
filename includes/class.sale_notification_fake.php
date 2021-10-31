@@ -37,10 +37,37 @@ if( !class_exists('Woolentor_Sale_Notification') ){
         // Inline CSS
         function woolentor_inline_styles() {
             $crosscolor = woolentor_get_option( 'cross_color','woolentor_sales_notification_tabs', '#000000' );
-            $custom_css = "
-                .wlcross{
-                    color: {$crosscolor} !important;
-                }";
+            $width = woolentor_get_option( 'notification_width','woolentor_sales_notification_tabs', '550px' );
+            $mobile_width = woolentor_get_option( 'notification_mobile_width','woolentor_sales_notification_tabs', '90%' );
+
+            $custom_css = "";
+
+            if( $width ){
+                $custom_css .= "
+                    .woolentor-notification-content{
+                        width: {$width} !important;
+                    }
+                ";
+            }
+
+            if( $crosscolor ){
+                $custom_css .= "
+                    .wlcross{
+                        color: {$crosscolor} !important;
+                    }
+                ";
+            }
+
+            if( $mobile_width ){
+                $custom_css .= "
+                    @media (max-width: 767px) {
+                        .woolentor-notification-content{
+                            width: {$mobile_width} !important;
+                        }
+                    }
+                ";
+            }
+
             wp_add_inline_style( 'woolentor-widgets', $custom_css );
         }
 
@@ -70,6 +97,9 @@ if( !class_exists('Woolentor_Sale_Notification') ){
                             i = 0;
 
                         window.setTimeout( function(){
+                            if( porduct_fake_data.length > 0 ){
+                                woolentor_notification_content( porduct_fake_data, i );
+                            }
                             setTimeout( function () { 
                                 $('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
                                 i++;
@@ -80,27 +110,27 @@ if( !class_exists('Woolentor_Sale_Notification') ){
                         }, duration );
 
 
-                        function woolentor_notification_loop_start( porduct_fake_data ){
-
+                        function woolentor_notification_loop_start( notification_fake_data ){
                             var interval = parseInt( intervaltime ) + parseInt( showing_time );
-
-                            setInterval( function ( porduct_fake_data ) {
-                                if( i == porduct_fake_data.length ){ i = 0; }
-
-                                $('.woolentor-notification-content').html('');
-                                var ordercontent = `${ porduct_fake_data[i] }<span class="wlcross">&times;</span>`;
-                                $('.woolentor-notification-content').append( ordercontent ).addClass('animated '+inanimation).removeClass(outanimation);
-
-                                var notification = porduct_fake_data;
+                            setInterval( function ( notification_fake_data ) {
+                                if( i == notification_fake_data.length ){ i = 0; }
+                                
+                                woolentor_notification_content(notification_fake_data, i);
+                                var notification = notification_fake_data;
                                 if ( notification != undefined ) {
                                     setTimeout( function () { 
                                         $('.woolentor-notification-content').removeClass(inanimation).addClass(outanimation);
                                         i++;
                                     }, showing_time );
                                 }
-                                
-                            }, interval, porduct_fake_data );
 
+                            }, interval, notification_fake_data );
+                        }
+
+                        function woolentor_notification_content( porduct_fake_data, i ){
+                            $('.woolentor-notification-content').html('');
+                            var ordercontent = `${ porduct_fake_data[i] }<span class="wlcross">&times;</span>`;
+                            $('.woolentor-notification-content').append( ordercontent ).addClass('animated '+inanimation).removeClass(outanimation);
                         }
 
                         // Close Button

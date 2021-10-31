@@ -990,6 +990,14 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'    => 'notification_timing_area_title',
+                    'headding'=> esc_html__( 'Notification Timing', 'woolentor' ),
+                    'type'    => 'title',
+                    'size'    => 'margin_0 regular',
+                    'class' => 'element_section_title_area',
+                ),
+
+                array(
                     'name'    => 'notification_loadduration',
                     'label'   => __( 'First loading time', 'woolentor' ),
                     'desc'    => __( 'When to start notification load duration.', 'woolentor' ),
@@ -1066,6 +1074,14 @@ class Woolentor_Admin_Settings {
                 ),
 
                 array(
+                    'name'    => 'notification_product_display_option_title',
+                    'headding'=> esc_html__( 'Product Query Option', 'woolentor' ),
+                    'type'    => 'title',
+                    'size'    => 'margin_0 regular',
+                    'class' => 'element_section_title_area notification_real',
+                ),
+
+                array(
                     'name'              => 'notification_limit',
                     'label'             => __( 'Limit', 'woolentor' ),
                     'desc'              => __( 'Set the number of notifications to display.', 'woolentor' ),
@@ -1076,6 +1092,15 @@ class Woolentor_Admin_Settings {
                     'type'              => 'number',
                     'sanitize_callback' => 'number',
                     'class'       => 'notification_real',
+                ),
+
+                array(
+                    'name'  => 'showallproduct',
+                    'label'  => esc_html__( 'Show/Display all products from each order', 'woolentor' ),
+                    'desc'  => esc_html__( 'Enable', 'woolentor' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off',
+                    'class'=>'notification_real',
                 ),
 
                 array(
@@ -1102,6 +1127,14 @@ class Woolentor_Admin_Settings {
                         '56'  => esc_html__( '8 weeks','woolentor' ),
                     ),
                     'class'       => 'notification_real',
+                ),
+
+                array(
+                    'name'    => 'notification_animation_area_title',
+                    'headding'=> esc_html__( 'Animation', 'woolentor' ),
+                    'type'    => 'title',
+                    'size'    => 'margin_0 regular',
+                    'class' => 'element_section_title_area',
                 ),
 
                 array(
@@ -1213,6 +1246,32 @@ class Woolentor_Admin_Settings {
                     ),
                 ),
                 
+                array(
+                    'name'    => 'notification_style_area_title',
+                    'headding'=> esc_html__( 'Style', 'woolentor' ),
+                    'type'    => 'title',
+                    'size'    => 'margin_0 regular',
+                    'class' => 'element_section_title_area',
+                ),
+
+                array(
+                    'name'        => 'notification_width',
+                    'label'       => esc_html__( 'Width', 'woolentor' ),
+                    'desc'        => esc_html__( 'You can handle the notificaton width.', 'woolentor' ),
+                    'type'        => 'text',
+                    'default'     => esc_html__( '550px', 'woolentor' ),
+                    'placeholder' => esc_html__( '550px', 'woolentor' ),
+                ),
+
+                array(
+                    'name'        => 'notification_mobile_width',
+                    'label'       => esc_html__( 'Width for mobile', 'woolentor' ),
+                    'desc'        => esc_html__( 'You can handle the notificaton width.', 'woolentor' ),
+                    'type'        => 'text',
+                    'default'     => esc_html__( '90%', 'woolentor' ),
+                    'placeholder' => esc_html__( '90%', 'woolentor' ),
+                ),
+
                 array(
                     'name'  => 'background_color',
                     'label' => esc_html__( 'Background Color', 'woolentor' ),
