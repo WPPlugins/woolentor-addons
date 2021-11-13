@@ -2057,7 +2057,7 @@
   display: flex !important;
   flex-flow: row wrap;
   column-gap: 0;
-  justify-content: space-between;
+  justify-content: start;
 }
 [class*="woolentorducts-columns-"] ul.products li.product{
   margin-left: 0 !important;
@@ -2324,7 +2324,6 @@ span.wlvideo-button {
 }
 
 /* Call for Price */
-.wl-call-forprice{}
 .wl-call-forprice a {
   padding: 8px 15px;
   display: inline-block;
@@ -4401,7 +4400,6 @@ h2.wl_filter_title {
 /* Product curvy end   */
 
 /* Product Horizontal Filter Start */
-.woolentor-horizontal-filter-wrap {}
 
 .woolentor-horizontal-filter-wrap .woolentor-heaer-box-area {
   padding: 40px 50px;
@@ -4601,8 +4599,6 @@ h2.wl_filter_title {
             flex-direction: column;
   }
 }
-
-.woolentor-horizontal-filter-wrap #filter-item {}
 
 .woolentor-horizontal-filter-wrap .woolentor-filter-field-wrap {
   display: -webkit-box;

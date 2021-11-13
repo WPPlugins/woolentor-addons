@@ -32,6 +32,7 @@ class WooLentor_Default_Data{
      */
     function __construct(){
         add_action( 'init', [ $this, 'init'] );
+        add_action('elementor/element/before_section_start', [$this, 'theme_hook_reactive'], 10, 2);
     }
 
     /**
@@ -70,6 +71,95 @@ class WooLentor_Default_Data{
             $classes[] = 'product';
         }
         return $classes;
+    }
+
+    /**
+     * [theme_hook_reactive]
+     * @param  [object] $element
+     * @param [int] $section_id
+     */
+    public function theme_hook_reactive( $element, $section_id ){
+        $is_editor_mode = \Elementor\Plugin::$instance->editor->is_edit_mode();
+        if( 'woolentor-product-archive-addons' === $element->get_name() && $is_editor_mode) {
+            $this->theme_hooks( $element->get_name() );
+        }else if( 'wl-single-product-upsell' === $element->get_name() && $is_editor_mode ){
+            $this->theme_hooks( $element->get_name() );
+        }
+    }
+
+    /**
+     * [theme_hooks]
+     * @return [void]
+     */
+    public function theme_hooks( $name = '' ){
+
+        $current_theme = wp_get_theme();
+
+        // For Astra Theme
+        if( 'astra' === $current_theme->get( 'TextDomain' ) ){
+
+            if( $name === 'woolentor-product-archive-addons' ){
+
+                if( has_action('woocommerce_before_shop_loop', 'woocommerce_result_count') === false ) {
+                    add_action('woocommerce_before_shop_loop', 'woocommerce_result_count', 10);
+                }
+                if( has_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering') === false ) {
+                    add_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30);
+                }
+                if( has_action('woocommerce_after_shop_loop', 'woocommerce_pagination') === false ) {
+                    add_action('woocommerce_after_shop_loop', 'woocommerce_pagination', 10);
+                }
+            
+                if( has_action('woocommerce_before_main_content', 'woocommerce_output_content_wrapper') === false ) {
+                    add_action('woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10);
+                }
+                if( has_action('woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end') === false ) {
+                    add_action('woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10);
+                }
+
+                if( has_action('woocommerce_sidebar', 'woocommerce_get_sidebar') === false ) {
+                    add_action('woocommerce_sidebar', 'woocommerce_get_sidebar', 10);
+                }
+
+            }
+            
+            if( has_action('woocommerce_before_shop_loop_item_title', 'woocommerce_show_product_loop_sale_flash') === false ) {
+                add_action('woocommerce_before_shop_loop_item_title', 'woocommerce_show_product_loop_sale_flash', 10);
+            }
+            if( has_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail') === false ) {
+                add_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail', 10);
+            }
+            if( has_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title') === false ) {
+                add_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
+            }
+            if( has_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_price') === false ) {
+                add_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_price', 10);
+            }
+
+            if( has_action('woocommerce_before_shop_loop_item', 'astra_woo_shop_thumbnail_wrap_start') !== false ) {
+                remove_action('woocommerce_before_shop_loop_item', 'astra_woo_shop_thumbnail_wrap_start', 6);
+            }
+            if( has_action('woocommerce_before_shop_loop_item', 'woocommerce_template_loop_product_thumbnail') !== false ) {
+                remove_action('woocommerce_before_shop_loop_item', 'woocommerce_template_loop_product_thumbnail', 9);
+            }
+            if( has_action('woocommerce_before_shop_loop_item', 'woocommerce_show_product_loop_sale_flash') !== false ) {
+                remove_action('woocommerce_before_shop_loop_item', 'woocommerce_show_product_loop_sale_flash', 9);
+            }
+            if( has_action('woocommerce_after_shop_loop_item', 'astra_woo_shop_thumbnail_wrap_end') !== false ) {
+                remove_action('woocommerce_after_shop_loop_item', 'astra_woo_shop_thumbnail_wrap_end', 8);
+            }
+            if( has_action('woocommerce_shop_loop_item_title', 'astra_woo_shop_out_of_stock') !== false ) {
+                remove_action('woocommerce_shop_loop_item_title', 'astra_woo_shop_out_of_stock', 8);
+            }
+            if( has_action('woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart') === false ) {
+                add_action('woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart', 10);
+            }
+            if( has_action('woocommerce_after_shop_loop_item', 'astra_woo_woocommerce_shop_product_content') !== false ) {
+                remove_action('woocommerce_after_shop_loop_item', 'astra_woo_woocommerce_shop_product_content');
+            }
+
+        }
+
     }
 
     /**
@@ -131,10 +221,10 @@ class WooLentor_Default_Data{
                     break;
 
                 case 'wl-single-product-rating':
-                    if ( 'no' === get_option( 'woocommerce_enable_review_rating' ) ) {
-                        return;
-                    }
                     ob_start();
+                    if ( 'no' === get_option( 'woocommerce_enable_review_rating' ) ) {
+                        echo '<div class="wl-nodata">'.__('Rating dose not enable','woolentor').'</div>';
+                    }
                     $rating_count = $product->get_rating_count();
                     $review_count = $product->get_review_count();
                     $average      = $product->get_average_rating();
@@ -153,6 +243,7 @@ class WooLentor_Default_Data{
                     <?php else:?>
                         <?php echo '<div class="wl-nodata">'.__('No Rating Available','woolentor').'</div>';?>
                     <?php endif;
+                    return ob_get_clean();
                     break;
 
                 case 'wl-single-product-image':

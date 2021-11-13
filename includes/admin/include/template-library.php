@@ -183,7 +183,7 @@ class Woolentor_Template_Library{
                 }
 
                 if ( $new_post_id && ! is_wp_error( $new_post_id ) ) {
-                    update_post_meta( $new_post_id, '_wp_page_template', !empty( $response_data['page_template'] ) ? $response_data['page_template'] : 'elementor_canvas' );
+                    update_post_meta( $new_post_id, '_wp_page_template', !empty( $response_data['page_template'] ) ? $response_data['page_template'] : 'elementor_header_footer' );
                 }
 
                 echo json_encode(
