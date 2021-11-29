@@ -148,101 +148,84 @@ class Woolentor_Extension_Manager{
 					    border-bottom: 4px solid #646970;
 					    color: #1d2327;
 					}
-					.downloaded-count{
-                        display: block;
-                        margin-top:5px;
-                    }
     			</style>
     			<div class="extension-admin-tab-area wp-filter">
 	                <ul class="woolentor-admin-tabs filter-links">
-	                    <li><a href="#free-extension" class="wlactive"><?php echo esc_html__( 'Free extension', 'woolentor' ); ?></a></li>
+	                    <li class="wlactive"><a href="#free-extension" class="wlactive"><?php echo esc_html__( 'Free extension', 'woolentor' ); ?></a></li>
 	                    <li><a href="#pro-extension"><?php echo esc_html__( 'Pro extension', 'woolentor' ); ?></a></li>
 	                </ul>
 	            </div>
 
 	            <div id="pro-extension" class="woolentor-admin-tab-pane">
-	            	<?php
-	            		foreach ( $plugins_list['pro'] as $key => $plugin ) {
+					<div class="woolentor-admin-extensions woolentor-extension-col-3">
+						<?php
+							foreach ( $plugins_list['pro'] as $key => $plugin ) {
 
-				            $data = array(
-				                'slug'      => isset( $plugin['slug'] ) ? $plugin['slug'] : '',
-				                'location'  => isset( $plugin['location'] ) ? $plugin['slug'].'/'.$plugin['location'] : '',
-				                'name'      => isset( $plugin['name'] ) ? $plugin['name'] : '',
-				                'image'     => isset( $plugin['icon'] ) ? $plugin['icon'] : WOOLENTOR_ADDONS_PL_URL.'/includes/admin/assets/images/extension/'.$plugin['slug'].'.png',
-				            );
+								$data = array(
+									'slug'      => isset( $plugin['slug'] ) ? $plugin['slug'] : '',
+									'location'  => isset( $plugin['location'] ) ? $plugin['slug'].'/'.$plugin['location'] : '',
+									'name'      => isset( $plugin['name'] ) ? $plugin['name'] : '',
+									'image'     => isset( $plugin['icon'] ) ? $plugin['icon'] : WOOLENTOR_ADDONS_PL_URL.'/includes/admin/assets/images/extension/'.$plugin['slug'].'.png',
+								);
 
-				            if ( ! is_wp_error( $data ) ) {
+								if ( ! is_wp_error( $data ) ) {
 
-				                // Installed but Inactive.
-				                if ( file_exists( WP_PLUGIN_DIR . '/' . $data['location'] ) && is_plugin_inactive( $data['location'] ) ) {
+									// Installed but Inactive.
+									if ( file_exists( WP_PLUGIN_DIR . '/' . $data['location'] ) && is_plugin_inactive( $data['location'] ) ) {
 
-				                    $button_classes = 'button activate-now button-primary';
-				                    $button_text    = esc_html__( 'Activate', 'woolentor' );
+										$button_classes = 'button activate-now button-primary';
+										$button_text    = esc_html__( 'Activate', 'woolentor' );
 
-				                // Not Installed.
-				                } elseif ( ! file_exists( WP_PLUGIN_DIR . '/' . $data['location'] ) ) {
+									// Not Installed.
+									} elseif ( ! file_exists( WP_PLUGIN_DIR . '/' . $data['location'] ) ) {
 
-				                    $button_classes = 'button install-now';
-				                    $button_text    = esc_html__( 'Install Now', 'woolentor' );
+										$button_classes = 'button install-now';
+										$button_text    = esc_html__( 'Install Now', 'woolentor' );
 
-				                // Active.
-				                } else {
-				                    $button_classes = 'button disabled';
-				                    $button_text    = esc_html__( 'Activated', 'woolentor' );
-				                }
+									// Active.
+									} else {
+										$button_classes = 'button disabled';
+										$button_text    = esc_html__( 'Activated', 'woolentor' );
+									}
 
-				                ?>
+									?>
 
-			                    <div class="plugin-card htwptemplata-plugin-<?php echo $data['slug']; ?>">
-
-									<div class="plugin-card-top">
-										<div class="name column-name" style="margin-right: 0;">
-											<h3>
-												<a href="<?php echo esc_url( $plugin['link'] ); ?>" target="_blank">
-													<?php echo $plugin['name']; ?>
-													<img src="<?php echo $data['image']; ?>" class="plugin-icon" alt="<?php echo $plugin['name']; ?>">
-												</a>
-											</h3>
+									<!-- Extension Start -->
+									<div class="woolentor-admin-extension htwptemplata-plugin-<?php echo $data['slug']; ?>">
+										<div class="woolentor-admin-extension-top">
+											<div class="woolentor-admin-extension-image">
+												<img src="<?php echo $data['image']; ?>" alt="<?php echo $plugin['name']; ?>">
+											</div>
+											<div class="woolentor-admin-extension-content">
+												<h4 class="woolentor-admin-extension-title"><?php echo $plugin['name']; ?></h4>
+												<p class="woolentor-admin-extension-text"><?php echo wp_trim_words( $plugin['description'], 23, '....'); ?></p>
+											</div>
 										</div>
-										<div class="desc column-description" style="margin-right: 0;">
-											<p><?php echo wp_trim_words( $plugin['description'], 23, '....'); ?></p>
-											<p class="authors">
-												<cite>
-													<?php echo esc_html__( 'By ', 'woolentor' ); ?>
-													<a href="<?php echo esc_url( $plugin['author_link'] ); ?>"><?php echo esc_html__( 'HasThemes', 'woolentor' ); ?></a>
-												</cite>
-											</p>
-										</div>
-									</div>
-
-									<div class="plugin-card-bottom">
-										<div class="column-updated">
+										<div class="woolentor-admin-extension-bottom">
+											<p class="woolentor-admin-extension-info"><a href="<?php echo esc_url( $plugin['link'] ); ?>" target="_blank"><?php echo esc_html__( 'More Details', 'woolentor' ); ?></a></p>
 											<?php
-					                            if (! file_exists( WP_PLUGIN_DIR . '/' . $data['location'] ) ) {
-					                                echo '<a class="button button-primary" href="'.esc_url( $plugin['link'] ).'" target="_blank">'.esc_html__( 'Buy Now', 'woolentor' ).'</a>';
-					                            }else{
-					                        ?>
-					                            <button class="<?php echo $button_classes; ?>" data-pluginopt='<?php echo wp_json_encode( $data ); ?>'><?php echo $button_text; ?></button>
-					                        <?php } ?>
-										</div>
-										<div class="column-downloaded">
-					                        <a href="<?php echo esc_url( $plugin['link'] ) ?>" target="_blank"><?php echo esc_html__( 'More Details', 'woolentor' ); ?></a>
+												if (! file_exists( WP_PLUGIN_DIR . '/' . $data['location'] ) ) {
+													echo '<a class="hover-effect-1 button button-primary" href="'.esc_url( $plugin['link'] ).'" target="_blank">'.esc_html__( 'Buy Now', 'woolentor' ).'</a>';
+												}else{
+											?>
+												<button class="hover-effect-1 <?php echo $button_classes; ?>" data-pluginopt='<?php echo wp_json_encode( $data ); ?>'><?php echo $button_text; ?></button>
+											<?php } ?>
 										</div>
 									</div>
+									<!-- Extension End -->
 
-								</div>
+									<?php
 
-				                <?php
+								}
 
-				            }
-
-				        }
-	            	?>
+							}
+						?>
+					</div>
 	            </div>
 
     		<?php
 
-	    	echo '<div id="free-extension" class="woolentor-admin-tab-pane wlactive">';
+	    	echo '<div id="free-extension" class="woolentor-admin-tab-pane wlactive"><div class="woolentor-admin-extensions woolentor-extension-col-3">';
 
 		    	foreach ( $plugins_list['free'] as $key => $plugin ) {
 
@@ -275,40 +258,23 @@ class Woolentor_Extension_Manager{
 		                if( !empty( $data['slug'] ) && isset( $prepare_plugin[$data['slug']] ) ){
 
 			                ?>
-
-		                    <div class="plugin-card htwptemplata-plugin-<?php echo $data['slug']; ?>">
-
-								<div class="plugin-card-top">
-									<div class="name column-name" style="margin-right: 0;">
-										<h3>
-											<a href="<?php echo esc_url( admin_url() ) ?>/plugin-install.php?tab=plugin-information&plugin=<?php echo $data['slug']; ?>&TB_iframe=true&width=772&height=577" class="thickbox open-plugin-details-modal">
-												<?php echo $prepare_plugin[$data['slug']]['name']; ?>
-												<img src="<?php echo $prepare_plugin[$data['slug']]['icons']['1x']; ?>" class="plugin-icon" alt="<?php echo $prepare_plugin[$data['slug']]['name']; ?>">
-											</a>
-										</h3>
+								<!-- Extension Start -->
+								<div class="woolentor-admin-extension htwptemplata-plugin-<?php echo $data['slug']; ?>">
+									<div class="woolentor-admin-extension-top">
+										<div class="woolentor-admin-extension-image">
+											<img src="<?php echo $prepare_plugin[$data['slug']]['icons']['1x']; ?>" alt="<?php echo $prepare_plugin[$data['slug']]['name']; ?>">
+										</div>
+										<div class="woolentor-admin-extension-content">
+											<h4 class="woolentor-admin-extension-title"><?php echo $prepare_plugin[$data['slug']]['name']; ?></h4>
+											<p class="woolentor-admin-extension-text"><?php echo wp_trim_words( $prepare_plugin[$data['slug']]['description'], 23, '....'); ?></p>
+										</div>
 									</div>
-									<div class="desc column-description" style="margin-right: 0;">
-										<p><?php echo wp_trim_words( $prepare_plugin[$data['slug']]['description'], 23, '....'); ?></p>
-										<p class="authors"> <cite><?php echo esc_html__( 'By ', 'woolentor' ).$prepare_plugin[$data['slug']]['author']; ?></cite></p>
-									</div>
-								</div>
-
-								<div class="plugin-card-bottom">
-									<div class="column-updated">
-										<button class="<?php echo $button_classes; ?>" data-pluginopt='<?php echo wp_json_encode( $data ); ?>'><?php echo $button_text; ?></button>
-									</div>
-									<div class="column-downloaded">
-										<a href="<?php echo esc_url( admin_url() ) ?>/plugin-install.php?tab=plugin-information&plugin=<?php echo $data['slug']; ?>&TB_iframe=true&width=772&height=577" class="thickbox open-plugin-details-modal"><?php echo esc_html__( 'More Details', 'woolentor' ); ?></a>
-										<span class="downloaded-count">
-	                                        <?php
-	                                            printf( __( '%s Active Installations' ), $this->active_install_count( $prepare_plugin[$data['slug']]['active_installs'] ) );
-	                                        ?>
-	                                    </span>
+									<div class="woolentor-admin-extension-bottom">
+										<p class="woolentor-admin-extension-info"><i class="wli wli-info"></i><?php printf( __( '%s Active Installations' ), $this->active_install_count( $prepare_plugin[$data['slug']]['active_installs'] ) ); ?> <a href="<?php echo esc_url( admin_url() ) ?>/plugin-install.php?tab=plugin-information&plugin=<?php echo $data['slug']; ?>&TB_iframe=true&width=772&height=577" class="thickbox open-plugin-details-modal"><?php echo esc_html__( 'More Details', 'woolentor' ); ?></a></p>
+										<button class="hover-effect-1 <?php echo $button_classes; ?>" data-pluginopt='<?php echo wp_json_encode( $data ); ?>'><?php echo $button_text; ?></button>
 									</div>
 								</div>
-
-							</div>
-
+								<!-- Extension End -->
 			                <?php
 			            }
 
@@ -316,7 +282,7 @@ class Woolentor_Extension_Manager{
 
 		        }
 
-	        echo '</div>';
+	        echo '</div></div>';
 
         echo '</div>';
 

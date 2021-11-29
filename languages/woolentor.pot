@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WooLentor - WooCommerce Elementor Addons + Builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-07 10:54+0000\n"
+"POT-Creation-Date: 2021-11-13 05:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.5.3; wp-5.8\n"
+"X-Loco-Version: 2.5.5; wp-5.8.2\n"
 "X-Domain: woolentor"
 
 #. 1: Plugin name 2: PHP 3: Required PHP version
@@ -56,20 +56,15 @@ msgid ""
 "plugin to be installed and activated. Please install WooCommerce to continue."
 msgstr ""
 
-#: classes/class.default_data.php:145
+#: classes/class.default_data.php:238
 #, php-format
 msgid "%s customer review"
 msgid_plural "%s customer reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/include/admin-setting.php:1841
-#: includes/admin/include/admin-setting.php:1849
-#: includes/admin/include/admin-setting.php:1857
-#: includes/admin/include/admin-setting.php:1865
-#: includes/admin/include/admin-setting.php:1873
-#: includes/admin/include/admin-setting.php:1881
-msgid "( Pro )"
+#: includes/admin/templates/dashboard-sidebar.php:26
+msgid ". Which will motivate us a lot."
 msgstr ""
 
 #: includes/addons/product_curvy.php:78 includes/addons/product_curvy.php:96
@@ -77,26 +72,37 @@ msgstr ""
 msgid "1"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1108
-#: includes/admin/include/admin-setting.php:1145
+#: includes/admin/include/admin_fields.php:1054
+msgid "1 day"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:961
+#: includes/admin/include/admin_fields.php:986
+#: includes/admin/include/admin_fields.php:1011
 msgid "1 minute"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1172
+#: includes/admin/include/admin_fields.php:1060
 msgid "1 week"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1109
-#: includes/admin/include/admin-setting.php:1146
+#: includes/admin/include/admin_fields.php:962
+#: includes/admin/include/admin_fields.php:987
+#: includes/admin/include/admin_fields.php:1012
 msgid "1.5 minutes"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1647
+#: includes/admin/templates/dashboard-sidebar.php:13
 msgid "10 Custom Shop Page Templates"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1103
-#: includes/admin/include/admin-setting.php:1140
+#: includes/admin/include/admin_fields.php:1061
+msgid "10 days"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:956
+#: includes/admin/include/admin_fields.php:981
+#: includes/admin/include/admin_fields.php:1006
 msgid "10 seconds"
 msgstr ""
 
@@ -105,16 +111,8 @@ msgstr ""
 msgid "123-456-7890"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1752
-msgid "15 Product Custom Layout"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1646
+#: includes/admin/templates/dashboard-sidebar.php:12
 msgid "15 Product Custom Templates"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1731
-msgid "18 Elements"
 msgstr ""
 
 #: includes/addons/product_curvy.php:79 includes/addons/product_curvy.php:97
@@ -122,18 +120,29 @@ msgstr ""
 msgid "2"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1110
-#: includes/admin/include/admin-setting.php:1147
+#: includes/admin/include/admin_fields.php:1055
+msgid "2 days"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:963
+#: includes/admin/include/admin_fields.php:988
+#: includes/admin/include/admin_fields.php:1013
 msgid "2 minutes"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1095
-#: includes/admin/include/admin-setting.php:1133
+#: includes/admin/include/admin_fields.php:948
+#: includes/admin/include/admin_fields.php:974
+#: includes/admin/include/admin_fields.php:999
 msgid "2 seconds"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1104
-#: includes/admin/include/admin-setting.php:1141
+#: includes/admin/include/admin_fields.php:1062
+msgid "2 weeks"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:957
+#: includes/admin/include/admin_fields.php:982
+#: includes/admin/include/admin_fields.php:1007
 msgid "20 seconds"
 msgstr ""
 
@@ -141,16 +150,21 @@ msgstr ""
 msgid "3"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1734
-msgid "3 Product Custom Layout"
+#: includes/admin/include/admin_fields.php:1056
+msgid "3 days"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1096
+#: includes/admin/include/admin_fields.php:949
 msgid "3 seconds"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1105
-#: includes/admin/include/admin-setting.php:1142
+#: includes/admin/include/admin_fields.php:1063
+msgid "3 weeks"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:958
+#: includes/admin/include/admin_fields.php:983
+#: includes/admin/include/admin_fields.php:1008
 msgid "30 seconds"
 msgstr ""
 
@@ -158,36 +172,51 @@ msgstr ""
 msgid "4"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1097
-#: includes/admin/include/admin-setting.php:1134
+#: includes/admin/include/admin_fields.php:1057
+msgid "4 days"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:950
+#: includes/admin/include/admin_fields.php:975
+#: includes/admin/include/admin_fields.php:1000
 msgid "4 seconds"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1106
-#: includes/admin/include/admin-setting.php:1143
-msgid "40 seconds"
+#: includes/admin/include/admin_fields.php:1064
+msgid "4 weeks"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1749
-msgid "41 Elements"
+#: includes/admin/include/admin_fields.php:959
+#: includes/admin/include/admin_fields.php:984
+#: includes/admin/include/admin_fields.php:1009
+msgid "40 seconds"
 msgstr ""
 
 #: includes/addons/product_tabs.php:100
 msgid "5"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1649
+#: includes/admin/include/admin_fields.php:1058
+msgid "5 days"
+msgstr ""
+
+#: includes/admin/templates/dashboard-sidebar.php:15
 msgid "5 Premium WooCommerce Themes included. (Save $200)"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1098
-#: includes/admin/include/admin-setting.php:1121
-#: includes/admin/include/admin-setting.php:1135
+#: includes/admin/include/admin_fields.php:951
+#: includes/admin/include/admin_fields.php:976
+#: includes/admin/include/admin_fields.php:1001
 msgid "5 seconds"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1107
-#: includes/admin/include/admin-setting.php:1144
+#: includes/admin/include/admin_fields.php:1065
+msgid "5 weeks"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:960
+#: includes/admin/include/admin_fields.php:985
+#: includes/admin/include/admin_fields.php:1010
 msgid "50 seconds"
 msgstr ""
 
@@ -195,67 +224,87 @@ msgstr ""
 msgid "50%"
 msgstr ""
 
+#: includes/admin/include/admin_fields.php:1203
+#: includes/admin/include/admin_fields.php:1204
+msgid "550px"
+msgstr ""
+
 #: includes/addons/product_tabs.php:101
 msgid "6"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1099
-#: includes/admin/include/admin-setting.php:1136
+#: includes/admin/include/admin_fields.php:1059
+msgid "6 days"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:952
+#: includes/admin/include/admin_fields.php:977
+#: includes/admin/include/admin_fields.php:1002
 msgid "6 seconds"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1100
-#: includes/admin/include/admin-setting.php:1137
+#: includes/admin/include/admin_fields.php:1066
+msgid "6 weeks"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:953
+#: includes/admin/include/admin_fields.php:978
+#: includes/admin/include/admin_fields.php:1003
 msgid "7 seconds"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1645
+#: includes/admin/include/admin_fields.php:1067
+msgid "7 weeks"
+msgstr ""
+
+#: includes/admin/templates/dashboard-sidebar.php:11
 msgid "76 Elementor Elements"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1101
-#: includes/admin/include/admin-setting.php:1138
+#: includes/admin/include/admin_fields.php:954
+#: includes/admin/include/admin_fields.php:979
+#: includes/admin/include/admin_fields.php:1004
 msgid "8 seconds"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1102
-#: includes/admin/include/admin-setting.php:1139
+#: includes/admin/include/admin_fields.php:1068
+msgid "8 weeks"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:955
+#: includes/admin/include/admin_fields.php:980
+#: includes/admin/include/admin_fields.php:1005
 msgid "9 seconds"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1823
-msgid "99Fy - Free"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1824
-msgid ""
-"99fy is a free WooCommerce theme. 99 demos for 24 niche categories are "
-"included in this theme."
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1841
-msgid "99Fy Pro - included in WooLentor Pro"
+#: includes/admin/include/admin_fields.php:1212
+#: includes/admin/include/admin_fields.php:1213
+msgid "90%"
 msgstr ""
 
 #: includes/addons/product_tabs.php:1475 includes/addons/product_tabs.php:1601
-#: woolentor-blocks/src/blocks/product-tab/index.php:373
+#: woolentor-blocks/src/blocks/product-tab/index.php:328
 msgid ":"
+msgstr ""
+
+#: woolentor-blocks/src/blocks/product-curvy/index.php:149
+msgid "<i class=\"fa fa-shopping-cart\"></i>"
 msgstr ""
 
 #: includes/addons/product_tabs.php:1113
 msgid "Action Button"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:518
 #: includes/addons/product_accordion.php:596
 #: includes/addons/product_curvy.php:722
-#: includes/addons/product_image_accordion.php:518
 msgid "Action Button Style"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:180
-#: includes/admin/include/class.extension-manager.php:261
-#: includes/admin/include/template-library.php:253
-#: includes/admin/include/template-library.php:305
+#: includes/admin/include/template-library.php:259
+#: includes/admin/include/template-library.php:311
+#: includes/admin/include/class.extension-manager.php:177
+#: includes/admin/include/class.extension-manager.php:244
 msgid "Activate"
 msgstr ""
 
@@ -267,21 +316,20 @@ msgstr ""
 msgid "Activate WooCommerce"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:191
-#: includes/admin/include/class.extension-manager.php:272
-#: includes/admin/include/template-library.php:264
-#: includes/admin/include/template-library.php:316
+#: includes/admin/include/template-library.php:270
+#: includes/admin/include/template-library.php:322
+#: includes/admin/include/class.extension-manager.php:188
+#: includes/admin/include/class.extension-manager.php:255
 msgid "Activated"
 msgstr ""
 
-#: classes/class.assest_management.php:330
+#: classes/class.assest_management.php:342
 msgid "Activating.."
 msgstr ""
 
-#: classes/class.assest_management.php:331
+#: classes/class.assest_management.php:343 includes/addons/wl_faq.php:460
+#: includes/addons/wl_faq.php:756 includes/addons/wb_product_data_tab.php:140
 #: includes/addons/wb_archive_product.php:755
-#: includes/addons/wb_product_data_tab.php:140 includes/addons/wl_faq.php:460
-#: includes/addons/wl_faq.php:756
 msgid "Active"
 msgstr ""
 
@@ -289,14 +337,14 @@ msgstr ""
 msgid "Active Slider Background"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:69
 #: includes/addons/product_accordion.php:90
 #: includes/addons/product_curvy.php:125
-#: includes/addons/product_image_accordion.php:69
 msgid "Add ID Manually"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:867
-#: includes/admin/include/admin-setting.php:883
+#: includes/admin/include/admin_fields.php:809
+#: includes/admin/include/admin_fields.php:825
 msgid "Add to Cart"
 msgstr ""
 
@@ -304,25 +352,28 @@ msgstr ""
 msgid "Add To Cart Button"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:420
+#: includes/admin/include/admin_fields.php:379
 msgid "Add to Cart Button"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:196
 #: includes/addons/product_accordion.php:216
 #: includes/addons/product_curvy.php:240
-#: includes/addons/product_image_accordion.php:196
 msgid "Add to Cart Button Icon"
 msgstr ""
 
-#: includes/addons/product_accordion.php:205
 #: includes/addons/product_image_accordion.php:185
-#: includes/admin/include/admin-setting.php:864
-#: includes/admin/include/admin-setting.php:880
+#: includes/addons/product_accordion.php:205
+#: includes/admin/include/admin_fields.php:806
+#: includes/admin/include/admin_fields.php:822
 msgid "Add to Cart Button Text"
 msgstr ""
 
-#: includes/helper-function.php:735 includes/helper-function.php:736
-#: includes/helper-function.php:752
+#: includes/helper-function.php:765 includes/helper-function.php:766
+#: includes/helper-function.php:782
+#: woolentor-blocks/includes/helper-functions.php:312
+#: woolentor-blocks/includes/helper-functions.php:313
+#: woolentor-blocks/includes/helper-functions.php:329
 msgid "Add to Compare"
 msgstr ""
 
@@ -330,23 +381,19 @@ msgstr ""
 msgid "Add Youtube / Vimeo URL"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:428
-#: includes/admin/include/admin-setting.php:898
+#: includes/admin/include/admin_fields.php:386
+#: includes/admin/include/admin_fields.php:840
 msgid "Additional Information"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:901
+#: includes/admin/include/admin_fields.php:843
 msgid "Additional information"
 msgstr ""
 
-#: includes/addons/wl_faq.php:179 includes/addons/wl_product_filter.php:83
+#: includes/addons/wl_faq.php:179
 #: includes/addons/wl_product_horizontal_filter.php:186
+#: includes/addons/wl_product_filter.php:83
 msgid "Additional Options"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:959
-#: includes/admin/include/admin-setting.php:962
-msgid "Address Optional"
 msgstr ""
 
 #: includes/addons/wb_product_suggest_price.php:87
@@ -354,12 +401,12 @@ msgstr ""
 msgid "admin@domain.com"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:292
+#: includes/admin/include/admin_fields.php:267
 msgid "Ads Banner"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:780
-msgid "Advance Product Image <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:723
+msgid "Advance Product Image"
 msgstr ""
 
 #: includes/addons/wl_category_grid.php:571
@@ -370,32 +417,33 @@ msgstr ""
 msgid "After Title"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1262
+#: includes/admin/include/admin_fields.php:1264
 msgid "AJAX Add to Cart on Single Product page"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1253
+#: includes/admin/include/admin_fields.php:1256
 msgid "AJAX Search Widget"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1252
+#: includes/admin/include/admin_fields.php:1255
 msgid "Ajax Search Widget"
 msgstr ""
 
+#: includes/addons/wl_faq.php:346 includes/addons/wl_faq.php:569
+#: includes/addons/wb_product_short_description.php:49
+#: includes/addons/wl_product_horizontal_filter.php:734
+#: includes/addons/wl_onepage_slider.php:165
+#: includes/addons/special_day_offer.php:269
+#: includes/addons/wl_store_features.php:135
+#: includes/addons/wb_product_data_tab.php:109
+#: includes/addons/wb_archive_product.php:233
+#: includes/addons/wb_product_related.php:161
+#: includes/addons/wb_product_description.php:47
+#: includes/addons/wl_category.php:276 includes/addons/wl_brand.php:290
+#: includes/addons/wb_product_title.php:101
+#: includes/addons/wb_customer_review.php:282
 #: includes/addons/product_tabs.php:228 includes/addons/product_tabs.php:950
 #: includes/addons/product_tabs.php:1029
-#: includes/addons/special_day_offer.php:269
-#: includes/addons/wb_archive_product.php:233
-#: includes/addons/wb_customer_review.php:282
-#: includes/addons/wb_product_data_tab.php:109
-#: includes/addons/wb_product_description.php:47
-#: includes/addons/wb_product_related.php:161
-#: includes/addons/wb_product_short_description.php:49
-#: includes/addons/wb_product_title.php:101 includes/addons/wl_brand.php:290
-#: includes/addons/wl_category.php:276 includes/addons/wl_faq.php:346
-#: includes/addons/wl_faq.php:569 includes/addons/wl_onepage_slider.php:165
-#: includes/addons/wl_product_horizontal_filter.php:734
-#: includes/addons/wl_store_features.php:135
 msgid "Alignment"
 msgstr ""
 
@@ -415,7 +463,7 @@ msgstr ""
 msgid "All Categories"
 msgstr ""
 
-#: classes/class.assest_management.php:320
+#: classes/class.assest_management.php:332
 msgid "All Items have been Loaded"
 msgstr ""
 
@@ -423,11 +471,15 @@ msgstr ""
 msgid "Allow Order"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1179
+#: includes/admin/include/admin_fields.php:1075
+msgid "Animation"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1083
 msgid "Animation In"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1191
+#: includes/admin/include/admin_fields.php:1139
 msgid "Animation Out"
 msgstr ""
 
@@ -435,7 +487,7 @@ msgstr ""
 msgid "Anna Miller"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1460
+#: includes/admin/include/admin_fields.php:1474
 msgid "Archive List View Action Button"
 msgstr ""
 
@@ -443,11 +495,11 @@ msgstr ""
 msgid "Archive Product"
 msgstr ""
 
+#: includes/addons/wl_product_horizontal_filter.php:291
+#: includes/addons/wl_onepage_slider.php:156
+#: includes/addons/wl_store_features.php:127
 #: includes/addons/wb_customer_review.php:274
 #: includes/addons/wl_category_grid.php:437
-#: includes/addons/wl_onepage_slider.php:156
-#: includes/addons/wl_product_horizontal_filter.php:291
-#: includes/addons/wl_store_features.php:127
 msgid "Area"
 msgstr ""
 
@@ -463,31 +515,29 @@ msgstr ""
 msgid "Area Padding"
 msgstr ""
 
+#: includes/addons/wl_product_horizontal_filter.php:951
+#: includes/addons/wb_product_upsell.php:80
 #: includes/addons/wb_archive_product.php:148
 #: includes/addons/wb_product_related.php:95
-#: includes/addons/wb_product_upsell.php:79
 #: includes/addons/wl_product_filter.php:882
-#: includes/addons/wl_product_horizontal_filter.php:951
 msgid "ASC"
 msgstr ""
 
-#: includes/addons/product_accordion.php:184
-#: includes/addons/product_curvy.php:219
 #: includes/addons/product_image_accordion.php:163
-#: includes/addons/product_tabs.php:183 includes/addons/wl_category.php:136
+#: includes/addons/product_accordion.php:184
+#: includes/addons/wl_category.php:136 includes/addons/product_curvy.php:219
+#: includes/addons/product_tabs.php:183
 #: includes/addons/wl_category_grid.php:111
 msgid "Ascending"
 msgstr ""
 
-#: includes/addons/product_tabs.php:503
+#: includes/addons/wl_testimonial.php:363 includes/addons/product_tabs.php:503
 #: includes/addons/wl_category_grid.php:329
-#: includes/addons/wl_testimonial.php:363
 msgid "Autoplay animation speed"
 msgstr ""
 
-#: includes/addons/product_tabs.php:490
+#: includes/addons/wl_testimonial.php:350 includes/addons/product_tabs.php:490
 #: includes/addons/wl_category_grid.php:317
-#: includes/addons/wl_testimonial.php:350
 msgid "Autoplay speed"
 msgstr ""
 
@@ -495,7 +545,7 @@ msgstr ""
 msgid "Awaiting category image"
 msgstr ""
 
-#: classes/class.default_data.php:176
+#: classes/class.default_data.php:270
 msgid "Awaiting product image"
 msgstr ""
 
@@ -503,36 +553,38 @@ msgstr ""
 msgid "Back to Library"
 msgstr ""
 
+#: includes/addons/wl_faq.php:304 includes/addons/wl_faq.php:382
+#: includes/addons/wl_faq.php:467 includes/addons/wl_faq.php:645
+#: includes/addons/wl_faq.php:780
+#: includes/addons/wl_product_horizontal_filter.php:345
+#: includes/addons/wl_product_horizontal_filter.php:532
+#: includes/addons/wl_product_horizontal_filter.php:719
+#: includes/addons/wl_product_horizontal_filter.php:806
+#: includes/addons/wl_product_horizontal_filter.php:837
+#: includes/addons/wl_onepage_slider.php:192
+#: includes/addons/wl_onepage_slider.php:343
+#: includes/addons/wl_onepage_slider.php:549
+#: includes/addons/wl_onepage_slider.php:565
+#: includes/addons/special_day_offer.php:681
+#: includes/addons/special_day_offer.php:760
+#: includes/addons/wl_testimonial.php:985
+#: includes/addons/wl_store_features.php:215
+#: includes/addons/wl_store_features.php:317
+#: includes/addons/wl_store_features.php:381
+#: includes/addons/product_image_accordion.php:289
+#: includes/addons/product_image_accordion.php:560
+#: includes/addons/product_image_accordion.php:619
 #: includes/addons/product_accordion.php:353
 #: includes/addons/product_accordion.php:366
 #: includes/addons/product_accordion.php:630
 #: includes/addons/product_accordion.php:677
 #: includes/addons/product_curvy.php:380 includes/addons/product_curvy.php:393
 #: includes/addons/product_curvy.php:731 includes/addons/product_curvy.php:763
-#: includes/addons/product_curvy.php:807
-#: includes/addons/product_image_accordion.php:289
-#: includes/addons/product_image_accordion.php:560
-#: includes/addons/product_image_accordion.php:619
-#: includes/addons/product_tabs.php:773
-#: includes/addons/special_day_offer.php:681
-#: includes/addons/special_day_offer.php:760
-#: includes/addons/wb_customer_review.php:323
-#: includes/addons/wb_image_marker.php:47
-#: includes/addons/wb_image_marker.php:203
-#: includes/addons/wb_image_marker.php:256
-#: includes/addons/wb_just_table.php:119
+#: includes/addons/product_curvy.php:807 includes/addons/wb_just_table.php:119
 #: includes/addons/wb_product_suggest_price.php:236
 #: includes/addons/wb_product_suggest_price.php:335
 #: includes/addons/wb_product_suggest_price.php:433
 #: includes/addons/wb_product_suggest_price.php:510
-#: includes/addons/wl_category_grid.php:467
-#: includes/addons/wl_category_grid.php:849 includes/addons/wl_faq.php:304
-#: includes/addons/wl_faq.php:382 includes/addons/wl_faq.php:467
-#: includes/addons/wl_faq.php:645 includes/addons/wl_faq.php:780
-#: includes/addons/wl_onepage_slider.php:192
-#: includes/addons/wl_onepage_slider.php:343
-#: includes/addons/wl_onepage_slider.php:549
-#: includes/addons/wl_onepage_slider.php:565
 #: includes/addons/wl_product_filter.php:238
 #: includes/addons/wl_product_filter.php:308
 #: includes/addons/wl_product_filter.php:358
@@ -541,54 +593,52 @@ msgstr ""
 #: includes/addons/wl_product_filter.php:559
 #: includes/addons/wl_product_filter.php:652
 #: includes/addons/wl_product_filter.php:716
-#: includes/addons/wl_product_horizontal_filter.php:345
-#: includes/addons/wl_product_horizontal_filter.php:532
-#: includes/addons/wl_product_horizontal_filter.php:719
-#: includes/addons/wl_product_horizontal_filter.php:806
-#: includes/addons/wl_product_horizontal_filter.php:837
-#: includes/addons/wl_store_features.php:215
-#: includes/addons/wl_store_features.php:317
-#: includes/addons/wl_store_features.php:381
-#: includes/addons/wl_testimonial.php:985
+#: includes/addons/wb_image_marker.php:47
+#: includes/addons/wb_image_marker.php:203
+#: includes/addons/wb_image_marker.php:256
+#: includes/addons/wb_customer_review.php:323
+#: includes/addons/product_tabs.php:773
+#: includes/addons/wl_category_grid.php:467
+#: includes/addons/wl_category_grid.php:849
 msgid "Background"
 msgstr ""
 
-#: includes/addons/product_accordion.php:61
-#: includes/addons/product_tabs.php:658 includes/addons/product_tabs.php:710
-#: includes/addons/product_tabs.php:814 includes/addons/product_tabs.php:1143
-#: includes/addons/product_tabs.php:1203
+#: includes/addons/wl_testimonial.php:851
+#: includes/addons/wl_testimonial.php:925
+#: includes/addons/wl_testimonial.php:1025
+#: includes/addons/wb_product_data_tab.php:66
+#: includes/addons/wb_product_data_tab.php:158
 #: includes/addons/wb_archive_product.php:568
 #: includes/addons/wb_archive_product.php:657
 #: includes/addons/wb_archive_product.php:741
 #: includes/addons/wb_archive_product.php:774
 #: includes/addons/wb_archive_product.php:833
-#: includes/addons/wb_product_add_to_cart.php:122
-#: includes/addons/wb_product_add_to_cart.php:154
 #: includes/addons/wb_product_call_for_price.php:153
 #: includes/addons/wb_product_call_for_price.php:185
-#: includes/addons/wb_product_data_tab.php:66
-#: includes/addons/wb_product_data_tab.php:158
+#: includes/addons/product_accordion.php:61
 #: includes/addons/wb_product_suggest_price.php:629
 #: includes/addons/wb_product_suggest_price.php:661
 #: includes/addons/wb_product_suggest_price.php:772
 #: includes/addons/wb_product_suggest_price.php:804
+#: includes/addons/product_tabs.php:658 includes/addons/product_tabs.php:710
+#: includes/addons/product_tabs.php:814 includes/addons/product_tabs.php:1143
+#: includes/addons/product_tabs.php:1203
+#: includes/addons/wb_product_add_to_cart.php:122
+#: includes/addons/wb_product_add_to_cart.php:154
 #: includes/addons/wl_category_grid.php:715
 #: includes/addons/wl_category_grid.php:789
 #: includes/addons/wl_category_grid.php:889
-#: includes/addons/wl_testimonial.php:851
-#: includes/addons/wl_testimonial.php:925
-#: includes/addons/wl_testimonial.php:1025
-#: includes/admin/include/admin-setting.php:1203
+#: includes/admin/include/admin_fields.php:1218
 msgid "Background Color"
 msgstr ""
 
-#: includes/addons/product_accordion.php:57
 #: includes/addons/wl_onepage_slider.php:349
 #: includes/addons/wl_onepage_slider.php:555
+#: includes/addons/product_accordion.php:57
 msgid "Background Type"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1423
+#: includes/admin/include/admin_fields.php:1437
 msgid "Badge color"
 msgstr ""
 
@@ -596,7 +646,7 @@ msgstr ""
 msgid "Badge Image"
 msgstr ""
 
-#: includes/addons/add_banner.php:43 includes/addons/special_day_offer.php:43
+#: includes/addons/special_day_offer.php:43 includes/addons/add_banner.php:43
 msgid "Banner"
 msgstr ""
 
@@ -616,11 +666,11 @@ msgstr ""
 msgid "Banner Link"
 msgstr ""
 
-#: includes/addons/add_banner.php:105 includes/addons/special_day_offer.php:97
+#: includes/addons/special_day_offer.php:97 includes/addons/add_banner.php:105
 msgid "Banner Sub Title"
 msgstr ""
 
-#: includes/addons/add_banner.php:97 includes/addons/special_day_offer.php:88
+#: includes/addons/special_day_offer.php:88 includes/addons/add_banner.php:97
 msgid "Banner Title"
 msgstr ""
 
@@ -632,10 +682,9 @@ msgstr ""
 msgid "Before Title"
 msgstr ""
 
-#: includes/addons/product_accordion.php:85
-#: includes/addons/product_curvy.php:120
 #: includes/addons/product_image_accordion.php:64
-#: includes/addons/product_tabs.php:81
+#: includes/addons/product_accordion.php:85
+#: includes/addons/product_curvy.php:120 includes/addons/product_tabs.php:81
 msgid "Best Selling Products"
 msgstr ""
 
@@ -643,40 +692,40 @@ msgstr ""
 msgid "Boho Dreams"
 msgstr ""
 
-#: includes/addons/product_tabs.php:304 includes/addons/product_tabs.php:385
-#: includes/addons/product_tabs.php:671 includes/addons/product_tabs.php:723
-#: includes/addons/product_tabs.php:786 includes/addons/product_tabs.php:828
-#: includes/addons/product_tabs.php:875
+#: includes/addons/wl_faq.php:284 includes/addons/wl_faq.php:405
+#: includes/addons/wl_faq.php:489 includes/addons/wl_faq.php:674
+#: includes/addons/wl_faq.php:809
+#: includes/addons/wl_product_horizontal_filter.php:300
+#: includes/addons/wl_product_horizontal_filter.php:398
+#: includes/addons/wl_product_horizontal_filter.php:465
+#: includes/addons/wl_product_horizontal_filter.php:551
+#: includes/addons/wl_product_horizontal_filter.php:674
+#: includes/addons/wl_onepage_slider.php:528
 #: includes/addons/special_day_offer.php:661
 #: includes/addons/special_day_offer.php:740
+#: includes/addons/wl_testimonial.php:480
+#: includes/addons/wl_testimonial.php:536
+#: includes/addons/wl_testimonial.php:863
+#: includes/addons/wl_testimonial.php:937
+#: includes/addons/wl_testimonial.php:997
+#: includes/addons/wl_testimonial.php:1038
+#: includes/addons/wl_store_features.php:167
+#: includes/addons/wl_store_features.php:327
+#: includes/addons/wl_store_features.php:391
+#: includes/addons/wl_store_features.php:415
 #: includes/addons/wb_archive_product.php:180
 #: includes/addons/wb_archive_product.php:275
 #: includes/addons/wb_archive_product.php:581
 #: includes/addons/wb_archive_product.php:670
-#: includes/addons/wb_customer_review.php:333
-#: includes/addons/wb_customer_review.php:366
-#: includes/addons/wb_image_marker.php:213
-#: includes/addons/wb_image_marker.php:266
-#: includes/addons/wb_image_marker.php:327
-#: includes/addons/wb_product_add_to_cart.php:103
 #: includes/addons/wb_product_call_for_price.php:134
+#: includes/addons/wl_category.php:268 includes/addons/wl_brand.php:246
+#: includes/addons/wl_brand.php:327
 #: includes/addons/wb_product_suggest_price.php:271
 #: includes/addons/wb_product_suggest_price.php:370
 #: includes/addons/wb_product_suggest_price.php:468
 #: includes/addons/wb_product_suggest_price.php:520
 #: includes/addons/wb_product_suggest_price.php:610
 #: includes/addons/wb_product_suggest_price.php:753
-#: includes/addons/wb_wishsuite_table.php:95
-#: includes/addons/wb_wishsuite_table.php:123 includes/addons/wl_brand.php:246
-#: includes/addons/wl_brand.php:327 includes/addons/wl_category.php:268
-#: includes/addons/wl_category_grid.php:514
-#: includes/addons/wl_category_grid.php:727
-#: includes/addons/wl_category_grid.php:801
-#: includes/addons/wl_category_grid.php:861
-#: includes/addons/wl_category_grid.php:902 includes/addons/wl_faq.php:284
-#: includes/addons/wl_faq.php:405 includes/addons/wl_faq.php:489
-#: includes/addons/wl_faq.php:674 includes/addons/wl_faq.php:809
-#: includes/addons/wl_onepage_slider.php:528
 #: includes/addons/wl_product_filter.php:171
 #: includes/addons/wl_product_filter.php:257
 #: includes/addons/wl_product_filter.php:329
@@ -685,119 +734,173 @@ msgstr ""
 #: includes/addons/wl_product_filter.php:570
 #: includes/addons/wl_product_filter.php:663
 #: includes/addons/wl_product_filter.php:727
-#: includes/addons/wl_product_horizontal_filter.php:300
-#: includes/addons/wl_product_horizontal_filter.php:398
-#: includes/addons/wl_product_horizontal_filter.php:465
-#: includes/addons/wl_product_horizontal_filter.php:551
-#: includes/addons/wl_product_horizontal_filter.php:674
-#: includes/addons/wl_store_features.php:167
-#: includes/addons/wl_store_features.php:327
-#: includes/addons/wl_store_features.php:391
-#: includes/addons/wl_store_features.php:415
-#: includes/addons/wl_testimonial.php:480
-#: includes/addons/wl_testimonial.php:536
-#: includes/addons/wl_testimonial.php:863
-#: includes/addons/wl_testimonial.php:937
-#: includes/addons/wl_testimonial.php:997
-#: includes/addons/wl_testimonial.php:1038
+#: includes/addons/wb_image_marker.php:213
+#: includes/addons/wb_image_marker.php:266
+#: includes/addons/wb_image_marker.php:327
+#: includes/addons/wb_customer_review.php:333
+#: includes/addons/wb_customer_review.php:366
+#: includes/addons/wb_wishsuite_table.php:95
+#: includes/addons/wb_wishsuite_table.php:123
+#: includes/addons/product_tabs.php:304 includes/addons/product_tabs.php:385
+#: includes/addons/product_tabs.php:671 includes/addons/product_tabs.php:723
+#: includes/addons/product_tabs.php:786 includes/addons/product_tabs.php:828
+#: includes/addons/product_tabs.php:875
+#: includes/addons/wb_product_add_to_cart.php:103
+#: includes/addons/wl_category_grid.php:514
+#: includes/addons/wl_category_grid.php:727
+#: includes/addons/wl_category_grid.php:801
+#: includes/addons/wl_category_grid.php:861
+#: includes/addons/wl_category_grid.php:902
 msgid "Border"
 msgstr ""
 
-#: includes/addons/product_accordion.php:390
-#: includes/addons/product_curvy.php:348 includes/addons/product_curvy.php:364
-#: includes/addons/product_image_accordion.php:547
-#: includes/addons/product_image_accordion.php:604
-#: includes/addons/wb_archive_product.php:706
-#: includes/addons/wb_ever_compare_table.php:183
-#: includes/addons/wb_product_add_to_cart.php:165
-#: includes/addons/wb_product_call_for_price.php:196
 #: includes/addons/wb_product_data_tab.php:77
 #: includes/addons/wb_product_data_tab.php:169
+#: includes/addons/wb_archive_product.php:706
+#: includes/addons/product_image_accordion.php:547
+#: includes/addons/product_image_accordion.php:604
+#: includes/addons/wb_product_call_for_price.php:196
+#: includes/addons/product_accordion.php:390
+#: includes/addons/product_curvy.php:348 includes/addons/product_curvy.php:364
 #: includes/addons/wb_product_suggest_price.php:672
 #: includes/addons/wb_product_suggest_price.php:815
+#: includes/addons/wb_product_add_to_cart.php:165
+#: includes/addons/wb_ever_compare_table.php:183
 msgid "Border Color"
 msgstr ""
 
-#: includes/addons/product_accordion.php:639
-#: includes/addons/product_curvy.php:772
-#: includes/addons/product_image_accordion.php:569
-#: includes/addons/product_tabs.php:312 includes/addons/product_tabs.php:394
-#: includes/addons/product_tabs.php:679 includes/addons/product_tabs.php:731
-#: includes/addons/product_tabs.php:794 includes/addons/product_tabs.php:836
-#: includes/addons/product_tabs.php:883
-#: includes/addons/special_day_offer.php:669
-#: includes/addons/special_day_offer.php:748
-#: includes/addons/wb_archive_product.php:188
-#: includes/addons/wb_archive_product.php:283
-#: includes/addons/wb_archive_product.php:589
-#: includes/addons/wb_archive_product.php:875
-#: includes/addons/wb_customer_review.php:341
-#: includes/addons/wb_customer_review.php:374
-#: includes/addons/wb_image_marker.php:221
-#: includes/addons/wb_image_marker.php:274
-#: includes/addons/wb_image_marker.php:335
-#: includes/addons/wb_product_add_to_cart.php:111
-#: includes/addons/wb_product_call_for_price.php:142
-#: includes/addons/wb_product_data_tab.php:98
-#: includes/addons/wb_product_data_tab.php:190
-#: includes/addons/wb_product_image.php:57
-#: includes/addons/wb_product_image.php:102
-#: includes/addons/wb_product_suggest_price.php:280
-#: includes/addons/wb_product_suggest_price.php:379
-#: includes/addons/wb_product_suggest_price.php:477
-#: includes/addons/wb_product_suggest_price.php:529
-#: includes/addons/wb_product_suggest_price.php:618
-#: includes/addons/wb_product_suggest_price.php:761
-#: includes/addons/wl_brand.php:254 includes/addons/wl_brand.php:335
-#: includes/addons/wl_category_grid.php:522
-#: includes/addons/wl_category_grid.php:735
-#: includes/addons/wl_category_grid.php:809
-#: includes/addons/wl_category_grid.php:869
-#: includes/addons/wl_category_grid.php:910 includes/addons/wl_faq.php:292
-#: includes/addons/wl_faq.php:413 includes/addons/wl_faq.php:497
-#: includes/addons/wl_faq.php:685 includes/addons/wl_faq.php:820
-#: includes/addons/wl_onepage_slider.php:536
-#: includes/addons/wl_product_filter.php:578
-#: includes/addons/wl_product_filter.php:671
+#: includes/addons/wl_faq.php:292 includes/addons/wl_faq.php:413
+#: includes/addons/wl_faq.php:497 includes/addons/wl_faq.php:685
+#: includes/addons/wl_faq.php:820
 #: includes/addons/wl_product_horizontal_filter.php:308
 #: includes/addons/wl_product_horizontal_filter.php:559
 #: includes/addons/wl_product_horizontal_filter.php:682
-#: includes/addons/wl_product_video_gallery.php:130
-#: includes/addons/wl_product_video_gallery.php:176
-#: includes/addons/wl_store_features.php:335
+#: includes/addons/wl_onepage_slider.php:536
+#: includes/addons/special_day_offer.php:669
+#: includes/addons/special_day_offer.php:748
 #: includes/addons/wl_testimonial.php:488
 #: includes/addons/wl_testimonial.php:544
 #: includes/addons/wl_testimonial.php:871
 #: includes/addons/wl_testimonial.php:945
 #: includes/addons/wl_testimonial.php:1005
 #: includes/addons/wl_testimonial.php:1046
+#: includes/addons/wl_store_features.php:335
+#: includes/addons/wb_product_data_tab.php:98
+#: includes/addons/wb_product_data_tab.php:190
+#: includes/addons/wb_archive_product.php:188
+#: includes/addons/wb_archive_product.php:283
+#: includes/addons/wb_archive_product.php:589
+#: includes/addons/wb_archive_product.php:875
+#: includes/addons/product_image_accordion.php:569
+#: includes/addons/wb_product_image.php:57
+#: includes/addons/wb_product_image.php:102
+#: includes/addons/wb_product_call_for_price.php:142
+#: includes/addons/product_accordion.php:639
+#: includes/addons/product_curvy.php:772
+#: includes/addons/wl_product_video_gallery.php:130
+#: includes/addons/wl_product_video_gallery.php:176
+#: includes/addons/wl_brand.php:254 includes/addons/wl_brand.php:335
+#: includes/addons/wb_product_suggest_price.php:280
+#: includes/addons/wb_product_suggest_price.php:379
+#: includes/addons/wb_product_suggest_price.php:477
+#: includes/addons/wb_product_suggest_price.php:529
+#: includes/addons/wb_product_suggest_price.php:618
+#: includes/addons/wb_product_suggest_price.php:761
+#: includes/addons/wl_product_filter.php:578
+#: includes/addons/wl_product_filter.php:671
+#: includes/addons/wb_image_marker.php:221
+#: includes/addons/wb_image_marker.php:274
+#: includes/addons/wb_image_marker.php:335
+#: includes/addons/wb_customer_review.php:341
+#: includes/addons/wb_customer_review.php:374
+#: includes/addons/product_tabs.php:312 includes/addons/product_tabs.php:394
+#: includes/addons/product_tabs.php:679 includes/addons/product_tabs.php:731
+#: includes/addons/product_tabs.php:794 includes/addons/product_tabs.php:836
+#: includes/addons/product_tabs.php:883
+#: includes/addons/wb_product_add_to_cart.php:111
+#: includes/addons/wl_category_grid.php:522
+#: includes/addons/wl_category_grid.php:735
+#: includes/addons/wl_category_grid.php:809
+#: includes/addons/wl_category_grid.php:869
+#: includes/addons/wl_category_grid.php:910
 msgid "Border Radius"
 msgstr ""
 
-#: includes/addons/add_banner.php:69 includes/addons/special_day_offer.php:56
+#: includes/addons/special_day_offer.php:56
 #: includes/addons/wl_product_video_gallery.php:70
+#: includes/addons/add_banner.php:69
 msgid "Bottom"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1071
+#: includes/admin/include/admin_fields.php:915
 msgid "Bottom Left"
 msgstr ""
 
-#: includes/addons/wb_customer_review.php:241
+#: includes/admin/include/admin_fields.php:916
+msgid "Bottom Right"
+msgstr ""
+
 #: includes/addons/wl_testimonial.php:253
+#: includes/addons/wb_customer_review.php:241
 msgid "Bottom Space"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1088
+#: includes/admin/include/admin_fields.php:1144
+msgid "bounce"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1098
+msgid "bounceIn"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1099
+msgid "bounceInDown"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1100
+msgid "bounceInLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1101
+msgid "bounceInRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1102
+msgid "bounceInUp"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1154
+msgid "bounceOut"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1155
+msgid "bounceOutDown"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1156
+msgid "bounceOutLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1157
+msgid "bounceOutRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1158
+msgid "bounceOutUp"
 msgstr ""
 
 #: includes/addons/wl_category_grid.php:487
 msgid "Box Color"
 msgstr ""
 
-#: includes/addons/wb_archive_product.php:225
-#: includes/addons/wl_category_grid.php:458 includes/addons/wl_faq.php:314
-#: includes/addons/wl_faq.php:426 includes/addons/wl_faq.php:523
-#: includes/addons/wl_faq.php:701 includes/addons/wl_faq.php:836
+#: includes/addons/wl_faq.php:314 includes/addons/wl_faq.php:426
+#: includes/addons/wl_faq.php:523 includes/addons/wl_faq.php:701
+#: includes/addons/wl_faq.php:836
 #: includes/addons/wl_product_horizontal_filter.php:355
 #: includes/addons/wl_store_features.php:225
+#: includes/addons/wb_archive_product.php:225
+#: includes/addons/wl_category_grid.php:458
 msgid "Box Shadow"
 msgstr ""
 
@@ -813,8 +916,8 @@ msgstr ""
 msgid "Brand Link"
 msgstr ""
 
-#: includes/addons/wl_brand.php:47 includes/admin/include/admin-setting.php:372
-#: woolentor-blocks/src/blocks/brand-logo/index.php:67
+#: includes/addons/wl_brand.php:47 includes/admin/include/admin_fields.php:337
+#: woolentor-blocks/src/blocks/brand-logo/index.php:68
 msgid "Brand Logo"
 msgstr ""
 
@@ -826,23 +929,24 @@ msgstr ""
 msgid "Brand Title"
 msgstr ""
 
-#: includes/addons/add_banner.php:230 includes/addons/special_day_offer.php:620
-#: includes/addons/wb_product_add_to_cart.php:40
+#: includes/addons/wl_onepage_slider.php:290
+#: includes/addons/special_day_offer.php:620 includes/addons/wb_whols.php:44
 #: includes/addons/wb_product_call_for_price.php:71
-#: includes/addons/wb_whols.php:44 includes/addons/wl_onepage_slider.php:290
 #: includes/addons/wl_product_filter.php:621
+#: includes/addons/wb_product_add_to_cart.php:40
+#: includes/addons/add_banner.php:230
 msgid "Button"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1444
+#: includes/admin/include/admin_fields.php:1458
 msgid "Button color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1451
+#: includes/admin/include/admin_fields.php:1465
 msgid "Button hover color"
 msgstr ""
 
-#: includes/addons/add_banner.php:121 includes/addons/wl_onepage_slider.php:99
+#: includes/addons/wl_onepage_slider.php:99 includes/addons/add_banner.php:121
 msgid "Button Link"
 msgstr ""
 
@@ -850,38 +954,34 @@ msgstr ""
 msgid "Button Phone Number"
 msgstr ""
 
-#: includes/addons/add_banner.php:113 includes/addons/special_day_offer.php:146
+#: includes/addons/wl_onepage_slider.php:89
+#: includes/addons/special_day_offer.php:146
 #: includes/addons/special_day_offer.php:148
 #: includes/addons/wb_product_call_for_price.php:47
 #: includes/addons/wb_product_suggest_price.php:51
-#: includes/addons/wl_onepage_slider.php:89
+#: includes/addons/add_banner.php:113
 msgid "Button Text"
 msgstr ""
 
-#: includes/addons/product_accordion.php:207
 #: includes/addons/product_image_accordion.php:187
+#: includes/addons/product_accordion.php:207
 msgid "Buy"
 msgstr ""
 
-#: classes/class.assest_management.php:327
-#: includes/admin/include/admin-setting.php:1762
-#: includes/admin/include/class.extension-manager.php:222
-#: includes/admin/include/template-library.php:272
-#: includes/admin/include/template-library.php:324
+#: classes/class.assest_management.php:339
+#: includes/admin/include/template-library.php:278
+#: includes/admin/include/template-library.php:330
+#: includes/admin/include/class.extension-manager.php:208
+#: includes/admin/templates/dashboard-popup.php:14
 msgid "Buy Now"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:107
-msgid "Buy Pro"
+#: includes/admin/templates/dashboard-popup.php:12
+msgid "BUY PRO"
 msgstr ""
 
-#: includes/class.sale_notification.php:138
+#: includes/class.sale_notification.php:230
 msgid "By"
-msgstr ""
-
-#: includes/admin/include/class.extension-manager.php:211
-#: includes/admin/include/class.extension-manager.php:292
-msgid "By "
 msgstr ""
 
 #: includes/addons/wb_product_call_for_price.php:40
@@ -890,7 +990,7 @@ msgstr ""
 msgid "Call For Price"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:524
+#: includes/admin/include/admin_fields.php:470
 msgid "Call for Price"
 msgstr ""
 
@@ -908,22 +1008,17 @@ msgstr ""
 msgid "Cart Button Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1738
-#: includes/admin/include/admin-setting.php:1756
-msgid "Cart Page Builder"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:176
+#: includes/admin/include/admin_fields.php:146
 msgid "Cart Page Template"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1648
+#: includes/admin/templates/dashboard-sidebar.php:14
 msgid ""
 "Cart Page, Checkout, My Account, Registration and Thank you page custom "
 "layout template"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1362
+#: includes/admin/include/admin_fields.php:1376
 msgid "Category"
 msgstr ""
 
@@ -931,7 +1026,7 @@ msgstr ""
 msgid "Category Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1367
+#: includes/admin/include/admin_fields.php:1381
 msgid "Category color"
 msgstr ""
 
@@ -940,7 +1035,7 @@ msgid "Category Display Type"
 msgstr ""
 
 #: includes/addons/wl_category_grid.php:40
-#: includes/admin/include/admin-setting.php:332
+#: includes/admin/include/admin_fields.php:302
 msgid "Category Grid"
 msgstr ""
 
@@ -948,178 +1043,132 @@ msgstr ""
 msgid "Category Hover Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1374
+#: includes/admin/include/admin_fields.php:1388
 msgid "Category hover color"
 msgstr ""
 
 #: includes/addons/wl_category.php:43
-#: includes/admin/include/admin-setting.php:324
+#: includes/admin/include/admin_fields.php:295
 msgid "Category List"
 msgstr ""
 
-#: classes/class.default_data.php:212
+#: classes/class.default_data.php:306
 msgid "Category:"
 msgid_plural "Categories:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/addons/product_tabs.php:236 includes/addons/product_tabs.php:958
-#: includes/addons/product_tabs.php:1037
+#: includes/addons/wl_faq.php:354 includes/addons/wl_faq.php:577
+#: includes/addons/wb_product_short_description.php:57
+#: includes/addons/wl_product_horizontal_filter.php:742
+#: includes/addons/wl_onepage_slider.php:173
 #: includes/addons/special_day_offer.php:55
 #: includes/addons/special_day_offer.php:277
-#: includes/addons/wb_archive_product.php:241
-#: includes/addons/wb_customer_review.php:290
-#: includes/addons/wb_product_data_tab.php:117
-#: includes/addons/wb_product_description.php:55
-#: includes/addons/wb_product_related.php:169
-#: includes/addons/wb_product_short_description.php:57
-#: includes/addons/wb_product_title.php:109 includes/addons/wl_brand.php:298
-#: includes/addons/wl_category.php:284 includes/addons/wl_faq.php:354
-#: includes/addons/wl_faq.php:577 includes/addons/wl_onepage_slider.php:173
-#: includes/addons/wl_product_horizontal_filter.php:742
 #: includes/addons/wl_store_features.php:143
+#: includes/addons/wb_product_data_tab.php:117
+#: includes/addons/wb_archive_product.php:241
+#: includes/addons/wb_product_related.php:169
+#: includes/addons/wb_product_description.php:55
+#: includes/addons/wl_category.php:284 includes/addons/wl_brand.php:298
+#: includes/addons/wb_product_title.php:109
+#: includes/addons/wb_customer_review.php:290
+#: includes/addons/product_tabs.php:236 includes/addons/product_tabs.php:958
+#: includes/addons/product_tabs.php:1037
 msgid "Center"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:881
+#: includes/admin/include/admin_fields.php:823
 msgid "Change the Add to Cart button text for the Product details page."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:865
+#: includes/admin/include/admin_fields.php:807
 msgid "Change the Add to Cart button text for the Shop page."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:942
-msgid "Change the label for the Company field. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:866
+msgid "Change the label for the Place order field."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1014
-msgid "Change the label for the Country field. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:841
+msgid "Change the tab title for the product additional information"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1005
-msgid "Change the label for the Email address field. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:832
+msgid "Change the tab title for the product description."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:924
-msgid "Change the label for the First name field <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:850
+msgid "Change the tab title for the product review"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:933
-msgid "Change the label for the Last name field <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:571
+msgid "Checkout Additional.."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:960
-msgid "Change the label for the Optional address field. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:579
+msgid "Checkout Billing Form"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1023
-msgid "Change the label for the Order notes field. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:603
+msgid "Checkout Co.. Form"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:996
-msgid "Change the label for the Phone field. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:611
+msgid "Checkout lo.. Form"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1032
-msgid "Change the label for the Place order field. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:619
+msgid "Checkout Order Review"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:978
-msgid "Change the label for the Postcode / ZIP field. <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:987
-msgid "Change the label for the State field. <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:951
-msgid "Change the label for the Street address field. <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:969
-msgid "Change the label for the Town/City field. <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:899
-msgid ""
-"Change the tab title for the product additional information <span>( Pro )"
-"</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:890
-msgid "Change the tab title for the product description. <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:908
-msgid "Change the tab title for the product review <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:628
-msgid "Checkout Additional.. <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:636
-msgid "Checkout Billing Form <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:660
-msgid "Checkout Co.. Form <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:668
-msgid "Checkout lo.. Form <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:676
-msgid "Checkout Order Review <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:916
+#: includes/admin/include/admin_fields.php:858
 msgid "Checkout Page"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1739
-#: includes/admin/include/admin-setting.php:1757
-msgid "Checkout Page Builder"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:188
+#: includes/admin/include/admin_fields.php:159
 msgid "Checkout Page Template"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:652
-msgid "Checkout Payment <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:595
+msgid "Checkout Payment"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:644
-msgid "Checkout Shipping Form <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:587
+msgid "Checkout Shipping Form"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1180
-msgid "Choose entrance animation. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1084
+msgid "Choose entrance animation."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1192
-msgid "Choose exit animation. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1140
+msgid "Choose exit animation."
 msgstr ""
 
 #: includes/addons/wl_brand.php:80
 msgid "Choose Image"
 msgstr ""
 
-#: includes/addons/wb_customer_review.php:94
+#: includes/admin/include/admin_fields.php:898
+msgid "Choose Template"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:899
+msgid "Choose template for manual notification."
+msgstr ""
+
 #: includes/addons/wl_testimonial.php:96
+#: includes/addons/wb_customer_review.php:94
 msgid "Client Rating"
 msgstr ""
 
-#: includes/addons/wb_customer_review.php:122
 #: includes/addons/wl_testimonial.php:124
+#: includes/addons/wb_customer_review.php:122
 msgid "Client Say"
 msgstr ""
 
-#: includes/addons/wb_customer_review.php:501
 #: includes/addons/wl_testimonial.php:685
+#: includes/addons/wb_customer_review.php:501
 msgid "Client say"
 msgstr ""
 
@@ -1148,62 +1197,10 @@ msgstr ""
 msgid "Collapse Icon Color"
 msgstr ""
 
-#: includes/addons/add_banner.php:155 includes/addons/add_banner.php:197
-#: includes/addons/add_banner.php:239 includes/addons/product_accordion.php:614
-#: includes/addons/product_accordion.php:661
-#: includes/addons/product_curvy.php:750 includes/addons/product_curvy.php:794
-#: includes/addons/product_image_accordion.php:536
-#: includes/addons/product_image_accordion.php:591
-#: includes/addons/product_tabs.php:279 includes/addons/product_tabs.php:358
-#: includes/addons/product_tabs.php:646 includes/addons/product_tabs.php:761
-#: includes/addons/product_tabs.php:1131 includes/addons/product_tabs.php:1191
-#: includes/addons/special_day_offer.php:336
-#: includes/addons/special_day_offer.php:395
-#: includes/addons/special_day_offer.php:454
-#: includes/addons/special_day_offer.php:513
-#: includes/addons/special_day_offer.php:572
-#: includes/addons/special_day_offer.php:639
-#: includes/addons/special_day_offer.php:727
-#: includes/addons/wb_archive_product.php:326
-#: includes/addons/wb_archive_product.php:383
-#: includes/addons/wb_archive_product.php:418
-#: includes/addons/wb_archive_product.php:453
-#: includes/addons/wb_archive_product.php:555
-#: includes/addons/wb_archive_product.php:645
-#: includes/addons/wb_archive_product.php:730
-#: includes/addons/wb_archive_product.php:762
-#: includes/addons/wb_customer_review.php:396
-#: includes/addons/wb_customer_review.php:453
-#: includes/addons/wb_customer_review.php:509
-#: includes/addons/wb_customer_review.php:564
-#: includes/addons/wb_image_marker.php:190
-#: includes/addons/wb_image_marker.php:307
-#: includes/addons/wb_image_marker.php:368
-#: includes/addons/wb_product_additional_information.php:72
-#: includes/addons/wb_product_additional_information.php:120
-#: includes/addons/wb_product_related.php:128
-#: includes/addons/wb_product_suggest_price.php:412
-#: includes/addons/wb_product_suggest_price.php:498
-#: includes/addons/wb_product_upsell.php:112 includes/addons/wb_whols.php:52
-#: includes/addons/wl_category.php:315 includes/addons/wl_category_grid.php:547
-#: includes/addons/wl_category_grid.php:618
-#: includes/addons/wl_category_grid.php:704
-#: includes/addons/wl_category_grid.php:838 includes/addons/wl_faq.php:435
-#: includes/addons/wl_faq.php:476 includes/addons/wl_faq.php:548
-#: includes/addons/wl_faq.php:628 includes/addons/wl_faq.php:657
-#: includes/addons/wl_faq.php:763 includes/addons/wl_faq.php:792
-#: includes/addons/wl_onepage_slider.php:216
-#: includes/addons/wl_onepage_slider.php:258
-#: includes/addons/wl_onepage_slider.php:311
-#: includes/addons/wl_onepage_slider.php:386
-#: includes/addons/wl_product_filter.php:150
-#: includes/addons/wl_product_filter.php:226
-#: includes/addons/wl_product_filter.php:296
-#: includes/addons/wl_product_filter.php:346
-#: includes/addons/wl_product_filter.php:402
-#: includes/addons/wl_product_filter.php:468
-#: includes/addons/wl_product_filter.php:640
-#: includes/addons/wl_product_filter.php:704
+#: includes/addons/wl_faq.php:435 includes/addons/wl_faq.php:476
+#: includes/addons/wl_faq.php:548 includes/addons/wl_faq.php:628
+#: includes/addons/wl_faq.php:657 includes/addons/wl_faq.php:763
+#: includes/addons/wl_faq.php:792
 #: includes/addons/wl_product_horizontal_filter.php:377
 #: includes/addons/wl_product_horizontal_filter.php:444
 #: includes/addons/wl_product_horizontal_filter.php:520
@@ -1212,55 +1209,101 @@ msgstr ""
 #: includes/addons/wl_product_horizontal_filter.php:695
 #: includes/addons/wl_product_horizontal_filter.php:783
 #: includes/addons/wl_product_horizontal_filter.php:825
-#: includes/addons/wl_store_features.php:462
-#: includes/addons/wl_store_features.php:508
+#: includes/addons/wl_onepage_slider.php:216
+#: includes/addons/wl_onepage_slider.php:258
+#: includes/addons/wl_onepage_slider.php:311
+#: includes/addons/wl_onepage_slider.php:386
+#: includes/addons/wb_product_upsell.php:113
+#: includes/addons/special_day_offer.php:336
+#: includes/addons/special_day_offer.php:395
+#: includes/addons/special_day_offer.php:454
+#: includes/addons/special_day_offer.php:513
+#: includes/addons/special_day_offer.php:572
+#: includes/addons/special_day_offer.php:639
+#: includes/addons/special_day_offer.php:727
 #: includes/addons/wl_testimonial.php:580
 #: includes/addons/wl_testimonial.php:637
 #: includes/addons/wl_testimonial.php:693
 #: includes/addons/wl_testimonial.php:749
 #: includes/addons/wl_testimonial.php:840
 #: includes/addons/wl_testimonial.php:974
+#: includes/addons/wl_store_features.php:462
+#: includes/addons/wl_store_features.php:508
+#: includes/addons/wb_archive_product.php:326
+#: includes/addons/wb_archive_product.php:383
+#: includes/addons/wb_archive_product.php:418
+#: includes/addons/wb_archive_product.php:453
+#: includes/addons/wb_archive_product.php:555
+#: includes/addons/wb_archive_product.php:645
+#: includes/addons/wb_archive_product.php:730
+#: includes/addons/wb_archive_product.php:762
+#: includes/addons/product_image_accordion.php:536
+#: includes/addons/product_image_accordion.php:591
+#: includes/addons/wb_whols.php:52 includes/addons/wb_product_related.php:128
+#: includes/addons/product_accordion.php:614
+#: includes/addons/product_accordion.php:661
+#: includes/addons/wl_category.php:315 includes/addons/product_curvy.php:750
+#: includes/addons/product_curvy.php:794
+#: includes/addons/wb_product_suggest_price.php:412
+#: includes/addons/wb_product_suggest_price.php:498
+#: includes/addons/wl_product_filter.php:150
+#: includes/addons/wl_product_filter.php:226
+#: includes/addons/wl_product_filter.php:296
+#: includes/addons/wl_product_filter.php:346
+#: includes/addons/wl_product_filter.php:402
+#: includes/addons/wl_product_filter.php:468
+#: includes/addons/wl_product_filter.php:640
+#: includes/addons/wl_product_filter.php:704
+#: includes/addons/wb_image_marker.php:190
+#: includes/addons/wb_image_marker.php:307
+#: includes/addons/wb_image_marker.php:368
+#: includes/addons/wb_customer_review.php:396
+#: includes/addons/wb_customer_review.php:453
+#: includes/addons/wb_customer_review.php:509
+#: includes/addons/wb_customer_review.php:564
+#: includes/addons/product_tabs.php:279 includes/addons/product_tabs.php:358
+#: includes/addons/product_tabs.php:646 includes/addons/product_tabs.php:761
+#: includes/addons/product_tabs.php:1131 includes/addons/product_tabs.php:1191
+#: includes/addons/wb_product_additional_information.php:72
+#: includes/addons/wb_product_additional_information.php:120
+#: includes/addons/add_banner.php:155 includes/addons/add_banner.php:197
+#: includes/addons/add_banner.php:239 includes/addons/wl_category_grid.php:547
+#: includes/addons/wl_category_grid.php:618
+#: includes/addons/wl_category_grid.php:704
+#: includes/addons/wl_category_grid.php:838
 msgid "Color"
 msgstr ""
 
-#: includes/addons/product_curvy.php:71 includes/addons/product_curvy.php:89
-#: includes/addons/product_tabs.php:92
-#: includes/addons/wb_archive_product.php:50
-#: includes/addons/wb_customer_review.php:176
-#: includes/addons/wb_product_related.php:61
 #: includes/addons/wb_product_upsell.php:46
-#: includes/addons/wl_category_grid.php:175
-#: includes/addons/wl_category_grid.php:185
 #: includes/addons/wl_testimonial.php:178
 #: includes/addons/wl_testimonial.php:188
+#: includes/addons/wb_archive_product.php:50
+#: includes/addons/wb_product_related.php:61
+#: includes/addons/product_curvy.php:71 includes/addons/product_curvy.php:89
+#: includes/addons/wb_customer_review.php:176
+#: includes/addons/product_tabs.php:92 includes/addons/wl_category_grid.php:175
+#: includes/addons/wl_category_grid.php:185
 msgid "Columns"
 msgstr ""
 
-#: includes/helper-function.php:697 includes/addons/product_accordion.php:167
-#: includes/addons/product_curvy.php:202
+#: includes/helper-function.php:727
 #: includes/addons/product_image_accordion.php:146
-#: includes/addons/product_tabs.php:166
+#: includes/addons/product_accordion.php:167
+#: includes/addons/product_curvy.php:202 includes/addons/product_tabs.php:166
 msgid "Comment count"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:941
-#: includes/admin/include/admin-setting.php:944
-msgid "Company name"
-msgstr ""
-
-#: includes/helper-function.php:752
+#: includes/helper-function.php:782
+#: woolentor-blocks/includes/helper-functions.php:329
 msgid "Compare"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1719
-msgid "Contact Us"
-msgstr ""
-
-#: includes/addons/wb_ever_compare_table.php:127
+#: includes/addons/wl_faq.php:41 includes/addons/wl_faq.php:78
+#: includes/addons/wl_faq.php:540 includes/addons/wl_onepage_slider.php:62
+#: includes/addons/wb_product_data_tab.php:208
 #: includes/addons/wb_image_marker.php:247
+#: includes/addons/wb_ever_compare_table.php:127
 #: includes/addons/wb_product_additional_information.php:113
-#: includes/addons/wb_product_data_tab.php:208 includes/addons/wl_faq.php:41
-#: includes/addons/wl_faq.php:78 includes/addons/wl_onepage_slider.php:62
 msgid "Content"
 msgstr ""
 
@@ -1268,25 +1311,25 @@ msgstr ""
 msgid "Content Alignment"
 msgstr ""
 
-#: includes/addons/product_accordion.php:445
 #: includes/addons/wl_store_features.php:406
+#: includes/addons/product_accordion.php:445
 msgid "Content Area"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1311
+#: includes/admin/include/admin_fields.php:1325
 msgid "Content area background"
 msgstr ""
 
 #: includes/addons/product_accordion.php:461
 #: includes/addons/product_curvy.php:596 includes/addons/product_curvy.php:610
 #: includes/addons/wb_ever_compare_table.php:134
-#: includes/admin/include/admin-setting.php:1219
+#: includes/admin/include/admin_fields.php:1234
 msgid "Content Color"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:209
 #: includes/addons/product_accordion.php:262
 #: includes/addons/product_curvy.php:254
-#: includes/addons/product_image_accordion.php:209
 msgid "Content Display"
 msgstr ""
 
@@ -1303,9 +1346,9 @@ msgstr ""
 msgid "Content Position"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:177
 #: includes/addons/product_accordion.php:198
 #: includes/addons/product_curvy.php:233
-#: includes/addons/product_image_accordion.php:177
 msgid "Content Settings"
 msgstr ""
 
@@ -1313,33 +1356,28 @@ msgstr ""
 msgid "Count"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1495
+#: includes/admin/include/admin_fields.php:1509
 msgid "Counter Timer"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1500
+#: includes/admin/include/admin_fields.php:1514
 msgid "Counter timer color"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1013
-#: includes/admin/include/admin-setting.php:1016
-msgid "Country"
 msgstr ""
 
 #: includes/admin/include/templates_list.php:16
 msgid "Create a new page from this template"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1227
+#: includes/admin/include/admin_fields.php:1242
 msgid "Cross Icon Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:620
-msgid "Cross Sell ..( Custom ) <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:563
+msgid "Cross Sell ..( Custom )"
 msgstr ""
 
-#: includes/addons/wb_customer_review.php:65 includes/addons/wl_faq.php:54
-#: includes/addons/wl_testimonial.php:67
+#: includes/addons/wl_faq.php:54 includes/addons/wl_testimonial.php:67
+#: includes/addons/wb_customer_review.php:65
 msgid "Custom"
 msgstr ""
 
@@ -1351,9 +1389,9 @@ msgstr ""
 msgid "Custom Order"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:127
 #: includes/addons/product_accordion.php:148
 #: includes/addons/product_curvy.php:183
-#: includes/addons/product_image_accordion.php:127
 msgid "Custom order"
 msgstr ""
 
@@ -1365,27 +1403,24 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:308
+#: includes/admin/include/admin_fields.php:281
 msgid "Customer Review"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1873
-msgid "Daniel - included in WooLentor Pro"
+#: includes/admin/admin-init.php:308
+msgid "Data Fetch successfully!"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1874
-msgid ""
-"Daniel is a premium woocommerce theme included in WooLentor pro. It will "
-"save money for the WooLentor pro users."
+#: includes/admin/admin-init.php:268
+msgid "Data Saved successfully!"
 msgstr ""
 
-#: includes/helper-function.php:694 includes/addons/product_accordion.php:164
-#: includes/addons/product_curvy.php:199
-#: includes/addons/product_image_accordion.php:143
-#: includes/addons/product_tabs.php:163
+#: includes/helper-function.php:724 includes/addons/wb_product_upsell.php:62
 #: includes/addons/wb_archive_product.php:127
+#: includes/addons/product_image_accordion.php:143
 #: includes/addons/wb_product_related.php:77
-#: includes/addons/wb_product_upsell.php:61
+#: includes/addons/product_accordion.php:164
+#: includes/addons/product_curvy.php:199 includes/addons/product_tabs.php:163
 msgid "Date"
 msgstr ""
 
@@ -1393,29 +1428,29 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1312
-#: includes/admin/include/admin-setting.php:1326
-#: includes/admin/include/admin-setting.php:1333
-#: includes/admin/include/admin-setting.php:1347
-#: includes/admin/include/admin-setting.php:1354
-#: includes/admin/include/admin-setting.php:1368
-#: includes/admin/include/admin-setting.php:1375
-#: includes/admin/include/admin-setting.php:1389
-#: includes/admin/include/admin-setting.php:1403
-#: includes/admin/include/admin-setting.php:1410
-#: includes/admin/include/admin-setting.php:1424
-#: includes/admin/include/admin-setting.php:1438
-#: includes/admin/include/admin-setting.php:1445
-#: includes/admin/include/admin-setting.php:1452
-#: includes/admin/include/admin-setting.php:1466
-#: includes/admin/include/admin-setting.php:1473
-#: includes/admin/include/admin-setting.php:1480
-#: includes/admin/include/admin-setting.php:1487
-#: includes/admin/include/admin-setting.php:1501
+#: includes/admin/include/admin_fields.php:1326
+#: includes/admin/include/admin_fields.php:1340
+#: includes/admin/include/admin_fields.php:1347
+#: includes/admin/include/admin_fields.php:1361
+#: includes/admin/include/admin_fields.php:1368
+#: includes/admin/include/admin_fields.php:1382
+#: includes/admin/include/admin_fields.php:1389
+#: includes/admin/include/admin_fields.php:1403
+#: includes/admin/include/admin_fields.php:1417
+#: includes/admin/include/admin_fields.php:1424
+#: includes/admin/include/admin_fields.php:1438
+#: includes/admin/include/admin_fields.php:1452
+#: includes/admin/include/admin_fields.php:1459
+#: includes/admin/include/admin_fields.php:1466
+#: includes/admin/include/admin_fields.php:1480
+#: includes/admin/include/admin_fields.php:1487
+#: includes/admin/include/admin_fields.php:1494
+#: includes/admin/include/admin_fields.php:1501
+#: includes/admin/include/admin_fields.php:1515
 msgid "Default Color for universal layout."
 msgstr ""
 
-#: includes/helper-function.php:508
+#: includes/helper-function.php:538
 msgid "Default sorting"
 msgstr ""
 
@@ -1423,18 +1458,18 @@ msgstr ""
 msgid "Default title"
 msgstr ""
 
+#: includes/addons/wl_product_horizontal_filter.php:952
+#: includes/addons/wb_product_upsell.php:81
 #: includes/addons/wb_archive_product.php:149
 #: includes/addons/wb_product_related.php:96
-#: includes/addons/wb_product_upsell.php:80
 #: includes/addons/wl_product_filter.php:883
-#: includes/addons/wl_product_horizontal_filter.php:952
 msgid "DESC"
 msgstr ""
 
-#: includes/addons/product_accordion.php:183
-#: includes/addons/product_curvy.php:218
 #: includes/addons/product_image_accordion.php:162
-#: includes/addons/product_tabs.php:182 includes/addons/wl_category.php:137
+#: includes/addons/product_accordion.php:183
+#: includes/addons/wl_category.php:137 includes/addons/product_curvy.php:218
+#: includes/addons/product_tabs.php:182
 #: includes/addons/wl_category_grid.php:112
 msgid "Descending"
 msgstr ""
@@ -1442,18 +1477,22 @@ msgstr ""
 #: includes/addons/special_day_offer.php:104
 #: includes/addons/special_day_offer.php:443
 #: includes/addons/wb_image_marker.php:361
-#: includes/admin/include/admin-setting.php:889
-#: includes/admin/include/admin-setting.php:892
+#: includes/admin/include/admin_fields.php:831
+#: includes/admin/include/admin_fields.php:834
 msgid "Description"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1388
+#: includes/admin/include/admin_fields.php:1402
 msgid "Description color"
 msgstr ""
 
+#: classes/class.default_data.php:219
+msgid "Description dose not set this product."
+msgstr ""
+
+#: includes/addons/wl_testimonial.php:87 includes/addons/wl_testimonial.php:629
 #: includes/addons/wb_customer_review.php:85
 #: includes/addons/wb_customer_review.php:445
-#: includes/addons/wl_testimonial.php:87 includes/addons/wl_testimonial.php:629
 msgid "Designation"
 msgstr ""
 
@@ -1461,41 +1500,44 @@ msgstr ""
 msgid "Designer"
 msgstr ""
 
-#: includes/addons/wb_customer_review.php:154
 #: includes/addons/wl_testimonial.php:148
+#: includes/addons/wb_customer_review.php:154
 msgid "Developer"
 msgstr ""
 
-#: includes/helper-function.php:348
+#: includes/admin/templates/dashboard-element.php:19
+#: includes/admin/templates/dashboard-module.php:22
+msgid "Disable all"
+msgstr ""
+
+#: includes/helper-function.php:378
 msgid "div"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1168
-msgid ""
-"Do not show purchases older than.( More Options are available in the Pro "
-"version ) <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1050
+msgid "Do not show purchases older than."
 msgstr ""
 
 #: includes/addons/wl_faq.php:107
 msgid "Do you want to individual icon ?"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1826
-#: includes/admin/include/admin-setting.php:1835
-msgid "Download"
+#: includes/admin/include/admin_field-manager.php:193
+#: includes/admin/templates/dashboard-welcome.php:19
+msgid "Documentation"
 msgstr ""
 
-#: includes/admin/include/template-library.php:192
+#: includes/admin/include/template-library.php:198
 msgid "Edit Page"
 msgstr ""
 
-#: includes/admin/include/template-library.php:192
+#: includes/admin/include/template-library.php:198
 msgid "Edit Template"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:199
 #: includes/addons/wb_customer_review.php:187
 #: includes/addons/wl_category_grid.php:196
-#: includes/addons/wl_testimonial.php:199
 msgid "Eight"
 msgstr ""
 
@@ -1511,13 +1553,8 @@ msgstr ""
 msgid "Elementor Template"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:77
+#: includes/admin/include/admin_fields.php:44
 msgid "Elements"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1004
-#: includes/admin/include/admin-setting.php:1007
-msgid "Email address"
 msgstr ""
 
 #: includes/admin/include/class.extension-manager.php:126
@@ -1537,21 +1574,21 @@ msgstr ""
 msgid "Email Field Placeholder"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:596
-msgid "Empty Cart Mes..<span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:539
+msgid "Empty Cart Message"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:604
-msgid "Empty Cart Re.. Button <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:547
+msgid "Empty Cart Re.. Button"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:479
 #: includes/addons/product_accordion.php:557
 #: includes/addons/product_curvy.php:648 includes/addons/product_curvy.php:662
-#: includes/addons/product_image_accordion.php:479
 msgid "Empty Rating Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1402
+#: includes/admin/include/admin_fields.php:1416
 msgid "Empty rating color"
 msgstr ""
 
@@ -1559,31 +1596,34 @@ msgstr ""
 msgid "Empty Rating Star Color"
 msgstr ""
 
-#: includes/addons/wb_ever_compare_table.php:52
 #: includes/addons/wb_wishsuite_table.php:52
+#: includes/addons/wb_ever_compare_table.php:52
 msgid "Empty table text"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:126
-#: includes/admin/include/admin-setting.php:849
-#: includes/admin/include/admin-setting.php:1045
+#: includes/admin/include/admin_fields.php:1041
 msgid "Enable"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:848
+#: includes/admin/include/admin_fields.php:790
 msgid "Enable / Disable Rename Label"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1044
+#: includes/admin/include/admin_fields.php:878
 msgid "Enable / Disable Sales Notification"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:125
+#: includes/admin/include/admin_fields.php:95
 msgid "Enable / Disable Template Builder"
 msgstr ""
 
 #: includes/addons/wb_product_qr_code.php:58
 msgid "Enable Add to Cart URL"
+msgstr ""
+
+#: includes/admin/templates/dashboard-element.php:18
+#: includes/admin/templates/dashboard-module.php:21
+msgid "Enable all"
 msgstr ""
 
 #: includes/custom-metabox.php:26
@@ -1599,7 +1639,7 @@ msgstr ""
 msgid "Even Heading Background"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1553
+#: includes/admin/include/admin_fields.php:1568
 msgid "Ever Compare"
 msgstr ""
 
@@ -1613,57 +1653,108 @@ msgstr ""
 msgid "Extension"
 msgstr ""
 
+#: includes/admin/include/admin_fields.php:74
+msgid "Extensions"
+msgstr ""
+
 #: includes/addons/wl_category.php:175 includes/addons/wl_category.php:186
 msgid "Extra Option"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1184
+#: includes/admin/include/admin_fields.php:1103
+msgid "fadeIn"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1104
+msgid "fadeInDown"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1105
+msgid "fadeInDownBig"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1106
 msgid "fadeInLeft"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1196
+#: includes/admin/include/admin_fields.php:1107
+msgid "fadeInLeftBig"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1108
+msgid "fadeInRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1109
+msgid "fadeInRightBig"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1110
+msgid "fadeInUp"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1111
+msgid "fadeInUpBig"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1159
+msgid "fadeOut"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1160
+msgid "fadeOutDown"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1161
+msgid "fadeOutDownBig"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1162
+msgid "fadeOutLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1163
+msgid "fadeOutLeftBig"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1164
 msgid "fadeOutRight"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:364
+#: includes/admin/include/admin_fields.php:1165
+msgid "fadeOutRightBig"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1166
+msgid "fadeOutUp"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1167
+msgid "fadeOutUpBig"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:330
 msgid "Faq"
 msgstr ""
 
-#: includes/addons/wl_faq.php:540
-msgid "FAQ Content"
-msgstr ""
-
-#: includes/addons/wl_faq.php:609
-msgid "FAQ Icon"
-msgstr ""
-
-#: includes/addons/wl_faq.php:255
-msgid "FAQ Item"
-msgstr ""
-
-#: includes/addons/wl_faq.php:263
-msgid "FAQ Item Spacing"
-msgstr ""
-
-#: includes/addons/wl_faq.php:66 includes/addons/wl_faq.php:338
+#: includes/addons/wl_faq.php:66
 msgid "FAQ Title"
 msgstr ""
 
-#: includes/helper-function.php:699
+#: includes/helper-function.php:729
 msgid "Featured"
 msgstr ""
 
-#: includes/addons/product_accordion.php:84
-#: includes/addons/product_curvy.php:119
 #: includes/addons/product_image_accordion.php:63
-#: includes/addons/product_tabs.php:80
+#: includes/addons/product_accordion.php:84
+#: includes/addons/product_curvy.php:119 includes/addons/product_tabs.php:80
 msgid "Featured Products"
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:48
-#: includes/addons/wl_product_filter.php:829
 #: includes/addons/wl_product_horizontal_filter.php:48
 #: includes/addons/wl_product_horizontal_filter.php:195
+#: includes/addons/wl_product_filter.php:48
+#: includes/addons/wl_product_filter.php:829
 msgid "Filter"
 msgstr ""
 
@@ -1675,10 +1766,9 @@ msgstr ""
 msgid "Filter Button Icon"
 msgstr ""
 
-#: includes/addons/product_accordion.php:79
-#: includes/addons/product_curvy.php:114
 #: includes/addons/product_image_accordion.php:58
-#: includes/addons/product_tabs.php:75
+#: includes/addons/product_accordion.php:79
+#: includes/addons/product_curvy.php:114 includes/addons/product_tabs.php:75
 msgid "Filter By"
 msgstr ""
 
@@ -1699,23 +1789,18 @@ msgstr ""
 msgid "Filter Title"
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:55
 #: includes/addons/wl_product_horizontal_filter.php:75
+#: includes/addons/wl_product_filter.php:55
 msgid "Filter Type"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1090
+#: includes/admin/include/admin_fields.php:943
 msgid "First loading time"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:923
-#: includes/admin/include/admin-setting.php:926
-msgid "First name"
-msgstr ""
-
+#: includes/addons/wl_testimonial.php:196
 #: includes/addons/wb_customer_review.php:184
 #: includes/addons/wl_category_grid.php:193
-#: includes/addons/wl_testimonial.php:196
 msgid "Five"
 msgstr ""
 
@@ -1723,15 +1808,36 @@ msgstr ""
 msgid "Flag only"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1849
-msgid "Flone - included in WooLentor Pro"
+#: includes/admin/include/admin_fields.php:1089
+#: includes/admin/include/admin_fields.php:1145
+msgid "flash"
 msgstr ""
 
-#: includes/addons/product_tabs.php:1155
-#: includes/addons/wl_onepage_slider.php:414
+#: includes/admin/include/admin_fields.php:1112
+#: includes/admin/include/admin_fields.php:1168
+msgid "flip"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1113
+msgid "flipInX"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1114
+msgid "flipInY"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1169
+msgid "flipOutX"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1170
+msgid "flipOutY"
+msgstr ""
+
 #: includes/addons/wl_product_horizontal_filter.php:613
 #: includes/addons/wl_product_horizontal_filter.php:794
-#: includes/addons/wl_testimonial.php:760
+#: includes/addons/wl_onepage_slider.php:414
+#: includes/addons/wl_testimonial.php:760 includes/addons/product_tabs.php:1155
 msgid "Font Size"
 msgstr ""
 
@@ -1739,9 +1845,9 @@ msgstr ""
 msgid "Form Style"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:195
 #: includes/addons/wb_customer_review.php:183
 #: includes/addons/wl_category_grid.php:192
-#: includes/addons/wl_testimonial.php:195
 msgid "Four"
 msgstr ""
 
@@ -1749,7 +1855,7 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:158
+#: includes/admin/include/class.extension-manager.php:154
 msgid "Free extension"
 msgstr ""
 
@@ -1757,7 +1863,7 @@ msgstr ""
 msgid "Free shipping"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:67
+#: includes/admin/include/admin_fields.php:32
 msgid "General"
 msgstr ""
 
@@ -1765,20 +1871,20 @@ msgstr ""
 msgid "Gerald Gilbert"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1654
+#: includes/admin/templates/dashboard-welcome.php:21
+msgid "Get Now"
+msgstr ""
+
+#: includes/admin/templates/dashboard-sidebar.php:17
 msgid "Get Pro Now"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1655
-msgid "Get pro now"
+#: includes/admin/templates/dashboard-welcome.php:43
+msgid "Get Support"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1777
-msgid "Go Premium"
-msgstr ""
-
-#: includes/base.php:264 includes/addons/wl_brand.php:225
-#: includes/addons/wl_brand.php:368 includes/addons/wl_category.php:192
+#: includes/base.php:269 includes/addons/wl_category.php:192
+#: includes/addons/wl_brand.php:225 includes/addons/wl_brand.php:368
 msgid "Go Pro"
 msgstr ""
 
@@ -1786,45 +1892,52 @@ msgstr ""
 msgid "Gradient Color"
 msgstr ""
 
-#: includes/helper-function.php:341
+#: includes/helper-function.php:371
 msgid "H1"
 msgstr ""
 
-#: includes/helper-function.php:342
+#: includes/helper-function.php:372
 msgid "H2"
 msgstr ""
 
-#: includes/helper-function.php:343
+#: includes/helper-function.php:373
 msgid "H3"
 msgstr ""
 
-#: includes/helper-function.php:344
+#: includes/helper-function.php:374
 msgid "H4"
 msgstr ""
 
-#: includes/helper-function.php:345
+#: includes/helper-function.php:375
 msgid "H5"
 msgstr ""
 
-#: includes/helper-function.php:346
+#: includes/helper-function.php:376
 msgid "H6"
 msgstr ""
 
 #. Author of the plugin
-#: includes/admin/include/class.extension-manager.php:212
 msgid "HasThemes"
 msgstr ""
 
-#: includes/addons/wb_ever_compare_table.php:64
+#: includes/admin/templates/dashboard-welcome.php:53
+msgid ""
+"Have you ever noticed any missing features? Please notify us if you do. As "
+"soon as possible, our staff will add any necessary features based on your "
+"requests. Our commitment to our clients is second to none. We always attempt "
+"to fulfill their demands."
+msgstr ""
+
+#: includes/addons/wb_wc_multicurrency.php:66
+#: includes/addons/wb_product_upsell.php:89
+#: includes/addons/wb_product_upsell.php:106
+#: includes/addons/wb_product_related.php:104
+#: includes/addons/wb_product_related.php:120
 #: includes/addons/wb_just_table.php:63
+#: includes/addons/wb_ever_compare_table.php:64
 #: includes/addons/wb_product_additional_information.php:41
 #: includes/addons/wb_product_additional_information.php:48
 #: includes/addons/wb_product_additional_information.php:65
-#: includes/addons/wb_product_related.php:104
-#: includes/addons/wb_product_related.php:120
-#: includes/addons/wb_product_upsell.php:88
-#: includes/addons/wb_product_upsell.php:105
-#: includes/addons/wb_wc_multicurrency.php:66
 msgid "Heading"
 msgstr ""
 
@@ -1833,12 +1946,12 @@ msgstr ""
 msgid "Heading Background"
 msgstr ""
 
-#: includes/addons/wb_ever_compare_table.php:72
-#: includes/addons/wb_just_table.php:71
-#: includes/addons/wb_product_data_tab.php:246
 #: includes/addons/wb_wc_multicurrency.php:74
+#: includes/addons/wb_product_data_tab.php:246
+#: includes/addons/wb_just_table.php:71
 #: includes/addons/wb_wishsuite_table.php:72
-#: includes/admin/include/admin-setting.php:1211
+#: includes/addons/wb_ever_compare_table.php:72
+#: includes/admin/include/admin_fields.php:1226
 msgid "Heading Color"
 msgstr ""
 
@@ -1850,24 +1963,30 @@ msgstr ""
 msgid "Heading Typography"
 msgstr ""
 
+#: includes/admin/include/admin_fields.php:1097
+#: includes/admin/include/admin_fields.php:1153
+msgid "heartBeat"
+msgstr ""
+
 #: includes/addons/wl_onepage_slider.php:444
 #: includes/addons/wl_onepage_slider.php:515
 #: includes/addons/wl_product_filter.php:525
 msgid "Height"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1693
-msgid "Helping Screenshot:"
+#: includes/admin/templates/dashboard-style.php:20
+#: includes/admin/templates/dashboard-style.php:23
+msgid "Helping Screenshot"
 msgstr ""
 
-#: includes/helper-function.php:627 includes/helper-function.php:645
+#: includes/helper-function.php:657 includes/helper-function.php:675
 msgid "here"
 msgstr ""
 
+#: includes/addons/wb_product_upsell.php:92
 #: includes/addons/wb_archive_product.php:803
-#: includes/addons/wb_product_additional_information.php:51
 #: includes/addons/wb_product_related.php:106
-#: includes/addons/wb_product_upsell.php:91
+#: includes/addons/wb_product_additional_information.php:51
 msgid "Hide"
 msgstr ""
 
@@ -1880,20 +1999,20 @@ msgstr ""
 msgid "Hide Content"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:239
 #: includes/addons/product_accordion.php:295
 #: includes/addons/product_curvy.php:274
-#: includes/addons/product_image_accordion.php:239
 msgid "Hide Price"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:251
 #: includes/addons/product_accordion.php:306
 #: includes/addons/product_curvy.php:311
-#: includes/addons/product_image_accordion.php:251
 msgid "Hide Rating"
 msgstr ""
 
-#: includes/addons/product_curvy.php:263
 #: includes/addons/product_image_accordion.php:228
+#: includes/addons/product_curvy.php:263
 msgid "Hide Title"
 msgstr ""
 
@@ -1901,14 +2020,9 @@ msgstr ""
 msgid "Hierarchical"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1865
-msgid "Holmes - included in WooLentor Pro"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1866
-msgid ""
-"Holmes is a premium woocommerce theme included in WooLentor pro. It will "
-"save money for the WooLentor pro users."
+#: includes/admin/include/admin_fields.php:1130
+#: includes/admin/include/admin_fields.php:1186
+msgid "hinge"
 msgstr ""
 
 #: includes/addons/wl_category.php:54
@@ -1919,31 +2033,31 @@ msgstr ""
 msgid "Horizontal Position"
 msgstr ""
 
+#: includes/addons/wl_product_horizontal_filter.php:627
+#: includes/addons/wl_product_horizontal_filter.php:819
+#: includes/addons/special_day_offer.php:720
+#: includes/addons/wl_testimonial.php:959
+#: includes/addons/wl_store_features.php:374
+#: includes/addons/wb_archive_product.php:639
+#: includes/addons/product_image_accordion.php:584
+#: includes/addons/wb_product_call_for_price.php:167
 #: includes/addons/product_accordion.php:654
 #: includes/addons/product_curvy.php:787
-#: includes/addons/product_image_accordion.php:584
-#: includes/addons/product_tabs.php:350 includes/addons/product_tabs.php:745
-#: includes/addons/product_tabs.php:1063 includes/addons/product_tabs.php:1185
-#: includes/addons/special_day_offer.php:720
-#: includes/addons/wb_archive_product.php:639
-#: includes/addons/wb_product_add_to_cart.php:136
-#: includes/addons/wb_product_call_for_price.php:167
 #: includes/addons/wb_product_suggest_price.php:491
 #: includes/addons/wb_product_suggest_price.php:643
 #: includes/addons/wb_product_suggest_price.php:786
-#: includes/addons/wl_category_grid.php:823
 #: includes/addons/wl_product_filter.php:340
 #: includes/addons/wl_product_filter.php:461
 #: includes/addons/wl_product_filter.php:698
-#: includes/addons/wl_product_horizontal_filter.php:627
-#: includes/addons/wl_product_horizontal_filter.php:819
-#: includes/addons/wl_store_features.php:374
-#: includes/addons/wl_testimonial.php:959
+#: includes/addons/product_tabs.php:350 includes/addons/product_tabs.php:745
+#: includes/addons/product_tabs.php:1063 includes/addons/product_tabs.php:1185
+#: includes/addons/wb_product_add_to_cart.php:136
+#: includes/addons/wl_category_grid.php:823
 msgid "Hover"
 msgstr ""
 
-#: includes/addons/wl_onepage_slider.php:359
 #: includes/addons/wl_product_horizontal_filter.php:723
+#: includes/addons/wl_onepage_slider.php:359
 msgid "Hover Background"
 msgstr ""
 
@@ -1960,16 +2074,16 @@ msgstr ""
 msgid "Hover Border Type"
 msgstr ""
 
-#: includes/addons/add_banner.php:251 includes/addons/wl_category.php:327
-#: includes/addons/wl_category_grid.php:559
+#: includes/addons/wl_product_horizontal_filter.php:707
 #: includes/addons/wl_onepage_slider.php:322
 #: includes/addons/wl_onepage_slider.php:400
-#: includes/addons/wl_product_horizontal_filter.php:707
+#: includes/addons/wl_category.php:327 includes/addons/add_banner.php:251
+#: includes/addons/wl_category_grid.php:559
 msgid "Hover Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1117
-msgid "How long to keep the notification. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:970
+msgid "How long to keep the notification."
 msgstr ""
 
 #. Author URI of the plugin
@@ -1980,24 +2094,14 @@ msgstr ""
 msgid "https://woolentor.com/"
 msgstr ""
 
-#: includes/addons/add_banner.php:123 includes/addons/special_day_offer.php:133
-#: includes/addons/wl_brand.php:93
+#: includes/addons/special_day_offer.php:133 includes/addons/wl_brand.php:93
+#: includes/addons/add_banner.php:123
 msgid "https://your-link.com"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1881
-msgid "Hurst - included in WooLentor Pro"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1882
-msgid ""
-"Hurst is a premium woocommerce theme included in WooLentor pro. It will save "
-"money for the WooLentor pro users."
-msgstr ""
-
-#: includes/addons/wl_product_filter.php:110
-#: includes/addons/wl_store_features.php:64
+#: includes/addons/wl_faq.php:609 includes/addons/wl_store_features.php:64
 #: includes/addons/wl_store_features.php:80
+#: includes/addons/wl_product_filter.php:110
 msgid "Icon"
 msgstr ""
 
@@ -2017,9 +2121,9 @@ msgstr ""
 msgid "Icon Position"
 msgstr ""
 
+#: includes/addons/wl_store_features.php:290
 #: includes/addons/wl_product_filter.php:317
 #: includes/addons/wl_product_filter.php:423
-#: includes/addons/wl_store_features.php:290
 msgid "Icon Size"
 msgstr ""
 
@@ -2036,31 +2140,31 @@ msgstr ""
 msgid "Icon Width"
 msgstr ""
 
-#: includes/helper-function.php:693 includes/addons/product_accordion.php:163
-#: includes/addons/product_curvy.php:198
+#: includes/helper-function.php:723
 #: includes/addons/product_image_accordion.php:142
-#: includes/addons/product_tabs.php:162
+#: includes/addons/product_accordion.php:163
+#: includes/addons/product_curvy.php:198 includes/addons/product_tabs.php:162
 msgid "ID"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1665
+#: includes/admin/templates/dashboard-sidebar.php:26
 msgid ""
 "If you’re loving how our product has helped your business, please let the "
-"WordPress community know by"
+"WordPress community know by "
 msgstr ""
 
-#: includes/addons/special_day_offer.php:66
-#: includes/addons/wb_archive_product.php:266
-#: includes/addons/wb_customer_review.php:105
-#: includes/addons/wb_customer_review.php:357
-#: includes/addons/wb_image_marker.php:39
-#: includes/addons/wb_product_image.php:40
-#: includes/addons/wl_category_grid.php:479
 #: includes/addons/wl_onepage_slider.php:49
-#: includes/addons/wl_store_features.php:68
-#: includes/addons/wl_store_features.php:93
+#: includes/addons/special_day_offer.php:66
 #: includes/addons/wl_testimonial.php:107
 #: includes/addons/wl_testimonial.php:527
+#: includes/addons/wl_store_features.php:68
+#: includes/addons/wl_store_features.php:93
+#: includes/addons/wb_archive_product.php:266
+#: includes/addons/wb_product_image.php:40
+#: includes/addons/wb_image_marker.php:39
+#: includes/addons/wb_customer_review.php:105
+#: includes/addons/wb_customer_review.php:357
+#: includes/addons/wl_category_grid.php:479
 msgid "Image"
 msgstr ""
 
@@ -2068,23 +2172,27 @@ msgstr ""
 msgid "Image Area Border Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1083
+#: includes/admin/include/admin_fields.php:927
 msgid "Image Left"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:316
+#: includes/admin/include/admin_fields.php:288
 msgid "Image Marker"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1078
+#: includes/admin/include/admin_fields.php:922
 msgid "Image Position"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:928
+msgid "Image Right"
 msgstr ""
 
 #: includes/addons/wl_store_features.php:236
 msgid "Image/Icon"
 msgstr ""
 
-#: classes/class.assest_management.php:326
+#: classes/class.assest_management.php:338
 msgid "Import"
 msgstr ""
 
@@ -2092,15 +2200,15 @@ msgstr ""
 msgid "Import template to your Library"
 msgstr ""
 
-#: classes/class.assest_management.php:324
+#: classes/class.assest_management.php:336
 msgid "Import to Library"
 msgstr ""
 
-#: classes/class.assest_management.php:325
+#: classes/class.assest_management.php:337
 msgid "Import to Page"
 msgstr ""
 
-#: classes/class.assest_management.php:319
+#: classes/class.assest_management.php:331
 msgid "in this package"
 msgstr ""
 
@@ -2108,8 +2216,8 @@ msgstr ""
 msgid "Input"
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:217
 #: includes/addons/wl_product_horizontal_filter.php:511
+#: includes/addons/wl_product_filter.php:217
 msgid "Input Box"
 msgstr ""
 
@@ -2121,11 +2229,10 @@ msgstr ""
 msgid "Install Elementor"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1744
-#: includes/admin/include/class.extension-manager.php:186
-#: includes/admin/include/class.extension-manager.php:267
-#: includes/admin/include/template-library.php:259
-#: includes/admin/include/template-library.php:311
+#: includes/admin/include/template-library.php:265
+#: includes/admin/include/template-library.php:317
+#: includes/admin/include/class.extension-manager.php:183
+#: includes/admin/include/class.extension-manager.php:250
 msgid "Install Now"
 msgstr ""
 
@@ -2133,12 +2240,12 @@ msgstr ""
 msgid "Install WooCommerce"
 msgstr ""
 
-#: classes/class.assest_management.php:329
+#: classes/class.assest_management.php:341
 msgid "Installing.."
 msgstr ""
 
+#: includes/addons/wl_faq.php:255 includes/addons/wl_testimonial.php:471
 #: includes/addons/wb_archive_product.php:171
-#: includes/addons/wl_testimonial.php:471
 msgid "Item"
 msgstr ""
 
@@ -2146,19 +2253,32 @@ msgstr ""
 msgid "Item Gap Color"
 msgstr ""
 
+#: includes/addons/wl_faq.php:263
+msgid "Item Spacing"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1131
+msgid "jackInTheBox"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1096
+#: includes/admin/include/admin_fields.php:1152
+msgid "jello"
+msgstr ""
+
+#: includes/addons/wb_product_short_description.php:65
+#: includes/addons/special_day_offer.php:285
+#: includes/addons/wl_store_features.php:151
+#: includes/addons/wb_product_data_tab.php:125
+#: includes/addons/wb_archive_product.php:249
+#: includes/addons/wb_product_description.php:63
 #: includes/addons/product_tabs.php:244 includes/addons/product_tabs.php:966
 #: includes/addons/product_tabs.php:1045
-#: includes/addons/special_day_offer.php:285
-#: includes/addons/wb_archive_product.php:249
-#: includes/addons/wb_product_data_tab.php:125
-#: includes/addons/wb_product_description.php:63
-#: includes/addons/wb_product_short_description.php:65
-#: includes/addons/wl_store_features.php:151
 msgid "Justified"
 msgstr ""
 
 #: includes/addons/wb_just_table.php:44
-#: includes/admin/include/admin-setting.php:1564
+#: includes/admin/include/admin_fields.php:1578
 msgid "JustTable"
 msgstr ""
 
@@ -2188,19 +2308,14 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:785
 #: includes/addons/wl_product_horizontal_filter.php:916
+#: includes/addons/wl_product_filter.php:785
 msgctxt "label"
 msgid "Search for:"
 msgstr ""
 
 #: includes/addons/wl_product_filter.php:599
 msgid "Label Color"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:932
-#: includes/admin/include/admin-setting.php:935
-msgid "Last name"
 msgstr ""
 
 #: includes/addons/wl_store_features.php:44
@@ -2232,48 +2347,40 @@ msgstr ""
 msgid "Layout Two"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1665
+#: includes/admin/templates/dashboard-sidebar.php:26
 msgid "leaving us a review on our WP repository"
 msgstr ""
 
-#: includes/addons/add_banner.php:67 includes/addons/product_tabs.php:232
-#: includes/addons/product_tabs.php:954 includes/addons/product_tabs.php:1033
+#: includes/addons/wl_faq.php:350 includes/addons/wl_faq.php:573
+#: includes/addons/wb_product_short_description.php:53
+#: includes/addons/wl_product_horizontal_filter.php:738
+#: includes/addons/wl_onepage_slider.php:169
 #: includes/addons/special_day_offer.php:57
 #: includes/addons/special_day_offer.php:273
+#: includes/addons/wl_store_features.php:139
+#: includes/addons/wb_product_data_tab.php:113
 #: includes/addons/wb_archive_product.php:237
 #: includes/addons/wb_archive_product.php:896
-#: includes/addons/wb_customer_review.php:286
-#: includes/addons/wb_product_data_tab.php:113
-#: includes/addons/wb_product_description.php:51
 #: includes/addons/wb_product_related.php:165
-#: includes/addons/wb_product_short_description.php:53
-#: includes/addons/wb_product_title.php:105 includes/addons/wl_brand.php:294
-#: includes/addons/wl_category.php:280 includes/addons/wl_faq.php:350
-#: includes/addons/wl_faq.php:573 includes/addons/wl_onepage_slider.php:169
-#: includes/addons/wl_product_horizontal_filter.php:738
+#: includes/addons/wb_product_description.php:51
+#: includes/addons/wl_category.php:280
 #: includes/addons/wl_product_video_gallery.php:58
-#: includes/addons/wl_store_features.php:139
-#: includes/admin/include/admin-setting.php:1292
+#: includes/addons/wl_brand.php:294 includes/addons/wb_product_title.php:105
+#: includes/addons/wb_customer_review.php:286
+#: includes/addons/product_tabs.php:232 includes/addons/product_tabs.php:954
+#: includes/addons/product_tabs.php:1033 includes/addons/add_banner.php:67
 msgid "Left"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1901
-msgid "Lifetime"
+#: includes/admin/include/admin_fields.php:1115
+msgid "lightSpeedIn"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1927
-msgid "Lifetime Single Website"
+#: includes/admin/include/admin_fields.php:1171
+msgid "lightSpeedOut"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1931
-msgid "Lifetime Unlimited Website"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1935
-msgid "Lifetime Unlimited Websites"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1154
+#: includes/admin/include/admin_fields.php:1027
 msgid "Limit"
 msgstr ""
 
@@ -2294,28 +2401,28 @@ msgstr ""
 msgid "List Item"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1479
+#: includes/admin/include/admin_fields.php:1493
 msgid "List View Button background color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1465
+#: includes/admin/include/admin_fields.php:1479
 msgid "List View Button color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1486
+#: includes/admin/include/admin_fields.php:1500
 msgid "List View Button hover background color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1472
+#: includes/admin/include/admin_fields.php:1486
 msgid "List View Button Hover color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1239
+#: includes/admin/include/admin_fields.php:1300
 msgid "Load Products in Elementor Addons"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:724
-msgid "Login Form <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:667
+msgid "Login Form"
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:124
@@ -2347,23 +2454,17 @@ msgstr ""
 msgid "Managing Director"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1059
+#: includes/admin/include/admin_fields.php:892
 msgid "Manual"
 msgstr ""
 
-#: includes/addons/add_banner.php:167 includes/addons/add_banner.php:218
-#: includes/addons/product_accordion.php:328
-#: includes/addons/product_accordion.php:472
-#: includes/addons/product_accordion.php:535
-#: includes/addons/product_accordion.php:581
-#: includes/addons/product_curvy.php:336 includes/addons/product_curvy.php:465
-#: includes/addons/product_curvy.php:563 includes/addons/product_curvy.php:626
-#: includes/addons/product_curvy.php:707
-#: includes/addons/product_image_accordion.php:276
-#: includes/addons/product_image_accordion.php:340
-#: includes/addons/product_image_accordion.php:394
-#: includes/addons/product_image_accordion.php:457
-#: includes/addons/product_image_accordion.php:503
+#: includes/addons/wb_product_price.php:67
+#: includes/addons/wl_product_horizontal_filter.php:332
+#: includes/addons/wl_product_horizontal_filter.php:418
+#: includes/addons/wl_product_horizontal_filter.php:485
+#: includes/addons/wl_onepage_slider.php:236
+#: includes/addons/wl_onepage_slider.php:278
+#: includes/addons/wb_product_upsell.php:139
 #: includes/addons/special_day_offer.php:298
 #: includes/addons/special_day_offer.php:357
 #: includes/addons/special_day_offer.php:416
@@ -2371,50 +2472,57 @@ msgstr ""
 #: includes/addons/special_day_offer.php:534
 #: includes/addons/special_day_offer.php:593
 #: includes/addons/special_day_offer.php:704
-#: includes/addons/wb_archive_product.php:212
-#: includes/addons/wb_archive_product.php:295
-#: includes/addons/wb_archive_product.php:360
-#: includes/addons/wb_archive_product.php:523
-#: includes/addons/wb_archive_product.php:610
-#: includes/addons/wb_customer_review.php:416
-#: includes/addons/wb_customer_review.php:472
-#: includes/addons/wb_customer_review.php:528
-#: includes/addons/wb_image_marker.php:346
-#: includes/addons/wb_image_marker.php:388
-#: includes/addons/wb_product_additional_information.php:98
-#: includes/addons/wb_product_add_to_cart.php:90
-#: includes/addons/wb_product_call_for_price.php:121
-#: includes/addons/wb_product_image.php:70
-#: includes/addons/wb_product_meta.php:88
-#: includes/addons/wb_product_price.php:67
-#: includes/addons/wb_product_rating.php:79
-#: includes/addons/wb_product_related.php:148
-#: includes/addons/wb_product_stock.php:67
-#: includes/addons/wb_product_suggest_price.php:245
-#: includes/addons/wb_product_suggest_price.php:344
-#: includes/addons/wb_product_suggest_price.php:442
-#: includes/addons/wb_product_suggest_price.php:597
-#: includes/addons/wb_product_suggest_price.php:740
-#: includes/addons/wb_product_title.php:88
-#: includes/addons/wb_product_upsell.php:138 includes/addons/wl_brand.php:278
-#: includes/addons/wl_category_grid.php:500
-#: includes/addons/wl_category_grid.php:594
-#: includes/addons/wl_onepage_slider.php:236
-#: includes/addons/wl_onepage_slider.php:278
-#: includes/addons/wl_product_filter.php:191
-#: includes/addons/wl_product_horizontal_filter.php:332
-#: includes/addons/wl_product_horizontal_filter.php:418
-#: includes/addons/wl_product_horizontal_filter.php:485
-#: includes/addons/wl_product_video_gallery.php:144
-#: includes/addons/wl_store_features.php:360
-#: includes/addons/wl_store_features.php:436
-#: includes/addons/wl_store_features.php:482
-#: includes/addons/wl_store_features.php:528
 #: includes/addons/wl_testimonial.php:512
 #: includes/addons/wl_testimonial.php:600
 #: includes/addons/wl_testimonial.php:656
 #: includes/addons/wl_testimonial.php:712
 #: includes/addons/wl_testimonial.php:772
+#: includes/addons/wb_product_meta.php:88
+#: includes/addons/wl_store_features.php:360
+#: includes/addons/wl_store_features.php:436
+#: includes/addons/wl_store_features.php:482
+#: includes/addons/wl_store_features.php:528
+#: includes/addons/wb_archive_product.php:212
+#: includes/addons/wb_archive_product.php:295
+#: includes/addons/wb_archive_product.php:360
+#: includes/addons/wb_archive_product.php:523
+#: includes/addons/wb_archive_product.php:610
+#: includes/addons/product_image_accordion.php:276
+#: includes/addons/product_image_accordion.php:340
+#: includes/addons/product_image_accordion.php:394
+#: includes/addons/product_image_accordion.php:457
+#: includes/addons/product_image_accordion.php:503
+#: includes/addons/wb_product_image.php:70
+#: includes/addons/wb_product_related.php:148
+#: includes/addons/wb_product_call_for_price.php:121
+#: includes/addons/product_accordion.php:328
+#: includes/addons/product_accordion.php:472
+#: includes/addons/product_accordion.php:535
+#: includes/addons/product_accordion.php:581
+#: includes/addons/product_curvy.php:336 includes/addons/product_curvy.php:465
+#: includes/addons/product_curvy.php:563 includes/addons/product_curvy.php:626
+#: includes/addons/product_curvy.php:707
+#: includes/addons/wl_product_video_gallery.php:144
+#: includes/addons/wl_brand.php:278
+#: includes/addons/wb_product_suggest_price.php:245
+#: includes/addons/wb_product_suggest_price.php:344
+#: includes/addons/wb_product_suggest_price.php:442
+#: includes/addons/wb_product_suggest_price.php:597
+#: includes/addons/wb_product_suggest_price.php:740
+#: includes/addons/wb_product_rating.php:79
+#: includes/addons/wb_product_title.php:88
+#: includes/addons/wl_product_filter.php:191
+#: includes/addons/wb_image_marker.php:346
+#: includes/addons/wb_image_marker.php:388
+#: includes/addons/wb_customer_review.php:416
+#: includes/addons/wb_customer_review.php:472
+#: includes/addons/wb_customer_review.php:528
+#: includes/addons/wb_product_stock.php:67
+#: includes/addons/wb_product_add_to_cart.php:90
+#: includes/addons/wb_product_additional_information.php:98
+#: includes/addons/add_banner.php:167 includes/addons/add_banner.php:218
+#: includes/addons/wl_category_grid.php:500
+#: includes/addons/wl_category_grid.php:594
 msgid "Margin"
 msgstr ""
 
@@ -2448,9 +2556,9 @@ msgstr ""
 msgid "Max Width"
 msgstr ""
 
+#: includes/addons/wb_product_upsell.php:68
 #: includes/addons/wb_archive_product.php:133
 #: includes/addons/wb_product_related.php:83
-#: includes/addons/wb_product_upsell.php:67
 msgid "Menu Order"
 msgstr ""
 
@@ -2474,36 +2582,38 @@ msgstr ""
 msgid "Min price"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:835
-msgid "Mini Cart <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:778
+msgid "Mini Cart"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1287
-msgid "Mini Cart Position <span>( Pro )</span>"
+#: includes/admin/templates/dashboard-welcome.php:52
+msgid "Missing any Feature?"
 msgstr ""
 
 #: includes/addons/product_tabs.php:84
 msgid "Mixed order Products"
 msgstr ""
 
-#: includes/addons/product_tabs.php:570
+#: includes/addons/wl_testimonial.php:427 includes/addons/product_tabs.php:570
 #: includes/addons/wl_category_grid.php:393
-#: includes/addons/wl_testimonial.php:427
 msgid "Mobile Phone"
 msgstr ""
 
-#: includes/addons/product_tabs.php:603
+#: includes/addons/wl_testimonial.php:458 includes/addons/product_tabs.php:603
 #: includes/addons/wl_category_grid.php:424
-#: includes/addons/wl_testimonial.php:458
 msgid "Mobile Resolution"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:229
-#: includes/admin/include/class.extension-manager.php:301
+#: includes/admin/include/admin_fields.php:68
+msgid "Modules"
+msgstr ""
+
+#: includes/admin/include/class.extension-manager.php:205
+#: includes/admin/include/class.extension-manager.php:273
 msgid "More Details"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1586
+#: includes/admin/include/admin_fields.php:1598
 #: includes/admin/include/class.extension-manager.php:86
 msgid "Multi Currency"
 msgstr ""
@@ -2512,8 +2622,8 @@ msgstr ""
 msgid "Multi Currency Pro for WooCommerce"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1299
-msgid "Multi Step Checkout <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1288
+msgid "Multi Step Checkout"
 msgstr ""
 
 #: includes/admin/include/class.extension-manager.php:117
@@ -2531,63 +2641,54 @@ msgstr ""
 msgid "Multiple Categories"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:684
-msgid "My Account <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:627
+msgid "My Account"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:716
-msgid "My Account Address <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:659
+msgid "My Account Address"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:692
-msgid "My Account Dashboard <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:635
+msgid "My Account Dashboard"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:700
-msgid "My Account Download <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:643
+msgid "My Account Download"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:708
-msgid "My Account Edit<span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:651
+msgid "My Account Edit"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1742
-#: includes/admin/include/admin-setting.php:1760
-msgid "My Account Login page Builder"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:224
+#: includes/admin/include/admin_fields.php:198
 msgid "My Account Login page Template"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:740
-msgid "My Account Logout <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:683
+msgid "My Account Logout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:748
-msgid "My Account Order <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:691
+msgid "My Account Order"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1741
-#: includes/admin/include/admin-setting.php:1759
-msgid "My Account Page Builder"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:212
+#: includes/admin/include/admin_fields.php:185
 msgid "My Account Page Template"
 msgstr ""
 
-#: classes/class.default_data.php:208
+#: classes/class.default_data.php:302
 msgid "N/A"
 msgstr ""
 
-#: includes/helper-function.php:695 includes/addons/product_accordion.php:165
-#: includes/addons/product_curvy.php:200
+#: includes/helper-function.php:725 includes/addons/wl_testimonial.php:78
+#: includes/addons/wl_testimonial.php:572
 #: includes/addons/product_image_accordion.php:144
-#: includes/addons/product_tabs.php:164
+#: includes/addons/product_accordion.php:165
+#: includes/addons/product_curvy.php:200
 #: includes/addons/wb_customer_review.php:76
 #: includes/addons/wb_customer_review.php:388
-#: includes/addons/wl_testimonial.php:78 includes/addons/wl_testimonial.php:572
+#: includes/addons/product_tabs.php:164
 msgid "Name"
 msgstr ""
 
@@ -2595,23 +2696,21 @@ msgstr ""
 msgid "Name Field Placeholder"
 msgstr ""
 
-#: includes/addons/product_tabs.php:753
+#: includes/addons/wl_testimonial.php:966 includes/addons/product_tabs.php:753
 #: includes/addons/wl_category_grid.php:830
-#: includes/addons/wl_testimonial.php:966
 msgid "Navigation"
 msgstr ""
 
-#: includes/addons/product_tabs.php:638
+#: includes/addons/wl_testimonial.php:809 includes/addons/product_tabs.php:638
 #: includes/addons/wl_category_grid.php:673
-#: includes/addons/wl_testimonial.php:809
 msgid "Navigation Arrow"
 msgstr ""
 
-#: includes/addons/product_tabs.php:702 includes/addons/product_tabs.php:806
+#: includes/addons/wl_testimonial.php:894
+#: includes/addons/wl_testimonial.php:1017 includes/addons/product_tabs.php:702
+#: includes/addons/product_tabs.php:806
 #: includes/addons/wl_category_grid.php:758
 #: includes/addons/wl_category_grid.php:881
-#: includes/addons/wl_testimonial.php:894
-#: includes/addons/wl_testimonial.php:1017
 msgid "Navigation Dots"
 msgstr ""
 
@@ -2619,31 +2718,35 @@ msgstr ""
 msgid "New"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:200
 #: includes/addons/wb_customer_review.php:188
 #: includes/addons/wl_category_grid.php:197
-#: includes/addons/wl_testimonial.php:200
 msgid "Nine"
 msgstr ""
 
-#: includes/addons/product_tabs.php:465
+#: includes/addons/wl_faq.php:110 includes/addons/wl_faq.php:189
+#: includes/addons/wl_faq.php:202 includes/addons/wl_testimonial.php:214
+#: includes/addons/wl_testimonial.php:328
 #: includes/addons/wb_customer_review.php:202
+#: includes/addons/product_tabs.php:465
 #: includes/addons/wl_category_grid.php:150
 #: includes/addons/wl_category_grid.php:211
-#: includes/addons/wl_category_grid.php:295 includes/addons/wl_faq.php:110
-#: includes/addons/wl_faq.php:189 includes/addons/wl_faq.php:202
-#: includes/addons/wl_testimonial.php:214
-#: includes/addons/wl_testimonial.php:328
+#: includes/addons/wl_category_grid.php:295
 msgid "No"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:211
 #: includes/addons/wb_customer_review.php:199
 #: includes/addons/wl_category_grid.php:208
-#: includes/addons/wl_testimonial.php:211
 msgid "No Gutters"
 msgstr ""
 
-#: classes/class.default_data.php:151
+#: classes/class.default_data.php:244
 msgid "No Rating Available"
+msgstr ""
+
+#: classes/class.default_data.php:404
+msgid "No related products are available."
 msgstr ""
 
 #: includes/widgets/ajax-search/base.php:59
@@ -2654,51 +2757,61 @@ msgstr ""
 msgid "No saved templates found."
 msgstr ""
 
-#: includes/helper-function.php:692 includes/addons/product_accordion.php:162
-#: includes/addons/product_curvy.php:197
+#: classes/class.default_data.php:374
+msgid "No upsell products are available."
+msgstr ""
+
+#: includes/helper-function.php:722
 #: includes/addons/product_image_accordion.php:141
-#: includes/addons/product_tabs.php:161
+#: includes/addons/product_accordion.php:162
+#: includes/addons/product_curvy.php:197
 #: includes/addons/wl_product_filter.php:881
+#: includes/addons/product_tabs.php:161
 msgid "None"
 msgstr ""
 
-#: includes/addons/product_accordion.php:607
-#: includes/addons/product_curvy.php:743
-#: includes/addons/product_image_accordion.php:529
-#: includes/addons/product_tabs.php:264 includes/addons/product_tabs.php:631
-#: includes/addons/product_tabs.php:867 includes/addons/product_tabs.php:1124
+#: includes/addons/wl_faq.php:374 includes/addons/wl_faq.php:621
+#: includes/addons/wl_product_horizontal_filter.php:595
+#: includes/addons/wl_product_horizontal_filter.php:776
 #: includes/addons/special_day_offer.php:633
+#: includes/addons/wl_testimonial.php:802
+#: includes/addons/wl_store_features.php:309
+#: includes/addons/wb_product_data_tab.php:48
 #: includes/addons/wb_archive_product.php:320
 #: includes/addons/wb_archive_product.php:376
 #: includes/addons/wb_archive_product.php:549
 #: includes/addons/wb_archive_product.php:699
-#: includes/addons/wb_product_add_to_cart.php:51
+#: includes/addons/product_image_accordion.php:529
 #: includes/addons/wb_product_call_for_price.php:82
-#: includes/addons/wb_product_data_tab.php:48
+#: includes/addons/product_accordion.php:607
+#: includes/addons/product_curvy.php:743
 #: includes/addons/wb_product_suggest_price.php:405
 #: includes/addons/wb_product_suggest_price.php:558
 #: includes/addons/wb_product_suggest_price.php:701
-#: includes/addons/wl_category_grid.php:666 includes/addons/wl_faq.php:374
-#: includes/addons/wl_faq.php:621 includes/addons/wl_product_filter.php:289
+#: includes/addons/wl_product_filter.php:289
 #: includes/addons/wl_product_filter.php:396
 #: includes/addons/wl_product_filter.php:633
-#: includes/addons/wl_product_horizontal_filter.php:595
-#: includes/addons/wl_product_horizontal_filter.php:776
-#: includes/addons/wl_store_features.php:309
-#: includes/addons/wl_testimonial.php:802
+#: includes/addons/product_tabs.php:264 includes/addons/product_tabs.php:631
+#: includes/addons/product_tabs.php:867 includes/addons/product_tabs.php:1124
+#: includes/addons/wb_product_add_to_cart.php:51
+#: includes/addons/wl_category_grid.php:666
 msgid "Normal"
 msgstr ""
 
-#: classes/class.assest_management.php:321
+#: classes/class.assest_management.php:333
 msgid "Nothing Found"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1053
+#: includes/admin/include/admin_fields.php:886
 msgid "Notification Content Type"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1116
+#: includes/admin/include/admin_fields.php:969
 msgid "Notification showing time"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:935
+msgid "Notification Timing"
 msgstr ""
 
 #: includes/addons/product_tabs.php:124
@@ -2732,34 +2845,14 @@ msgstr ""
 msgid "Old Price"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:192
 #: includes/addons/wb_customer_review.php:180
 #: includes/addons/wl_category_grid.php:189
-#: includes/addons/wl_testimonial.php:192
 msgid "One"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:340
+#: includes/admin/include/admin_fields.php:309
 msgid "One page slider"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1900
-msgid "One Year"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1909
-msgid "One Year Single Website"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1913
-msgid "One Year Unlimited Website"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1917
-msgid "One Year Unlimited Websites"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1714
-msgid "Online Documentation"
 msgstr ""
 
 #: includes/addons/wb_image_marker.php:56
@@ -2782,63 +2875,62 @@ msgstr ""
 msgid "Option"
 msgstr ""
 
-#: includes/addons/product_tabs.php:178
+#: includes/addons/wb_product_upsell.php:76
 #: includes/addons/wb_archive_product.php:144
 #: includes/addons/wb_product_related.php:91
-#: includes/addons/wb_product_upsell.php:75 includes/addons/wl_category.php:132
+#: includes/addons/wl_category.php:132 includes/addons/product_tabs.php:178
 #: includes/addons/wl_category_grid.php:107
 msgid "Order"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:158
 #: includes/addons/product_accordion.php:179
 #: includes/addons/product_curvy.php:214
-#: includes/addons/product_image_accordion.php:158
 msgid "order"
 msgstr ""
 
-#: includes/addons/wb_product_related.php:73
-#: includes/addons/wb_product_upsell.php:57
-#: includes/addons/wl_product_filter.php:42
 #: includes/addons/wl_product_horizontal_filter.php:41
 #: includes/addons/wl_product_horizontal_filter.php:118
 #: includes/addons/wl_product_horizontal_filter.php:119
+#: includes/addons/wb_product_upsell.php:58
+#: includes/addons/wb_product_related.php:73
+#: includes/addons/wl_product_filter.php:42
 msgid "Order By"
 msgstr ""
 
-#: includes/addons/product_accordion.php:158
-#: includes/addons/product_curvy.php:193
-#: includes/addons/product_image_accordion.php:137
-#: includes/addons/product_tabs.php:157
 #: includes/addons/wb_archive_product.php:123
+#: includes/addons/product_image_accordion.php:137
+#: includes/addons/product_accordion.php:158
+#: includes/addons/product_curvy.php:193 includes/addons/product_tabs.php:157
 msgid "Order by"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1022
-msgid "Order Note"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1025
-msgid "Order notes"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1167
+#: includes/admin/include/admin_fields.php:1049
 msgid "Order Upto"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:97
-msgid "Other"
+#: includes/admin/templates/dashboard-popup.php:13
+msgid ""
+"Our free version is great, but it doesn't have all our advanced features. "
+"The best way to unlock all of the features in our plugin is by purchasing "
+"the pro version."
 msgstr ""
 
-#: includes/helper-function.php:435 includes/helper-function.php:479
+#: includes/helper-function.php:465 includes/helper-function.php:509
 msgid "Out of stock"
 msgstr ""
 
-#: includes/helper-function.php:347
+#: includes/helper-function.php:377
 msgid "p"
 msgstr ""
 
-#: includes/addons/product_accordion.php:340
-#: includes/addons/product_tabs.php:690
+#: includes/addons/wl_faq.php:322 includes/addons/wl_faq.php:391
+#: includes/addons/wl_faq.php:509 includes/addons/wl_faq.php:594
+#: includes/addons/wl_product_horizontal_filter.php:320
+#: includes/addons/wl_product_horizontal_filter.php:406
+#: includes/addons/wl_product_horizontal_filter.php:473
+#: includes/addons/wl_product_horizontal_filter.php:571
+#: includes/addons/wl_onepage_slider.php:299
 #: includes/addons/special_day_offer.php:310
 #: includes/addons/special_day_offer.php:369
 #: includes/addons/special_day_offer.php:428
@@ -2846,71 +2938,52 @@ msgstr ""
 #: includes/addons/special_day_offer.php:546
 #: includes/addons/special_day_offer.php:605
 #: includes/addons/special_day_offer.php:691
-#: includes/addons/wb_archive_product.php:200
-#: includes/addons/wb_archive_product.php:347
-#: includes/addons/wb_archive_product.php:623
-#: includes/addons/wb_archive_product.php:718
-#: includes/addons/wb_archive_product.php:859
-#: includes/addons/wb_customer_review.php:309
-#: includes/addons/wb_customer_review.php:429
-#: includes/addons/wb_customer_review.php:485
-#: includes/addons/wb_customer_review.php:541
-#: includes/addons/wb_image_marker.php:232
-#: includes/addons/wb_image_marker.php:285
-#: includes/addons/wb_product_add_to_cart.php:78
-#: includes/addons/wb_product_call_for_price.php:109
-#: includes/addons/wb_product_suggest_price.php:258
-#: includes/addons/wb_product_suggest_price.php:357
-#: includes/addons/wb_product_suggest_price.php:455
-#: includes/addons/wb_product_suggest_price.php:585
-#: includes/addons/wb_product_suggest_price.php:728
-#: includes/addons/wb_whols.php:72 includes/addons/wl_brand.php:266
-#: includes/addons/wl_category_grid.php:445
-#: includes/addons/wl_category_grid.php:746 includes/addons/wl_faq.php:322
-#: includes/addons/wl_faq.php:391 includes/addons/wl_faq.php:509
-#: includes/addons/wl_faq.php:594 includes/addons/wl_onepage_slider.php:299
-#: includes/addons/wl_product_filter.php:179
-#: includes/addons/wl_product_filter.php:265
-#: includes/addons/wl_product_filter.php:438
-#: includes/addons/wl_product_filter.php:683
-#: includes/addons/wl_product_horizontal_filter.php:320
-#: includes/addons/wl_product_horizontal_filter.php:406
-#: includes/addons/wl_product_horizontal_filter.php:473
-#: includes/addons/wl_product_horizontal_filter.php:571
-#: includes/addons/wl_product_video_gallery.php:189
-#: includes/addons/wl_store_features.php:347
-#: includes/addons/wl_store_features.php:423
 #: includes/addons/wl_testimonial.php:500
 #: includes/addons/wl_testimonial.php:613
 #: includes/addons/wl_testimonial.php:669
 #: includes/addons/wl_testimonial.php:725
 #: includes/addons/wl_testimonial.php:882
+#: includes/addons/wl_store_features.php:347
+#: includes/addons/wl_store_features.php:423
+#: includes/addons/wb_archive_product.php:200
+#: includes/addons/wb_archive_product.php:347
+#: includes/addons/wb_archive_product.php:623
+#: includes/addons/wb_archive_product.php:718
+#: includes/addons/wb_archive_product.php:859 includes/addons/wb_whols.php:72
+#: includes/addons/wb_product_call_for_price.php:109
+#: includes/addons/product_accordion.php:340
+#: includes/addons/wl_product_video_gallery.php:189
+#: includes/addons/wl_brand.php:266
+#: includes/addons/wb_product_suggest_price.php:258
+#: includes/addons/wb_product_suggest_price.php:357
+#: includes/addons/wb_product_suggest_price.php:455
+#: includes/addons/wb_product_suggest_price.php:585
+#: includes/addons/wb_product_suggest_price.php:728
+#: includes/addons/wl_product_filter.php:179
+#: includes/addons/wl_product_filter.php:265
+#: includes/addons/wl_product_filter.php:438
+#: includes/addons/wl_product_filter.php:683
+#: includes/addons/wb_image_marker.php:232
+#: includes/addons/wb_image_marker.php:285
+#: includes/addons/wb_customer_review.php:309
+#: includes/addons/wb_customer_review.php:429
+#: includes/addons/wb_customer_review.php:485
+#: includes/addons/wb_customer_review.php:541
+#: includes/addons/product_tabs.php:690
+#: includes/addons/wb_product_add_to_cart.php:78
+#: includes/addons/wl_category_grid.php:445
+#: includes/addons/wl_category_grid.php:746
 msgid "Padding"
 msgstr ""
 
+#: includes/addons/wl_onepage_slider.php:495
 #: includes/addons/wb_archive_product.php:90
 #: includes/addons/wb_archive_product.php:686
-#: includes/addons/wl_onepage_slider.php:495
 msgid "Pagination"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1832
-msgid "Parlo - Free"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1833
-msgid ""
-"Parlo is a free WooCommerce theme developed by our team. You can use this "
-"for your store."
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1857
-msgid "Parlo Pro - included in WooLentor Pro"
-msgstr ""
-
-#: includes/addons/product_tabs.php:469
+#: includes/addons/wl_testimonial.php:332 includes/addons/product_tabs.php:469
 #: includes/addons/wl_category_grid.php:299
-#: includes/addons/wl_testimonial.php:332
 msgid "Pause on Hover?"
 msgstr ""
 
@@ -2918,17 +2991,12 @@ msgstr ""
 msgid "Peter Rose"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:995
-#: includes/admin/include/admin-setting.php:998
-msgid "Phone"
-msgstr ""
-
 #: includes/base.php:186
 msgid "PHP"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1031
-#: includes/admin/include/admin-setting.php:1034
+#: includes/admin/include/admin_fields.php:865
+#: includes/admin/include/admin_fields.php:868
 msgid "Place order"
 msgstr ""
 
@@ -2942,10 +3010,17 @@ msgctxt "placeholder"
 msgid "Search Products&hellip;"
 msgstr ""
 
+#: includes/addons/wl_product_horizontal_filter.php:659
 #: includes/addons/wb_product_suggest_price.php:211
 #: includes/addons/wb_product_suggest_price.php:313
-#: includes/addons/wl_product_horizontal_filter.php:659
 msgid "Placeholder Color"
+msgstr ""
+
+#: includes/admin/templates/dashboard-welcome.php:42
+msgid ""
+"Please do not hesitate to contact us if you require assistance or want a "
+"free store set-up. We will assist you within 12-24 hours of receiving your "
+"inquiry."
 msgstr ""
 
 #: includes/addons/wb_product_suggest_price.php:132
@@ -2958,70 +3033,54 @@ msgstr ""
 msgid "Please Enter your name"
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:939
+#: includes/addons/wl_product_filter.php:940
 msgid "Please Select Filter Type"
 msgstr ""
 
-#: includes/admin/include/template-library.php:347
+#: includes/admin/include/template-library.php:353
 msgid "Plugin Not Found"
 msgstr ""
 
-#: includes/admin/include/template-library.php:367
+#: includes/admin/include/template-library.php:373
 msgid "Plugin Successfully Activated"
 msgstr ""
 
+#: includes/addons/wb_product_upsell.php:65
 #: includes/addons/wb_archive_product.php:130
 #: includes/addons/wb_product_related.php:80
-#: includes/addons/wb_product_upsell.php:64
 msgid "Popularity"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:817
+#: includes/addons/wl_testimonial.php:902
 #: includes/addons/wb_archive_product.php:891
 #: includes/addons/wl_category_grid.php:681
 #: includes/addons/wl_category_grid.php:766
-#: includes/addons/wl_testimonial.php:817
-#: includes/addons/wl_testimonial.php:902
-#: includes/admin/include/admin-setting.php:1066
+#: includes/admin/include/admin_fields.php:908
 msgid "Position"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1529
+#: includes/admin/include/admin_fields.php:1542
 msgid "Post Duplicator Condition"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:977
-#: includes/admin/include/admin-setting.php:980
-msgid "Postcode / ZIP"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1782
-msgid "premium version"
-msgstr ""
-
-#: classes/class.assest_management.php:328
-#: includes/admin/include/admin-setting.php:1825
-#: includes/admin/include/admin-setting.php:1834
-#: includes/admin/include/admin-setting.php:1843
-#: includes/admin/include/admin-setting.php:1851
-#: includes/admin/include/admin-setting.php:1859
-#: includes/admin/include/admin-setting.php:1867
-#: includes/admin/include/admin-setting.php:1875
-#: includes/admin/include/admin-setting.php:1883
+#: classes/class.assest_management.php:340
+#: includes/admin/include/admin_field-manager.php:192
 msgid "Preview"
 msgstr ""
 
+#: includes/addons/wb_product_price.php:40
+#: includes/addons/wl_product_horizontal_filter.php:39
+#: includes/addons/wb_product_upsell.php:64
 #: includes/addons/wb_archive_product.php:129
 #: includes/addons/wb_archive_product.php:402
-#: includes/addons/wb_product_price.php:40
 #: includes/addons/wb_product_related.php:79
-#: includes/addons/wb_product_upsell.php:63
 #: includes/addons/wl_product_filter.php:40
-#: includes/addons/wl_product_horizontal_filter.php:39
-#: includes/admin/include/admin-setting.php:1341
+#: includes/admin/include/admin_fields.php:1355
 msgid "Price"
 msgstr ""
 
-#: includes/class.sale_notification.php:137
+#: includes/class.sale_notification.php:229
 msgid "Price :"
 msgstr ""
 
@@ -3033,6 +3092,10 @@ msgstr ""
 
 #: includes/addons/product_tabs.php:1008
 msgid "Price color"
+msgstr ""
+
+#: classes/class.default_data.php:200
+msgid "Price does not set this product."
 msgstr ""
 
 #: includes/addons/wl_product_filter.php:590
@@ -3056,62 +3119,53 @@ msgstr ""
 msgid "Pricing"
 msgstr ""
 
-#: classes/class.assest_management.php:316
+#: classes/class.assest_management.php:328
+#: includes/admin/include/admin_field-manager.php:92
+#: includes/admin/include/admin_field-manager.php:173
 #: includes/admin/include/templates_list.php:53
 msgid "Pro"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:159
+#: includes/admin/include/class.extension-manager.php:155
 msgid "Pro extension"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1842
-msgid ""
-"Pro version of 99fy is included in WooLentor pro. It will save money for the "
-"WooLentor pro users."
 msgstr ""
 
 #: includes/addons/wl_faq.php:154
 msgid "Producing Perfume From Home"
 msgstr ""
 
-#: includes/helper-function.php:737
+#: includes/helper-function.php:767
+#: woolentor-blocks/includes/helper-functions.php:314
 msgid "Product Added"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:380
+#: includes/admin/include/admin_fields.php:344
 msgid "Product Archive"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1737
-#: includes/admin/include/admin-setting.php:1755
-msgid "Product Archive Category Wise Individual layout"
+#: includes/admin/include/admin_fields.php:507
+msgid "Product Archive Layout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:564
-msgid "Product Archive Layout <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:166
+#: includes/admin/include/admin_fields.php:136
 msgid "Product Archive Page Template"
 msgstr ""
 
-#: includes/custom-metabox.php:7 includes/admin/include/admin-setting.php:1418
+#: includes/custom-metabox.php:7 includes/admin/include/admin_fields.php:1432
 msgid "Product Badge"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:580
-msgid "Product Cart Table <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:523
+msgid "Product Cart Table"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:588
-msgid "Product Cart Total <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:531
+msgid "Product Cart Total"
 msgstr ""
 
-#: includes/addons/product_accordion.php:124
-#: includes/addons/product_curvy.php:159
 #: includes/addons/product_image_accordion.php:113
-#: includes/addons/product_tabs.php:136
+#: includes/addons/product_accordion.php:124
+#: includes/addons/product_curvy.php:159 includes/addons/product_tabs.php:136
 msgid "Product Categories"
 msgstr ""
 
@@ -3141,39 +3195,39 @@ msgid ""
 "the pro version"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:612
-msgid "Product Cross Sell <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:555
+msgid "Product Cross Sell"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:436
+#: includes/admin/include/admin_fields.php:393
 msgid "Product Data Tab"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:444
+#: includes/admin/include/admin_fields.php:400
 msgid "Product Description"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:873
+#: includes/admin/include/admin_fields.php:815
 msgid "Product Details Page"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:548
-msgid "Product Expanding Grid <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:491
+msgid "Product Expanding Grid"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:388
+#: includes/admin/include/admin_fields.php:351
 msgid "Product Filter"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:556
-msgid "Product Filterable Grid <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:499
+msgid "Product Filterable Grid"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:572
-msgid "Product Grid <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:515
+msgid "Product Grid"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:396
+#: includes/admin/include/admin_fields.php:358
 msgid "Product Horizontal Filter"
 msgstr ""
 
@@ -3181,13 +3235,13 @@ msgstr ""
 msgid "Product hover content area padding"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:91
 #: includes/addons/product_accordion.php:112
 #: includes/addons/product_curvy.php:147
-#: includes/addons/product_image_accordion.php:91
 msgid "Product IDs"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:484
+#: includes/admin/include/admin_fields.php:435
 msgid "Product Image"
 msgstr ""
 
@@ -3204,14 +3258,14 @@ msgstr ""
 msgid "Product image border"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:103
 #: includes/addons/product_accordion.php:138
 #: includes/addons/product_curvy.php:173
-#: includes/addons/product_image_accordion.php:103
-#: includes/admin/include/admin-setting.php:133
+#: includes/admin/include/admin_fields.php:103
 msgid "Product Limit"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:516
+#: includes/admin/include/admin_fields.php:463
 msgid "Product Meta Info"
 msgstr ""
 
@@ -3219,39 +3273,43 @@ msgstr ""
 msgid "Product Not Available"
 msgstr ""
 
-#: includes/helper-function.php:700 includes/addons/product_accordion.php:485
-#: includes/addons/product_curvy.php:478
+#: includes/helper-function.php:730
 #: includes/addons/product_image_accordion.php:407
-#: includes/addons/product_tabs.php:1000
-#: includes/admin/include/admin-setting.php:460
+#: includes/addons/product_accordion.php:485
+#: includes/addons/product_curvy.php:478 includes/addons/product_tabs.php:1000
+#: includes/admin/include/admin_fields.php:414
 msgid "Product Price"
 msgstr ""
 
+#: includes/admin/include/admin_fields.php:1019
+msgid "Product Query Option"
+msgstr ""
+
+#: includes/addons/product_image_accordion.php:470
 #: includes/addons/product_accordion.php:548
 #: includes/addons/product_curvy.php:639
-#: includes/addons/product_image_accordion.php:470
-#: includes/admin/include/admin-setting.php:468
+#: includes/admin/include/admin_fields.php:421
 msgid "Product Rating"
 msgstr ""
 
 #: includes/addons/wb_product_reviews.php:39
-#: includes/admin/include/admin-setting.php:476
+#: includes/admin/include/admin_fields.php:428
 msgid "Product Reviews"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:811
-msgid "Product Sale Schedule <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:754
+msgid "Product Sale Schedule"
 msgstr ""
 
 #: includes/addons/product_tabs.php:54
 msgid "Product Settings"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:156
+#: includes/admin/include/admin_fields.php:126
 msgid "Product Shop Page Template"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:452
+#: includes/admin/include/admin_fields.php:407
 msgid "Product Short Description"
 msgstr ""
 
@@ -3259,11 +3317,15 @@ msgstr ""
 msgid "Product Slider"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:796
-msgid "Product Social Share <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:739
+msgid "Product Social Share"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:508
+#: includes/admin/include/admin_fields.php:1271
+msgid "Product sticky Add to cart"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:456
 msgid "Product Stock Status"
 msgstr ""
 
@@ -3272,7 +3334,7 @@ msgid "Product Style"
 msgstr ""
 
 #: includes/addons/product_tabs.php:194
-#: includes/admin/include/admin-setting.php:252
+#: includes/admin/include/admin_fields.php:228
 msgid "Product Tab"
 msgstr ""
 
@@ -3280,32 +3342,32 @@ msgstr ""
 msgid "Product tab menu background"
 msgstr ""
 
-#: includes/addons/product_curvy.php:406
 #: includes/addons/product_image_accordion.php:353
+#: includes/addons/product_curvy.php:406
 #: includes/addons/wb_product_title.php:41
 #: includes/addons/wb_product_title.php:60
-#: includes/admin/include/admin-setting.php:404
+#: includes/admin/include/admin_fields.php:365
 msgid "Product Title"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:500
+#: includes/admin/include/admin_fields.php:449
 msgid "Product Upsell"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:492
+#: includes/admin/include/admin_fields.php:442
 msgid "Product Video Gallery"
 msgstr ""
 
-#: includes/addons/wb_customer_review.php:67
 #: includes/addons/wl_testimonial.php:69
+#: includes/addons/wb_customer_review.php:67
 #, php-format
 msgid ""
 "Product Wise Rating/Review Display is available in WooLentor Pro. <a "
 "href=\"%s\" target=\"_blank\">Purchase WooLentor Pro</a>"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:788
-msgid "Product Zoom<span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:731
+msgid "Product Zoom"
 msgstr ""
 
 #: includes/addons/wb_product_related.php:47
@@ -3316,8 +3378,13 @@ msgstr ""
 msgid "Products reviews"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1782
-msgid "Purchase our"
+#: includes/base.php:241
+msgid "Promo Banner"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1090
+#: includes/admin/include/admin_fields.php:1146
+msgid "pulse"
 msgstr ""
 
 #: includes/addons/wl_brand.php:222 includes/addons/wl_brand.php:365
@@ -3325,7 +3392,7 @@ msgid "Purchase our premium version to unlock these pro features!"
 msgstr ""
 
 #: includes/addons/wb_product_qr_code.php:39
-#: includes/admin/include/admin-setting.php:540
+#: includes/admin/include/admin_fields.php:484
 msgid "QR Code"
 msgstr ""
 
@@ -3333,37 +3400,32 @@ msgstr ""
 msgid "Quantity"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:51
 #: includes/addons/product_accordion.php:72
 #: includes/addons/product_curvy.php:107
-#: includes/addons/product_image_accordion.php:51
 msgid "Query Settings"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1432
+#: includes/admin/include/admin_fields.php:1446
 msgid "Quick Action Button"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:236
+#: includes/admin/include/admin_fields.php:211
 msgid "Quick View Template"
 msgstr ""
 
-#: includes/addons/universal_product.php:2385 includes/addons/universal_product.php:2426 includes/addons/universal_product.php:2568 includes/addons/universal_product.php:2609
-msgid "Quick View"
-msgstr ""
-
-#: includes/helper-function.php:698 includes/addons/product_accordion.php:168
-#: includes/addons/product_curvy.php:203
-#: includes/addons/product_image_accordion.php:147
-#: includes/addons/product_tabs.php:167
+#: includes/helper-function.php:728 includes/addons/wb_product_upsell.php:67
 #: includes/addons/wb_archive_product.php:132
+#: includes/addons/product_image_accordion.php:147
 #: includes/addons/wb_product_related.php:82
-#: includes/addons/wb_product_upsell.php:66
+#: includes/addons/product_accordion.php:168
+#: includes/addons/product_curvy.php:203 includes/addons/product_tabs.php:167
 msgid "Random"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:67
 #: includes/addons/product_accordion.php:88
 #: includes/addons/product_curvy.php:123
-#: includes/addons/product_image_accordion.php:67
 msgid "Random Products"
 msgstr ""
 
@@ -3371,27 +3433,31 @@ msgstr ""
 msgid "Range Slider"
 msgstr ""
 
+#: includes/addons/wb_product_upsell.php:66
+#: includes/addons/wl_testimonial.php:741
 #: includes/addons/wb_archive_product.php:131
 #: includes/addons/wb_archive_product.php:478
-#: includes/addons/wb_customer_review.php:557
 #: includes/addons/wb_product_related.php:81
-#: includes/addons/wb_product_upsell.php:65
-#: includes/addons/wl_testimonial.php:741
-#: includes/admin/include/admin-setting.php:1397
+#: includes/addons/wb_customer_review.php:557
+#: includes/admin/include/admin_fields.php:1411
 msgid "Rating"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:491
 #: includes/addons/product_accordion.php:569
 #: includes/addons/product_curvy.php:677 includes/addons/product_curvy.php:692
-#: includes/addons/product_image_accordion.php:491
 msgid "Rating Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1409
+#: includes/admin/include/admin_fields.php:1423
 msgid "Rating color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1662
+#: classes/class.default_data.php:226
+msgid "Rating dose not enable"
+msgstr ""
+
+#: includes/admin/templates/dashboard-sidebar.php:23
 msgid "Rating icon"
 msgstr ""
 
@@ -3399,90 +3465,147 @@ msgstr ""
 msgid "Rating Star Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1058
+#: includes/admin/include/admin_fields.php:891
 msgid "Real"
 msgstr ""
 
-#: includes/addons/product_accordion.php:83
-#: includes/addons/product_curvy.php:118
 #: includes/addons/product_image_accordion.php:62
-#: includes/addons/product_tabs.php:79
+#: includes/addons/product_accordion.php:83
+#: includes/addons/product_curvy.php:118 includes/addons/product_tabs.php:79
 msgid "Recent Products"
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:67
 #: includes/addons/wl_product_horizontal_filter.php:212
+#: includes/addons/wl_product_filter.php:67
 msgid "Redirect Custom URL"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:732
-msgid "Registration Form <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:675
+msgid "Registration Form"
 msgstr ""
 
 #: includes/addons/wb_archive_product.php:444
 msgid "Regular Price"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:436
 #: includes/addons/product_accordion.php:514
 #: includes/addons/product_curvy.php:524 includes/addons/product_curvy.php:539
-#: includes/addons/product_image_accordion.php:436
 msgid "Regular Price Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1353
+#: includes/admin/include/admin_fields.php:1367
 msgid "Regular price color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:819
-msgid "Related Pro..( Custom ) <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:762
+msgid "Related Pro..( Custom )"
 msgstr ""
 
 #: includes/addons/wb_product_related.php:41
-#: includes/admin/include/admin-setting.php:412
+#: includes/admin/include/admin_fields.php:372
 msgid "Related Product"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:87
+#: includes/admin/include/admin_fields.php:50
 msgid "Rename Label"
+msgstr ""
+
+#: includes/admin/templates/dashboard-welcome.php:54
+msgid "Request"
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:39
 msgid "Review"
 msgstr ""
 
-#: includes/addons/wb_customer_review.php:61
 #: includes/addons/wl_testimonial.php:63
+#: includes/addons/wb_customer_review.php:61
 msgid "Review Type"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:907
-#: includes/admin/include/admin-setting.php:910
+#: includes/admin/include/admin_fields.php:849
+#: includes/admin/include/admin_fields.php:852
 msgid "Reviews"
 msgstr ""
 
-#: includes/addons/add_banner.php:68 includes/addons/product_tabs.php:240
-#: includes/addons/product_tabs.php:962 includes/addons/product_tabs.php:1041
+#: includes/addons/wl_faq.php:358 includes/addons/wl_faq.php:581
+#: includes/addons/wb_product_short_description.php:61
+#: includes/addons/wl_product_horizontal_filter.php:746
+#: includes/addons/wl_onepage_slider.php:177
 #: includes/addons/special_day_offer.php:58
 #: includes/addons/special_day_offer.php:281
+#: includes/addons/wl_store_features.php:147
+#: includes/addons/wb_product_data_tab.php:121
 #: includes/addons/wb_archive_product.php:245
 #: includes/addons/wb_archive_product.php:900
-#: includes/addons/wb_customer_review.php:294
-#: includes/addons/wb_product_data_tab.php:121
-#: includes/addons/wb_product_description.php:59
 #: includes/addons/wb_product_related.php:173
-#: includes/addons/wb_product_short_description.php:61
-#: includes/addons/wb_product_title.php:113 includes/addons/wl_brand.php:302
-#: includes/addons/wl_category.php:288 includes/addons/wl_faq.php:358
-#: includes/addons/wl_faq.php:581 includes/addons/wl_onepage_slider.php:177
-#: includes/addons/wl_product_horizontal_filter.php:746
+#: includes/addons/wb_product_description.php:59
+#: includes/addons/wl_category.php:288
 #: includes/addons/wl_product_video_gallery.php:62
-#: includes/addons/wl_store_features.php:147
+#: includes/addons/wl_brand.php:302 includes/addons/wb_product_title.php:113
+#: includes/addons/wb_customer_review.php:294
+#: includes/addons/product_tabs.php:240 includes/addons/product_tabs.php:962
+#: includes/addons/product_tabs.php:1041 includes/addons/add_banner.php:68
 msgid "Right"
 msgstr ""
 
-#: includes/addons/product_tabs.php:112
+#: includes/admin/include/admin_fields.php:1132
+msgid "rollIn"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1133
+msgid "rollOut"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1116
+msgid "rotateIn"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1117
+msgid "rotateInDownLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1118
+msgid "rotateInDownRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1119
+msgid "rotateInUpLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1120
+msgid "rotateInUpRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1172
+msgid "rotateOut"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1173
+msgid "rotateOutDownLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1174
+msgid "rotateOutDownRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1175
+msgid "rotateOutUpLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1176
+msgid "rotateOutUpRight"
+msgstr ""
+
 #: includes/addons/wb_archive_product.php:75
+#: includes/addons/product_tabs.php:112
 msgid "Rows"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1091
+#: includes/admin/include/admin_fields.php:1147
+msgid "rubberBand"
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:470
@@ -3501,20 +3624,19 @@ msgstr ""
 msgid "Sale Price"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:416
 #: includes/addons/product_accordion.php:494
 #: includes/addons/product_curvy.php:487 includes/addons/product_curvy.php:501
-#: includes/addons/product_image_accordion.php:416
 msgid "Sale Price Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1346
+#: includes/admin/include/admin_fields.php:1360
 msgid "Sale price color"
 msgstr ""
 
-#: includes/addons/product_accordion.php:86
-#: includes/addons/product_curvy.php:121
 #: includes/addons/product_image_accordion.php:65
-#: includes/addons/product_tabs.php:82
+#: includes/addons/product_accordion.php:86
+#: includes/addons/product_curvy.php:121 includes/addons/product_tabs.php:82
 msgid "Sale Products"
 msgstr ""
 
@@ -3522,21 +3644,31 @@ msgstr ""
 msgid "Sale Tag"
 msgstr ""
 
-#: includes/helper-function.php:432 includes/helper-function.php:474
+#: includes/helper-function.php:462 includes/helper-function.php:504
 msgid "Sale!"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:92
+#: includes/admin/include/admin_fields.php:56
 msgid "Sales Notification"
+msgstr ""
+
+#: includes/admin/templates/dashboard-element.php:38
+#: includes/admin/templates/dashboard-style.php:26
+#: includes/admin/templates/dashboard-renamelabel.php:20
+#: includes/admin/templates/dashboard-settings.php:18
+#: includes/admin/templates/dashboard-module-setting-popup.php:17
+#: includes/admin/templates/dashboard-sales-notification.php:20
+#: includes/admin/templates/dashboard-module.php:49
+msgid "Save Changes"
 msgstr ""
 
 #: includes/addons/wl_product_horizontal_filter.php:256
 msgid "Search Button Icon"
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:39
 #: includes/addons/wl_product_horizontal_filter.php:203
 #: includes/addons/wl_product_horizontal_filter.php:500
+#: includes/addons/wl_product_filter.php:39
 msgid "Search Form"
 msgstr ""
 
@@ -3560,21 +3692,41 @@ msgstr ""
 msgid "select"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:225
-msgid "Select a template for the Login page layout <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:151
+msgid "Select a template for the cart page layout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:213
-msgid "Select a template for the My Account page layout <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:164
+msgid "Select a template for the Checkout page layout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:237
-msgid ""
-"Select a template for the product's quick view layout <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:199
+msgid "Select a template for the Login page layout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:201
-msgid "Select a template for the Thank you page layout <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:203
+msgid "Select a template for the My account login page layout"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:186
+msgid "Select a template for the My Account page layout"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:190
+msgid "Select a template for the My account page layout"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:212
+msgid "Select a template for the product's quick view layout"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:216
+msgid "Select a template for the Quick view layout"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:173
+#: includes/admin/include/admin_fields.php:177
+msgid "Select a template for the Thank you page layout"
 msgstr ""
 
 #: includes/addons/wl_category_grid.php:80
@@ -3586,17 +3738,17 @@ msgstr ""
 msgid "Select Content Source"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1054
-msgid "Select Content Type <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:887
+msgid "Select Content Type"
 msgstr ""
 
-#: includes/addons/wl_brand.php:54 includes/addons/wl_category.php:50
+#: includes/addons/wl_category.php:50 includes/addons/wl_brand.php:54
 msgid "Select Layout"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:77
 #: includes/addons/product_accordion.php:98
 #: includes/addons/product_curvy.php:133
-#: includes/addons/product_image_accordion.php:77
 msgid "Select Product"
 msgstr ""
 
@@ -3616,61 +3768,60 @@ msgstr ""
 msgid "Send To Mail"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1204
-msgid "Set the background color of the notification. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1219
+msgid "Set the background color of the notification."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1220
-msgid "Set the content color of the notification. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1235
+msgid "Set the content color of the notification."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1228
-msgid "Set the cross icon color of the notification. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1243
+msgid "Set the cross icon color of the notification."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1212
-msgid "Set the heading color of the notification. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1227
+msgid "Set the heading color of the notification."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1079
-msgid "Set the image position of the notification. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:923
+msgid "Set the image position of the notification."
 msgstr ""
 
-#: includes/helper-function.php:627 includes/helper-function.php:645
+#: includes/helper-function.php:657 includes/helper-function.php:675
 msgid "Set the initial stock amount from"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1129
-msgid "Set the interval time between notifications. <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:995
+msgid "Set the interval time between notifications."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1155
+#: includes/admin/include/admin_fields.php:1028
 msgid "Set the number of notifications to display."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1240
+#: includes/admin/include/admin_fields.php:1301
 msgid "Set the number of products to load in Elementor Addons"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1288
-msgid "Set the position of the Mini Cart."
+#: includes/admin/include/admin_fields.php:909
+msgid "Set the position of the Sales Notification Position on frontend."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1067
-msgid ""
-"Set the position of the Sales Notification.( Top Left, Top Right, Bottom "
-"Right option are pro features ) <span>( Pro )</span>"
-msgstr ""
-
-#: includes/base.php:261 includes/admin/include/admin-setting.php:52
-#: includes/admin/include/admin-setting.php:53
+#: includes/base.php:266 includes/admin/admin-init.php:96
+#: includes/admin/admin-init.php:97
 msgid "Settings"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:198
 #: includes/addons/wb_customer_review.php:186
 #: includes/addons/wl_category_grid.php:195
-#: includes/addons/wl_testimonial.php:198
 msgid "Seven"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1092
+#: includes/admin/include/admin_fields.php:1148
+msgid "shake"
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:471
@@ -3679,34 +3830,28 @@ msgstr ""
 msgid "Shop now"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:857
+#: includes/admin/include/admin_fields.php:799
 msgid "Shop Page"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1733
-#: includes/admin/include/admin-setting.php:1751
-msgid "Shop Page Builder ( Custom Design )"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1732
-#: includes/admin/include/admin-setting.php:1750
-msgid "Shop Page Builder ( Default Layout )"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1383
+#: includes/admin/include/admin_fields.php:1397
 msgid "Short Description"
 msgstr ""
 
+#: classes/class.default_data.php:209
+msgid "Short description dose not set this product."
+msgstr ""
+
+#: includes/addons/wb_product_upsell.php:91
 #: includes/addons/wb_archive_product.php:804
-#: includes/addons/wb_product_additional_information.php:50
 #: includes/addons/wb_product_related.php:107
-#: includes/addons/wb_product_upsell.php:90
+#: includes/addons/wb_product_additional_information.php:50
 msgid "Show"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:68
 #: includes/addons/product_accordion.php:89
 #: includes/addons/product_curvy.php:124
-#: includes/addons/product_image_accordion.php:68
 msgid "Show By Id"
 msgstr ""
 
@@ -3738,39 +3883,35 @@ msgstr ""
 msgid "Show Result Count"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1279
-msgid "Side Mini Cart <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:1040
+msgid "Show/Display all products from each order"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1280
+msgid "Side Mini Cart"
+msgstr ""
+
+#: includes/admin/templates/dashboard-welcome.php:66
+msgid ""
+"Sign up for our email list to get discounts, exclusive offers, the latest "
+"items, and news in your inbox."
 msgstr ""
 
 #: includes/addons/wl_category_grid.php:69
 msgid "Single Category"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1261
+#: includes/admin/include/admin_fields.php:1263
 msgid "Single Product Ajax Add To Cart"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1736
-#: includes/admin/include/admin-setting.php:1754
-msgid "Single Product Individual Layout"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1270
-msgid "Single Product Sticky Add To Cart <span>( Pro )</span>"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:146
+#: includes/admin/include/admin_fields.php:116
 msgid "Single Product Template"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1735
-#: includes/admin/include/admin-setting.php:1753
-msgid "Single Product Template Builder"
-msgstr ""
-
+#: includes/addons/wl_testimonial.php:197
 #: includes/addons/wb_customer_review.php:185
 #: includes/addons/wl_category_grid.php:194
-#: includes/addons/wl_testimonial.php:197
 msgid "Six"
 msgstr ""
 
@@ -3779,35 +3920,64 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: classes/class.default_data.php:208
+#: classes/class.default_data.php:302
 msgid "SKU:"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1122
+msgid "slideInDown"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1123
+msgid "slideInLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1124
+msgid "slideInRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1121
+msgid "slideInUp"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1178
+msgid "slideOutDown"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1179
+msgid "slideOutLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1180
+msgid "slideOutRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1177
+msgid "slideOutUp"
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:40
 msgid "Slider"
 msgstr ""
 
-#: includes/addons/product_tabs.php:438
+#: includes/addons/wl_testimonial.php:307 includes/addons/product_tabs.php:438
 #: includes/addons/wl_category_grid.php:274
-#: includes/addons/wl_testimonial.php:307
 msgid "Slider Arrow"
 msgstr ""
 
-#: includes/addons/product_tabs.php:476
+#: includes/addons/wl_testimonial.php:339 includes/addons/product_tabs.php:476
 #: includes/addons/wl_category_grid.php:306
-#: includes/addons/wl_testimonial.php:339
 msgid "Slider autoplay"
 msgstr ""
 
-#: includes/addons/product_tabs.php:616 includes/addons/wl_brand.php:350
-#: includes/addons/wl_brand.php:362 includes/addons/wl_category_grid.php:652
-#: includes/addons/wl_testimonial.php:788
+#: includes/addons/wl_testimonial.php:788 includes/addons/wl_brand.php:350
+#: includes/addons/wl_brand.php:362 includes/addons/product_tabs.php:616
+#: includes/addons/wl_category_grid.php:652
 msgid "Slider Controller Style"
 msgstr ""
 
-#: includes/addons/product_tabs.php:451
+#: includes/addons/wl_testimonial.php:317 includes/addons/product_tabs.php:451
 #: includes/addons/wl_category_grid.php:284
-#: includes/addons/wl_testimonial.php:317
 msgid "Slider dots"
 msgstr ""
 
@@ -3815,25 +3985,23 @@ msgstr ""
 msgid "Slider Handler"
 msgstr ""
 
-#: includes/addons/product_tabs.php:515 includes/addons/product_tabs.php:548
-#: includes/addons/product_tabs.php:591
+#: includes/addons/wl_testimonial.php:375
+#: includes/addons/wl_testimonial.php:406
+#: includes/addons/wl_testimonial.php:447 includes/addons/product_tabs.php:515
+#: includes/addons/product_tabs.php:548 includes/addons/product_tabs.php:591
 #: includes/addons/wl_category_grid.php:341
 #: includes/addons/wl_category_grid.php:372
 #: includes/addons/wl_category_grid.php:413
-#: includes/addons/wl_testimonial.php:375
-#: includes/addons/wl_testimonial.php:406
-#: includes/addons/wl_testimonial.php:447
 msgid "Slider item to scroll"
 msgstr ""
 
-#: includes/addons/product_tabs.php:423 includes/addons/product_tabs.php:536
-#: includes/addons/product_tabs.php:579
+#: includes/addons/wl_testimonial.php:296
+#: includes/addons/wl_testimonial.php:395
+#: includes/addons/wl_testimonial.php:436 includes/addons/product_tabs.php:423
+#: includes/addons/product_tabs.php:536 includes/addons/product_tabs.php:579
 #: includes/addons/wl_category_grid.php:263
 #: includes/addons/wl_category_grid.php:361
 #: includes/addons/wl_category_grid.php:402
-#: includes/addons/wl_testimonial.php:296
-#: includes/addons/wl_testimonial.php:395
-#: includes/addons/wl_testimonial.php:436
 msgid "Slider Items"
 msgstr ""
 
@@ -3844,18 +4012,18 @@ msgid ""
 "target=\"_blank\">Get Pro</a>"
 msgstr ""
 
-#: includes/addons/wl_category_grid.php:162
 #: includes/addons/wl_testimonial.php:165
+#: includes/addons/wl_category_grid.php:162
 msgid "Slider On"
 msgstr ""
 
-#: includes/addons/product_tabs.php:413 includes/addons/wl_brand.php:208
-#: includes/addons/wl_brand.php:219 includes/addons/wl_category_grid.php:253
-#: includes/addons/wl_testimonial.php:286
+#: includes/addons/wl_testimonial.php:286 includes/addons/wl_brand.php:208
+#: includes/addons/wl_brand.php:219 includes/addons/product_tabs.php:413
+#: includes/addons/wl_category_grid.php:253
 msgid "Slider Option"
 msgstr ""
 
-#: includes/helper-function.php:640
+#: includes/helper-function.php:670
 msgid "Sold"
 msgstr ""
 
@@ -3864,40 +4032,40 @@ msgstr ""
 msgid "Something is wrong! try again"
 msgstr ""
 
-#: includes/admin/include/template-library.php:382
+#: includes/admin/include/template-library.php:388
 msgid "Sorry, you are not allowed to install themes on this site."
 msgstr ""
 
-#: includes/addons/wl_product_filter.php:41
 #: includes/addons/wl_product_horizontal_filter.php:40
 #: includes/addons/wl_product_horizontal_filter.php:113
 #: includes/addons/wl_product_horizontal_filter.php:114
+#: includes/addons/wl_product_filter.php:41
 msgid "Sort By"
 msgstr ""
 
-#: includes/helper-function.php:510
+#: includes/helper-function.php:540
 msgid "Sort by average rating"
 msgstr ""
 
-#: includes/helper-function.php:511
+#: includes/helper-function.php:541
 msgid "Sort by latest"
 msgstr ""
 
-#: includes/helper-function.php:509
+#: includes/helper-function.php:539
 msgid "Sort by popularity"
 msgstr ""
 
-#: includes/helper-function.php:513
+#: includes/helper-function.php:543
 msgid "Sort by price: high to low"
 msgstr ""
 
-#: includes/helper-function.php:512
+#: includes/helper-function.php:542
 msgid "Sort by price: low to high"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:223
 #: includes/addons/wb_customer_review.php:211
 #: includes/addons/wl_category_grid.php:220
-#: includes/addons/wl_testimonial.php:223
 msgid "Space"
 msgstr ""
 
@@ -3905,11 +4073,11 @@ msgstr ""
 msgid "Spacing"
 msgstr ""
 
-#: includes/helper-function.php:349
+#: includes/helper-function.php:379
 msgid "span"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:300
+#: includes/admin/include/admin_fields.php:274
 msgid "Special Day Offer"
 msgstr ""
 
@@ -3925,49 +4093,43 @@ msgstr ""
 msgid "Start from $100"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:986
-#: includes/admin/include/admin-setting.php:989
-msgid "State"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1271
+#: includes/admin/include/admin_fields.php:1272
 msgid "Sticky Add to Cart on Single Product page"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:804
-msgid "Stock Progress Bar <span>( Pro )</span>"
+#: classes/class.default_data.php:349
+msgid "Stock availability does not exist this product."
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:747
+msgid "Stock Progress Bar"
 msgstr ""
 
 #: includes/addons/wl_store_features.php:37
 msgid "Store Feature"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:356
+#: includes/admin/include/admin_fields.php:323
 msgid "Store Features"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:950
-#: includes/admin/include/admin-setting.php:953
-msgid "Street address"
-msgstr ""
-
-#: includes/addons/add_banner.php:50 includes/addons/add_banner.php:139
-#: includes/addons/product_accordion.php:320
-#: includes/addons/product_curvy.php:57 includes/addons/product_curvy.php:328
-#: includes/addons/product_image_accordion.php:268
-#: includes/addons/product_tabs.php:854
-#: includes/addons/special_day_offer.php:261
-#: includes/addons/wb_customer_review.php:46
-#: includes/addons/wb_image_marker.php:78
-#: includes/addons/wb_product_description.php:40
-#: includes/addons/wb_product_rating.php:40
 #: includes/addons/wb_product_short_description.php:41
-#: includes/addons/wb_product_stock.php:40
 #: includes/addons/wb_wc_multicurrency.php:50
-#: includes/addons/wl_category.php:204
 #: includes/addons/wl_onepage_slider.php:148
+#: includes/addons/special_day_offer.php:261
 #: includes/addons/wl_testimonial.php:48
-#: includes/admin/include/admin-setting.php:102
+#: includes/addons/product_image_accordion.php:268
+#: includes/addons/wb_product_description.php:40
+#: includes/addons/product_accordion.php:320
+#: includes/addons/wl_category.php:204 includes/addons/product_curvy.php:57
+#: includes/addons/product_curvy.php:328
+#: includes/addons/wb_product_rating.php:40
+#: includes/addons/wb_image_marker.php:78
+#: includes/addons/wb_customer_review.php:46
+#: includes/addons/wb_product_stock.php:40 includes/addons/product_tabs.php:854
+#: includes/addons/add_banner.php:50 includes/addons/add_banner.php:139
+#: includes/admin/include/admin_fields.php:62
+#: includes/admin/include/admin_fields.php:1192
 msgid "Style"
 msgstr ""
 
@@ -3976,44 +4138,40 @@ msgstr ""
 msgid "Style Five"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:55 includes/addons/wb_image_marker.php:85
 #: includes/addons/wb_customer_review.php:53
-#: includes/addons/wb_image_marker.php:85
 #: includes/addons/wl_category_grid.php:54
-#: includes/addons/wl_testimonial.php:55
 msgid "Style Four"
 msgstr ""
 
-#: includes/addons/add_banner.php:54 includes/addons/product_curvy.php:61
-#: includes/addons/product_tabs.php:65
-#: includes/addons/wb_customer_review.php:50
+#: includes/addons/wl_testimonial.php:52 includes/addons/product_curvy.php:61
 #: includes/addons/wb_image_marker.php:82
+#: includes/addons/wb_customer_review.php:50
+#: includes/addons/product_tabs.php:65 includes/addons/add_banner.php:54
 #: includes/addons/wl_category_grid.php:51
-#: includes/addons/wl_testimonial.php:52
 msgid "Style One"
 msgstr ""
 
-#: includes/addons/product_curvy.php:63 includes/addons/product_tabs.php:67
-#: includes/addons/wb_customer_review.php:52
+#: includes/addons/wl_testimonial.php:54 includes/addons/product_curvy.php:63
 #: includes/addons/wb_image_marker.php:84
-#: includes/addons/wl_category_grid.php:53
-#: includes/addons/wl_testimonial.php:54
+#: includes/addons/wb_customer_review.php:52
+#: includes/addons/product_tabs.php:67 includes/addons/wl_category_grid.php:53
 msgid "Style Three"
 msgstr ""
 
-#: includes/addons/add_banner.php:55 includes/addons/product_curvy.php:62
-#: includes/addons/product_tabs.php:66
-#: includes/addons/wb_customer_review.php:51
+#: includes/addons/wl_testimonial.php:53 includes/addons/product_curvy.php:62
 #: includes/addons/wb_image_marker.php:83
+#: includes/addons/wb_customer_review.php:51
+#: includes/addons/product_tabs.php:66 includes/addons/add_banner.php:55
 #: includes/addons/wl_category_grid.php:52
-#: includes/addons/wl_testimonial.php:53
 msgid "Style Two"
 msgstr ""
 
-#: includes/addons/add_banner.php:188 includes/addons/special_day_offer.php:384
 #: includes/addons/wl_onepage_slider.php:79
 #: includes/addons/wl_onepage_slider.php:249
+#: includes/addons/special_day_offer.php:384
 #: includes/addons/wl_store_features.php:114
-#: includes/addons/wl_store_features.php:497
+#: includes/addons/wl_store_features.php:497 includes/addons/add_banner.php:188
 msgid "Sub Title"
 msgstr ""
 
@@ -4022,9 +4180,9 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
+#: includes/addons/wl_product_horizontal_filter.php:583
 #: includes/addons/wb_product_suggest_price.php:393
 #: includes/addons/wl_product_filter.php:277
-#: includes/addons/wl_product_horizontal_filter.php:583
 msgid "Submit Button"
 msgstr ""
 
@@ -4037,6 +4195,14 @@ msgstr ""
 msgid "Submit Button Text"
 msgstr ""
 
+#: includes/admin/templates/dashboard-welcome.php:68
+msgid "Subscribe"
+msgstr ""
+
+#: includes/admin/templates/dashboard-welcome.php:65
+msgid "Subscribe and Get Offers"
+msgstr ""
+
 #: includes/addons/special_day_offer.php:95
 msgid "Subtitle"
 msgstr ""
@@ -4045,15 +4211,20 @@ msgstr ""
 msgid "Success Message"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1618
-msgid "Successfully Settings Saved."
-msgstr ""
-
 #: includes/addons/wb_product_suggest_price.php:43
 #: includes/addons/wb_product_suggest_price.php:63
 #: includes/addons/wb_product_suggest_price.php:64
-#: includes/admin/include/admin-setting.php:532
+#: includes/admin/include/admin_fields.php:477
 msgid "Suggest Price"
+msgstr ""
+
+#: includes/admin/templates/dashboard-welcome.php:41
+msgid "Support"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1093
+#: includes/admin/include/admin_fields.php:1149
+msgid "swing"
 msgstr ""
 
 #: includes/addons/wb_product_data_tab.php:40
@@ -4084,19 +4255,22 @@ msgstr ""
 msgid "Table Heading"
 msgstr ""
 
-#: includes/addons/product_tabs.php:527
+#: includes/addons/wl_testimonial.php:386 includes/addons/product_tabs.php:527
 #: includes/addons/wl_category_grid.php:352
-#: includes/addons/wl_testimonial.php:386
 msgid "Tablet"
 msgstr ""
 
-#: includes/addons/product_tabs.php:560
+#: includes/addons/wl_testimonial.php:417 includes/addons/product_tabs.php:560
 #: includes/addons/wl_category_grid.php:383
-#: includes/addons/wl_testimonial.php:417
 msgid "Tablet Resolution"
 msgstr ""
 
-#: classes/class.default_data.php:214
+#: includes/admin/include/admin_fields.php:1094
+#: includes/admin/include/admin_fields.php:1150
+msgid "tada"
+msgstr ""
+
+#: classes/class.default_data.php:308
 msgid "Tag:"
 msgid_plural "Tags:"
 msgstr[0] ""
@@ -4107,40 +4281,40 @@ msgstr[1] ""
 msgid "Template Library"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1525
+#: includes/admin/include/admin_fields.php:1529
 #: includes/admin/include/templates_list.php:33
 msgid "Templates"
 msgstr ""
 
+#: includes/addons/wl_testimonial.php:201
 #: includes/addons/wb_customer_review.php:189
 #: includes/addons/wl_category_grid.php:198
-#: includes/addons/wl_testimonial.php:201
 msgid "Ten"
 msgstr ""
 
 #: includes/addons/wl_testimonial.php:41
-#: includes/admin/include/admin-setting.php:348
+#: includes/admin/include/admin_fields.php:316
 msgid "Testimonial"
 msgstr ""
 
-#: includes/addons/wb_archive_product.php:818
-#: includes/addons/wb_product_add_to_cart.php:58
-#: includes/addons/wb_product_add_to_cart.php:143
-#: includes/addons/wb_product_call_for_price.php:89
-#: includes/addons/wb_product_call_for_price.php:174
+#: includes/addons/wb_product_short_description.php:78
+#: includes/addons/wb_product_meta.php:46
 #: includes/addons/wb_product_data_tab.php:55
 #: includes/addons/wb_product_data_tab.php:147
 #: includes/addons/wb_product_data_tab.php:225
+#: includes/addons/wb_archive_product.php:818
+#: includes/addons/wb_product_call_for_price.php:89
+#: includes/addons/wb_product_call_for_price.php:174
 #: includes/addons/wb_product_description.php:76
-#: includes/addons/wb_product_meta.php:46
-#: includes/addons/wb_product_short_description.php:78
-#: includes/addons/wb_product_stock.php:47
 #: includes/addons/wb_product_suggest_price.php:200
 #: includes/addons/wb_product_suggest_price.php:302
 #: includes/addons/wb_product_suggest_price.php:565
 #: includes/addons/wb_product_suggest_price.php:650
 #: includes/addons/wb_product_suggest_price.php:708
 #: includes/addons/wb_product_suggest_price.php:793
+#: includes/addons/wb_product_stock.php:47
+#: includes/addons/wb_product_add_to_cart.php:58
+#: includes/addons/wb_product_add_to_cart.php:143
 msgid "Text Color"
 msgstr ""
 
@@ -4148,8 +4322,8 @@ msgstr ""
 msgid "Textarea"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:764
-msgid "Thank You Cus.. Address <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:707
+msgid "Thank You Cus.. Address"
 msgstr ""
 
 #: includes/addons/wb_product_suggest_price.php:167
@@ -4157,20 +4331,15 @@ msgstr ""
 msgid "Thank you for contacting with us"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:756
-msgid "Thank You Order <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:699
+msgid "Thank You Order"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:772
-msgid "Thank You Order Details <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:715
+msgid "Thank You Order Details"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1740
-#: includes/admin/include/admin-setting.php:1758
-msgid "Thank You Page Builder"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:200
+#: includes/admin/include/admin_fields.php:172
 msgid "Thank You Page Template"
 msgstr ""
 
@@ -4178,15 +4347,13 @@ msgstr ""
 msgid "The Basics Of Western Astrology Explained"
 msgstr ""
 
-#: includes/addons/product_tabs.php:604
+#: includes/addons/wl_testimonial.php:459 includes/addons/product_tabs.php:604
 #: includes/addons/wl_category_grid.php:425
-#: includes/addons/wl_testimonial.php:459
 msgid "The resolution to mobile."
 msgstr ""
 
-#: includes/addons/product_tabs.php:561
+#: includes/addons/wl_testimonial.php:418 includes/addons/product_tabs.php:561
 #: includes/addons/wl_category_grid.php:384
-#: includes/addons/wl_testimonial.php:418
 msgid "The resolution to the tablet."
 msgstr ""
 
@@ -4196,17 +4363,13 @@ msgid ""
 "WordPress."
 msgstr ""
 
-#: includes/admin/include/template-library.php:393
+#: includes/admin/include/template-library.php:399
 msgid "Theme Activated"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:82
-msgid "Theme Library"
-msgstr ""
-
+#: includes/addons/wl_testimonial.php:194
 #: includes/addons/wb_customer_review.php:182
 #: includes/addons/wl_category_grid.php:191
-#: includes/addons/wl_testimonial.php:194
 msgid "Three"
 msgstr ""
 
@@ -4223,32 +4386,33 @@ msgstr ""
 msgid "Thumbnails Position"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1128
+#: includes/admin/include/admin_fields.php:994
 msgid "Time Interval"
 msgstr ""
 
-#: includes/helper-function.php:696 includes/addons/add_banner.php:147
-#: includes/addons/product_accordion.php:166
-#: includes/addons/product_curvy.php:201
-#: includes/addons/product_image_accordion.php:145
-#: includes/addons/product_tabs.php:165 includes/addons/product_tabs.php:942
-#: includes/addons/special_day_offer.php:86
-#: includes/addons/special_day_offer.php:325
-#: includes/addons/wb_archive_product.php:128
-#: includes/addons/wb_archive_product.php:310
-#: includes/addons/wb_image_marker.php:300
-#: includes/addons/wb_product_related.php:78
-#: includes/addons/wb_product_upsell.php:62 includes/addons/wl_category.php:307
-#: includes/addons/wl_category_grid.php:539 includes/addons/wl_faq.php:64
-#: includes/addons/wl_onepage_slider.php:69
-#: includes/addons/wl_onepage_slider.php:207
-#: includes/addons/wl_product_filter.php:90
-#: includes/addons/wl_product_filter.php:139
+#: includes/helper-function.php:726 includes/addons/wl_faq.php:64
+#: includes/addons/wl_faq.php:338
 #: includes/addons/wl_product_horizontal_filter.php:193
 #: includes/addons/wl_product_horizontal_filter.php:366
+#: includes/addons/wl_onepage_slider.php:69
+#: includes/addons/wl_onepage_slider.php:207
+#: includes/addons/wb_product_upsell.php:63
+#: includes/addons/special_day_offer.php:86
+#: includes/addons/special_day_offer.php:325
 #: includes/addons/wl_store_features.php:104
 #: includes/addons/wl_store_features.php:451
-#: includes/admin/include/admin-setting.php:1320
+#: includes/addons/wb_archive_product.php:128
+#: includes/addons/wb_archive_product.php:310
+#: includes/addons/product_image_accordion.php:145
+#: includes/addons/wb_product_related.php:78
+#: includes/addons/product_accordion.php:166
+#: includes/addons/wl_category.php:307 includes/addons/product_curvy.php:201
+#: includes/addons/wl_product_filter.php:90
+#: includes/addons/wl_product_filter.php:139
+#: includes/addons/wb_image_marker.php:300 includes/addons/product_tabs.php:165
+#: includes/addons/product_tabs.php:942 includes/addons/add_banner.php:147
+#: includes/addons/wl_category_grid.php:539
+#: includes/admin/include/admin_fields.php:1334
 msgid "Title"
 msgstr ""
 
@@ -4256,24 +4420,24 @@ msgstr ""
 msgid "Title Area"
 msgstr ""
 
+#: includes/addons/product_image_accordion.php:370
 #: includes/addons/product_accordion.php:410
 #: includes/addons/product_curvy.php:423 includes/addons/product_curvy.php:437
-#: includes/addons/product_image_accordion.php:370
 #: includes/addons/wb_product_title.php:68
 msgid "Title Color"
 msgstr ""
 
 #: includes/addons/product_tabs.php:988 includes/addons/product_tabs.php:1070
-#: includes/admin/include/admin-setting.php:1325
+#: includes/admin/include/admin_fields.php:1339
 msgid "Title color"
 msgstr ""
 
-#: includes/addons/product_curvy.php:452
 #: includes/addons/product_image_accordion.php:382
+#: includes/addons/product_curvy.php:452
 msgid "Title Hover Color"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1332
+#: includes/admin/include/admin_fields.php:1346
 msgid "Title hover color"
 msgstr ""
 
@@ -4290,11 +4454,7 @@ msgstr ""
 msgid "to"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1782
-msgid "to unlock these pro elements!"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1437
+#: includes/admin/include/admin_fields.php:1451
 msgid "Tool tip color"
 msgstr ""
 
@@ -4305,29 +4465,31 @@ msgstr ""
 msgid "Top"
 msgstr ""
 
-#: includes/helper-function.php:702
+#: includes/admin/include/admin_fields.php:913
+msgid "Top Left"
+msgstr ""
+
+#: includes/helper-function.php:732
 msgid "Top Rated"
 msgstr ""
 
-#: includes/addons/product_accordion.php:87
-#: includes/addons/product_curvy.php:122
 #: includes/addons/product_image_accordion.php:66
-#: includes/addons/product_tabs.php:83
+#: includes/addons/product_accordion.php:87
+#: includes/addons/product_curvy.php:122 includes/addons/product_tabs.php:83
 msgid "Top Rated Products"
 msgstr ""
 
-#: includes/helper-function.php:701
+#: includes/admin/include/admin_fields.php:914
+msgid "Top Right"
+msgstr ""
+
+#: includes/helper-function.php:731
 msgid "Top Seller"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:968
-#: includes/admin/include/admin-setting.php:971
-msgid "Town / City"
-msgstr ""
-
+#: includes/addons/wl_testimonial.php:193
 #: includes/addons/wb_customer_review.php:181
 #: includes/addons/wl_category_grid.php:190
-#: includes/addons/wl_testimonial.php:193
 msgid "Two"
 msgstr ""
 
@@ -4339,8 +4501,8 @@ msgstr ""
 msgid "Type your button text here"
 msgstr ""
 
-#: includes/addons/product_accordion.php:208
 #: includes/addons/product_image_accordion.php:188
+#: includes/addons/product_accordion.php:208
 msgid "Type your cart button text"
 msgstr ""
 
@@ -4352,77 +4514,70 @@ msgstr ""
 msgid "Type your sub title here"
 msgstr ""
 
-#: includes/addons/wl_brand.php:73 includes/addons/wl_onepage_slider.php:71
+#: includes/addons/wl_onepage_slider.php:71 includes/addons/wl_brand.php:73
 msgid "Type your title here"
 msgstr ""
 
-#: includes/addons/add_banner.php:180 includes/addons/add_banner.php:210
-#: includes/addons/add_banner.php:264 includes/addons/special_day_offer.php:349
+#: includes/addons/wl_faq.php:448 includes/addons/wl_faq.php:561
+#: includes/addons/wb_product_short_description.php:91
+#: includes/addons/wb_product_price.php:59
+#: includes/addons/wb_product_price.php:100
+#: includes/addons/wl_product_horizontal_filter.php:389
+#: includes/addons/wl_product_horizontal_filter.php:456
+#: includes/addons/wl_product_horizontal_filter.php:542
+#: includes/addons/wb_wc_multicurrency.php:86
+#: includes/addons/wl_onepage_slider.php:228
+#: includes/addons/wl_onepage_slider.php:270
+#: includes/addons/wl_onepage_slider.php:334
+#: includes/addons/wb_product_upsell.php:128
+#: includes/addons/special_day_offer.php:349
 #: includes/addons/special_day_offer.php:408
 #: includes/addons/special_day_offer.php:467
 #: includes/addons/special_day_offer.php:526
 #: includes/addons/special_day_offer.php:585
 #: includes/addons/special_day_offer.php:652
-#: includes/addons/wb_ever_compare_table.php:84
-#: includes/addons/wb_just_table.php:83
-#: includes/addons/wb_product_additional_information.php:87
-#: includes/addons/wb_product_additional_information.php:133
-#: includes/addons/wb_product_add_to_cart.php:70
-#: includes/addons/wb_product_call_for_price.php:101
+#: includes/addons/wb_product_meta.php:80
+#: includes/addons/wl_store_features.php:474
+#: includes/addons/wl_store_features.php:520
 #: includes/addons/wb_product_data_tab.php:90
 #: includes/addons/wb_product_data_tab.php:182
-#: includes/addons/wb_product_data_tab.php:217
-#: includes/addons/wb_product_description.php:88
-#: includes/addons/wb_product_meta.php:80
-#: includes/addons/wb_product_price.php:59
-#: includes/addons/wb_product_price.php:100
+#: includes/addons/wb_product_data_tab.php:217 includes/addons/wb_whols.php:64
 #: includes/addons/wb_product_related.php:140
-#: includes/addons/wb_product_short_description.php:91
-#: includes/addons/wb_product_stock.php:59
+#: includes/addons/wb_product_call_for_price.php:101
+#: includes/addons/wb_product_description.php:88
+#: includes/addons/wl_category.php:340 includes/addons/wb_just_table.php:83
 #: includes/addons/wb_product_suggest_price.php:577
 #: includes/addons/wb_product_suggest_price.php:720
 #: includes/addons/wb_product_title.php:80
-#: includes/addons/wb_product_upsell.php:127
-#: includes/addons/wb_wc_multicurrency.php:86 includes/addons/wb_whols.php:64
-#: includes/addons/wb_wishsuite_table.php:104
-#: includes/addons/wl_category.php:340 includes/addons/wl_category_grid.php:586
-#: includes/addons/wl_category_grid.php:641 includes/addons/wl_faq.php:448
-#: includes/addons/wl_faq.php:561 includes/addons/wl_onepage_slider.php:228
-#: includes/addons/wl_onepage_slider.php:270
-#: includes/addons/wl_onepage_slider.php:334
 #: includes/addons/wl_product_filter.php:162
 #: includes/addons/wl_product_filter.php:248
 #: includes/addons/wl_product_filter.php:415
-#: includes/addons/wl_product_horizontal_filter.php:389
-#: includes/addons/wl_product_horizontal_filter.php:456
-#: includes/addons/wl_product_horizontal_filter.php:542
-#: includes/addons/wl_store_features.php:474
-#: includes/addons/wl_store_features.php:520
+#: includes/addons/wb_product_stock.php:59
+#: includes/addons/wb_wishsuite_table.php:104
+#: includes/addons/wb_product_add_to_cart.php:70
+#: includes/addons/wb_ever_compare_table.php:84
+#: includes/addons/wb_product_additional_information.php:87
+#: includes/addons/wb_product_additional_information.php:133
+#: includes/addons/add_banner.php:180 includes/addons/add_banner.php:210
+#: includes/addons/add_banner.php:264 includes/addons/wl_category_grid.php:586
+#: includes/addons/wl_category_grid.php:641
 msgid "Typography"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1694
-msgid "Universal layout"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1682
+#: includes/admin/include/admin_fields.php:1319
 msgid "Universal layout style options"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:260
+#: includes/admin/include/admin_fields.php:239
 msgid "Universal Product"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:827
-msgid "Upsell Pro..( Custom ) <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:770
+msgid "Upsell Pro..( Custom )"
 msgstr ""
 
 #: includes/addons/wb_product_upsell.php:39
 msgid "Upsells"
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1817
-msgid "Use Our WooCommerce Theme for your online Store."
 msgstr ""
 
 #: includes/addons/special_day_offer.php:227
@@ -4450,8 +4605,26 @@ msgstr ""
 msgid "Video Thumbnails"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1709
+#: includes/admin/templates/dashboard-welcome.php:30
+#: includes/admin/templates/dashboard-welcome.php:32
 msgid "Video Tutorial"
+msgstr ""
+
+#: includes/admin/templates/dashboard-welcome.php:31
+msgid ""
+"We create videos to make our customers comprehend the product quickly. Using "
+"video tutorials is a fantastic method to learn how to use our plugins. We've "
+"compiled a list of videos for you."
+msgstr ""
+
+#: includes/admin/templates/dashboard-welcome.php:20
+msgid ""
+"We've organized the documentation and kept it up to date on a regular basis. "
+"This manual will assist you in using our plugin effectively."
+msgstr ""
+
+#: includes/admin/templates/dashboard-welcome.php:8
+msgid "Welcome To WooLentor"
 msgstr ""
 
 #: includes/addons/wl_faq.php:164
@@ -4462,15 +4635,11 @@ msgstr ""
 msgid "When the product tab is off, Then working slider."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1091
+#: includes/admin/include/admin_fields.php:944
 msgid "When to start notification load duration."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1665
-msgid "Which will motivate us a lot."
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1575
+#: includes/admin/include/admin_fields.php:1588
 #: includes/admin/include/class.extension-manager.php:76
 msgid "Whols"
 msgstr ""
@@ -4490,10 +4659,15 @@ msgstr ""
 msgid "Whols Pro – WooCommerce Wholesale Prices"
 msgstr ""
 
-#: includes/addons/special_day_offer.php:173
 #: includes/addons/wl_onepage_slider.php:429
 #: includes/addons/wl_onepage_slider.php:503
+#: includes/addons/special_day_offer.php:173
+#: includes/admin/include/admin_fields.php:1200
 msgid "Width"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1209
+msgid "Width for mobile"
 msgstr ""
 
 #: includes/addons/wb_wishsuite_table.php:45
@@ -4501,7 +4675,7 @@ msgstr ""
 msgid "WishSuite"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1542
+#: includes/admin/include/admin_fields.php:1558
 msgid "WishSuite Table"
 msgstr ""
 
@@ -4558,7 +4732,7 @@ msgid "WL: One page slider"
 msgstr ""
 
 #: includes/addons/product_accordion.php:14
-#: includes/admin/include/admin-setting.php:284
+#: includes/admin/include/admin_fields.php:260
 msgid "WL: Product Accordion"
 msgstr ""
 
@@ -4571,7 +4745,7 @@ msgid "WL: Product Archive Layout (Default)"
 msgstr ""
 
 #: includes/addons/product_curvy.php:14
-#: includes/admin/include/admin-setting.php:268
+#: includes/admin/include/admin_fields.php:246
 msgid "WL: Product Curvy"
 msgstr ""
 
@@ -4596,7 +4770,7 @@ msgid "WL: Product Image"
 msgstr ""
 
 #: includes/addons/product_image_accordion.php:14
-#: includes/admin/include/admin-setting.php:276
+#: includes/admin/include/admin_fields.php:253
 msgid "WL: Product Image Accordion"
 msgstr ""
 
@@ -4672,13 +4846,17 @@ msgstr ""
 msgid "WL: WishSuite Table"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:72
+#: includes/admin/include/admin_fields.php:1095
+#: includes/admin/include/admin_fields.php:1151
+msgid "wobble"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:38
 msgid "WooCommerce Template"
 msgstr ""
 
-#: includes/base.php:185 includes/admin/include/admin-setting.php:42
-#: includes/admin/include/admin-setting.php:43
-#: includes/admin/include/admin-setting.php:1637
+#: includes/base.php:185 includes/admin/admin-init.php:85
+#: includes/admin/admin-init.php:86
 msgid "WooLentor"
 msgstr ""
 
@@ -4694,27 +4872,27 @@ msgstr ""
 msgid "WooLentor Ajax Product Search Widget"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1729
-msgid "WooLentor Free"
+#: includes/admin/templates/dashboard-element.php:14
+msgid "WooLentor Element"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1725
-msgid "WooLentor Free VS WooLentor Pro."
-msgstr ""
-
-#: includes/admin/include/admin-setting.php:1640
+#: includes/admin/templates/dashboard-sidebar.php:9
 msgid ""
 "WooLentor is one of the most popular WooCommerce Elementor Addons on "
-"WordPress.org. It has been downloaded more than 528,763 times and 50,000 "
+"WordPress.org. It has been downloaded more than 948,097 times and 70,000 "
 "stores are using WooLentor plugin. Why not you?"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1747
-msgid "WooLentor Pro"
+#: includes/admin/templates/dashboard-sidebar.php:8
+msgid "Woolentor Logo"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1602
-msgid "WooLentor Settings"
+#: includes/admin/templates/dashboard-module.php:17
+msgid "WooLentor Module"
+msgstr ""
+
+#: includes/admin/templates/dashboard-sidebar.php:31
+msgid "Woolentor trustpilot rating"
 msgstr ""
 
 #: includes/widgets/ajax-search/widget-product-search-ajax.php:14
@@ -4742,52 +4920,113 @@ msgstr ""
 msgid "Y Position"
 msgstr ""
 
-#: includes/addons/product_tabs.php:466
+#: includes/addons/wl_faq.php:109 includes/addons/wl_faq.php:188
+#: includes/addons/wl_faq.php:201 includes/addons/wl_testimonial.php:213
+#: includes/addons/wl_testimonial.php:329
 #: includes/addons/wb_customer_review.php:201
+#: includes/addons/product_tabs.php:466
 #: includes/addons/wl_category_grid.php:149
 #: includes/addons/wl_category_grid.php:210
-#: includes/addons/wl_category_grid.php:296 includes/addons/wl_faq.php:109
-#: includes/addons/wl_faq.php:188 includes/addons/wl_faq.php:201
-#: includes/addons/wl_testimonial.php:213
-#: includes/addons/wl_testimonial.php:329
+#: includes/addons/wl_category_grid.php:296
 msgid "Yes"
 msgstr ""
 
-#: includes/admin/include/template-library.php:152
+#: includes/admin/include/template-library.php:158
 msgid "You are not permitted to import the template."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:1530
+#: includes/admin/include/admin_fields.php:791
+msgid "You can enable / disable rename label from here."
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:879
+msgid "You can enable / disable sales notification from here."
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1543
 msgid "You can enable duplicator for individual post."
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:134
+#: includes/admin/templates/dashboard-element.php:15
+#: includes/admin/templates/dashboard-module.php:18
+msgid "You can enable or disable all options by one click."
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:96
+msgid "You can enable/disable template builder from here."
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1201
+#: includes/admin/include/admin_fields.php:1210
+msgid "You can handle the notificaton width."
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:104
 msgid "You can handle the product limit for the Shop page"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:167
+#: includes/admin/include/admin_fields.php:137
 msgid "You can select a custom template for the Product Archive page layout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:147
+#: includes/admin/include/admin_fields.php:117
 msgid "You can select a custom template for the product details page layout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:157
+#: includes/admin/include/admin_fields.php:127
 msgid "You can select a custom template for the Shop page layout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:177
-msgid "You can select a template for the Cart page layout <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:147
+msgid "You can select a template for the Cart page layout"
 msgstr ""
 
-#: includes/admin/include/admin-setting.php:189
-msgid ""
-"You can select a template for the Checkout page layout <span>( Pro )</span>"
+#: includes/admin/include/admin_fields.php:160
+msgid "You can select a template for the Checkout page layout"
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:480
 msgid "Zippers cotton jogger"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1125
+msgid "zoomIn"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1126
+msgid "zoomInDown"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1127
+msgid "zoomInLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1128
+msgid "zoomInRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1129
+msgid "zoomInUp"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1181
+msgid "zoomOut"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1182
+msgid "zoomOutDown"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1183
+msgid "zoomOutLeft"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1184
+msgid "zoomOutRight"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1185
+msgid "zoomOutUp"
 msgstr ""
 
 #: includes/addons/wl_testimonial.php:149

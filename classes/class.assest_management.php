@@ -113,7 +113,7 @@ class Assets_Management{
             ],
 
             'woolentor-admin' => [
-                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/css/admin_optionspanel.css',
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/css/woolentor-admin.css',
                 'version' => WOOLENTOR_VERSION
             ],
             'woolentor-selectric' => [
@@ -225,7 +225,7 @@ class Assets_Management{
             'woolentor-admin-main' =>[
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/js/woolentor-admin.js',
                 'version' => WOOLENTOR_VERSION,
-                'deps'    => [ 'jquery' ]
+                'deps'    => [ 'jquery', 'wp-util', 'serializejson' ]
             ],
 
             'woolentor-modernizr' => [
@@ -297,15 +297,23 @@ class Assets_Management{
         if( is_admin() ){
 
             $datalocalize = array(
-                'option_data'=>[
+                'nonce' => wp_create_nonce( 'woolentor_save_opt_nonce' ),
+                'ajaxurl' => admin_url( 'admin-ajax.php' ),
+                'message'=>[
+                    'btntxt'  => esc_html__( 'Save Changes', 'move' ),
+                    'loading' => esc_html__( 'Saving...', 'move' ),
+                    'success' => esc_html__( 'Saved All Data', 'move' ),
+                ],
+
+                'option_data' => [
                     'contenttype' => woolentor_get_option( 'notification_content_type','woolentor_sales_notification_tabs', 'actual' ),
                     'side_mini_cart' => woolentor_get_option( 'mini_side_cart','woolentor_others_tabs', 'off' ),
                     'enablecustomlayout' => woolentor_get_option( 'enablecustomlayout','woolentor_woo_template_tabs', 'on' ),
                     'enablerenamelabel' => woolentor_get_option( 'enablerenamelabel','woolentor_rename_label_tabs', 'off' ),
-                    'single_product_sticky_add_to_cart' => woolentor_get_option( 'single_product_sticky_add_to_cart','woolentor_others_tabs', 'off' ),
                 ],
+
             );
-            wp_localize_script( 'woolentor-admin-main', 'admin_wllocalize_data', $datalocalize );
+            wp_localize_script( 'woolentor-admin-main', 'WOOLENTOR_ADMIN', $datalocalize );
 
             //Localize Scripts For template Library
             $current_user  = wp_get_current_user();

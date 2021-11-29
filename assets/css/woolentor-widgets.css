@@ -4400,7 +4400,6 @@ h2.wl_filter_title {
 /* Product curvy end   */
 
 /* Product Horizontal Filter Start */
-
 .woolentor-horizontal-filter-wrap .woolentor-heaer-box-area {
   padding: 40px 50px;
   background-color: #ffffff;
@@ -4599,7 +4598,6 @@ h2.wl_filter_title {
             flex-direction: column;
   }
 }
-
 .woolentor-horizontal-filter-wrap .woolentor-filter-field-wrap {
   display: -webkit-box;
   display: -webkit-flex;

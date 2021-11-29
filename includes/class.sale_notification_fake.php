@@ -27,7 +27,8 @@ if( !class_exists('Woolentor_Sale_Notification') ){
 
         public function woolentor_fakes_notification_data(){
             $notification = array();
-            foreach( woolentor_get_option( 'noification_fake_data','woolentor_sales_notification_tabs', '' ) as $key => $fakedata ) {
+            $get_notification_tmp = !empty(woolentor_get_option( 'noification_fake_data','woolentor_sales_notification_tabs', '' )) ? woolentor_get_option( 'noification_fake_data','woolentor_sales_notification_tabs', '' ) : array();
+            foreach(  $get_notification_tmp as $key => $fakedata ) {
                 $nc = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $fakedata );
                 array_push( $notification, $nc );
             }

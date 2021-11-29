@@ -204,6 +204,7 @@ class WL_Product_Video_Gallery_ELement extends Widget_Base {
 
         $this->add_render_attribute( 'wl_product_thumbnails_attr', 'class', 'wlpro-product-videothumbnails thumbnails-tab-position-'.$settings['tab_thumbnails_position'] );
 
+        global $post;
         if( Plugin::instance()->editor->is_edit_mode() ){
             $product = wc_get_product( woolentor_get_last_product_id() );
         } else{
@@ -250,6 +251,18 @@ class WL_Product_Video_Gallery_ELement extends Widget_Base {
 
                     <div class="woolentor-product-gallery-video">
                         <?php
+                            if( Plugin::instance()->editor->is_edit_mode() ){
+                                if ( $product->is_on_sale() ) { 
+                                    echo apply_filters( 'woocommerce_sale_flash', '<span class="onsale">' . esc_html__( 'Sale!', 'woolentor-pro' ) . '</span>', $post, $product ); 
+                                }
+                            }else{
+                                woolentor_show_product_sale_flash();
+                            }
+
+                            if(function_exists('woolentor_custom_product_badge')){
+                                woolentor_custom_product_badge();
+                            }
+
                             $i = 0;
                             foreach ( $gallery_images_ids as $thkey => $gallery_attachment_id ) {
                                 $i++;

@@ -299,6 +299,36 @@ function woolentor_get_option_label_text( $option, $section, $default = '' ){
 }
 
 /**
+ * [woolentor_update_option]
+ * @param  [string] $option
+ * @param  [string] $section
+ * @param  string $new_value
+ * @return [string]
+ */
+function woolentor_update_option( $section, $option_key, $new_value ){
+    $options_data = get_option( $section );
+    if( isset( $options_data[$option_key] ) ){
+        $options_data[$option_key] = $new_value;
+    }else{
+        $options_data = array( $option_key => $new_value );
+    }
+    update_option( $section, $options_data );
+}
+
+/**
+ * [woolentor_clean]
+ * @param  [JSON] $var
+ * @return [array]
+ */
+function woolentor_clean( $var ) {
+    if ( is_array( $var ) ) {
+        return array_map( 'woolentor_clean', $var );
+    } else {
+        return is_scalar( $var ) ? sanitize_text_field( $var ) : $var;
+    }
+}
+
+/**
  * Call a shortcode function by tag name.
  *
  * @param string $tag     The shortcode whose function to call.

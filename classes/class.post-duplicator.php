@@ -37,7 +37,7 @@ class WooLentor_Post_Dupicator{
      */
     public function row_actions( $actions, $post ){
         
-        $enable = woolentor_get_option( 'postduplicate_condition', 'woolentor_others_tabs', array('all') );
+        $enable = !empty( woolentor_get_option( 'postduplicate_condition', 'woolentor_others_tabs', array('all') ) ) ? woolentor_get_option( 'postduplicate_condition', 'woolentor_others_tabs', array('all') ) : array('all');
 
         if ( current_user_can('edit_posts') && ( in_array( $post->post_type, $enable ) || in_array('all', $enable) ) ) {
             $actionurl = admin_url('admin.php?action=woolentor_duplicate_post_as_draft&post=' . $post->ID );

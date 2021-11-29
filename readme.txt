@@ -2,8 +2,8 @@
 Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
-Tested up to: 5.8.1
-Stable tag: 2.0.0
+Tested up to: 5.8.2
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -322,6 +322,11 @@ Elementor Pro is not required. But you can use wooLentor with Elementor free & P
 
 == Changelog ==
 
+= Version: 2.1.0 - Date: 2021-11-13 =
+* Improved : Settings panel design.
+* Solved : Sale badge showing issue in product gallery addon.
+* Capability with latest Elementor and WooComemrce Version.
+
 = Version: 2.0.0 - Date: 2021-10-31 =
 * Changed : Template library data import page template.
 * Solved : Archive product column spacing issue.
@@ -633,4 +638,4 @@ This section describes how to install the WooLentor - WooCommerce Addons for Ele
 19. Template Library
 20. Widgets Control Panel
 21. WC Template Settings
-22. Additional Settings
+22. Module Settings

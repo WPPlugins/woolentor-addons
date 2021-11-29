@@ -240,7 +240,7 @@ final class Base {
             $bannerLink = self::$template_info['notices'][0]['bannerlink'] ? self::$template_info['notices'][0]['bannerlink'] : '#';
             $bannerTitle = self::$template_info['notices'][0]['title'] ? self::$template_info['notices'][0]['title'] : esc_html__('Promo Banner','woolentor');
             $bannerDescription = self::$template_info['notices'][0]['description'] ? '<p>'.self::$template_info['notices'][0]['description'].'</p>' : '';
-            $bannerImage = self::$template_info['notices'][0]['bannerimage'] ? '<img src='.self::$template_info['notices'][0]['bannerimage'].' alt='.$bannerTitle.'>' : '#';
+            $bannerImage = self::$template_info['notices'][0]['bannerimage'] ? '<img src='.self::$template_info['notices'][0]['bannerimage'].' alt='.$bannerTitle.'/>' : '#';
 
             printf( '<div class="woolentor-admin-notice is-dismissible notice notice-warning"><a href="%1$s" target="_blank">%2$s</a>%3$s</div>', $bannerLink, $bannerImage, $bannerDescription  );
            
@@ -295,7 +295,7 @@ final class Base {
         if ( get_option( 'woolentor_do_activation_redirect', FALSE ) ) {
             delete_option('woolentor_do_activation_redirect');
             if( !isset( $_GET['activate-multi'] ) ){
-                wp_redirect( admin_url("admin.php?page=woolentor_extension") );
+                wp_redirect( admin_url("admin.php?page=woolentor") );
             }
 
             // Fetch Template Library Data

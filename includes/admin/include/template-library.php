@@ -129,6 +129,12 @@ class Woolentor_Template_Library{
             wp_enqueue_style( 'woolentor-selectric' );
             wp_enqueue_style( 'woolentor-temlibray-style' );
 
+            // wp core styles
+            wp_enqueue_style( 'wp-jquery-ui-dialog' );
+
+            // wp core scripts
+            wp_enqueue_script( 'jquery-ui-dialog' );
+
             // JS
             wp_enqueue_script( 'woolentor-modernizr' );
             wp_enqueue_script( 'jquery-selectric' );
