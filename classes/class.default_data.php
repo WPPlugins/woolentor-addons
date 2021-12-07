@@ -51,7 +51,7 @@ class WooLentor_Default_Data{
      */
     public function body_class( $classes ){
         $post_type = get_post_type();
-        if( $post_type == 'elementor_library' ){
+        if( $post_type == 'elementor_library' || $post_type == 'woolentor-template' ){
             $classes[] = 'woocommerce';
             $classes[] = 'woocommerce-page';
             $classes[] = 'woolentor-woocommerce-builder';
@@ -67,11 +67,31 @@ class WooLentor_Default_Data{
      */
     public function post_class( $classes ){
         $post_type = get_post_type();
-        if( $post_type == 'elementor_library' ){
+        if( $post_type == 'elementor_library' || $post_type == 'woolentor-template' ){
             $classes[] = 'product';
         }
         return $classes;
     }
+
+    /**
+     * [get_product] get product
+     * @param  [string] $post_type post type
+     * @return [object]
+     */
+    public function get_product( $post_type ) {
+
+		global $product;
+
+		if( 'product' == $post_type ) {
+			return $product;
+		}
+
+		// $product = $this->get_simple_product();
+		$product = wc_get_product( woolentor_get_last_product_id() );
+
+		return empty( $product ) ? new \stdClass() : $product;
+
+	}
 
     /**
      * [theme_hook_reactive]
@@ -83,6 +103,10 @@ class WooLentor_Default_Data{
         if( 'woolentor-product-archive-addons' === $element->get_name() && $is_editor_mode) {
             $this->theme_hooks( $element->get_name() );
         }else if( 'wl-single-product-upsell' === $element->get_name() && $is_editor_mode ){
+            $this->theme_hooks( $element->get_name() );
+        }else if( 'wl-product-related' === $element->get_name() && $is_editor_mode ){
+            $this->theme_hooks( $element->get_name() );
+        }else if( 'wl-cross-sell' === $element->get_name() && $is_editor_mode ){
             $this->theme_hooks( $element->get_name() );
         }
     }
@@ -96,7 +120,7 @@ class WooLentor_Default_Data{
         $current_theme = wp_get_theme();
 
         // For Astra Theme
-        if( 'astra' === $current_theme->get( 'TextDomain' ) ){
+        if( 'astra' === $current_theme->get( 'TextDomain' ) || 'hello-elementor' === $current_theme->get( 'TextDomain' ) ){
 
             if( $name === 'woolentor-product-archive-addons' ){
 
@@ -185,15 +209,14 @@ class WooLentor_Default_Data{
 
                 case 'wl-product-add-to-cart':
                     ob_start();
-                    echo '<div class="product">';
+                    // echo '<div class="product">';
                         do_action( 'woocommerce_' . $product->get_type() . '_add_to_cart' );
-                    echo '</div>';
+                    // echo '</div>';
                     return ob_get_clean();
                     break;
 
                 case 'wl-single-product-price':
                     ob_start();
-
                     if( !empty( $product->get_price_html() ) ){
                         ?><p class="<?php echo esc_attr( apply_filters( 'woocommerce_product_price_class', 'price' ) ); ?>"><?php echo $product->get_price_html(); ?></p><?php
                     }else{
@@ -323,8 +346,9 @@ class WooLentor_Default_Data{
 
                 case 'wl-product-data-tabs':
                     setup_postdata( $product->get_id() );
+                    // $post = get_post( $product->get_id() );
                     ob_start();
-                    if( get_post_type() == 'elementor_library' ){
+                    if( get_post_type() == 'elementor_library' || get_post_type() == 'woolentor-template' ){
                         add_filter( 'the_content', [ $this, 'product_content' ] );
                     }
                     wc_get_template( 'single-product/tabs/tabs.php' );
@@ -379,7 +403,6 @@ class WooLentor_Default_Data{
 
                 case 'wl-product-related':
                     ob_start();
-                    if ( ! $product ) { return; }
                     $args = [
                         'posts_per_page' => 4,
                         'columns' => 4,

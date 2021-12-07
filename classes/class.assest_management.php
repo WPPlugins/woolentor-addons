@@ -221,6 +221,12 @@ class Assets_Management{
                 'version' => WOOLENTOR_VERSION,
                 'deps'    => [ 'jquery' ]
             ],
+            'woolentor-checkout' =>[
+                'src'     => WOOLENTOR_ADDONS_PL_URL . 'assets/js/woolentor-checkout.js',
+                'version' => WOOLENTOR_VERSION,
+                'deps'    => [ 'jquery','wc-checkout' ]
+            ],
+
 
             'woolentor-admin-main' =>[
                 'src'     => WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/js/woolentor-admin.js',

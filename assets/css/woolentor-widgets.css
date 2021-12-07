@@ -677,6 +677,13 @@
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
+.ht-products .ht-product .ht-product-inner .ht-product-action ul li a.htcompare-btn,.ht-products .ht-product .ht-product-inner .ht-product-action ul li a.htcompare-btn .htcompare-btn-text{
+  display: block !important;
+}
+.ht-products .ht-product .ht-product-inner .ht-product-action ul li a.wishsuite-button svg{
+  width: 18px;
+  height: 18px;
+}
 .ht-products .ht-product .ht-product-inner .ht-product-action ul li a.htcompare-btn.loading{
   padding:0;
 }
@@ -758,6 +765,7 @@
   -webkit-transition: all 0.5s ease;
   -o-transition: all 0.5s ease;
   transition: all 0.5s ease;
+  z-index: 99;
 }
 .wishsuite-button.wishlist span.wishsuite-btn-text{
   margin-right: -10px;
@@ -1190,7 +1198,8 @@
   -webkit-justify-content: flex-start;
       -ms-flex-pack: start;
           justify-content: flex-start;
-  position: static;
+  position: relative;
+  left: 0;
 }
 .ht-products .ht-product.ht-product-action-bottom-content .ht-product-inner .ht-product-ratting-wrap + .ht-product-action {
   margin-top: 20px !important;
@@ -2217,6 +2226,25 @@ span.wlvideo-button {
 .wlpro-product-videothumbnails.thumbnails-tab-position-left .woolentor-product-gallery-video,.wlpro-product-videothumbnails.thumbnails-tab-position-right .woolentor-product-gallery-video{
   width: 80%;
   float: left;
+}
+
+/* Checkout Page */
+.elementor-widget-wl-checkout-order-review #order_review{
+  width: 100% !important;
+  float: none !important;
+  background-color: transparent !important;
+}
+
+.woolentor-order-review-product span.product-thumbnail {
+  display: inline-block;
+  padding-right: 10px;
+}
+.woolentor-order-review-product span.product-thumbnail img {
+  max-width: 70px;
+}
+.woolentor_current_theme_storefront span.woolentor-order-item-title {
+  display: flex;
+  align-items: center;
 }
 
 /* Sale Notification */
@@ -4931,6 +4959,11 @@ div[class*="woolentor-single-select-drop"] .select2-results__option::before{
   left: auto;
 }
 
+/* blocksy */
+.woolentor_current_theme_blocksy form.woocommerce-checkout {
+  display: block;
+}
+
 /**
  * Thirdparty plugin support
  */
@@ -5245,6 +5278,11 @@ div[class*="woolentor-single-select-drop"] .select2-results__option::before{
     .woolentorducts-columns-mobile-2 ul.products li.product:nth-child(2n),
     .woolentorducts-columns-mobile-1 ul.products li.product{
         margin-right: 0 !important;
+    }
+
+    /* CHeckout Page */
+    .woolentor_current_theme_storefront span.woolentor-order-item-title {
+        display: block;
     }
 
 }

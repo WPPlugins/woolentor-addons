@@ -36,10 +36,11 @@ class Woolentor_Admin_Fields_Manager {
 
     public function add_field( $option, $section ){
 
-        $name       = $option['name'];
+        $name       = isset( $option['option_id'] ) ? $option['option_id'] : $option['name'];
         $type       = isset( $option['type'] ) ? $option['type'] : 'text';
         $label      = isset( $option['label'] ) ? $option['label'] : '';
         $preview    = isset( $option['preview'] ) ? $option['preview'] : '';
+        $section    = isset( $option['section'] ) ? $option['section'] : $section;
         $documentation     = isset( $option['documentation'] ) ? $option['documentation'] : '';
         $require_settings  = isset( $option['require_settings'] ) ? $option['require_settings'] : '';
         $setting_fields    = isset( $option['setting_fields'] ) ? $option['setting_fields'] : '';
@@ -155,6 +156,88 @@ class Woolentor_Admin_Fields_Manager {
         $html  .= '</div>';
 
         echo $html;
+    }
+
+    /**
+     * Displays a file upload field for a settings field
+     *
+     * @param array   $args settings field args
+     */
+    public function callback_image_upload( $args ) {
+
+        $value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
+        $id          = $args['section']  . '[' . $args['id'] . ']';
+
+        $data_atr = $disabled = '';
+        if( $args['additional_info']['is_pro'] === true ){
+            $disabled = esc_attr('disabled=true');
+            $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
+        }
+
+        $label        = isset( $args['options']['button_label'] ) ? $args['options']['button_label'] : __( 'Choose Image','woolentor' );
+        $remove_label = isset( $args['options']['button_remove_label'] ) ? $args['options']['button_remove_label'] : __( 'Remove' );
+        $save_file    = ( $value != '' ) ? '<img src="'.esc_url( $value ).'" alt="'.esc_attr__( $label, 'woolentor' ).'">' : '';
+
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'">';
+            $html  .= '<div class="woolentor-admin-option-content">';
+                $html  .= $this->get_field_title( $args );
+                $html  .= $this->get_field_description( $args );
+            $html  .= '</div>';
+            $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
+                $html  .= '<div class="woolentor-admin-media-upload">';
+                    $html .= '<div class="woolentor_display">'.$save_file.'</div>';
+                    $html  .= sprintf( '<input type="hidden" class="%1$s-text woolentor-url" id="%2$s[%3$s]" name="%3$s" value="%4$s"/>', $size, $args['section'], $args['id'], $value );
+                    $html  .= '<input type="button" class="button woolentor-browse" value="' . $label . '" />';
+                    $html  .= '<input type="button" class="button woolentor-remove" value="' . $remove_label . '" />';
+                $html  .= '</div>';
+            $html  .= '</div>';
+        $html  .= '</div>';
+
+        echo $html;
+        
+    }
+
+    /**
+     * Displays a checkbox for a settings field
+     *
+     * @param array   $args settings field args
+     */
+    public function callback_module( $args ) {
+
+        $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        
+        $probadge = $data_atr = '';
+        if( $args['additional_info']['is_pro'] === true ){
+            $probadge = '<span class="woolentor-admin-switch-block-badge">'.esc_html__( 'Pro', 'woolentor' ).'</span>';
+            $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
+        }
+
+        if( $value === 'on' ){
+            $args['class'] .= ' woolentor-module-enable';
+        }
+
+        $setting_fields = '';
+        if( !empty( $args['additional_info']['setting_fields'] ) ){
+            $setting_fields = wp_json_encode( $args['additional_info']['setting_fields'] );
+        }
+
+        $html  = '<div class="woolentor-admin-switch-block woolentor-module-field '.esc_attr( $args['class'] ).'">';
+            $html .= '<div class="woolentor-admin-switch-block-content">';
+                $html  .= sprintf('<h6 class="woolentor-admin-switch-block-title">%1$s</h6>', $args['name'] );
+                $html  .= '<div class="woolentor-admin-switch-block-info">';
+                    $html  .= !empty( $args['additional_info']['preview'] ) ? '<a href="'.$args['additional_info']['preview'].'" data-woolentor-tooltip="'.esc_attr__('Preview','woolentor').'"><i class="wli wli-monitor"></i></a>' : '';
+                    $html  .= !empty( $args['additional_info']['documentation'] ) ? '<a href="'.$args['additional_info']['documentation'].'" data-woolentor-tooltip="'.esc_attr__('Documentation','woolentor').'"><i class="wli wli-question"></i></a>' : '';
+                    $html .= $probadge;
+                $html  .= '</div>';
+            $html  .= '</div>';
+            $html  .= '<div class="woolentor-admin-switch-block-actions" '.$data_atr.'>';
+            $html  .= !empty( $args['additional_info']['require_settings'] ) ? '<a href="#" class="woolentor-admin-switch-block-setting" data-section="'.$args['section'].'" data-fields=\'' .$setting_fields. '\'><i class="wli wli-cog-light"></i></a>' : '';
+            $html  .= '</div>';
+        $html  .= '</div>';
+
+        echo $html;
+
     }
 
     /**
@@ -349,6 +432,52 @@ class Woolentor_Admin_Fields_Manager {
     }
 
     /**
+     * Displays a selectgroup for a settings field
+     *
+     * @param array $args settings field args
+     */
+    public function callback_selectgroup( $args ) {
+
+        $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
+
+        $data_atr = $disabled = '';
+        if( $args['additional_info']['is_pro'] === true ){
+            $disabled = esc_attr('disabled=true');
+            $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
+        }
+
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' ">';
+            $html .= '<div class="woolentor-admin-option-content">';
+                $html  .= $this->get_field_title( $args );
+                $html  .= $this->get_field_description( $args );
+            $html .= '</div>';
+            $html .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
+                $html .= '<div class="woolentor-admin-select">';
+                    $html  .= sprintf( '<select class="%1$s" name="%3$s" id="%2$s[%3$s]" %4$s>', $size, $args['section'], $args['id'], $disabled );
+                        
+                        foreach( $args['options']['group'] as $key => $label ){
+
+                            if( !empty( $args['options']['group'][$key]['options'] ) ){
+                                $html .= '<optgroup label="'.$args['options']['group'][$key]['label'].'">';
+                                    foreach ( $args['options']['group'][$key]['options'] as $optionkey => $optionlabel ) {
+                                        $html .= sprintf( '<option value="%s"%s>%s</option>', $optionkey, selected( $value, $optionkey, false ), $optionlabel );
+                                    }
+                                $html .= '</optgroup>';
+                            }
+
+                        }
+
+                    $html .= sprintf( '</select>' );
+                $html .= '</div>';
+            $html .= '</div>';
+        $html .= '</div>';
+
+        echo $html;
+
+    }
+
+    /**
      * Displays a multiselect for a settings field
      *
      * @param array   $args settings field args
@@ -483,7 +612,7 @@ class Woolentor_Admin_Fields_Manager {
     public function script() {
         ?>
         <script>
-            jQuery(document).ready(function($) {
+            ;jQuery(document).ready(function($) {
                 
                 //Initiate Color Picker
                 $('.wp-color-picker-field').wpColorPicker({
@@ -510,6 +639,40 @@ class Woolentor_Admin_Fields_Manager {
                     theme: 'fip-bootstrap'
                 }).on('change', function() {
                     $(this).closest('.woolentor-admin-main-tab-pane').find('.woolentor-admin-btn-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+                });
+
+                // Media Uploader
+                $('.woolentor-browse').on('click', function (event) {
+                    event.preventDefault();
+
+                    var self = $(this);
+
+                    // Create the media frame.
+                    var file_frame = wp.media.frames.file_frame = wp.media({
+                        title: self.data('uploader_title'),
+                        button: {
+                            text: self.data('uploader_button_text'),
+                        },
+                        multiple: false
+                    });
+
+                    file_frame.on('select', function () {
+                        var attachment = file_frame.state().get('selection').first().toJSON();
+                        self.prev('.woolentor-url').val(attachment.url).change();
+                        self.siblings('.woolentor_display').html('<img src="'+attachment.url+'" alt="'+attachment.title+'" />');
+                    });
+
+                    // Finally, open the modal
+                    file_frame.open();
+                    
+                });
+
+                // Remove Media Button
+                $('.woolentor-remove').on('click', function (event) {
+                    event.preventDefault();
+                    var self = $(this);
+                    self.siblings('.woolentor-url').val('').change();
+                    self.siblings('.woolentor_display').html('');
                 });
 
             });

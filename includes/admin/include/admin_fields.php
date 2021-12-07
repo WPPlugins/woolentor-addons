@@ -25,6 +25,7 @@ class Woolentor_Admin_Fields {
      * @return [array] section 
      */
     public function field_sections(){
+
         $sections = array(
             
             array(
@@ -46,27 +47,15 @@ class Woolentor_Admin_Fields {
             ),
 
             array(
-                'id'    => 'woolentor_rename_label_tabs',
-                'title' => esc_html__( 'Rename Label', 'woolentor' ),
-                'icon'  => 'wli-pencil'
-            ),
-
-            array(
-                'id'    => 'woolentor_sales_notification_tabs',
-                'title' => esc_html__( 'Sales Notification', 'woolentor' ),
-                'icon'  => 'wli-bell'
+                'id'    => 'woolentor_others_tabs',
+                'title' => esc_html__( 'Modules', 'woolentor' ),
+                'icon'  => 'wli-grid'
             ),
 
             array(
                 'id'    => 'woolentor_style_tabs',
                 'title' => esc_html__( 'Style', 'woolentor' ),
                 'icon'  => 'wli-tag'
-            ),
-
-            array(
-                'id'    => 'woolentor_others_tabs',
-                'title' => esc_html__( 'Modules', 'woolentor' ),
-                'icon'  => 'wli-grid'
             ),
 
             array(
@@ -115,9 +104,20 @@ class Woolentor_Admin_Fields {
                     'name'    => 'singleproductpage',
                     'label'   => esc_html__( 'Single Product Template', 'woolentor' ),
                     'desc'    => esc_html__( 'You can select a custom template for the product details page layout', 'woolentor' ),
-                    'type'    => 'select',
+                    'type'    => 'selectgroup',
                     'default' => '0',
-                    'options' => woolentor_elementor_template(),
+                    'options' => [
+                        'group'=>[
+                            'woolentor' => [
+                                'label' => __( 'WooLentor', 'woolentor' ),
+                                'options' => woolentor_wltemplate_list( array('single') )
+                            ],
+                            'elementor' => [
+                                'label' => __( 'Elementor', 'woolentor' ),
+                                'options' => woolentor_elementor_template()
+                            ]
+                        ]
+                    ],
                     'class'   => 'depend_enable_custom_layout',
                 ),
 
@@ -125,9 +125,20 @@ class Woolentor_Admin_Fields {
                     'name'    => 'productarchivepage',
                     'label'   => esc_html__( 'Product Shop Page Template', 'woolentor' ),
                     'desc'    => esc_html__( 'You can select a custom template for the Shop page layout', 'woolentor' ),
-                    'type'    => 'select',
+                    'type'    => 'selectgroup',
                     'default' => '0',
-                    'options' => woolentor_elementor_template(),
+                    'options' => [
+                        'group'=>[
+                            'woolentor' => [
+                                'label' => __( 'WooLentor', 'woolentor' ),
+                                'options' => woolentor_wltemplate_list( array('shop','archive') )
+                            ],
+                            'elementor' => [
+                                'label' => __( 'Elementor', 'woolentor' ),
+                                'options' => woolentor_elementor_template()
+                            ]
+                        ]
+                    ],
                     'class'   => 'depend_enable_custom_layout',
                 ),
 
@@ -135,9 +146,20 @@ class Woolentor_Admin_Fields {
                     'name'    => 'productallarchivepage',
                     'label'   => esc_html__( 'Product Archive Page Template', 'woolentor' ),
                     'desc'    => esc_html__( 'You can select a custom template for the Product Archive page layout', 'woolentor' ),
-                    'type'    => 'select',
+                    'type'    => 'selectgroup',
                     'default' => '0',
-                    'options' => woolentor_elementor_template(),
+                    'options' => [
+                        'group'=>[
+                            'woolentor' => [
+                                'label' => __( 'WooLentor', 'woolentor' ),
+                                'options' => woolentor_wltemplate_list( array('shop','archive') )
+                            ],
+                            'elementor' => [
+                                'label' => __( 'Elementor', 'woolentor' ),
+                                'options' => woolentor_elementor_template()
+                            ]
+                        ]
+                    ],
                     'class'   => 'depend_enable_custom_layout',
                 ),
 
@@ -783,472 +805,546 @@ class Woolentor_Admin_Fields {
 
             ),
 
-            'woolentor_rename_label_tabs' => array(
-                
-                array(
-                    'name'  => 'enablerenamelabel',
-                    'label' => esc_html__( 'Enable / Disable Rename Label', 'woolentor' ),
-                    'desc'  => esc_html__( 'You can enable / disable rename label from here.', 'woolentor' ),
-                    'type'  => 'checkbox',
-                    'default' => 'off',
-                    'class'   =>'enablerenamelabel',
-                ),
-
-                array(
-                    'name'      => 'shop_page_heading',
-                    'headding'  => esc_html__( 'Shop Page', 'woolentor' ),
-                    'type'      => 'title',
-                    'class'     => 'depend_enable_rename_label',
-                ),
-                
-                array(
-                    'name'        => 'wl_shop_add_to_cart_txt',
-                    'label'       => esc_html__( 'Add to Cart Button Text', 'woolentor' ),
-                    'desc'        => esc_html__( 'Change the Add to Cart button text for the Shop page.', 'woolentor' ),
-                    'type'        => 'text',
-                    'placeholder' => esc_html__( 'Add to Cart', 'woolentor' ),
-                    'class'       => 'depend_enable_rename_label',
-                ),
-
-                array(
-                    'name'      => 'product_details_page_heading',
-                    'headding'  => esc_html__( 'Product Details Page', 'woolentor' ),
-                    'type'      => 'title',
-                    'class'     => 'depend_enable_rename_label',
-                ),
-
-                array(
-                    'name'        => 'wl_add_to_cart_txt',
-                    'label'       => esc_html__( 'Add to Cart Button Text', 'woolentor' ),
-                    'desc'        => esc_html__( 'Change the Add to Cart button text for the Product details page.', 'woolentor' ),
-                    'type'        => 'text',
-                    'placeholder' => esc_html__( 'Add to Cart', 'woolentor' ),
-                    'class'       => 'depend_enable_rename_label',
-                ),
-
-                array(
-                    'name'        => 'wl_description_tab_menu_title',
-                    'label'       => esc_html__( 'Description', 'woolentor' ),
-                    'desc'        => esc_html__( 'Change the tab title for the product description.', 'woolentor' ),
-                    'type'        => 'text',
-                    'placeholder' => esc_html__( 'Description', 'woolentor' ),
-                    'class'       => 'depend_enable_rename_label',
-                ),
-                
-                array(
-                    'name'        => 'wl_additional_information_tab_menu_title',
-                    'label'       => esc_html__( 'Additional Information', 'woolentor' ),
-                    'desc'        => esc_html__( 'Change the tab title for the product additional information', 'woolentor' ),
-                    'type'        => 'text',
-                    'placeholder' => esc_html__( 'Additional information', 'woolentor' ),
-                    'class'       => 'depend_enable_rename_label',
-                ),
-                
-                array(
-                    'name'        => 'wl_reviews_tab_menu_title',
-                    'label'       => esc_html__( 'Reviews', 'woolentor' ),
-                    'desc'        => esc_html__( 'Change the tab title for the product review', 'woolentor' ),
-                    'type'        => 'text',
-                    'placeholder' => __( 'Reviews', 'woolentor' ),
-                    'class'       =>'depend_enable_rename_label',
-                ),
-
-                array(
-                    'name'      => 'checkout_page_heading',
-                    'headding'  => esc_html__( 'Checkout Page', 'woolentor' ),
-                    'type'      => 'title',
-                    'class'     => 'depend_enable_rename_label',
-                ),
-
-                array(
-                    'name'        => 'wl_checkout_placeorder_btn_txt',
-                    'label'       => esc_html__( 'Place order', 'woolentor' ),
-                    'desc'        => esc_html__( 'Change the label for the Place order field.', 'woolentor' ),
-                    'type'        => 'text',
-                    'placeholder' => esc_html__( 'Place order', 'woolentor' ),
-                    'class'       => 'depend_enable_rename_label',
-                ),
-
-            ),
-            
-            'woolentor_sales_notification_tabs' => array(
-
-                array(
-                    'name'  => 'enableresalenotification',
-                    'label' => esc_html__( 'Enable / Disable Sales Notification', 'woolentor' ),
-                    'desc'  => esc_html__( 'You can enable / disable sales notification from here.', 'woolentor' ),
-                    'type'  => 'checkbox',
-                    'default' => 'off'
-                ),
-
-                array(
-                    'name'    => 'notification_content_type',
-                    'label'   => esc_html__( 'Notification Content Type', 'woolentor' ),
-                    'desc'    => esc_html__( 'Select Content Type', 'woolentor' ),
-                    'type'    => 'radio',
-                    'default' => 'actual',
-                    'options' => array(
-                        'actual' => esc_html__('Real','woolentor'),
-                        'fakes'  => esc_html__('Manual','woolentor'),
-                    ),
-                ),
-
-                array(
-                    'name'    => 'noification_fake_data',
-                    'label'   => esc_html__( 'Choose Template', 'woolentor' ),
-                    'desc'    => esc_html__( 'Choose template for manual notification.', 'woolentor' ),
-                    'type'    => 'multiselect',
-                    'default' => '',
-                    'options' => woolentor_elementor_template(),
-                    'class'   => 'notification_fake',
-                ),
-
-                array(
-                    'name'    => 'notification_pos',
-                    'label'   => esc_html__( 'Position', 'woolentor' ),
-                    'desc'    => esc_html__( 'Set the position of the Sales Notification Position on frontend.', 'woolentor' ),
-                    'type'    => 'select',
-                    'default' => 'bottomleft',
-                    'options' => array(
-                        'topleft'       => esc_html__( 'Top Left','woolentor' ),
-                        'topright'      => esc_html__( 'Top Right','woolentor' ),
-                        'bottomleft'    => esc_html__( 'Bottom Left','woolentor' ),
-                        'bottomright'   => esc_html__( 'Bottom Right','woolentor' ),
-                    )
-                ),
-
-                array(
-                    'name'    => 'notification_layout',
-                    'label'   => esc_html__( 'Image Position', 'woolentor' ),
-                    'desc'    => esc_html__( 'Set the image position of the notification.', 'woolentor' ),
-                    'type'    => 'select',
-                    'default' => 'imageleft',
-                    'options' => array(
-                        'imageleft'   => esc_html__( 'Image Left','woolentor' ),
-                        'imageright'  => esc_html__( 'Image Right','woolentor' ),
-                    ),
-                    'class'   => 'notification_real'
-                ),
-
-                array(
-                    'name'    => 'notification_timing_area_title',
-                    'headding'=> esc_html__( 'Notification Timing', 'woolentor' ),
-                    'type'    => 'title',
-                    'size'    => 'margin_0 regular',
-                    'class'   => 'element_section_title_area',
-                ),
-
-                array(
-                    'name'    => 'notification_loadduration',
-                    'label'   => esc_html__( 'First loading time', 'woolentor' ),
-                    'desc'    => esc_html__( 'When to start notification load duration.', 'woolentor' ),
-                    'type'    => 'select',
-                    'default' => '3',
-                    'options' => array(
-                        '2'    => esc_html__( '2 seconds','woolentor' ),
-                        '3'    => esc_html__( '3 seconds','woolentor' ),
-                        '4'    => esc_html__( '4 seconds','woolentor' ),
-                        '5'    => esc_html__( '5 seconds','woolentor' ),
-                        '6'    => esc_html__( '6 seconds','woolentor' ),
-                        '7'    => esc_html__( '7 seconds','woolentor' ),
-                        '8'    => esc_html__( '8 seconds','woolentor' ),
-                        '9'    => esc_html__( '9 seconds','woolentor' ),
-                        '10'   => esc_html__( '10 seconds','woolentor' ),
-                        '20'   => esc_html__( '20 seconds','woolentor' ),
-                        '30'   => esc_html__( '30 seconds','woolentor' ),
-                        '40'   => esc_html__( '40 seconds','woolentor' ),
-                        '50'   => esc_html__( '50 seconds','woolentor' ),
-                        '60'   => esc_html__( '1 minute','woolentor' ),
-                        '90'   => esc_html__( '1.5 minutes','woolentor' ),
-                        '120'  => esc_html__( '2 minutes','woolentor' ),
-                    ),
-                ),
-
-                array(
-                    'name'    => 'notification_time_showing',
-                    'label'   => esc_html__( 'Notification showing time', 'woolentor' ),
-                    'desc'    => esc_html__( 'How long to keep the notification.', 'woolentor' ),
-                    'type'    => 'select',
-                    'default' => '4',
-                    'options' => array(
-                        '2'   => esc_html__( '2 seconds','woolentor' ),
-                        '4'   => esc_html__( '4 seconds','woolentor' ),
-                        '5'   => esc_html__( '5 seconds','woolentor' ),
-                        '6'   => esc_html__( '6 seconds','woolentor' ),
-                        '7'   => esc_html__( '7 seconds','woolentor' ),
-                        '8'   => esc_html__( '8 seconds','woolentor' ),
-                        '9'   => esc_html__( '9 seconds','woolentor' ),
-                        '10'  => esc_html__( '10 seconds','woolentor' ),
-                        '20'  => esc_html__( '20 seconds','woolentor' ),
-                        '30'  => esc_html__( '30 seconds','woolentor' ),
-                        '40'  => esc_html__( '40 seconds','woolentor' ),
-                        '50'  => esc_html__( '50 seconds','woolentor' ),
-                        '60'  => esc_html__( '1 minute','woolentor' ),
-                        '90'  => esc_html__( '1.5 minutes','woolentor' ),
-                        '120' => esc_html__( '2 minutes','woolentor' ),
-                    ),
-                ),
-
-                array(
-                    'name'    => 'notification_time_int',
-                    'label'   => esc_html__( 'Time Interval', 'woolentor' ),
-                    'desc'    => esc_html__( 'Set the interval time between notifications.', 'woolentor' ),
-                    'type'    => 'select',
-                    'default' => '4',
-                    'options' => array(
-                        '2'   => esc_html__( '2 seconds','woolentor' ),
-                        '4'   => esc_html__( '4 seconds','woolentor' ),
-                        '5'   => esc_html__( '5 seconds','woolentor' ),
-                        '6'   => esc_html__( '6 seconds','woolentor' ),
-                        '7'   => esc_html__( '7 seconds','woolentor' ),
-                        '8'   => esc_html__( '8 seconds','woolentor' ),
-                        '9'   => esc_html__( '9 seconds','woolentor' ),
-                        '10'  => esc_html__( '10 seconds','woolentor' ),
-                        '20'  => esc_html__( '20 seconds','woolentor' ),
-                        '30'  => esc_html__( '30 seconds','woolentor' ),
-                        '40'  => esc_html__( '40 seconds','woolentor' ),
-                        '50'  => esc_html__( '50 seconds','woolentor' ),
-                        '60'  => esc_html__( '1 minute','woolentor' ),
-                        '90'  => esc_html__( '1.5 minutes','woolentor' ),
-                        '120' => esc_html__( '2 minutes','woolentor' ),
-                    ),
-                ),
-
-                array(
-                    'name'    => 'notification_product_display_option_title',
-                    'headding'=> esc_html__( 'Product Query Option', 'woolentor' ),
-                    'type'    => 'title',
-                    'size'    => 'margin_0 regular',
-                    'class'   => 'element_section_title_area notification_real',
-                ),
-
-                array(
-                    'name'              => 'notification_limit',
-                    'label'             => esc_html__( 'Limit', 'woolentor' ),
-                    'desc'              => esc_html__( 'Set the number of notifications to display.', 'woolentor' ),
-                    'min'               => 1,
-                    'max'               => 100,
-                    'default'           => '5',
-                    'step'              => '1',
-                    'type'              => 'number',
-                    'sanitize_callback' => 'number',
-                    'class'       => 'notification_real',
-                ),
-
-                array(
-                    'name'  => 'showallproduct',
-                    'label' => esc_html__( 'Show/Display all products from each order', 'woolentor' ),
-                    'desc'  => esc_html__( 'Enable', 'woolentor' ),
-                    'type'  => 'checkbox',
-                    'default' => 'off',
-                    'class'   => 'notification_real',
-                ),
-
-                array(
-                    'name'    => 'notification_uptodate',
-                    'label'   => esc_html__( 'Order Upto', 'woolentor' ),
-                    'desc'    => esc_html__( 'Do not show purchases older than.', 'woolentor' ),
-                    'type'    => 'select',
-                    'default' => '7',
-                    'options' => array(
-                        '1'   => esc_html__( '1 day','woolentor' ),
-                        '2'   => esc_html__( '2 days','woolentor' ),
-                        '3'   => esc_html__( '3 days','woolentor' ),
-                        '4'   => esc_html__( '4 days','woolentor' ),
-                        '5'   => esc_html__( '5 days','woolentor' ),
-                        '6'   => esc_html__( '6 days','woolentor' ),
-                        '7'   => esc_html__( '1 week','woolentor' ),
-                        '10'  => esc_html__( '10 days','woolentor' ),
-                        '14'  => esc_html__( '2 weeks','woolentor' ),
-                        '21'  => esc_html__( '3 weeks','woolentor' ),
-                        '28'  => esc_html__( '4 weeks','woolentor' ),
-                        '35'  => esc_html__( '5 weeks','woolentor' ),
-                        '42'  => esc_html__( '6 weeks','woolentor' ),
-                        '49'  => esc_html__( '7 weeks','woolentor' ),
-                        '56'  => esc_html__( '8 weeks','woolentor' ),
-                    ),
-                    'class'       => 'notification_real',
-                ),
-
-                array(
-                    'name'    => 'notification_animation_area_title',
-                    'headding'=> esc_html__( 'Animation', 'woolentor' ),
-                    'type'    => 'title',
-                    'size'    => 'margin_0 regular',
-                    'class'   => 'element_section_title_area',
-                ),
-
-                array(
-                    'name'    => 'notification_inanimation',
-                    'label'   => esc_html__( 'Animation In', 'woolentor' ),
-                    'desc'    => esc_html__( 'Choose entrance animation.', 'woolentor' ),
-                    'type'    => 'select',
-                    'default' => 'fadeInLeft',
-                    'options' => array(
-                        'bounce'            => esc_html__( 'bounce','woolentor' ),
-                        'flash'             => esc_html__( 'flash','woolentor' ),
-                        'pulse'             => esc_html__( 'pulse','woolentor' ),
-                        'rubberBand'        => esc_html__( 'rubberBand','woolentor' ),
-                        'shake'             => esc_html__( 'shake','woolentor' ),
-                        'swing'             => esc_html__( 'swing','woolentor' ),
-                        'tada'              => esc_html__( 'tada','woolentor' ),
-                        'wobble'            => esc_html__( 'wobble','woolentor' ),
-                        'jello'             => esc_html__( 'jello','woolentor' ),
-                        'heartBeat'         => esc_html__( 'heartBeat','woolentor' ),
-                        'bounceIn'          => esc_html__( 'bounceIn','woolentor' ),
-                        'bounceInDown'      => esc_html__( 'bounceInDown','woolentor' ),
-                        'bounceInLeft'      => esc_html__( 'bounceInLeft','woolentor' ),
-                        'bounceInRight'     => esc_html__( 'bounceInRight','woolentor' ),
-                        'bounceInUp'        => esc_html__( 'bounceInUp','woolentor' ),
-                        'fadeIn'            => esc_html__( 'fadeIn','woolentor' ),
-                        'fadeInDown'        => esc_html__( 'fadeInDown','woolentor' ),
-                        'fadeInDownBig'     => esc_html__( 'fadeInDownBig','woolentor' ),
-                        'fadeInLeft'        => esc_html__( 'fadeInLeft','woolentor' ),
-                        'fadeInLeftBig'     => esc_html__( 'fadeInLeftBig','woolentor' ),
-                        'fadeInRight'       => esc_html__( 'fadeInRight','woolentor' ),
-                        'fadeInRightBig'    => esc_html__( 'fadeInRightBig','woolentor' ),
-                        'fadeInUp'          => esc_html__( 'fadeInUp','woolentor' ),
-                        'fadeInUpBig'       => esc_html__( 'fadeInUpBig','woolentor' ),
-                        'flip'              => esc_html__( 'flip','woolentor' ),
-                        'flipInX'           => esc_html__( 'flipInX','woolentor' ),
-                        'flipInY'           => esc_html__( 'flipInY','woolentor' ),
-                        'lightSpeedIn'      => esc_html__( 'lightSpeedIn','woolentor' ),
-                        'rotateIn'          => esc_html__( 'rotateIn','woolentor' ),
-                        'rotateInDownLeft'  => esc_html__( 'rotateInDownLeft','woolentor' ),
-                        'rotateInDownRight' => esc_html__( 'rotateInDownRight','woolentor' ),
-                        'rotateInUpLeft'    => esc_html__( 'rotateInUpLeft','woolentor' ),
-                        'rotateInUpRight'   => esc_html__( 'rotateInUpRight','woolentor' ),
-                        'slideInUp'         => esc_html__( 'slideInUp','woolentor' ),
-                        'slideInDown'       => esc_html__( 'slideInDown','woolentor' ),
-                        'slideInLeft'       => esc_html__( 'slideInLeft','woolentor' ),
-                        'slideInRight'      => esc_html__( 'slideInRight','woolentor' ),
-                        'zoomIn'            => esc_html__( 'zoomIn','woolentor' ),
-                        'zoomInDown'        => esc_html__( 'zoomInDown','woolentor' ),
-                        'zoomInLeft'        => esc_html__( 'zoomInLeft','woolentor' ),
-                        'zoomInRight'       => esc_html__( 'zoomInRight','woolentor' ),
-                        'zoomInUp'          => esc_html__( 'zoomInUp','woolentor' ),
-                        'hinge'             => esc_html__( 'hinge','woolentor' ),
-                        'jackInTheBox'      => esc_html__( 'jackInTheBox','woolentor' ),
-                        'rollIn'            => esc_html__( 'rollIn','woolentor' ),
-                        'rollOut'           => esc_html__( 'rollOut','woolentor' ),
-                    ),
-                ),
-
-                array(
-                    'name'    => 'notification_outanimation',
-                    'label'   => esc_html__( 'Animation Out', 'woolentor' ),
-                    'desc'    => esc_html__( 'Choose exit animation.', 'woolentor' ),
-                    'type'    => 'select',
-                    'default' => 'fadeOutRight',
-                    'options' => array(
-                        'bounce'             => esc_html__( 'bounce','woolentor' ),
-                        'flash'              => esc_html__( 'flash','woolentor' ),
-                        'pulse'              => esc_html__( 'pulse','woolentor' ),
-                        'rubberBand'         => esc_html__( 'rubberBand','woolentor' ),
-                        'shake'              => esc_html__( 'shake','woolentor' ),
-                        'swing'              => esc_html__( 'swing','woolentor' ),
-                        'tada'               => esc_html__( 'tada','woolentor' ),
-                        'wobble'             => esc_html__( 'wobble','woolentor' ),
-                        'jello'              => esc_html__( 'jello','woolentor' ),
-                        'heartBeat'          => esc_html__( 'heartBeat','woolentor' ),
-                        'bounceOut'          => esc_html__( 'bounceOut','woolentor' ),
-                        'bounceOutDown'      => esc_html__( 'bounceOutDown','woolentor' ),
-                        'bounceOutLeft'      => esc_html__( 'bounceOutLeft','woolentor' ),
-                        'bounceOutRight'     => esc_html__( 'bounceOutRight','woolentor' ),
-                        'bounceOutUp'        => esc_html__( 'bounceOutUp','woolentor' ),
-                        'fadeOut'            => esc_html__( 'fadeOut','woolentor' ),
-                        'fadeOutDown'        => esc_html__( 'fadeOutDown','woolentor' ),
-                        'fadeOutDownBig'     => esc_html__( 'fadeOutDownBig','woolentor' ),
-                        'fadeOutLeft'        => esc_html__( 'fadeOutLeft','woolentor' ),
-                        'fadeOutLeftBig'     => esc_html__( 'fadeOutLeftBig','woolentor' ),
-                        'fadeOutRight'       => esc_html__( 'fadeOutRight','woolentor' ),
-                        'fadeOutRightBig'    => esc_html__( 'fadeOutRightBig','woolentor' ),
-                        'fadeOutUp'          => esc_html__( 'fadeOutUp','woolentor' ),
-                        'fadeOutUpBig'       => esc_html__( 'fadeOutUpBig','woolentor' ),
-                        'flip'               => esc_html__( 'flip','woolentor' ),
-                        'flipOutX'           => esc_html__( 'flipOutX','woolentor' ),
-                        'flipOutY'           => esc_html__( 'flipOutY','woolentor' ),
-                        'lightSpeedOut'      => esc_html__( 'lightSpeedOut','woolentor' ),
-                        'rotateOut'          => esc_html__( 'rotateOut','woolentor' ),
-                        'rotateOutDownLeft'  => esc_html__( 'rotateOutDownLeft','woolentor' ),
-                        'rotateOutDownRight' => esc_html__( 'rotateOutDownRight','woolentor' ),
-                        'rotateOutUpLeft'    => esc_html__( 'rotateOutUpLeft','woolentor' ),
-                        'rotateOutUpRight'   => esc_html__( 'rotateOutUpRight','woolentor' ),
-                        'slideOutUp'         => esc_html__( 'slideOutUp','woolentor' ),
-                        'slideOutDown'       => esc_html__( 'slideOutDown','woolentor' ),
-                        'slideOutLeft'       => esc_html__( 'slideOutLeft','woolentor' ),
-                        'slideOutRight'      => esc_html__( 'slideOutRight','woolentor' ),
-                        'zoomOut'            => esc_html__( 'zoomOut','woolentor' ),
-                        'zoomOutDown'        => esc_html__( 'zoomOutDown','woolentor' ),
-                        'zoomOutLeft'        => esc_html__( 'zoomOutLeft','woolentor' ),
-                        'zoomOutRight'       => esc_html__( 'zoomOutRight','woolentor' ),
-                        'zoomOutUp'          => esc_html__( 'zoomOutUp','woolentor' ),
-                        'hinge'              => esc_html__( 'hinge','woolentor' ),
-                    ),
-                ),
-                
-                array(
-                    'name'    => 'notification_style_area_title',
-                    'headding'=> esc_html__( 'Style', 'woolentor' ),
-                    'type'    => 'title',
-                    'size'    => 'margin_0 regular',
-                    'class' => 'element_section_title_area',
-                ),
-
-                array(
-                    'name'        => 'notification_width',
-                    'label'       => esc_html__( 'Width', 'woolentor' ),
-                    'desc'        => esc_html__( 'You can handle the notificaton width.', 'woolentor' ),
-                    'type'        => 'text',
-                    'default'     => esc_html__( '550px', 'woolentor' ),
-                    'placeholder' => esc_html__( '550px', 'woolentor' ),
-                ),
-
-                array(
-                    'name'        => 'notification_mobile_width',
-                    'label'       => esc_html__( 'Width for mobile', 'woolentor' ),
-                    'desc'        => esc_html__( 'You can handle the notificaton width.', 'woolentor' ),
-                    'type'        => 'text',
-                    'default'     => esc_html__( '90%', 'woolentor' ),
-                    'placeholder' => esc_html__( '90%', 'woolentor' ),
-                ),
-
-                array(
-                    'name'  => 'background_color',
-                    'label' => esc_html__( 'Background Color', 'woolentor' ),
-                    'desc'  => esc_html__( 'Set the background color of the notification.', 'woolentor' ),
-                    'type'  => 'color',
-                    'class' => 'notification_real',
-                ),
-
-                array(
-                    'name'  => 'heading_color',
-                    'label' => esc_html__( 'Heading Color', 'woolentor' ),
-                    'desc'  => esc_html__( 'Set the heading color of the notification.', 'woolentor' ),
-                    'type'  => 'color',
-                    'class' => 'notification_real',
-                ),
-
-                array(
-                    'name'  => 'content_color',
-                    'label' => esc_html__( 'Content Color', 'woolentor' ),
-                    'desc'  => esc_html__( 'Set the content color of the notification.', 'woolentor' ),
-                    'type'  => 'color',
-                    'class' => 'notification_real',
-                ),
-
-                array(
-                    'name'  => 'cross_color',
-                    'label' => esc_html__( 'Cross Icon Color', 'woolentor' ),
-                    'desc'  => esc_html__( 'Set the cross icon color of the notification.', 'woolentor' ),
-                    'type'  => 'color'
-                ),
-
-            ),
-
             'woolentor_others_tabs' => array(
 
                 'modules' => array(
+
+                    array(
+                        'name'     => 'rename_label_settings',
+                        'label'    => esc_html__( 'Rename Label', 'woolentor' ),
+                        'type'     => 'module',
+                        'default'  => 'off',
+                        'section'  => 'woolentor_rename_label_tabs',
+                        'option_id'=> 'enablerenamelabel',
+                        'require_settings'=> true,
+                        'setting_fields' => array(
+                            
+                            array(
+                                'name'  => 'enablerenamelabel',
+                                'label' => esc_html__( 'Enable / Disable', 'woolentor' ),
+                                'desc'  => esc_html__( 'You can enable / disable rename label from here.', 'woolentor' ),
+                                'type'  => 'checkbox',
+                                'default' => 'off',
+                                'class'   =>'enablerenamelabel woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'      => 'shop_page_heading',
+                                'headding'  => esc_html__( 'Shop Page', 'woolentor' ),
+                                'type'      => 'title',
+                                'class'     => 'depend_enable_rename_label',
+                            ),
+                            
+                            array(
+                                'name'        => 'wl_shop_add_to_cart_txt',
+                                'label'       => esc_html__( 'Add to Cart Button Text', 'woolentor' ),
+                                'desc'        => esc_html__( 'Change the Add to Cart button text for the Shop page.', 'woolentor' ),
+                                'type'        => 'text',
+                                'placeholder' => esc_html__( 'Add to Cart', 'woolentor' ),
+                                'class'       => 'depend_enable_rename_label woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'      => 'product_details_page_heading',
+                                'headding'  => esc_html__( 'Product Details Page', 'woolentor' ),
+                                'type'      => 'title',
+                                'class'     => 'depend_enable_rename_label',
+                            ),
+            
+                            array(
+                                'name'        => 'wl_add_to_cart_txt',
+                                'label'       => esc_html__( 'Add to Cart Button Text', 'woolentor' ),
+                                'desc'        => esc_html__( 'Change the Add to Cart button text for the Product details page.', 'woolentor' ),
+                                'type'        => 'text',
+                                'placeholder' => esc_html__( 'Add to Cart', 'woolentor' ),
+                                'class'       => 'depend_enable_rename_label woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'        => 'wl_description_tab_menu_title',
+                                'label'       => esc_html__( 'Description', 'woolentor' ),
+                                'desc'        => esc_html__( 'Change the tab title for the product description.', 'woolentor' ),
+                                'type'        => 'text',
+                                'placeholder' => esc_html__( 'Description', 'woolentor' ),
+                                'class'       => 'depend_enable_rename_label woolentor-action-field-left',
+                            ),
+                            
+                            array(
+                                'name'        => 'wl_additional_information_tab_menu_title',
+                                'label'       => esc_html__( 'Additional Information', 'woolentor' ),
+                                'desc'        => esc_html__( 'Change the tab title for the product additional information', 'woolentor' ),
+                                'type'        => 'text',
+                                'placeholder' => esc_html__( 'Additional information', 'woolentor' ),
+                                'class'       => 'depend_enable_rename_label woolentor-action-field-left',
+                            ),
+                            
+                            array(
+                                'name'        => 'wl_reviews_tab_menu_title',
+                                'label'       => esc_html__( 'Reviews', 'woolentor' ),
+                                'desc'        => esc_html__( 'Change the tab title for the product review', 'woolentor' ),
+                                'type'        => 'text',
+                                'placeholder' => __( 'Reviews', 'woolentor' ),
+                                'class'       =>'depend_enable_rename_label woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'      => 'checkout_page_heading',
+                                'headding'  => esc_html__( 'Checkout Page', 'woolentor' ),
+                                'type'      => 'title',
+                                'class'     => 'depend_enable_rename_label',
+                            ),
+            
+                            array(
+                                'name'        => 'wl_checkout_placeorder_btn_txt',
+                                'label'       => esc_html__( 'Place order', 'woolentor' ),
+                                'desc'        => esc_html__( 'Change the label for the Place order field.', 'woolentor' ),
+                                'type'        => 'text',
+                                'placeholder' => esc_html__( 'Place order', 'woolentor' ),
+                                'class'       => 'depend_enable_rename_label woolentor-action-field-left',
+                            ),
+
+                        )
+                    ),
+
+                    array(
+                        'name'     => 'sales_notification_settings',
+                        'label'    => esc_html__( 'Sales Notification', 'woolentor' ),
+                        'type'     => 'module',
+                        'default'  => 'off',
+                        'section'  => 'woolentor_sales_notification_tabs',
+                        'option_id'=> 'enableresalenotification',
+                        'require_settings'  => true,
+                        'setting_fields' => array(
+
+                            array(
+                                'name'  => 'enableresalenotification',
+                                'label' => esc_html__( 'Enable / Disable', 'woolentor' ),
+                                'desc'  => esc_html__( 'You can enable / disable sales notification from here.', 'woolentor' ),
+                                'type'  => 'checkbox',
+                                'default' => 'off',
+                                'class' => 'woolentor-action-field-left'
+                            ),
+                            
+                            array(
+                                'name'    => 'notification_content_type',
+                                'label'   => esc_html__( 'Notification Content Type', 'woolentor' ),
+                                'desc'    => esc_html__( 'Select Content Type', 'woolentor' ),
+                                'type'    => 'radio',
+                                'default' => 'actual',
+                                'options' => array(
+                                    'actual' => esc_html__('Real','woolentor'),
+                                    'fakes'  => esc_html__('Manual','woolentor'),
+                                ),
+                                'class' => 'woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'    => 'noification_fake_data',
+                                'label'   => esc_html__( 'Choose Template', 'woolentor' ),
+                                'desc'    => esc_html__( 'Choose template for manual notification.', 'woolentor' ),
+                                'type'    => 'multiselect',
+                                'default' => '',
+                                'options' => woolentor_elementor_template(),
+                                'class'   => 'notification_fake',
+                            ),
+            
+                            array(
+                                'name'    => 'notification_pos',
+                                'label'   => esc_html__( 'Position', 'woolentor' ),
+                                'desc'    => esc_html__( 'Set the position of the Sales Notification Position on frontend.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => 'bottomleft',
+                                'options' => array(
+                                    'topleft'       => esc_html__( 'Top Left','woolentor' ),
+                                    'topright'      => esc_html__( 'Top Right','woolentor' ),
+                                    'bottomleft'    => esc_html__( 'Bottom Left','woolentor' ),
+                                    'bottomright'   => esc_html__( 'Bottom Right','woolentor' ),
+                                ),
+                                'class' => 'woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'    => 'notification_layout',
+                                'label'   => esc_html__( 'Image Position', 'woolentor' ),
+                                'desc'    => esc_html__( 'Set the image position of the notification.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => 'imageleft',
+                                'options' => array(
+                                    'imageleft'   => esc_html__( 'Image Left','woolentor' ),
+                                    'imageright'  => esc_html__( 'Image Right','woolentor' ),
+                                ),
+                                'class'   => 'notification_real woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'    => 'notification_timing_area_title',
+                                'headding'=> esc_html__( 'Notification Timing', 'woolentor' ),
+                                'type'    => 'title',
+                                'size'    => 'margin_0 regular',
+                                'class'   => 'element_section_title_area',
+                            ),
+            
+                            array(
+                                'name'    => 'notification_loadduration',
+                                'label'   => esc_html__( 'First loading time', 'woolentor' ),
+                                'desc'    => esc_html__( 'When to start notification load duration.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => '3',
+                                'options' => array(
+                                    '2'    => esc_html__( '2 seconds','woolentor' ),
+                                    '3'    => esc_html__( '3 seconds','woolentor' ),
+                                    '4'    => esc_html__( '4 seconds','woolentor' ),
+                                    '5'    => esc_html__( '5 seconds','woolentor' ),
+                                    '6'    => esc_html__( '6 seconds','woolentor' ),
+                                    '7'    => esc_html__( '7 seconds','woolentor' ),
+                                    '8'    => esc_html__( '8 seconds','woolentor' ),
+                                    '9'    => esc_html__( '9 seconds','woolentor' ),
+                                    '10'   => esc_html__( '10 seconds','woolentor' ),
+                                    '20'   => esc_html__( '20 seconds','woolentor' ),
+                                    '30'   => esc_html__( '30 seconds','woolentor' ),
+                                    '40'   => esc_html__( '40 seconds','woolentor' ),
+                                    '50'   => esc_html__( '50 seconds','woolentor' ),
+                                    '60'   => esc_html__( '1 minute','woolentor' ),
+                                    '90'   => esc_html__( '1.5 minutes','woolentor' ),
+                                    '120'  => esc_html__( '2 minutes','woolentor' ),
+                                ),
+                                'class' => 'woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'    => 'notification_time_showing',
+                                'label'   => esc_html__( 'Notification showing time', 'woolentor' ),
+                                'desc'    => esc_html__( 'How long to keep the notification.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => '4',
+                                'options' => array(
+                                    '2'   => esc_html__( '2 seconds','woolentor' ),
+                                    '4'   => esc_html__( '4 seconds','woolentor' ),
+                                    '5'   => esc_html__( '5 seconds','woolentor' ),
+                                    '6'   => esc_html__( '6 seconds','woolentor' ),
+                                    '7'   => esc_html__( '7 seconds','woolentor' ),
+                                    '8'   => esc_html__( '8 seconds','woolentor' ),
+                                    '9'   => esc_html__( '9 seconds','woolentor' ),
+                                    '10'  => esc_html__( '10 seconds','woolentor' ),
+                                    '20'  => esc_html__( '20 seconds','woolentor' ),
+                                    '30'  => esc_html__( '30 seconds','woolentor' ),
+                                    '40'  => esc_html__( '40 seconds','woolentor' ),
+                                    '50'  => esc_html__( '50 seconds','woolentor' ),
+                                    '60'  => esc_html__( '1 minute','woolentor' ),
+                                    '90'  => esc_html__( '1.5 minutes','woolentor' ),
+                                    '120' => esc_html__( '2 minutes','woolentor' ),
+                                ),
+                                'class' => 'woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'    => 'notification_time_int',
+                                'label'   => esc_html__( 'Time Interval', 'woolentor' ),
+                                'desc'    => esc_html__( 'Set the interval time between notifications.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => '4',
+                                'options' => array(
+                                    '2'   => esc_html__( '2 seconds','woolentor' ),
+                                    '4'   => esc_html__( '4 seconds','woolentor' ),
+                                    '5'   => esc_html__( '5 seconds','woolentor' ),
+                                    '6'   => esc_html__( '6 seconds','woolentor' ),
+                                    '7'   => esc_html__( '7 seconds','woolentor' ),
+                                    '8'   => esc_html__( '8 seconds','woolentor' ),
+                                    '9'   => esc_html__( '9 seconds','woolentor' ),
+                                    '10'  => esc_html__( '10 seconds','woolentor' ),
+                                    '20'  => esc_html__( '20 seconds','woolentor' ),
+                                    '30'  => esc_html__( '30 seconds','woolentor' ),
+                                    '40'  => esc_html__( '40 seconds','woolentor' ),
+                                    '50'  => esc_html__( '50 seconds','woolentor' ),
+                                    '60'  => esc_html__( '1 minute','woolentor' ),
+                                    '90'  => esc_html__( '1.5 minutes','woolentor' ),
+                                    '120' => esc_html__( '2 minutes','woolentor' ),
+                                ),
+                                'class' => 'woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'    => 'notification_product_display_option_title',
+                                'headding'=> esc_html__( 'Product Query Option', 'woolentor' ),
+                                'type'    => 'title',
+                                'size'    => 'margin_0 regular',
+                                'class'   => 'element_section_title_area notification_real',
+                            ),
+            
+                            array(
+                                'name'              => 'notification_limit',
+                                'label'             => esc_html__( 'Limit', 'woolentor' ),
+                                'desc'              => esc_html__( 'Set the number of notifications to display.', 'woolentor' ),
+                                'min'               => 1,
+                                'max'               => 100,
+                                'default'           => '5',
+                                'step'              => '1',
+                                'type'              => 'number',
+                                'sanitize_callback' => 'number',
+                                'class'       => 'notification_real woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'  => 'showallproduct',
+                                'label' => esc_html__( 'Show/Display all products from each order', 'woolentor' ),
+                                'desc'  => esc_html__( 'Manage show all product from each order.', 'woolentor' ),
+                                'type'  => 'checkbox',
+                                'default' => 'off',
+                                'class'   => 'notification_real woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'    => 'notification_uptodate',
+                                'label'   => esc_html__( 'Order Upto', 'woolentor' ),
+                                'desc'    => esc_html__( 'Do not show purchases older than.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => '7',
+                                'options' => array(
+                                    '1'   => esc_html__( '1 day','woolentor' ),
+                                    '2'   => esc_html__( '2 days','woolentor' ),
+                                    '3'   => esc_html__( '3 days','woolentor' ),
+                                    '4'   => esc_html__( '4 days','woolentor' ),
+                                    '5'   => esc_html__( '5 days','woolentor' ),
+                                    '6'   => esc_html__( '6 days','woolentor' ),
+                                    '7'   => esc_html__( '1 week','woolentor' ),
+                                    '10'  => esc_html__( '10 days','woolentor' ),
+                                    '14'  => esc_html__( '2 weeks','woolentor' ),
+                                    '21'  => esc_html__( '3 weeks','woolentor' ),
+                                    '28'  => esc_html__( '4 weeks','woolentor' ),
+                                    '35'  => esc_html__( '5 weeks','woolentor' ),
+                                    '42'  => esc_html__( '6 weeks','woolentor' ),
+                                    '49'  => esc_html__( '7 weeks','woolentor' ),
+                                    '56'  => esc_html__( '8 weeks','woolentor' ),
+                                ),
+                                'class'       => 'notification_real woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'    => 'notification_animation_area_title',
+                                'headding'=> esc_html__( 'Animation', 'woolentor' ),
+                                'type'    => 'title',
+                                'size'    => 'margin_0 regular',
+                                'class'   => 'element_section_title_area',
+                            ),
+            
+                            array(
+                                'name'    => 'notification_inanimation',
+                                'label'   => esc_html__( 'Animation In', 'woolentor' ),
+                                'desc'    => esc_html__( 'Choose entrance animation.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => 'fadeInLeft',
+                                'options' => array(
+                                    'bounce'            => esc_html__( 'bounce','woolentor' ),
+                                    'flash'             => esc_html__( 'flash','woolentor' ),
+                                    'pulse'             => esc_html__( 'pulse','woolentor' ),
+                                    'rubberBand'        => esc_html__( 'rubberBand','woolentor' ),
+                                    'shake'             => esc_html__( 'shake','woolentor' ),
+                                    'swing'             => esc_html__( 'swing','woolentor' ),
+                                    'tada'              => esc_html__( 'tada','woolentor' ),
+                                    'wobble'            => esc_html__( 'wobble','woolentor' ),
+                                    'jello'             => esc_html__( 'jello','woolentor' ),
+                                    'heartBeat'         => esc_html__( 'heartBeat','woolentor' ),
+                                    'bounceIn'          => esc_html__( 'bounceIn','woolentor' ),
+                                    'bounceInDown'      => esc_html__( 'bounceInDown','woolentor' ),
+                                    'bounceInLeft'      => esc_html__( 'bounceInLeft','woolentor' ),
+                                    'bounceInRight'     => esc_html__( 'bounceInRight','woolentor' ),
+                                    'bounceInUp'        => esc_html__( 'bounceInUp','woolentor' ),
+                                    'fadeIn'            => esc_html__( 'fadeIn','woolentor' ),
+                                    'fadeInDown'        => esc_html__( 'fadeInDown','woolentor' ),
+                                    'fadeInDownBig'     => esc_html__( 'fadeInDownBig','woolentor' ),
+                                    'fadeInLeft'        => esc_html__( 'fadeInLeft','woolentor' ),
+                                    'fadeInLeftBig'     => esc_html__( 'fadeInLeftBig','woolentor' ),
+                                    'fadeInRight'       => esc_html__( 'fadeInRight','woolentor' ),
+                                    'fadeInRightBig'    => esc_html__( 'fadeInRightBig','woolentor' ),
+                                    'fadeInUp'          => esc_html__( 'fadeInUp','woolentor' ),
+                                    'fadeInUpBig'       => esc_html__( 'fadeInUpBig','woolentor' ),
+                                    'flip'              => esc_html__( 'flip','woolentor' ),
+                                    'flipInX'           => esc_html__( 'flipInX','woolentor' ),
+                                    'flipInY'           => esc_html__( 'flipInY','woolentor' ),
+                                    'lightSpeedIn'      => esc_html__( 'lightSpeedIn','woolentor' ),
+                                    'rotateIn'          => esc_html__( 'rotateIn','woolentor' ),
+                                    'rotateInDownLeft'  => esc_html__( 'rotateInDownLeft','woolentor' ),
+                                    'rotateInDownRight' => esc_html__( 'rotateInDownRight','woolentor' ),
+                                    'rotateInUpLeft'    => esc_html__( 'rotateInUpLeft','woolentor' ),
+                                    'rotateInUpRight'   => esc_html__( 'rotateInUpRight','woolentor' ),
+                                    'slideInUp'         => esc_html__( 'slideInUp','woolentor' ),
+                                    'slideInDown'       => esc_html__( 'slideInDown','woolentor' ),
+                                    'slideInLeft'       => esc_html__( 'slideInLeft','woolentor' ),
+                                    'slideInRight'      => esc_html__( 'slideInRight','woolentor' ),
+                                    'zoomIn'            => esc_html__( 'zoomIn','woolentor' ),
+                                    'zoomInDown'        => esc_html__( 'zoomInDown','woolentor' ),
+                                    'zoomInLeft'        => esc_html__( 'zoomInLeft','woolentor' ),
+                                    'zoomInRight'       => esc_html__( 'zoomInRight','woolentor' ),
+                                    'zoomInUp'          => esc_html__( 'zoomInUp','woolentor' ),
+                                    'hinge'             => esc_html__( 'hinge','woolentor' ),
+                                    'jackInTheBox'      => esc_html__( 'jackInTheBox','woolentor' ),
+                                    'rollIn'            => esc_html__( 'rollIn','woolentor' ),
+                                    'rollOut'           => esc_html__( 'rollOut','woolentor' ),
+                                ),
+                                'class' => 'woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'    => 'notification_outanimation',
+                                'label'   => esc_html__( 'Animation Out', 'woolentor' ),
+                                'desc'    => esc_html__( 'Choose exit animation.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => 'fadeOutRight',
+                                'options' => array(
+                                    'bounce'             => esc_html__( 'bounce','woolentor' ),
+                                    'flash'              => esc_html__( 'flash','woolentor' ),
+                                    'pulse'              => esc_html__( 'pulse','woolentor' ),
+                                    'rubberBand'         => esc_html__( 'rubberBand','woolentor' ),
+                                    'shake'              => esc_html__( 'shake','woolentor' ),
+                                    'swing'              => esc_html__( 'swing','woolentor' ),
+                                    'tada'               => esc_html__( 'tada','woolentor' ),
+                                    'wobble'             => esc_html__( 'wobble','woolentor' ),
+                                    'jello'              => esc_html__( 'jello','woolentor' ),
+                                    'heartBeat'          => esc_html__( 'heartBeat','woolentor' ),
+                                    'bounceOut'          => esc_html__( 'bounceOut','woolentor' ),
+                                    'bounceOutDown'      => esc_html__( 'bounceOutDown','woolentor' ),
+                                    'bounceOutLeft'      => esc_html__( 'bounceOutLeft','woolentor' ),
+                                    'bounceOutRight'     => esc_html__( 'bounceOutRight','woolentor' ),
+                                    'bounceOutUp'        => esc_html__( 'bounceOutUp','woolentor' ),
+                                    'fadeOut'            => esc_html__( 'fadeOut','woolentor' ),
+                                    'fadeOutDown'        => esc_html__( 'fadeOutDown','woolentor' ),
+                                    'fadeOutDownBig'     => esc_html__( 'fadeOutDownBig','woolentor' ),
+                                    'fadeOutLeft'        => esc_html__( 'fadeOutLeft','woolentor' ),
+                                    'fadeOutLeftBig'     => esc_html__( 'fadeOutLeftBig','woolentor' ),
+                                    'fadeOutRight'       => esc_html__( 'fadeOutRight','woolentor' ),
+                                    'fadeOutRightBig'    => esc_html__( 'fadeOutRightBig','woolentor' ),
+                                    'fadeOutUp'          => esc_html__( 'fadeOutUp','woolentor' ),
+                                    'fadeOutUpBig'       => esc_html__( 'fadeOutUpBig','woolentor' ),
+                                    'flip'               => esc_html__( 'flip','woolentor' ),
+                                    'flipOutX'           => esc_html__( 'flipOutX','woolentor' ),
+                                    'flipOutY'           => esc_html__( 'flipOutY','woolentor' ),
+                                    'lightSpeedOut'      => esc_html__( 'lightSpeedOut','woolentor' ),
+                                    'rotateOut'          => esc_html__( 'rotateOut','woolentor' ),
+                                    'rotateOutDownLeft'  => esc_html__( 'rotateOutDownLeft','woolentor' ),
+                                    'rotateOutDownRight' => esc_html__( 'rotateOutDownRight','woolentor' ),
+                                    'rotateOutUpLeft'    => esc_html__( 'rotateOutUpLeft','woolentor' ),
+                                    'rotateOutUpRight'   => esc_html__( 'rotateOutUpRight','woolentor' ),
+                                    'slideOutUp'         => esc_html__( 'slideOutUp','woolentor' ),
+                                    'slideOutDown'       => esc_html__( 'slideOutDown','woolentor' ),
+                                    'slideOutLeft'       => esc_html__( 'slideOutLeft','woolentor' ),
+                                    'slideOutRight'      => esc_html__( 'slideOutRight','woolentor' ),
+                                    'zoomOut'            => esc_html__( 'zoomOut','woolentor' ),
+                                    'zoomOutDown'        => esc_html__( 'zoomOutDown','woolentor' ),
+                                    'zoomOutLeft'        => esc_html__( 'zoomOutLeft','woolentor' ),
+                                    'zoomOutRight'       => esc_html__( 'zoomOutRight','woolentor' ),
+                                    'zoomOutUp'          => esc_html__( 'zoomOutUp','woolentor' ),
+                                    'hinge'              => esc_html__( 'hinge','woolentor' ),
+                                ),
+                                'class' => 'woolentor-action-field-left'
+                            ),
+                            
+                            array(
+                                'name'    => 'notification_style_area_title',
+                                'headding'=> esc_html__( 'Style', 'woolentor' ),
+                                'type'    => 'title',
+                                'size'    => 'margin_0 regular',
+                                'class' => 'element_section_title_area',
+                            ),
+            
+                            array(
+                                'name'        => 'notification_width',
+                                'label'       => esc_html__( 'Width', 'woolentor' ),
+                                'desc'        => esc_html__( 'You can handle the notificaton width.', 'woolentor' ),
+                                'type'        => 'text',
+                                'default'     => esc_html__( '550px', 'woolentor' ),
+                                'placeholder' => esc_html__( '550px', 'woolentor' ),
+                                'class'       => 'woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'        => 'notification_mobile_width',
+                                'label'       => esc_html__( 'Width for mobile', 'woolentor' ),
+                                'desc'        => esc_html__( 'You can handle the notificaton width.', 'woolentor' ),
+                                'type'        => 'text',
+                                'default'     => esc_html__( '90%', 'woolentor' ),
+                                'placeholder' => esc_html__( '90%', 'woolentor' ),
+                                'class'       => 'woolentor-action-field-left'
+                            ),
+            
+                            array(
+                                'name'  => 'background_color',
+                                'label' => esc_html__( 'Background Color', 'woolentor' ),
+                                'desc'  => esc_html__( 'Set the background color of the notification.', 'woolentor' ),
+                                'type'  => 'color',
+                                'class' => 'notification_real woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'  => 'heading_color',
+                                'label' => esc_html__( 'Heading Color', 'woolentor' ),
+                                'desc'  => esc_html__( 'Set the heading color of the notification.', 'woolentor' ),
+                                'type'  => 'color',
+                                'class' => 'notification_real woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'  => 'content_color',
+                                'label' => esc_html__( 'Content Color', 'woolentor' ),
+                                'desc'  => esc_html__( 'Set the content color of the notification.', 'woolentor' ),
+                                'type'  => 'color',
+                                'class' => 'notification_real woolentor-action-field-left',
+                            ),
+            
+                            array(
+                                'name'  => 'cross_color',
+                                'label' => esc_html__( 'Cross Icon Color', 'woolentor' ),
+                                'desc'  => esc_html__( 'Set the cross icon color of the notification.', 'woolentor' ),
+                                'type'  => 'color',
+                                'class' => 'woolentor-action-field-left'
+                            ),
+
+                        )
+                    ),
+
+                    array(
+                        'name'     => 'shopify_checkout_settings',
+                        'label'    => esc_html__( 'Shopify Style Checkout', 'woolentor' ),
+                        'type'     => 'module',
+                        'default'  => 'off',
+                        'section'  => 'woolentor_shopify_checkout_settings',
+                        'option_id'=> 'enable',
+                        'require_settings'  => true,
+                        'setting_fields' => array(
+
+                            array(
+                                'name'  => 'enable',
+                                'label' => esc_html__( 'Enable / Disable', 'woolentor' ),
+                                'desc'  => esc_html__( 'You can enable / disable shopify style checkout page from here.', 'woolentor' ),
+                                'type'  => 'checkbox',
+                                'default' => 'off',
+                                'class' => 'woolentor-action-field-left'
+                            ),
+
+                            array(
+                                'name'    => 'logo',
+                                'label'   => esc_html__( 'Logo', 'woolentor' ),
+                                'desc'    => esc_html__( 'You can upload your logo for shopify style checkout page from here.', 'woolentor' ),
+                                'type'    => 'image_upload',
+                                'options' => [
+                                    'button_label'        => esc_html__( 'Upload', 'woolentor' ),   
+                                    'button_remove_label' => esc_html__( 'Remove', 'woolentor' ),   
+                                ],
+                                'class' => 'woolentor-action-field-left'
+                            ),
+
+                            array(
+                                'name'    => 'custommenu',
+                                'label'   => esc_html__( 'Bottom Menu', 'woolentor' ),
+                                'desc'    => esc_html__( 'You can choose menu for shopify style checkout page.', 'woolentor' ),
+                                'type'    => 'select',
+                                'default' => '0',
+                                'options' => array( '0'=> esc_html__('Select Menu','woolentor') ) + woolentor_get_all_create_menus(),
+                                'class' => 'woolentor-action-field-left'
+                            ),
+                            
+                        )
+
+                    ),
                     
                     array(
                         'name'    => 'ajaxsearch',
@@ -1278,6 +1374,14 @@ class Woolentor_Admin_Fields {
                     array(
                         'name'   => 'mini_side_cartp',
                         'label'  => esc_html__( 'Side Mini Cart', 'woolentor' ),
+                        'type'   => 'element',
+                        'default'=> 'off',
+                        'is_pro' => true
+                    ),
+
+                    array(
+                        'name'   => 'redirect_add_to_cartp',
+                        'label'  => esc_html__( 'Redirect to Checkout', 'woolentor-pro' ),
                         'type'   => 'element',
                         'default'=> 'off',
                         'is_pro' => true

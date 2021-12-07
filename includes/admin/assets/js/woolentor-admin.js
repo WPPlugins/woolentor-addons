@@ -37,7 +37,8 @@
         })
         $($wlActiveTab).addClass('wlactive').show().siblings().removeClass('wlactive').hide()
     } else {
-        const $firstTab = $('.woolentor-admin-main-nav-btn')[7],
+        var $defaultIndex = $('.woolentor-admin-main-nav-btn').length-1;
+        const $firstTab = $('.woolentor-admin-main-nav-btn')[$defaultIndex],
             $target = $firstTab.hash
         $firstTab.classList.add('wlactive')
         $($target).addClass('wlactive').show().siblings().removeClass('wlactive').hide()
@@ -120,7 +121,7 @@
     /**
      * Admin Module additional setting button
      */
-    $('.woolentor-admin-switch label').on('click',function(e){
+    $('.woolentor-admin-switch .checkbox').on('click',function(e){
         var actionBtn = $(this).closest('.woolentor-admin-switch-block-actions').find('.woolentor-admin-switch-block-setting');
         if( actionBtn.hasClass('woolentor-visibility-none') ){
             actionBtn.removeClass('woolentor-visibility-none');
@@ -167,6 +168,10 @@
 
     // Save Button Enable
     $('.woolentor-admin-main-tab-pane .woolentor-dashboard').on( 'click', 'input,select,.woolentor-admin-number-btn' , function() {
+        $(this).closest('.woolentor-admin-main-tab-pane').find('.woolentor-admin-btn-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+    });
+
+    $('.woolentor-admin-main-tab-pane .woolentor-dashboard').on( 'keyup', 'input' , function() {
         $(this).closest('.woolentor-admin-main-tab-pane').find('.woolentor-admin-btn-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
     });
 
@@ -264,6 +269,40 @@
             $(this).closest('.woolentor-module-setting-popup-content').find('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
         });
 
+        // Media Uploader
+        $('.woolentor-browse').on('click', function (event) {
+            event.preventDefault();
+
+            var self = $(this);
+
+            // Create the media frame.
+            var file_frame = wp.media.frames.file_frame = wp.media({
+                title: self.data('uploader_title'),
+                button: {
+                    text: self.data('uploader_button_text'),
+                },
+                multiple: false
+            });
+
+            file_frame.on('select', function () {
+                var attachment = file_frame.state().get('selection').first().toJSON();
+                self.prev('.woolentor-url').val(attachment.url).change();
+                self.siblings('.woolentor_display').html('<img src="'+attachment.url+'" alt="'+attachment.title+'" />');
+            });
+
+            // Finally, open the modal
+            file_frame.open();
+            
+        });
+
+        // Remove Media Button
+        $('.woolentor-remove').on('click', function (event) {
+            event.preventDefault();
+            var self = $(this);
+            self.siblings('.woolentor-url').val('').change();
+            self.siblings('.woolentor_display').html('');
+        });
+
         // Module additional setting save
         $('.woolentor-admin-module-save').on('click',function(event){
             event.preventDefault();
@@ -305,6 +344,10 @@
             $(this).closest('.woolentor-module-setting-popup-content').find('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
         });
 
+        $('.woolentor-module-setting-popup-content .woolentor-module-setting-data').on( 'keyup', 'input' , function() {
+            $(this).closest('.woolentor-module-setting-popup-content').find('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+        });
+
         $('.woolentor-module-setting-popup-content .woolentor-module-setting-data').on('change', 'select', function() {
             $(this).closest('.woolentor-module-setting-popup-content').find('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
         });
@@ -316,25 +359,27 @@
             $popup.removeClass('open')
         });
 
+        // Check Save data wise
+        WooLentorConditionField( WOOLENTOR_ADMIN.option_data['contenttype'], 'fakes', '.notification_fake' );
+        WooLentorConditionField( WOOLENTOR_ADMIN.option_data['contenttype'], 'actual', '.notification_real' );
+
+        // After On change
+        WooLentorOnChangeField('.woolentor-module-setting-popup-content .radio', 'radio', '.notification_fake', 'fakes' );
+        WooLentorOnChangeField('.woolentor-module-setting-popup-content .radio', 'radio', '.notification_real', 'actual' );
+
     }
 
     // Extension Tabs
     woolentor_admin_tabs( $(".woolentor-admin-tabs"), '.woolentor-admin-tab-pane' );
 
     // Check Save data wise
-    WooLentorConditionField( WOOLENTOR_ADMIN.option_data['contenttype'], 'fakes', '.notification_fake' );
-    WooLentorConditionField( WOOLENTOR_ADMIN.option_data['contenttype'], 'actual', '.notification_real' );
-    WooLentorConditionField( WOOLENTOR_ADMIN.option_data['side_mini_cart'], 'on', '.side_mini_cart_field' );
     WooLentorConditionField( WOOLENTOR_ADMIN.option_data['enablecustomlayout'], 'on', '.depend_enable_custom_layout' );
-    WooLentorConditionField( WOOLENTOR_ADMIN.option_data['enablerenamelabel'], 'on', '.depend_enable_rename_label' );
 
     // After On change
-    WooLentorOnChangeField('.notification_content_type .radio', 'radio', '.notification_fake', 'fakes' );
-    WooLentorOnChangeField('.notification_content_type .radio', 'radio', '.notification_real', 'actual' );
-    WooLentorOnChangeField('.side_mini_cart .checkbox', 'radio', '.side_mini_cart_field', 'on' );
     WooLentorOnChangeField('.enablecustomlayout .checkbox', 'radio', '.depend_enable_custom_layout', 'on' );
-    WooLentorOnChangeField('.enablerenamelabel .checkbox', 'radio', '.depend_enable_rename_label', 'on' );
 
+    
+    // Manage Conditional Fields
     function WooLentorOnChangeField( field, type = 'select', selector, condition_value ){
         $(field).on('change',function(){
             var change_value = '';

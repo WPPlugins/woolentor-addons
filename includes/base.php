@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 final class Base {
 
     const MINIMUM_PHP_VERSION = '5.4';
-    const MINIMUM_ELEMENTOR_VERSION = '2.0.0';
+    const MINIMUM_ELEMENTOR_VERSION = '3.0.0';
 
     /**
      * [$template_info]
@@ -43,6 +43,9 @@ final class Base {
         if ( ! function_exists('is_plugin_active') ){ include_once( ABSPATH . 'wp-admin/includes/plugin.php' ); }
         add_action( 'init', [ $this, 'i18n' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
+
+        // WooLentor Template CPT Manager
+        require( WOOLENTOR_ADDONS_PL_PATH. 'includes/admin/include/class.template-manager.php' );
 
         // Register Plugin Active Hook
         register_activation_hook( WOOLENTOR_ADDONS_PL_ROOT, [ $this, 'plugin_activate_hook' ] );
@@ -118,7 +121,10 @@ final class Base {
         // Elementor Preview Action
         if ( ! empty( $_REQUEST['action'] ) && 'elementor' === $_REQUEST['action'] && is_admin() ) {
             add_action( 'admin_action_elementor', [ $this, 'wc_fontend_includes' ], 5 );
-        } 
+        }
+
+        // Manage Page Action
+        \WooLentor_Page_Action::instance()->init();
 
     }
 
@@ -406,6 +412,12 @@ final class Base {
                 require( WOOLENTOR_ADDONS_PL_PATH. 'classes/class.single_product_ajax_add_to_cart.php' );
             }
         }
+
+        // Page Action
+        require( WOOLENTOR_ADDONS_PL_PATH. 'classes/class.page_action.php' );
+
+        // Modules Manager
+        require( WOOLENTOR_ADDONS_PL_PATH. 'includes/modules/class.module-manager.php' );
 
 
     }

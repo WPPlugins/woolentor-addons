@@ -81,7 +81,7 @@ class Woolentor_Admin_Init{
 
         global $submenu;
 
-        self::$parent_menu_hook = add_menu_page( 
+        self::$parent_menu_hook = add_menu_page(
             esc_html__( 'WooLentor', 'woolentor' ),
             esc_html__( 'WooLentor', 'woolentor' ), 
             self::MENU_CAPABILITY, 
@@ -186,8 +186,6 @@ class Woolentor_Admin_Init{
                     <?php self::load_template('welcome'); ?>
                     <?php self::load_template('settings'); ?>
                     <?php self::load_template('element'); ?>
-                    <?php self::load_template('renamelabel'); ?>
-                    <?php self::load_template('sales-notification'); ?>
                     <?php self::load_template('style'); ?>
                     <?php self::load_template('module'); ?>
                     <?php self::load_template('extension'); ?>

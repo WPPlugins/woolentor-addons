@@ -184,8 +184,8 @@ class WL_Product_Add_To_Cart_Element extends Widget_Base {
         global $product;
         $product = wc_get_product();
         if ( Plugin::instance()->editor->is_edit_mode() ) {
-            $cart_btn = \WooLentor_Default_Data::instance()->default( $this->get_name() );
-            echo '<div class="add-to-cart-button">'.$cart_btn.'</div>';
+            echo \WooLentor_Default_Data::instance()->default( $this->get_name() );
+            // echo '<div class="add-to-cart-button">'.$cart_btn.'</div>';
         }else{
             if ( empty( $product ) ) { return; }
             ?>

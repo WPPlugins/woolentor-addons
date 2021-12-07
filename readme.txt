@@ -3,7 +3,7 @@ Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.8.2
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -236,6 +236,9 @@ WooLentor Pro allows us to customize the checkout page to reduce the bounce rate
 <strong>[Customize WooCommerce Single Product Template](https://hasthemes.com/how-to-build-a-custom-product-template-using-woolentor-plugin/)</strong>
 WooLentor allows us to create a custom single product template. Create a unique design for your product page. Free version has the option to create a common product page template, the pro version allows to create a different design for each product page.
 
+<strong>Shopify Style Checkout Page in WooCommerce</strong>
+When it comes to the Checkout page, customers always prefer a clean and simple one rather than a complicated one with lots of fields. A lengthy Checkout form can even increase cart abandonment while also negatively affecting the conversion rates. With this in mind, we have added a fantastic feature, which will enable you to create a Shopify style Checkout page that is pretty straightforward. Furthermore, it will provide the customers with an amazing Checkout experience.
+
 <strong>Multi-Step Checkout (Pro)</strong>
 The checkout process is the most important step in your customer’s journey, and it should be as easy and seamless as possible. That’s why we created our Multi-Step Checkout feature that allows you to create a more effective and organized checkout page by dividing the process into several simpler steps.
 
@@ -321,6 +324,13 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 2.1.1 - Date: 2021-11-29 =
+* Added : Template Builder option added from own post type.
+* Added : Shopify Style checkout page.
+* Added : Template import option from previously assigned templates
+* Improved : Rename label and sale notification option moved to module settings.
+* Solved : Action button alignment issue in universal layout addon.
 
 = Version: 2.1.0 - Date: 2021-11-13 =
 * Improved : Settings panel design.

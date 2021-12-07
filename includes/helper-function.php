@@ -196,6 +196,20 @@ function woolentor_product_query( $query_args = [] ){
 }
 
 /**
+ * Get all menu list
+ * return array
+ */
+function woolentor_get_all_create_menus() {
+    $raw_menus = wp_get_nav_menus();
+    $menus     = wp_list_pluck( $raw_menus, 'name', 'term_id' );
+    $parent    = isset( $_GET['parent_menu'] ) ? absint( $_GET['parent_menu'] ) : 0;
+    if ( 0 < $parent && isset( $menus[ $parent ] ) ) {
+        unset( $menus[ $parent ] );
+    }
+    return $menus;
+}
+
+/**
  *  Taxonomy List
  * @return array
  */
@@ -273,6 +287,39 @@ function woolentor_elementor_template() {
         }
     }
     return $template_lists;
+}
+
+/*
+ * Woolentor Templates List
+ * return array
+ */
+function woolentor_wltemplate_list( $type = [] ){
+    $template_lists = [];
+
+    $args = array(
+        'post_type'            => 'woolentor-template',
+        'post_status'          => 'publish',
+        'ignore_sticky_posts'  => 1,
+        'posts_per_page'       => -1,
+    );
+
+    if( is_array( $type ) && count( $type ) > 0 ){
+        $args['meta_key'] = 'woolentor_template_meta_type';
+        $args['meta_value'] = $type;
+        $args['meta_compare'] = 'IN';
+    }
+
+    $templates = new WP_Query( $args );
+
+    if( $templates->have_posts() ){
+        while( $templates->have_posts() ): $templates->the_post();
+            $template_lists[ get_the_ID() ] = get_the_title();
+        endwhile;
+    }
+    wp_reset_query(); wp_reset_postdata();
+    
+    return $template_lists;
+
 }
 
 /*
@@ -884,5 +931,36 @@ function woolentor_add_to_wishlist_button( $normalicon = '<i class="fa fa-heart-
         return 0;
     }
 
+
+}
+
+/*
+* Ajax login Action
+*/
+global $user;
+if ( empty( $user->ID ) ) {
+    add_action('init', 'woolentor_ajax_login_init' );
+}
+
+function woolentor_ajax_login_init() {
+    add_action( 'wp_ajax_nopriv_woolentor_ajax_login', 'woolentor_ajax_login' );
+}
+
+/*
+ * ajax login
+ */
+function woolentor_ajax_login(){
+    
+    // $message = WC_Form_Handler::process_login();
+
+    $all_notices = wc_print_notices( true );
+
+    wp_send_json_success(
+        array(
+            'notices' => $all_notices,
+        )
+    );
+
+    wp_die();
 
 }

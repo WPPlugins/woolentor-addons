@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WooLentor - WooCommerce Elementor Addons + Builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-11-13 05:05+0000\n"
+"POT-Creation-Date: 2021-11-28 09:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Domain: woolentor"
 
 #. 1: Plugin name 2: PHP 3: Required PHP version
-#: includes/base.php:184
+#: includes/base.php:193
 #, php-format
 msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
 msgstr ""
@@ -28,35 +28,35 @@ msgstr ""
 msgid "#"
 msgstr ""
 
-#: includes/base.php:137
+#: includes/base.php:146
 #, php-format
 msgid ""
 "%1$sWooLentor Addons for Elementor%2$s requires %1$s\"Elementor\"%2$s plugin "
 "to be active. Please activate Elementor to continue."
 msgstr ""
 
-#: includes/base.php:144
+#: includes/base.php:153
 #, php-format
 msgid ""
 "%1$sWooLentor Addons for Elementor%2$s requires %1$s\"Elementor\"%2$s plugin "
 "to be installed and activated. Please install Elementor to continue."
 msgstr ""
 
-#: includes/base.php:162
+#: includes/base.php:171
 #, php-format
 msgid ""
 "%1$sWooLentor Addons for Elementor%2$s requires %1$s\"WooCommerce\"%2$s "
 "plugin to be active. Please activate WooCommerce to continue."
 msgstr ""
 
-#: includes/base.php:169
+#: includes/base.php:178
 #, php-format
 msgid ""
 "%1$sWooLentor Addons for Elementor%2$s requires %1$s\"WooCommerce\"%2$s "
 "plugin to be installed and activated. Please install WooCommerce to continue."
 msgstr ""
 
-#: classes/class.default_data.php:238
+#: classes/class.default_data.php:261
 #, php-format
 msgid "%s customer review"
 msgid_plural "%s customer reviews"
@@ -72,23 +72,23 @@ msgstr ""
 msgid "1"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1054
+#: includes/admin/include/admin_fields.php:1103
 msgid "1 day"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:961
-#: includes/admin/include/admin_fields.php:986
-#: includes/admin/include/admin_fields.php:1011
+#: includes/admin/include/admin_fields.php:1007
+#: includes/admin/include/admin_fields.php:1033
+#: includes/admin/include/admin_fields.php:1059
 msgid "1 minute"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1060
+#: includes/admin/include/admin_fields.php:1109
 msgid "1 week"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:962
-#: includes/admin/include/admin_fields.php:987
-#: includes/admin/include/admin_fields.php:1012
+#: includes/admin/include/admin_fields.php:1008
+#: includes/admin/include/admin_fields.php:1034
+#: includes/admin/include/admin_fields.php:1060
 msgid "1.5 minutes"
 msgstr ""
 
@@ -96,13 +96,13 @@ msgstr ""
 msgid "10 Custom Shop Page Templates"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1061
+#: includes/admin/include/admin_fields.php:1110
 msgid "10 days"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:956
-#: includes/admin/include/admin_fields.php:981
-#: includes/admin/include/admin_fields.php:1006
+#: includes/admin/include/admin_fields.php:1002
+#: includes/admin/include/admin_fields.php:1028
+#: includes/admin/include/admin_fields.php:1054
 msgid "10 seconds"
 msgstr ""
 
@@ -120,29 +120,29 @@ msgstr ""
 msgid "2"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1055
+#: includes/admin/include/admin_fields.php:1104
 msgid "2 days"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:963
-#: includes/admin/include/admin_fields.php:988
-#: includes/admin/include/admin_fields.php:1013
+#: includes/admin/include/admin_fields.php:1009
+#: includes/admin/include/admin_fields.php:1035
+#: includes/admin/include/admin_fields.php:1061
 msgid "2 minutes"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:948
-#: includes/admin/include/admin_fields.php:974
-#: includes/admin/include/admin_fields.php:999
+#: includes/admin/include/admin_fields.php:994
+#: includes/admin/include/admin_fields.php:1021
+#: includes/admin/include/admin_fields.php:1047
 msgid "2 seconds"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1062
+#: includes/admin/include/admin_fields.php:1111
 msgid "2 weeks"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:957
-#: includes/admin/include/admin_fields.php:982
-#: includes/admin/include/admin_fields.php:1007
+#: includes/admin/include/admin_fields.php:1003
+#: includes/admin/include/admin_fields.php:1029
+#: includes/admin/include/admin_fields.php:1055
 msgid "20 seconds"
 msgstr ""
 
@@ -150,21 +150,21 @@ msgstr ""
 msgid "3"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1056
+#: includes/admin/include/admin_fields.php:1105
 msgid "3 days"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:949
+#: includes/admin/include/admin_fields.php:995
 msgid "3 seconds"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1063
+#: includes/admin/include/admin_fields.php:1112
 msgid "3 weeks"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:958
-#: includes/admin/include/admin_fields.php:983
-#: includes/admin/include/admin_fields.php:1008
+#: includes/admin/include/admin_fields.php:1004
+#: includes/admin/include/admin_fields.php:1030
+#: includes/admin/include/admin_fields.php:1056
 msgid "30 seconds"
 msgstr ""
 
@@ -172,23 +172,23 @@ msgstr ""
 msgid "4"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1057
+#: includes/admin/include/admin_fields.php:1106
 msgid "4 days"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:950
-#: includes/admin/include/admin_fields.php:975
-#: includes/admin/include/admin_fields.php:1000
+#: includes/admin/include/admin_fields.php:996
+#: includes/admin/include/admin_fields.php:1022
+#: includes/admin/include/admin_fields.php:1048
 msgid "4 seconds"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1064
+#: includes/admin/include/admin_fields.php:1113
 msgid "4 weeks"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:959
-#: includes/admin/include/admin_fields.php:984
-#: includes/admin/include/admin_fields.php:1009
+#: includes/admin/include/admin_fields.php:1005
+#: includes/admin/include/admin_fields.php:1031
+#: includes/admin/include/admin_fields.php:1057
 msgid "40 seconds"
 msgstr ""
 
@@ -196,7 +196,7 @@ msgstr ""
 msgid "5"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1058
+#: includes/admin/include/admin_fields.php:1107
 msgid "5 days"
 msgstr ""
 
@@ -204,19 +204,19 @@ msgstr ""
 msgid "5 Premium WooCommerce Themes included. (Save $200)"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:951
-#: includes/admin/include/admin_fields.php:976
-#: includes/admin/include/admin_fields.php:1001
+#: includes/admin/include/admin_fields.php:997
+#: includes/admin/include/admin_fields.php:1023
+#: includes/admin/include/admin_fields.php:1049
 msgid "5 seconds"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1065
+#: includes/admin/include/admin_fields.php:1114
 msgid "5 weeks"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:960
-#: includes/admin/include/admin_fields.php:985
-#: includes/admin/include/admin_fields.php:1010
+#: includes/admin/include/admin_fields.php:1006
+#: includes/admin/include/admin_fields.php:1032
+#: includes/admin/include/admin_fields.php:1058
 msgid "50 seconds"
 msgstr ""
 
@@ -224,8 +224,8 @@ msgstr ""
 msgid "50%"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1203
-#: includes/admin/include/admin_fields.php:1204
+#: includes/admin/include/admin_fields.php:1254
+#: includes/admin/include/admin_fields.php:1255
 msgid "550px"
 msgstr ""
 
@@ -233,27 +233,27 @@ msgstr ""
 msgid "6"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1059
+#: includes/admin/include/admin_fields.php:1108
 msgid "6 days"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:952
-#: includes/admin/include/admin_fields.php:977
-#: includes/admin/include/admin_fields.php:1002
+#: includes/admin/include/admin_fields.php:998
+#: includes/admin/include/admin_fields.php:1024
+#: includes/admin/include/admin_fields.php:1050
 msgid "6 seconds"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1066
+#: includes/admin/include/admin_fields.php:1115
 msgid "6 weeks"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:953
-#: includes/admin/include/admin_fields.php:978
-#: includes/admin/include/admin_fields.php:1003
+#: includes/admin/include/admin_fields.php:999
+#: includes/admin/include/admin_fields.php:1025
+#: includes/admin/include/admin_fields.php:1051
 msgid "7 seconds"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1067
+#: includes/admin/include/admin_fields.php:1116
 msgid "7 weeks"
 msgstr ""
 
@@ -261,24 +261,24 @@ msgstr ""
 msgid "76 Elementor Elements"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:954
-#: includes/admin/include/admin_fields.php:979
-#: includes/admin/include/admin_fields.php:1004
+#: includes/admin/include/admin_fields.php:1000
+#: includes/admin/include/admin_fields.php:1026
+#: includes/admin/include/admin_fields.php:1052
 msgid "8 seconds"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1068
+#: includes/admin/include/admin_fields.php:1117
 msgid "8 weeks"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:955
-#: includes/admin/include/admin_fields.php:980
-#: includes/admin/include/admin_fields.php:1005
+#: includes/admin/include/admin_fields.php:1001
+#: includes/admin/include/admin_fields.php:1027
+#: includes/admin/include/admin_fields.php:1053
 msgid "9 seconds"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1212
-#: includes/admin/include/admin_fields.php:1213
+#: includes/admin/include/admin_fields.php:1264
+#: includes/admin/include/admin_fields.php:1265
 msgid "90%"
 msgstr ""
 
@@ -303,31 +303,31 @@ msgstr ""
 
 #: includes/admin/include/template-library.php:259
 #: includes/admin/include/template-library.php:311
-#: includes/admin/include/class.extension-manager.php:177
-#: includes/admin/include/class.extension-manager.php:244
+#: includes/admin/include/class.extension-manager.php:182
+#: includes/admin/include/class.extension-manager.php:249
 msgid "Activate"
 msgstr ""
 
-#: includes/base.php:138
+#: includes/base.php:147
 msgid "Activate Elementor"
 msgstr ""
 
-#: includes/base.php:163
+#: includes/base.php:172
 msgid "Activate WooCommerce"
 msgstr ""
 
 #: includes/admin/include/template-library.php:270
 #: includes/admin/include/template-library.php:322
-#: includes/admin/include/class.extension-manager.php:188
-#: includes/admin/include/class.extension-manager.php:255
+#: includes/admin/include/class.extension-manager.php:193
+#: includes/admin/include/class.extension-manager.php:260
 msgid "Activated"
 msgstr ""
 
-#: classes/class.assest_management.php:342
+#: classes/class.assest_management.php:348
 msgid "Activating.."
 msgstr ""
 
-#: classes/class.assest_management.php:343 includes/addons/wl_faq.php:460
+#: classes/class.assest_management.php:349 includes/addons/wl_faq.php:460
 #: includes/addons/wl_faq.php:756 includes/addons/wb_product_data_tab.php:140
 #: includes/addons/wb_archive_product.php:755
 msgid "Active"
@@ -343,8 +343,16 @@ msgstr ""
 msgid "Add ID Manually"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:809
-#: includes/admin/include/admin_fields.php:825
+#: includes/admin/include/class.template_cpt.php:32
+msgid "Add New"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:31
+msgid "Add New Template"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:843
+#: includes/admin/include/admin_fields.php:859
 msgid "Add to Cart"
 msgstr ""
 
@@ -352,7 +360,7 @@ msgstr ""
 msgid "Add To Cart Button"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:379
+#: includes/admin/include/admin_fields.php:401
 msgid "Add to Cart Button"
 msgstr ""
 
@@ -364,13 +372,13 @@ msgstr ""
 
 #: includes/addons/product_image_accordion.php:185
 #: includes/addons/product_accordion.php:205
-#: includes/admin/include/admin_fields.php:806
-#: includes/admin/include/admin_fields.php:822
+#: includes/admin/include/admin_fields.php:840
+#: includes/admin/include/admin_fields.php:856
 msgid "Add to Cart Button Text"
 msgstr ""
 
-#: includes/helper-function.php:765 includes/helper-function.php:766
-#: includes/helper-function.php:782
+#: includes/helper-function.php:812 includes/helper-function.php:813
+#: includes/helper-function.php:829
 #: woolentor-blocks/includes/helper-functions.php:312
 #: woolentor-blocks/includes/helper-functions.php:313
 #: woolentor-blocks/includes/helper-functions.php:329
@@ -381,12 +389,13 @@ msgstr ""
 msgid "Add Youtube / Vimeo URL"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:386
-#: includes/admin/include/admin_fields.php:840
+#: includes/admin/include/admin_fields.php:408
+#: includes/admin/include/admin_fields.php:874
 msgid "Additional Information"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:843
+#: includes/admin/include/admin_fields.php:877
+#: includes/modules/shopify-like-checkout/templates/form-shipping.php:44
 msgid "Additional information"
 msgstr ""
 
@@ -401,11 +410,11 @@ msgstr ""
 msgid "admin@domain.com"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:267
+#: includes/admin/include/admin_fields.php:289
 msgid "Ads Banner"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:723
+#: includes/admin/include/admin_fields.php:745
 msgid "Advance Product Image"
 msgstr ""
 
@@ -417,15 +426,15 @@ msgstr ""
 msgid "After Title"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1264
+#: includes/admin/include/admin_fields.php:1360
 msgid "AJAX Add to Cart on Single Product page"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1256
+#: includes/admin/include/admin_fields.php:1352
 msgid "AJAX Search Widget"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1255
+#: includes/admin/include/admin_fields.php:1351
 msgid "Ajax Search Widget"
 msgstr ""
 
@@ -452,7 +461,12 @@ msgid "ALL"
 msgstr ""
 
 #: includes/addons/wb_wc_multicurrency.php:54
+#: includes/admin/include/class.template-manager.php:279
 msgid "All"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:379
+msgid "All Assigned Template has been imported"
 msgstr ""
 
 #: includes/admin/include/templates_list.php:40
@@ -463,7 +477,11 @@ msgstr ""
 msgid "All Categories"
 msgstr ""
 
-#: classes/class.assest_management.php:332
+#: includes/admin/include/class.template-manager.php:367
+msgid "All Data Saved"
+msgstr ""
+
+#: classes/class.assest_management.php:338
 msgid "All Items have been Loaded"
 msgstr ""
 
@@ -471,15 +489,19 @@ msgstr ""
 msgid "Allow Order"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1075
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:73
+msgid "Already have an account?"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1124
 msgid "Animation"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1083
+#: includes/admin/include/admin_fields.php:1132
 msgid "Animation In"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1139
+#: includes/admin/include/admin_fields.php:1189
 msgid "Animation Out"
 msgstr ""
 
@@ -487,12 +509,29 @@ msgstr ""
 msgid "Anna Miller"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1474
+#: includes/modules/shopify-like-checkout/templates/form-coupon.php:21
+msgid "Apply"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-coupon.php:21
+msgid "Apply coupon"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:175
+#: includes/admin/include/class.template-manager.php:199
+msgid "Archive"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1578
 msgid "Archive List View Action Button"
 msgstr ""
 
 #: includes/addons/wb_archive_product.php:43
 msgid "Archive Product"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:382
+msgid "Are you sure?"
 msgstr ""
 
 #: includes/addons/wl_product_horizontal_filter.php:291
@@ -531,6 +570,10 @@ msgstr ""
 msgid "Ascending"
 msgstr ""
 
+#: includes/admin/include/class.template-manager.php:378
+msgid "Assigned Template Importing.."
+msgstr ""
+
 #: includes/addons/wl_testimonial.php:363 includes/addons/product_tabs.php:503
 #: includes/addons/wl_category_grid.php:329
 msgid "Autoplay animation speed"
@@ -545,7 +588,7 @@ msgstr ""
 msgid "Awaiting category image"
 msgstr ""
 
-#: classes/class.default_data.php:270
+#: classes/class.default_data.php:293
 msgid "Awaiting product image"
 msgstr ""
 
@@ -628,7 +671,7 @@ msgstr ""
 #: includes/addons/wl_category_grid.php:715
 #: includes/addons/wl_category_grid.php:789
 #: includes/addons/wl_category_grid.php:889
-#: includes/admin/include/admin_fields.php:1218
+#: includes/admin/include/admin_fields.php:1271
 msgid "Background Color"
 msgstr ""
 
@@ -638,7 +681,7 @@ msgstr ""
 msgid "Background Type"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1437
+#: includes/admin/include/admin_fields.php:1541
 msgid "Badge color"
 msgstr ""
 
@@ -686,6 +729,14 @@ msgstr ""
 #: includes/addons/product_accordion.php:85
 #: includes/addons/product_curvy.php:120 includes/addons/product_tabs.php:81
 msgid "Best Selling Products"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-billing.php:21
+msgid "Billing &amp; Shipping"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-billing.php:23
+msgid "Billing address"
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:469
@@ -832,11 +883,15 @@ msgstr ""
 msgid "Bottom"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:915
+#: includes/admin/include/admin_fields.php:960
 msgid "Bottom Left"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:916
+#: includes/admin/include/admin_fields.php:1337
+msgid "Bottom Menu"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:961
 msgid "Bottom Right"
 msgstr ""
 
@@ -845,48 +900,48 @@ msgstr ""
 msgid "Bottom Space"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1088
-#: includes/admin/include/admin_fields.php:1144
+#: includes/admin/include/admin_fields.php:1137
+#: includes/admin/include/admin_fields.php:1194
 msgid "bounce"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1098
+#: includes/admin/include/admin_fields.php:1147
 msgid "bounceIn"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1099
+#: includes/admin/include/admin_fields.php:1148
 msgid "bounceInDown"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1100
+#: includes/admin/include/admin_fields.php:1149
 msgid "bounceInLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1101
+#: includes/admin/include/admin_fields.php:1150
 msgid "bounceInRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1102
+#: includes/admin/include/admin_fields.php:1151
 msgid "bounceInUp"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1154
+#: includes/admin/include/admin_fields.php:1204
 msgid "bounceOut"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1155
+#: includes/admin/include/admin_fields.php:1205
 msgid "bounceOutDown"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1156
+#: includes/admin/include/admin_fields.php:1206
 msgid "bounceOutLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1157
+#: includes/admin/include/admin_fields.php:1207
 msgid "bounceOutRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1158
+#: includes/admin/include/admin_fields.php:1208
 msgid "bounceOutUp"
 msgstr ""
 
@@ -916,7 +971,7 @@ msgstr ""
 msgid "Brand Link"
 msgstr ""
 
-#: includes/addons/wl_brand.php:47 includes/admin/include/admin_fields.php:337
+#: includes/addons/wl_brand.php:47 includes/admin/include/admin_fields.php:359
 #: woolentor-blocks/src/blocks/brand-logo/index.php:68
 msgid "Brand Logo"
 msgstr ""
@@ -938,11 +993,11 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1458
+#: includes/admin/include/admin_fields.php:1562
 msgid "Button color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1465
+#: includes/admin/include/admin_fields.php:1569
 msgid "Button hover color"
 msgstr ""
 
@@ -968,10 +1023,10 @@ msgstr ""
 msgid "Buy"
 msgstr ""
 
-#: classes/class.assest_management.php:339
+#: classes/class.assest_management.php:345
 #: includes/admin/include/template-library.php:278
 #: includes/admin/include/template-library.php:330
-#: includes/admin/include/class.extension-manager.php:208
+#: includes/admin/include/class.extension-manager.php:213
 #: includes/admin/templates/dashboard-popup.php:14
 msgid "Buy Now"
 msgstr ""
@@ -990,8 +1045,12 @@ msgstr ""
 msgid "Call For Price"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:470
+#: includes/admin/include/admin_fields.php:492
 msgid "Call for Price"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:385
+msgid "Cancel"
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:78
@@ -1008,7 +1067,7 @@ msgstr ""
 msgid "Cart Button Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:146
+#: includes/admin/include/admin_fields.php:168
 msgid "Cart Page Template"
 msgstr ""
 
@@ -1018,7 +1077,7 @@ msgid ""
 "layout template"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1376
+#: includes/admin/include/admin_fields.php:1480
 msgid "Category"
 msgstr ""
 
@@ -1026,7 +1085,7 @@ msgstr ""
 msgid "Category Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1381
+#: includes/admin/include/admin_fields.php:1485
 msgid "Category color"
 msgstr ""
 
@@ -1035,7 +1094,7 @@ msgid "Category Display Type"
 msgstr ""
 
 #: includes/addons/wl_category_grid.php:40
-#: includes/admin/include/admin_fields.php:302
+#: includes/admin/include/admin_fields.php:324
 msgid "Category Grid"
 msgstr ""
 
@@ -1043,16 +1102,16 @@ msgstr ""
 msgid "Category Hover Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1388
+#: includes/admin/include/admin_fields.php:1492
 msgid "Category hover color"
 msgstr ""
 
 #: includes/addons/wl_category.php:43
-#: includes/admin/include/admin_fields.php:295
+#: includes/admin/include/admin_fields.php:317
 msgid "Category List"
 msgstr ""
 
-#: classes/class.default_data.php:306
+#: classes/class.default_data.php:329
 msgid "Category:"
 msgid_plural "Categories:"
 msgstr[0] ""
@@ -1077,83 +1136,92 @@ msgstr[1] ""
 msgid "Center"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:823
+#: includes/modules/shopify-like-checkout/templates/cart-shipping.php:38
+msgid "Change address"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:857
 msgid "Change the Add to Cart button text for the Product details page."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:807
+#: includes/admin/include/admin_fields.php:841
 msgid "Change the Add to Cart button text for the Shop page."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:866
+#: includes/admin/include/admin_fields.php:900
 msgid "Change the label for the Place order field."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:841
+#: includes/admin/include/admin_fields.php:875
 msgid "Change the tab title for the product additional information"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:832
+#: includes/admin/include/admin_fields.php:866
 msgid "Change the tab title for the product description."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:850
+#: includes/admin/include/admin_fields.php:884
 msgid "Change the tab title for the product review"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:571
+#: includes/admin/include/admin_fields.php:593
 msgid "Checkout Additional.."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:579
+#: includes/admin/include/admin_fields.php:601
 msgid "Checkout Billing Form"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:603
+#: includes/admin/include/admin_fields.php:625
 msgid "Checkout Co.. Form"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:611
+#: includes/admin/include/admin_fields.php:633
 msgid "Checkout lo.. Form"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:619
+#: includes/admin/include/admin_fields.php:641
 msgid "Checkout Order Review"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:858
+#: includes/admin/include/admin_fields.php:892
 msgid "Checkout Page"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:159
+#: includes/admin/include/admin_fields.php:181
 msgid "Checkout Page Template"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:595
+#: includes/admin/include/admin_fields.php:617
 msgid "Checkout Payment"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:587
+#: includes/admin/include/admin_fields.php:609
 msgid "Checkout Shipping Form"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1084
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:132
+msgid "Choose a Payment Gateway"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1133
 msgid "Choose entrance animation."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1140
+#: includes/admin/include/admin_fields.php:1190
 msgid "Choose exit animation."
 msgstr ""
 
 #: includes/addons/wl_brand.php:80
+#: includes/admin/include/admin_field-manager.php:178
 msgid "Choose Image"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:898
+#: includes/admin/include/admin_fields.php:943
 msgid "Choose Template"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:899
+#: includes/admin/include/admin_fields.php:944
 msgid "Choose template for manual notification."
 msgstr ""
 
@@ -1286,16 +1354,21 @@ msgstr ""
 msgid "Columns"
 msgstr ""
 
-#: includes/helper-function.php:727
+#: includes/helper-function.php:774
 #: includes/addons/product_image_accordion.php:146
 #: includes/addons/product_accordion.php:167
 #: includes/addons/product_curvy.php:202 includes/addons/product_tabs.php:166
 msgid "Comment count"
 msgstr ""
 
-#: includes/helper-function.php:782
+#: includes/helper-function.php:829
 #: woolentor-blocks/includes/helper-functions.php:329
 msgid "Compare"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:68
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:96
+msgid "Contact information"
 msgstr ""
 
 #: includes/addons/wl_faq.php:41 includes/addons/wl_faq.php:78
@@ -1316,14 +1389,14 @@ msgstr ""
 msgid "Content Area"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1325
+#: includes/admin/include/admin_fields.php:1429
 msgid "Content area background"
 msgstr ""
 
 #: includes/addons/product_accordion.php:461
 #: includes/addons/product_curvy.php:596 includes/addons/product_curvy.php:610
 #: includes/addons/wb_ever_compare_table.php:134
-#: includes/admin/include/admin_fields.php:1234
+#: includes/admin/include/admin_fields.php:1287
 msgid "Content Color"
 msgstr ""
 
@@ -1352,27 +1425,44 @@ msgstr ""
 msgid "Content Settings"
 msgstr ""
 
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:158
+msgid "Continue to Payment"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:154
+msgid "Continue to shipping"
+msgstr ""
+
 #: includes/addons/wl_category_grid.php:610
 msgid "Count"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1509
+#: includes/admin/include/admin_fields.php:1613
 msgid "Counter Timer"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1514
+#: includes/admin/include/admin_fields.php:1618
 msgid "Counter timer color"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-coupon.php:17
+#: includes/modules/shopify-like-checkout/templates/form-coupon.php:18
+msgid "Coupon code"
 msgstr ""
 
 #: includes/admin/include/templates_list.php:16
 msgid "Create a new page from this template"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1242
+#: includes/modules/shopify-like-checkout/templates/form-billing.php:50
+msgid "Create an account?"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1295
 msgid "Cross Icon Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:563
+#: includes/admin/include/admin_fields.php:585
 msgid "Cross Sell ..( Custom )"
 msgstr ""
 
@@ -1403,19 +1493,19 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:281
+#: includes/admin/include/admin_fields.php:303
 msgid "Customer Review"
 msgstr ""
 
-#: includes/admin/admin-init.php:308
+#: includes/admin/admin-init.php:306
 msgid "Data Fetch successfully!"
 msgstr ""
 
-#: includes/admin/admin-init.php:268
+#: includes/admin/admin-init.php:266
 msgid "Data Saved successfully!"
 msgstr ""
 
-#: includes/helper-function.php:724 includes/addons/wb_product_upsell.php:62
+#: includes/helper-function.php:771 includes/addons/wb_product_upsell.php:62
 #: includes/addons/wb_archive_product.php:127
 #: includes/addons/product_image_accordion.php:143
 #: includes/addons/wb_product_related.php:77
@@ -1425,32 +1515,33 @@ msgid "Date"
 msgstr ""
 
 #: includes/addons/wl_brand.php:58
+#: includes/admin/include/class.template-manager.php:87
 msgid "Default"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1326
-#: includes/admin/include/admin_fields.php:1340
-#: includes/admin/include/admin_fields.php:1347
-#: includes/admin/include/admin_fields.php:1361
-#: includes/admin/include/admin_fields.php:1368
-#: includes/admin/include/admin_fields.php:1382
-#: includes/admin/include/admin_fields.php:1389
-#: includes/admin/include/admin_fields.php:1403
-#: includes/admin/include/admin_fields.php:1417
-#: includes/admin/include/admin_fields.php:1424
-#: includes/admin/include/admin_fields.php:1438
-#: includes/admin/include/admin_fields.php:1452
-#: includes/admin/include/admin_fields.php:1459
-#: includes/admin/include/admin_fields.php:1466
-#: includes/admin/include/admin_fields.php:1480
-#: includes/admin/include/admin_fields.php:1487
-#: includes/admin/include/admin_fields.php:1494
-#: includes/admin/include/admin_fields.php:1501
-#: includes/admin/include/admin_fields.php:1515
+#: includes/admin/include/admin_fields.php:1430
+#: includes/admin/include/admin_fields.php:1444
+#: includes/admin/include/admin_fields.php:1451
+#: includes/admin/include/admin_fields.php:1465
+#: includes/admin/include/admin_fields.php:1472
+#: includes/admin/include/admin_fields.php:1486
+#: includes/admin/include/admin_fields.php:1493
+#: includes/admin/include/admin_fields.php:1507
+#: includes/admin/include/admin_fields.php:1521
+#: includes/admin/include/admin_fields.php:1528
+#: includes/admin/include/admin_fields.php:1542
+#: includes/admin/include/admin_fields.php:1556
+#: includes/admin/include/admin_fields.php:1563
+#: includes/admin/include/admin_fields.php:1570
+#: includes/admin/include/admin_fields.php:1584
+#: includes/admin/include/admin_fields.php:1591
+#: includes/admin/include/admin_fields.php:1598
+#: includes/admin/include/admin_fields.php:1605
+#: includes/admin/include/admin_fields.php:1619
 msgid "Default Color for universal layout."
 msgstr ""
 
-#: includes/helper-function.php:538
+#: includes/helper-function.php:585
 msgid "Default sorting"
 msgstr ""
 
@@ -1477,16 +1568,16 @@ msgstr ""
 #: includes/addons/special_day_offer.php:104
 #: includes/addons/special_day_offer.php:443
 #: includes/addons/wb_image_marker.php:361
-#: includes/admin/include/admin_fields.php:831
-#: includes/admin/include/admin_fields.php:834
+#: includes/admin/include/admin_fields.php:865
+#: includes/admin/include/admin_fields.php:868
 msgid "Description"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1402
+#: includes/admin/include/admin_fields.php:1506
 msgid "Description color"
 msgstr ""
 
-#: classes/class.default_data.php:219
+#: classes/class.default_data.php:242
 msgid "Description dose not set this product."
 msgstr ""
 
@@ -1510,11 +1601,11 @@ msgstr ""
 msgid "Disable all"
 msgstr ""
 
-#: includes/helper-function.php:378
+#: includes/helper-function.php:425
 msgid "div"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1050
+#: includes/admin/include/admin_fields.php:1099
 msgid "Do not show purchases older than."
 msgstr ""
 
@@ -1522,7 +1613,8 @@ msgstr ""
 msgid "Do you want to individual icon ?"
 msgstr ""
 
-#: includes/admin/include/admin_field-manager.php:193
+#: includes/admin/include/admin_field-manager.php:230
+#: includes/admin/include/admin_field-manager.php:276
 #: includes/admin/templates/dashboard-welcome.php:19
 msgid "Documentation"
 msgstr ""
@@ -1532,7 +1624,16 @@ msgid "Edit Page"
 msgstr ""
 
 #: includes/admin/include/template-library.php:198
+#: includes/admin/include/class.template_cpt.php:34
 msgid "Edit Template"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:357
+msgid "Edit With Elementor"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:361
+msgid "Edit With Gutenberg"
 msgstr ""
 
 #: includes/addons/wl_testimonial.php:199
@@ -1545,6 +1646,10 @@ msgstr ""
 msgid "Element Information"
 msgstr ""
 
+#: includes/admin/include/class.template-manager.php:373
+#: includes/admin/include/admin_fields.php:116
+#: includes/admin/include/admin_fields.php:137
+#: includes/admin/include/admin_fields.php:158
 #: includes/admin/include/templates_list.php:41
 msgid "Elementor"
 msgstr ""
@@ -1553,11 +1658,11 @@ msgstr ""
 msgid "Elementor Template"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:44
+#: includes/admin/include/admin_fields.php:45
 msgid "Elements"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:126
+#: includes/admin/include/class.extension-manager.php:131
 msgid ""
 "Email Candy is an outstanding WordPress plugin that allows you to customize "
 "the default WooCommerce email templates and give a professional look to your "
@@ -1566,7 +1671,7 @@ msgid ""
 "will come in handy."
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:123
+#: includes/admin/include/class.extension-manager.php:128
 msgid "Email Candy Pro - Email customizer for WooCommerce"
 msgstr ""
 
@@ -1574,11 +1679,11 @@ msgstr ""
 msgid "Email Field Placeholder"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:539
+#: includes/admin/include/admin_fields.php:561
 msgid "Empty Cart Message"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:547
+#: includes/admin/include/admin_fields.php:569
 msgid "Empty Cart Re.. Button"
 msgstr ""
 
@@ -1588,7 +1693,7 @@ msgstr ""
 msgid "Empty Rating Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1416
+#: includes/admin/include/admin_fields.php:1520
 msgid "Empty rating color"
 msgstr ""
 
@@ -1601,19 +1706,13 @@ msgstr ""
 msgid "Empty table text"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1041
-msgid "Enable"
+#: includes/admin/include/admin_fields.php:824
+#: includes/admin/include/admin_fields.php:921
+#: includes/admin/include/admin_fields.php:1316
+msgid "Enable / Disable"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:790
-msgid "Enable / Disable Rename Label"
-msgstr ""
-
-#: includes/admin/include/admin_fields.php:878
-msgid "Enable / Disable Sales Notification"
-msgstr ""
-
-#: includes/admin/include/admin_fields.php:95
+#: includes/admin/include/admin_fields.php:84
 msgid "Enable / Disable Template Builder"
 msgstr ""
 
@@ -1624,6 +1723,18 @@ msgstr ""
 #: includes/admin/templates/dashboard-element.php:18
 #: includes/admin/templates/dashboard-module.php:21
 msgid "Enable all"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/cart-shipping.php:57
+msgid "Enter a different address"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:349
+msgid "Enter a template name"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/cart-shipping.php:50
+msgid "Enter your address to view shipping options."
 msgstr ""
 
 #: includes/custom-metabox.php:26
@@ -1639,7 +1750,7 @@ msgstr ""
 msgid "Even Heading Background"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1568
+#: includes/admin/include/admin_fields.php:1672
 msgid "Ever Compare"
 msgstr ""
 
@@ -1653,7 +1764,7 @@ msgstr ""
 msgid "Extension"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:74
+#: includes/admin/include/admin_fields.php:63
 msgid "Extensions"
 msgstr ""
 
@@ -1661,79 +1772,79 @@ msgstr ""
 msgid "Extra Option"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1103
+#: includes/admin/include/admin_fields.php:1152
 msgid "fadeIn"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1104
+#: includes/admin/include/admin_fields.php:1153
 msgid "fadeInDown"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1105
+#: includes/admin/include/admin_fields.php:1154
 msgid "fadeInDownBig"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1106
+#: includes/admin/include/admin_fields.php:1155
 msgid "fadeInLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1107
+#: includes/admin/include/admin_fields.php:1156
 msgid "fadeInLeftBig"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1108
+#: includes/admin/include/admin_fields.php:1157
 msgid "fadeInRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1109
+#: includes/admin/include/admin_fields.php:1158
 msgid "fadeInRightBig"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1110
+#: includes/admin/include/admin_fields.php:1159
 msgid "fadeInUp"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1111
+#: includes/admin/include/admin_fields.php:1160
 msgid "fadeInUpBig"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1159
+#: includes/admin/include/admin_fields.php:1209
 msgid "fadeOut"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1160
+#: includes/admin/include/admin_fields.php:1210
 msgid "fadeOutDown"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1161
+#: includes/admin/include/admin_fields.php:1211
 msgid "fadeOutDownBig"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1162
+#: includes/admin/include/admin_fields.php:1212
 msgid "fadeOutLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1163
+#: includes/admin/include/admin_fields.php:1213
 msgid "fadeOutLeftBig"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1164
+#: includes/admin/include/admin_fields.php:1214
 msgid "fadeOutRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1165
+#: includes/admin/include/admin_fields.php:1215
 msgid "fadeOutRightBig"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1166
+#: includes/admin/include/admin_fields.php:1216
 msgid "fadeOutUp"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1167
+#: includes/admin/include/admin_fields.php:1217
 msgid "fadeOutUpBig"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:330
+#: includes/admin/include/admin_fields.php:352
 msgid "Faq"
 msgstr ""
 
@@ -1741,8 +1852,12 @@ msgstr ""
 msgid "FAQ Title"
 msgstr ""
 
-#: includes/helper-function.php:729
+#: includes/helper-function.php:776
 msgid "Featured"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:41
+msgid "Featured Image"
 msgstr ""
 
 #: includes/addons/product_image_accordion.php:63
@@ -1772,6 +1887,10 @@ msgstr ""
 msgid "Filter By"
 msgstr ""
 
+#: includes/admin/include/class.template_cpt.php:49
+msgid "Filter from list"
+msgstr ""
+
 #: includes/addons/wl_product_horizontal_filter.php:108
 msgid "Filter List"
 msgstr ""
@@ -1794,7 +1913,7 @@ msgstr ""
 msgid "Filter Type"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:943
+#: includes/admin/include/admin_fields.php:989
 msgid "First loading time"
 msgstr ""
 
@@ -1808,29 +1927,29 @@ msgstr ""
 msgid "Flag only"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1089
-#: includes/admin/include/admin_fields.php:1145
+#: includes/admin/include/admin_fields.php:1138
+#: includes/admin/include/admin_fields.php:1195
 msgid "flash"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1112
-#: includes/admin/include/admin_fields.php:1168
+#: includes/admin/include/admin_fields.php:1161
+#: includes/admin/include/admin_fields.php:1218
 msgid "flip"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1113
+#: includes/admin/include/admin_fields.php:1162
 msgid "flipInX"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1114
+#: includes/admin/include/admin_fields.php:1163
 msgid "flipInY"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1169
+#: includes/admin/include/admin_fields.php:1219
 msgid "flipOutX"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1170
+#: includes/admin/include/admin_fields.php:1220
 msgid "flipOutY"
 msgstr ""
 
@@ -1855,7 +1974,7 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:154
+#: includes/admin/include/class.extension-manager.php:159
 msgid "Free extension"
 msgstr ""
 
@@ -1863,7 +1982,7 @@ msgstr ""
 msgid "Free shipping"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:32
+#: includes/admin/include/admin_fields.php:33
 msgid "General"
 msgstr ""
 
@@ -1883,7 +2002,7 @@ msgstr ""
 msgid "Get Support"
 msgstr ""
 
-#: includes/base.php:269 includes/addons/wl_category.php:192
+#: includes/base.php:278 includes/addons/wl_category.php:192
 #: includes/addons/wl_brand.php:225 includes/addons/wl_brand.php:368
 msgid "Go Pro"
 msgstr ""
@@ -1892,27 +2011,27 @@ msgstr ""
 msgid "Gradient Color"
 msgstr ""
 
-#: includes/helper-function.php:371
+#: includes/helper-function.php:418
 msgid "H1"
 msgstr ""
 
-#: includes/helper-function.php:372
+#: includes/helper-function.php:419
 msgid "H2"
 msgstr ""
 
-#: includes/helper-function.php:373
+#: includes/helper-function.php:420
 msgid "H3"
 msgstr ""
 
-#: includes/helper-function.php:374
+#: includes/helper-function.php:421
 msgid "H4"
 msgstr ""
 
-#: includes/helper-function.php:375
+#: includes/helper-function.php:422
 msgid "H5"
 msgstr ""
 
-#: includes/helper-function.php:376
+#: includes/helper-function.php:423
 msgid "H6"
 msgstr ""
 
@@ -1951,7 +2070,7 @@ msgstr ""
 #: includes/addons/wb_just_table.php:71
 #: includes/addons/wb_wishsuite_table.php:72
 #: includes/addons/wb_ever_compare_table.php:72
-#: includes/admin/include/admin_fields.php:1226
+#: includes/admin/include/admin_fields.php:1279
 msgid "Heading Color"
 msgstr ""
 
@@ -1963,8 +2082,8 @@ msgstr ""
 msgid "Heading Typography"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1097
-#: includes/admin/include/admin_fields.php:1153
+#: includes/admin/include/admin_fields.php:1146
+#: includes/admin/include/admin_fields.php:1203
 msgid "heartBeat"
 msgstr ""
 
@@ -1979,7 +2098,7 @@ msgstr ""
 msgid "Helping Screenshot"
 msgstr ""
 
-#: includes/helper-function.php:657 includes/helper-function.php:675
+#: includes/helper-function.php:704 includes/helper-function.php:722
 msgid "here"
 msgstr ""
 
@@ -2020,8 +2139,8 @@ msgstr ""
 msgid "Hierarchical"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1130
-#: includes/admin/include/admin_fields.php:1186
+#: includes/admin/include/admin_fields.php:1179
+#: includes/admin/include/admin_fields.php:1236
 msgid "hinge"
 msgstr ""
 
@@ -2082,7 +2201,7 @@ msgstr ""
 msgid "Hover Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:970
+#: includes/admin/include/admin_fields.php:1017
 msgid "How long to keep the notification."
 msgstr ""
 
@@ -2140,11 +2259,17 @@ msgstr ""
 msgid "Icon Width"
 msgstr ""
 
-#: includes/helper-function.php:723
+#: includes/helper-function.php:770
 #: includes/addons/product_image_accordion.php:142
 #: includes/addons/product_accordion.php:163
 #: includes/addons/product_curvy.php:198 includes/addons/product_tabs.php:162
 msgid "ID"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:81
+msgid ""
+"If you have shopped with us before, please enter your details below. If you "
+"are a new customer, please proceed to the Billing section."
 msgstr ""
 
 #: includes/admin/templates/dashboard-sidebar.php:26
@@ -2172,19 +2297,19 @@ msgstr ""
 msgid "Image Area Border Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:927
+#: includes/admin/include/admin_fields.php:973
 msgid "Image Left"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:288
+#: includes/admin/include/admin_fields.php:310
 msgid "Image Marker"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:922
+#: includes/admin/include/admin_fields.php:968
 msgid "Image Position"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:928
+#: includes/admin/include/admin_fields.php:974
 msgid "Image Right"
 msgstr ""
 
@@ -2192,24 +2317,32 @@ msgstr ""
 msgid "Image/Icon"
 msgstr ""
 
-#: classes/class.assest_management.php:338
+#: classes/class.assest_management.php:344
 msgid "Import"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:290
+msgid "Import Previously Assigned Templates"
 msgstr ""
 
 #: includes/admin/include/templates_list.php:13
 msgid "Import template to your Library"
 msgstr ""
 
-#: classes/class.assest_management.php:336
+#: classes/class.assest_management.php:342
 msgid "Import to Library"
 msgstr ""
 
-#: classes/class.assest_management.php:337
+#: classes/class.assest_management.php:343
 msgid "Import to Page"
 msgstr ""
 
-#: classes/class.assest_management.php:331
+#: classes/class.assest_management.php:337
 msgid "in this package"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:52
+msgid "Informations"
 msgstr ""
 
 #: includes/addons/wb_product_suggest_price.php:192
@@ -2225,23 +2358,33 @@ msgstr ""
 msgid "Input Field Placeholder"
 msgstr ""
 
-#: includes/base.php:145
+#: includes/admin/include/class.template_cpt.php:45
+msgid "Insert into Template"
+msgstr ""
+
+#: includes/base.php:154
 msgid "Install Elementor"
 msgstr ""
 
 #: includes/admin/include/template-library.php:265
 #: includes/admin/include/template-library.php:317
-#: includes/admin/include/class.extension-manager.php:183
-#: includes/admin/include/class.extension-manager.php:250
+#: includes/admin/include/class.extension-manager.php:188
+#: includes/admin/include/class.extension-manager.php:255
 msgid "Install Now"
 msgstr ""
 
-#: includes/base.php:170
+#: includes/base.php:179
 msgid "Install WooCommerce"
 msgstr ""
 
-#: classes/class.assest_management.php:341
+#: classes/class.assest_management.php:347
 msgid "Installing.."
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:383
+msgid ""
+"It will import those templates that were created from the \"Templates\" menu "
+"of Elementor and assigned to corresponding WooCommerce pages."
 msgstr ""
 
 #: includes/addons/wl_faq.php:255 includes/addons/wl_testimonial.php:471
@@ -2257,12 +2400,12 @@ msgstr ""
 msgid "Item Spacing"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1131
+#: includes/admin/include/admin_fields.php:1180
 msgid "jackInTheBox"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1096
-#: includes/admin/include/admin_fields.php:1152
+#: includes/admin/include/admin_fields.php:1145
+#: includes/admin/include/admin_fields.php:1202
 msgid "jello"
 msgstr ""
 
@@ -2278,15 +2421,15 @@ msgid "Justified"
 msgstr ""
 
 #: includes/addons/wb_just_table.php:44
-#: includes/admin/include/admin_fields.php:1578
+#: includes/admin/include/admin_fields.php:1682
 msgid "JustTable"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:81
+#: includes/admin/include/class.extension-manager.php:86
 msgid "JustTables"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:99
+#: includes/admin/include/class.extension-manager.php:104
 msgid ""
 "JustTables is an incredible WordPress plugin that lets you showcase all your "
 "WooCommerce products in a sortable and filterable table view. It allows your "
@@ -2296,7 +2439,7 @@ msgid ""
 "sale on your online store."
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:96
+#: includes/admin/include/class.extension-manager.php:101
 msgid "JustTables Pro"
 msgstr ""
 
@@ -2372,15 +2515,15 @@ msgstr ""
 msgid "Left"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1115
+#: includes/admin/include/admin_fields.php:1164
 msgid "lightSpeedIn"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1171
+#: includes/admin/include/admin_fields.php:1221
 msgid "lightSpeedOut"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1027
+#: includes/admin/include/admin_fields.php:1076
 msgid "Limit"
 msgstr ""
 
@@ -2401,28 +2544,40 @@ msgstr ""
 msgid "List Item"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1493
+#: includes/admin/include/admin_fields.php:1597
 msgid "List View Button background color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1479
+#: includes/admin/include/admin_fields.php:1583
 msgid "List View Button color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1500
+#: includes/admin/include/admin_fields.php:1604
 msgid "List View Button hover background color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1486
+#: includes/admin/include/admin_fields.php:1590
 msgid "List View Button Hover color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1300
+#: includes/admin/include/admin_fields.php:1404
 msgid "Load Products in Elementor Addons"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:667
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:74
+msgid "Log in"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-login.php:41
+msgid "Login"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:689
 msgid "Login Form"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1325
+msgid "Logo"
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:124
@@ -2441,8 +2596,16 @@ msgstr ""
 msgid "Lorem ipsum pisaci volupt atem accusa saes ntisdumtiu loperm asaerks."
 msgstr ""
 
+#: includes/modules/shopify-like-checkout/templates/form-login.php:44
+msgid "Lost your password?"
+msgstr ""
+
 #: includes/addons/wl_product_video_gallery.php:86
 msgid "Main Video Area"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1090
+msgid "Manage show all product from each order."
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:147
@@ -2454,7 +2617,7 @@ msgstr ""
 msgid "Managing Director"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:892
+#: includes/admin/include/admin_fields.php:936
 msgid "Manual"
 msgstr ""
 
@@ -2582,7 +2745,7 @@ msgstr ""
 msgid "Min price"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:778
+#: includes/admin/include/admin_fields.php:800
 msgid "Mini Cart"
 msgstr ""
 
@@ -2604,29 +2767,29 @@ msgstr ""
 msgid "Mobile Resolution"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:68
+#: includes/admin/include/admin_fields.php:51
 msgid "Modules"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:205
-#: includes/admin/include/class.extension-manager.php:273
+#: includes/admin/include/class.extension-manager.php:210
+#: includes/admin/include/class.extension-manager.php:278
 msgid "More Details"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1598
-#: includes/admin/include/class.extension-manager.php:86
+#: includes/admin/include/admin_fields.php:1702
+#: includes/admin/include/class.extension-manager.php:91
 msgid "Multi Currency"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:114
+#: includes/admin/include/class.extension-manager.php:119
 msgid "Multi Currency Pro for WooCommerce"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1288
+#: includes/admin/include/admin_fields.php:1392
 msgid "Multi Step Checkout"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:117
+#: includes/admin/include/class.extension-manager.php:122
 msgid ""
 "Multi-Currency Pro for WooCommerce is a prominent currency switcher plugin "
 "for WooCommerce. This plugin allows your website or online store visitors to "
@@ -2641,47 +2804,47 @@ msgstr ""
 msgid "Multiple Categories"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:627
+#: includes/admin/include/admin_fields.php:649
 msgid "My Account"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:659
+#: includes/admin/include/admin_fields.php:681
 msgid "My Account Address"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:635
+#: includes/admin/include/admin_fields.php:657
 msgid "My Account Dashboard"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:643
+#: includes/admin/include/admin_fields.php:665
 msgid "My Account Download"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:651
+#: includes/admin/include/admin_fields.php:673
 msgid "My Account Edit"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:198
+#: includes/admin/include/admin_fields.php:220
 msgid "My Account Login page Template"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:683
+#: includes/admin/include/admin_fields.php:705
 msgid "My Account Logout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:691
+#: includes/admin/include/admin_fields.php:713
 msgid "My Account Order"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:185
+#: includes/admin/include/admin_fields.php:207
 msgid "My Account Page Template"
 msgstr ""
 
-#: classes/class.default_data.php:302
+#: classes/class.default_data.php:325
 msgid "N/A"
 msgstr ""
 
-#: includes/helper-function.php:725 includes/addons/wl_testimonial.php:78
+#: includes/helper-function.php:772 includes/addons/wl_testimonial.php:78
 #: includes/addons/wl_testimonial.php:572
 #: includes/addons/product_image_accordion.php:144
 #: includes/addons/product_accordion.php:165
@@ -2689,6 +2852,7 @@ msgstr ""
 #: includes/addons/wb_customer_review.php:76
 #: includes/addons/wb_customer_review.php:388
 #: includes/addons/product_tabs.php:164
+#: includes/admin/include/class.template-manager.php:348
 msgid "Name"
 msgstr ""
 
@@ -2718,10 +2882,18 @@ msgstr ""
 msgid "New"
 msgstr ""
 
+#: includes/admin/include/class.template_cpt.php:33
+msgid "New Template"
+msgstr ""
+
 #: includes/addons/wl_testimonial.php:200
 #: includes/addons/wb_customer_review.php:188
 #: includes/addons/wl_category_grid.php:197
 msgid "Nine"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:127
+msgid "NO"
 msgstr ""
 
 #: includes/addons/wl_faq.php:110 includes/addons/wl_faq.php:189
@@ -2741,11 +2913,15 @@ msgstr ""
 msgid "No Gutters"
 msgstr ""
 
-#: classes/class.default_data.php:244
+#: includes/modules/shopify-like-checkout/class.shopify-like-checkout.php:325
+msgid "No naughty business please!"
+msgstr ""
+
+#: classes/class.default_data.php:267
 msgid "No Rating Available"
 msgstr ""
 
-#: classes/class.default_data.php:404
+#: classes/class.default_data.php:427
 msgid "No related products are available."
 msgstr ""
 
@@ -2753,15 +2929,28 @@ msgstr ""
 msgid "No Results Found"
 msgstr ""
 
-#: includes/helper-function.php:268
+#: includes/helper-function.php:282
 msgid "No saved templates found."
 msgstr ""
 
-#: classes/class.default_data.php:374
+#. $s shipping destination.
+#: includes/modules/shopify-like-checkout/templates/cart-shipping.php:56
+#, php-format
+msgid "No shipping options were found for %s."
+msgstr ""
+
+#: classes/class.default_data.php:398
 msgid "No upsell products are available."
 msgstr ""
 
-#: includes/helper-function.php:722
+#: includes/admin/include/class.template-manager.php:407
+#: includes/admin/include/class.template-manager.php:542
+#: includes/admin/include/class.template-manager.php:578
+#: includes/admin/include/class.template-manager.php:627
+msgid "Nonce Varification Faild !"
+msgstr ""
+
+#: includes/helper-function.php:769
 #: includes/addons/product_image_accordion.php:141
 #: includes/addons/product_accordion.php:162
 #: includes/addons/product_curvy.php:197
@@ -2798,19 +2987,27 @@ msgstr ""
 msgid "Normal"
 msgstr ""
 
-#: classes/class.assest_management.php:333
+#: includes/admin/include/class.template_cpt.php:39
+msgid "Not found"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:40
+msgid "Not found in Trash"
+msgstr ""
+
+#: classes/class.assest_management.php:339
 msgid "Nothing Found"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:886
+#: includes/admin/include/admin_fields.php:930
 msgid "Notification Content Type"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:969
+#: includes/admin/include/admin_fields.php:1016
 msgid "Notification showing time"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:935
+#: includes/admin/include/admin_fields.php:981
 msgid "Notification Timing"
 msgstr ""
 
@@ -2851,7 +3048,7 @@ msgstr ""
 msgid "One"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:309
+#: includes/admin/include/admin_fields.php:331
 msgid "One page slider"
 msgstr ""
 
@@ -2905,7 +3102,7 @@ msgstr ""
 msgid "Order by"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1049
+#: includes/admin/include/admin_fields.php:1098
 msgid "Order Upto"
 msgstr ""
 
@@ -2916,11 +3113,11 @@ msgid ""
 "the pro version."
 msgstr ""
 
-#: includes/helper-function.php:465 includes/helper-function.php:509
+#: includes/helper-function.php:512 includes/helper-function.php:556
 msgid "Out of stock"
 msgstr ""
 
-#: includes/helper-function.php:377
+#: includes/helper-function.php:424
 msgid "p"
 msgstr ""
 
@@ -2982,21 +3179,35 @@ msgstr ""
 msgid "Pagination"
 msgstr ""
 
+#: includes/admin/include/class.template_cpt.php:29
+msgid "Parent Item:"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-login.php:28
+#: includes/modules/shopify-like-checkout/templates/form-login.php:29
+msgid "Password"
+msgstr ""
+
 #: includes/addons/wl_testimonial.php:332 includes/addons/product_tabs.php:469
 #: includes/addons/wl_category_grid.php:299
 msgid "Pause on Hover?"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:59
+msgid "Payment"
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:146
 msgid "Peter Rose"
 msgstr ""
 
-#: includes/base.php:186
+#: includes/base.php:195
 msgid "PHP"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:865
-#: includes/admin/include/admin_fields.php:868
+#: includes/admin/include/admin_fields.php:899
+#: includes/admin/include/admin_fields.php:902
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:167
 msgid "Place order"
 msgstr ""
 
@@ -3033,6 +3244,10 @@ msgstr ""
 msgid "Please Enter your name"
 msgstr ""
 
+#: includes/modules/shopify-like-checkout/templates/payment.php:21
+msgid "Please fill in your details above to see available payment methods."
+msgstr ""
+
 #: includes/addons/wl_product_filter.php:940
 msgid "Please Select Filter Type"
 msgstr ""
@@ -3056,16 +3271,31 @@ msgstr ""
 #: includes/addons/wb_archive_product.php:891
 #: includes/addons/wl_category_grid.php:681
 #: includes/addons/wl_category_grid.php:766
-#: includes/admin/include/admin_fields.php:908
+#: includes/admin/include/admin_fields.php:953
 msgid "Position"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1542
+#: includes/admin/include/admin_fields.php:1646
 msgid "Post Duplicator Condition"
 msgstr ""
 
-#: classes/class.assest_management.php:340
-#: includes/admin/include/admin_field-manager.php:192
+#: includes/admin/include/class.template-manager.php:436
+msgid "Post request dose not found"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:23
+msgctxt "Post Type General Name"
+msgid "Template Builder"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:24
+msgctxt "Post Type Singular Name"
+msgid "Template Builder"
+msgstr ""
+
+#: classes/class.assest_management.php:346
+#: includes/admin/include/admin_field-manager.php:229
+#: includes/admin/include/admin_field-manager.php:275
 msgid "Preview"
 msgstr ""
 
@@ -3076,7 +3306,7 @@ msgstr ""
 #: includes/addons/wb_archive_product.php:402
 #: includes/addons/wb_product_related.php:79
 #: includes/addons/wl_product_filter.php:40
-#: includes/admin/include/admin_fields.php:1355
+#: includes/admin/include/admin_fields.php:1459
 msgid "Price"
 msgstr ""
 
@@ -3094,7 +3324,7 @@ msgstr ""
 msgid "Price color"
 msgstr ""
 
-#: classes/class.default_data.php:200
+#: classes/class.default_data.php:223
 msgid "Price does not set this product."
 msgstr ""
 
@@ -3119,14 +3349,16 @@ msgstr ""
 msgid "Pricing"
 msgstr ""
 
-#: classes/class.assest_management.php:328
-#: includes/admin/include/admin_field-manager.php:92
-#: includes/admin/include/admin_field-manager.php:173
+#: classes/class.assest_management.php:334
+#: includes/admin/include/class.template-manager.php:374
+#: includes/admin/include/admin_field-manager.php:93
+#: includes/admin/include/admin_field-manager.php:212
+#: includes/admin/include/admin_field-manager.php:256
 #: includes/admin/include/templates_list.php:53
 msgid "Pro"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:155
+#: includes/admin/include/class.extension-manager.php:160
 msgid "Pro extension"
 msgstr ""
 
@@ -3134,32 +3366,32 @@ msgstr ""
 msgid "Producing Perfume From Home"
 msgstr ""
 
-#: includes/helper-function.php:767
+#: includes/helper-function.php:814
 #: woolentor-blocks/includes/helper-functions.php:314
 msgid "Product Added"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:344
+#: includes/admin/include/admin_fields.php:366
 msgid "Product Archive"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:507
+#: includes/admin/include/admin_fields.php:529
 msgid "Product Archive Layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:136
+#: includes/admin/include/admin_fields.php:147
 msgid "Product Archive Page Template"
 msgstr ""
 
-#: includes/custom-metabox.php:7 includes/admin/include/admin_fields.php:1432
+#: includes/custom-metabox.php:7 includes/admin/include/admin_fields.php:1536
 msgid "Product Badge"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:523
+#: includes/admin/include/admin_fields.php:545
 msgid "Product Cart Table"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:531
+#: includes/admin/include/admin_fields.php:553
 msgid "Product Cart Total"
 msgstr ""
 
@@ -3195,39 +3427,39 @@ msgid ""
 "the pro version"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:555
+#: includes/admin/include/admin_fields.php:577
 msgid "Product Cross Sell"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:393
+#: includes/admin/include/admin_fields.php:415
 msgid "Product Data Tab"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:400
+#: includes/admin/include/admin_fields.php:422
 msgid "Product Description"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:815
+#: includes/admin/include/admin_fields.php:849
 msgid "Product Details Page"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:491
+#: includes/admin/include/admin_fields.php:513
 msgid "Product Expanding Grid"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:351
+#: includes/admin/include/admin_fields.php:373
 msgid "Product Filter"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:499
+#: includes/admin/include/admin_fields.php:521
 msgid "Product Filterable Grid"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:515
+#: includes/admin/include/admin_fields.php:537
 msgid "Product Grid"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:358
+#: includes/admin/include/admin_fields.php:380
 msgid "Product Horizontal Filter"
 msgstr ""
 
@@ -3241,7 +3473,7 @@ msgstr ""
 msgid "Product IDs"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:435
+#: includes/admin/include/admin_fields.php:457
 msgid "Product Image"
 msgstr ""
 
@@ -3261,11 +3493,11 @@ msgstr ""
 #: includes/addons/product_image_accordion.php:103
 #: includes/addons/product_accordion.php:138
 #: includes/addons/product_curvy.php:173
-#: includes/admin/include/admin_fields.php:103
+#: includes/admin/include/admin_fields.php:92
 msgid "Product Limit"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:463
+#: includes/admin/include/admin_fields.php:485
 msgid "Product Meta Info"
 msgstr ""
 
@@ -3273,31 +3505,31 @@ msgstr ""
 msgid "Product Not Available"
 msgstr ""
 
-#: includes/helper-function.php:730
+#: includes/helper-function.php:777
 #: includes/addons/product_image_accordion.php:407
 #: includes/addons/product_accordion.php:485
 #: includes/addons/product_curvy.php:478 includes/addons/product_tabs.php:1000
-#: includes/admin/include/admin_fields.php:414
+#: includes/admin/include/admin_fields.php:436
 msgid "Product Price"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1019
+#: includes/admin/include/admin_fields.php:1068
 msgid "Product Query Option"
 msgstr ""
 
 #: includes/addons/product_image_accordion.php:470
 #: includes/addons/product_accordion.php:548
 #: includes/addons/product_curvy.php:639
-#: includes/admin/include/admin_fields.php:421
+#: includes/admin/include/admin_fields.php:443
 msgid "Product Rating"
 msgstr ""
 
 #: includes/addons/wb_product_reviews.php:39
-#: includes/admin/include/admin_fields.php:428
+#: includes/admin/include/admin_fields.php:450
 msgid "Product Reviews"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:754
+#: includes/admin/include/admin_fields.php:776
 msgid "Product Sale Schedule"
 msgstr ""
 
@@ -3309,7 +3541,7 @@ msgstr ""
 msgid "Product Shop Page Template"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:407
+#: includes/admin/include/admin_fields.php:429
 msgid "Product Short Description"
 msgstr ""
 
@@ -3317,15 +3549,15 @@ msgstr ""
 msgid "Product Slider"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:739
+#: includes/admin/include/admin_fields.php:761
 msgid "Product Social Share"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1271
+#: includes/admin/include/admin_fields.php:1367
 msgid "Product sticky Add to cart"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:456
+#: includes/admin/include/admin_fields.php:478
 msgid "Product Stock Status"
 msgstr ""
 
@@ -3334,7 +3566,7 @@ msgid "Product Style"
 msgstr ""
 
 #: includes/addons/product_tabs.php:194
-#: includes/admin/include/admin_fields.php:228
+#: includes/admin/include/admin_fields.php:250
 msgid "Product Tab"
 msgstr ""
 
@@ -3346,15 +3578,15 @@ msgstr ""
 #: includes/addons/product_curvy.php:406
 #: includes/addons/wb_product_title.php:41
 #: includes/addons/wb_product_title.php:60
-#: includes/admin/include/admin_fields.php:365
+#: includes/admin/include/admin_fields.php:387
 msgid "Product Title"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:449
+#: includes/admin/include/admin_fields.php:471
 msgid "Product Upsell"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:442
+#: includes/admin/include/admin_fields.php:464
 msgid "Product Video Gallery"
 msgstr ""
 
@@ -3366,7 +3598,7 @@ msgid ""
 "href=\"%s\" target=\"_blank\">Purchase WooLentor Pro</a>"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:731
+#: includes/admin/include/admin_fields.php:753
 msgid "Product Zoom"
 msgstr ""
 
@@ -3378,12 +3610,12 @@ msgstr ""
 msgid "Products reviews"
 msgstr ""
 
-#: includes/base.php:241
+#: includes/base.php:250
 msgid "Promo Banner"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1090
-#: includes/admin/include/admin_fields.php:1146
+#: includes/admin/include/admin_fields.php:1139
+#: includes/admin/include/admin_fields.php:1196
 msgid "pulse"
 msgstr ""
 
@@ -3392,7 +3624,7 @@ msgid "Purchase our premium version to unlock these pro features!"
 msgstr ""
 
 #: includes/addons/wb_product_qr_code.php:39
-#: includes/admin/include/admin_fields.php:484
+#: includes/admin/include/admin_fields.php:506
 msgid "QR Code"
 msgstr ""
 
@@ -3406,15 +3638,15 @@ msgstr ""
 msgid "Query Settings"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1446
+#: includes/admin/include/admin_fields.php:1550
 msgid "Quick Action Button"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:211
+#: includes/admin/include/admin_fields.php:233
 msgid "Quick View Template"
 msgstr ""
 
-#: includes/helper-function.php:728 includes/addons/wb_product_upsell.php:67
+#: includes/helper-function.php:775 includes/addons/wb_product_upsell.php:67
 #: includes/addons/wb_archive_product.php:132
 #: includes/addons/product_image_accordion.php:147
 #: includes/addons/wb_product_related.php:82
@@ -3439,7 +3671,7 @@ msgstr ""
 #: includes/addons/wb_archive_product.php:478
 #: includes/addons/wb_product_related.php:81
 #: includes/addons/wb_customer_review.php:557
-#: includes/admin/include/admin_fields.php:1411
+#: includes/admin/include/admin_fields.php:1515
 msgid "Rating"
 msgstr ""
 
@@ -3449,11 +3681,11 @@ msgstr ""
 msgid "Rating Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1423
+#: includes/admin/include/admin_fields.php:1527
 msgid "Rating color"
 msgstr ""
 
-#: classes/class.default_data.php:226
+#: classes/class.default_data.php:249
 msgid "Rating dose not enable"
 msgstr ""
 
@@ -3465,7 +3697,7 @@ msgstr ""
 msgid "Rating Star Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:891
+#: includes/admin/include/admin_fields.php:935
 msgid "Real"
 msgstr ""
 
@@ -3480,7 +3712,7 @@ msgstr ""
 msgid "Redirect Custom URL"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:675
+#: includes/admin/include/admin_fields.php:697
 msgid "Registration Form"
 msgstr ""
 
@@ -3494,25 +3726,45 @@ msgstr ""
 msgid "Regular Price Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1367
+#: includes/admin/include/admin_fields.php:1471
 msgid "Regular price color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:762
+#: includes/admin/include/admin_fields.php:784
 msgid "Related Pro..( Custom )"
 msgstr ""
 
 #: includes/addons/wb_product_related.php:41
-#: includes/admin/include/admin_fields.php:372
+#: includes/admin/include/admin_fields.php:394
 msgid "Related Product"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:50
+#: includes/modules/shopify-like-checkout/templates/form-login.php:37
+msgid "Remember me"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1330
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:43
+msgid "Remove featured image"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:814
 msgid "Rename Label"
 msgstr ""
 
 #: includes/admin/templates/dashboard-welcome.php:54
 msgid "Request"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:155
+msgid "Return to cart"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:159
+msgid "Return to informations"
 msgstr ""
 
 #: includes/addons/wb_customer_review.php:39
@@ -3524,8 +3776,8 @@ msgstr ""
 msgid "Review Type"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:849
-#: includes/admin/include/admin_fields.php:852
+#: includes/admin/include/admin_fields.php:883
+#: includes/admin/include/admin_fields.php:886
 msgid "Reviews"
 msgstr ""
 
@@ -3550,51 +3802,51 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1132
+#: includes/admin/include/admin_fields.php:1181
 msgid "rollIn"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1133
+#: includes/admin/include/admin_fields.php:1182
 msgid "rollOut"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1116
+#: includes/admin/include/admin_fields.php:1165
 msgid "rotateIn"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1117
+#: includes/admin/include/admin_fields.php:1166
 msgid "rotateInDownLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1118
+#: includes/admin/include/admin_fields.php:1167
 msgid "rotateInDownRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1119
+#: includes/admin/include/admin_fields.php:1168
 msgid "rotateInUpLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1120
+#: includes/admin/include/admin_fields.php:1169
 msgid "rotateInUpRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1172
+#: includes/admin/include/admin_fields.php:1222
 msgid "rotateOut"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1173
+#: includes/admin/include/admin_fields.php:1223
 msgid "rotateOutDownLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1174
+#: includes/admin/include/admin_fields.php:1224
 msgid "rotateOutDownRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1175
+#: includes/admin/include/admin_fields.php:1225
 msgid "rotateOutUpLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1176
+#: includes/admin/include/admin_fields.php:1226
 msgid "rotateOutUpRight"
 msgstr ""
 
@@ -3603,8 +3855,8 @@ msgstr ""
 msgid "Rows"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1091
-#: includes/admin/include/admin_fields.php:1147
+#: includes/admin/include/admin_fields.php:1140
+#: includes/admin/include/admin_fields.php:1197
 msgid "rubberBand"
 msgstr ""
 
@@ -3630,7 +3882,7 @@ msgstr ""
 msgid "Sale Price Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1360
+#: includes/admin/include/admin_fields.php:1464
 msgid "Sale price color"
 msgstr ""
 
@@ -3644,22 +3896,32 @@ msgstr ""
 msgid "Sale Tag"
 msgstr ""
 
-#: includes/helper-function.php:462 includes/helper-function.php:504
+#: includes/helper-function.php:509 includes/helper-function.php:551
 msgid "Sale!"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:56
+#: includes/admin/include/admin_fields.php:911
 msgid "Sales Notification"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:372
+msgid "Sample Design"
 msgstr ""
 
 #: includes/admin/templates/dashboard-element.php:38
 #: includes/admin/templates/dashboard-style.php:26
-#: includes/admin/templates/dashboard-renamelabel.php:20
 #: includes/admin/templates/dashboard-settings.php:18
 #: includes/admin/templates/dashboard-module-setting-popup.php:17
-#: includes/admin/templates/dashboard-sales-notification.php:20
 #: includes/admin/templates/dashboard-module.php:49
 msgid "Save Changes"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:365
+msgid "Save Settings"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:366
+msgid "Saving..."
 msgstr ""
 
 #: includes/addons/wl_product_horizontal_filter.php:256
@@ -3680,11 +3942,15 @@ msgstr ""
 msgid "Search Products..."
 msgstr ""
 
+#: includes/admin/include/class.template_cpt.php:38
+msgid "Search Templates"
+msgstr ""
+
 #: includes/admin/include/templates_list.php:46
 msgid "Search.."
 msgstr ""
 
-#: includes/helper-function.php:245
+#: includes/helper-function.php:259
 msgid "Select"
 msgstr ""
 
@@ -3692,40 +3958,40 @@ msgstr ""
 msgid "select"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:151
+#: includes/admin/include/admin_fields.php:173
 msgid "Select a template for the cart page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:164
+#: includes/admin/include/admin_fields.php:186
 msgid "Select a template for the Checkout page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:199
+#: includes/admin/include/admin_fields.php:221
 msgid "Select a template for the Login page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:203
+#: includes/admin/include/admin_fields.php:225
 msgid "Select a template for the My account login page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:186
+#: includes/admin/include/admin_fields.php:208
 msgid "Select a template for the My Account page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:190
+#: includes/admin/include/admin_fields.php:212
 msgid "Select a template for the My account page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:212
+#: includes/admin/include/admin_fields.php:234
 msgid "Select a template for the product's quick view layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:216
+#: includes/admin/include/admin_fields.php:238
 msgid "Select a template for the Quick view layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:173
-#: includes/admin/include/admin_fields.php:177
+#: includes/admin/include/admin_fields.php:195
+#: includes/admin/include/admin_fields.php:199
 msgid "Select a template for the Thank you page layout"
 msgstr ""
 
@@ -3738,12 +4004,16 @@ msgstr ""
 msgid "Select Content Source"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:887
+#: includes/admin/include/admin_fields.php:931
 msgid "Select Content Type"
 msgstr ""
 
 #: includes/addons/wl_category.php:50 includes/addons/wl_brand.php:54
 msgid "Select Layout"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1341
+msgid "Select Menu"
 msgstr ""
 
 #: includes/addons/product_image_accordion.php:77
@@ -3760,7 +4030,7 @@ msgstr ""
 msgid "Select Table"
 msgstr ""
 
-#: includes/helper-function.php:270 includes/addons/wl_faq.php:93
+#: includes/helper-function.php:284 includes/addons/wl_faq.php:93
 msgid "Select Template"
 msgstr ""
 
@@ -3768,47 +4038,55 @@ msgstr ""
 msgid "Send To Mail"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1219
+#: includes/admin/include/class.template-manager.php:352
+msgid "Set Default"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:42
+msgid "Set featured image"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1272
 msgid "Set the background color of the notification."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1235
+#: includes/admin/include/admin_fields.php:1288
 msgid "Set the content color of the notification."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1243
+#: includes/admin/include/admin_fields.php:1296
 msgid "Set the cross icon color of the notification."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1227
+#: includes/admin/include/admin_fields.php:1280
 msgid "Set the heading color of the notification."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:923
+#: includes/admin/include/admin_fields.php:969
 msgid "Set the image position of the notification."
 msgstr ""
 
-#: includes/helper-function.php:657 includes/helper-function.php:675
+#: includes/helper-function.php:704 includes/helper-function.php:722
 msgid "Set the initial stock amount from"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:995
+#: includes/admin/include/admin_fields.php:1043
 msgid "Set the interval time between notifications."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1028
+#: includes/admin/include/admin_fields.php:1077
 msgid "Set the number of notifications to display."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1301
+#: includes/admin/include/admin_fields.php:1405
 msgid "Set the number of products to load in Elementor Addons"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:909
+#: includes/admin/include/admin_fields.php:954
 msgid "Set the position of the Sales Notification Position on frontend."
 msgstr ""
 
-#: includes/base.php:266 includes/admin/admin-init.php:96
+#: includes/base.php:275 includes/admin/admin-init.php:96
 #: includes/admin/admin-init.php:97
 msgid "Settings"
 msgstr ""
@@ -3819,9 +4097,40 @@ msgstr ""
 msgid "Seven"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1092
-#: includes/admin/include/admin_fields.php:1148
+#: includes/admin/include/admin_fields.php:1141
+#: includes/admin/include/admin_fields.php:1198
 msgid "shake"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-shipping.php:13
+msgid "Ship to a different address?"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:56
+msgid "Shipping"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/cart-shipping.php:48
+msgid "Shipping costs are calculated during checkout."
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-checkout.php:118
+msgid "Shipping Method"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/cart-shipping.php:40
+msgid "Shipping options will be updated during checkout."
+msgstr ""
+
+#. $s shipping destination.
+#: includes/modules/shopify-like-checkout/templates/cart-shipping.php:37
+#, php-format
+msgid "Shipping to %s."
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:172
+#: includes/admin/include/class.template-manager.php:195
+msgid "Shop"
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:471
@@ -3830,15 +4139,19 @@ msgstr ""
 msgid "Shop now"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:799
+#: includes/admin/include/admin_fields.php:833
 msgid "Shop Page"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1397
+#: includes/admin/include/admin_fields.php:1306
+msgid "Shopify Style Checkout"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1501
 msgid "Short Description"
 msgstr ""
 
-#: classes/class.default_data.php:209
+#: classes/class.default_data.php:232
 msgid "Short description dose not set this product."
 msgstr ""
 
@@ -3883,11 +4196,11 @@ msgstr ""
 msgid "Show Result Count"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1040
+#: includes/admin/include/admin_fields.php:1089
 msgid "Show/Display all products from each order"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1280
+#: includes/admin/include/admin_fields.php:1376
 msgid "Side Mini Cart"
 msgstr ""
 
@@ -3897,15 +4210,20 @@ msgid ""
 "items, and news in your inbox."
 msgstr ""
 
+#: includes/admin/include/class.template-manager.php:178
+#: includes/admin/include/class.template-manager.php:203
+msgid "Single"
+msgstr ""
+
 #: includes/addons/wl_category_grid.php:69
 msgid "Single Category"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1263
+#: includes/admin/include/admin_fields.php:1359
 msgid "Single Product Ajax Add To Cart"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:116
+#: includes/admin/include/admin_fields.php:105
 msgid "Single Product Template"
 msgstr ""
 
@@ -3920,39 +4238,39 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: classes/class.default_data.php:302
+#: classes/class.default_data.php:325
 msgid "SKU:"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1122
+#: includes/admin/include/admin_fields.php:1171
 msgid "slideInDown"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1123
+#: includes/admin/include/admin_fields.php:1172
 msgid "slideInLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1124
+#: includes/admin/include/admin_fields.php:1173
 msgid "slideInRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1121
+#: includes/admin/include/admin_fields.php:1170
 msgid "slideInUp"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1178
+#: includes/admin/include/admin_fields.php:1228
 msgid "slideOutDown"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1179
+#: includes/admin/include/admin_fields.php:1229
 msgid "slideOutLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1180
+#: includes/admin/include/admin_fields.php:1230
 msgid "slideOutRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1177
+#: includes/admin/include/admin_fields.php:1227
 msgid "slideOutUp"
 msgstr ""
 
@@ -4023,13 +4341,27 @@ msgstr ""
 msgid "Slider Option"
 msgstr ""
 
-#: includes/helper-function.php:670
+#: includes/helper-function.php:717
 msgid "Sold"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:484
+#: includes/admin/include/class.template-manager.php:559
+#: includes/admin/include/class.template-manager.php:597
+#: includes/admin/include/class.template-manager.php:667
+msgid "Some thing is worng !"
 msgstr ""
 
 #: includes/addons/wb_product_suggest_price.php:179
 #: includes/addons/wb_product_suggest_price.php:180
 msgid "Something is wrong! try again"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/payment.php:21
+msgid ""
+"Sorry, it seems that there are no available payment methods for your state. "
+"Please contact us if you require assistance or wish to make alternate "
+"arrangements."
 msgstr ""
 
 #: includes/admin/include/template-library.php:388
@@ -4043,23 +4375,23 @@ msgstr ""
 msgid "Sort By"
 msgstr ""
 
-#: includes/helper-function.php:540
+#: includes/helper-function.php:587
 msgid "Sort by average rating"
 msgstr ""
 
-#: includes/helper-function.php:541
+#: includes/helper-function.php:588
 msgid "Sort by latest"
 msgstr ""
 
-#: includes/helper-function.php:539
+#: includes/helper-function.php:586
 msgid "Sort by popularity"
 msgstr ""
 
-#: includes/helper-function.php:543
+#: includes/helper-function.php:590
 msgid "Sort by price: high to low"
 msgstr ""
 
-#: includes/helper-function.php:542
+#: includes/helper-function.php:589
 msgid "Sort by price: low to high"
 msgstr ""
 
@@ -4073,11 +4405,11 @@ msgstr ""
 msgid "Spacing"
 msgstr ""
 
-#: includes/helper-function.php:379
+#: includes/helper-function.php:426
 msgid "span"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:274
+#: includes/admin/include/admin_fields.php:296
 msgid "Special Day Offer"
 msgstr ""
 
@@ -4093,15 +4425,15 @@ msgstr ""
 msgid "Start from $100"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1272
+#: includes/admin/include/admin_fields.php:1368
 msgid "Sticky Add to Cart on Single Product page"
 msgstr ""
 
-#: classes/class.default_data.php:349
+#: classes/class.default_data.php:373
 msgid "Stock availability does not exist this product."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:747
+#: includes/admin/include/admin_fields.php:769
 msgid "Stock Progress Bar"
 msgstr ""
 
@@ -4109,7 +4441,7 @@ msgstr ""
 msgid "Store Feature"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:323
+#: includes/admin/include/admin_fields.php:345
 msgid "Store Features"
 msgstr ""
 
@@ -4128,8 +4460,8 @@ msgstr ""
 #: includes/addons/wb_customer_review.php:46
 #: includes/addons/wb_product_stock.php:40 includes/addons/product_tabs.php:854
 #: includes/addons/add_banner.php:50 includes/addons/add_banner.php:139
-#: includes/admin/include/admin_fields.php:62
-#: includes/admin/include/admin_fields.php:1192
+#: includes/admin/include/admin_fields.php:57
+#: includes/admin/include/admin_fields.php:1243
 msgid "Style"
 msgstr ""
 
@@ -4207,6 +4539,10 @@ msgstr ""
 msgid "Subtitle"
 msgstr ""
 
+#: includes/modules/shopify-like-checkout/templates/review-order.php:12
+msgid "Subtotal"
+msgstr ""
+
 #: includes/addons/wb_product_suggest_price.php:165
 msgid "Success Message"
 msgstr ""
@@ -4214,7 +4550,7 @@ msgstr ""
 #: includes/addons/wb_product_suggest_price.php:43
 #: includes/addons/wb_product_suggest_price.php:63
 #: includes/addons/wb_product_suggest_price.php:64
-#: includes/admin/include/admin_fields.php:477
+#: includes/admin/include/admin_fields.php:499
 msgid "Suggest Price"
 msgstr ""
 
@@ -4222,8 +4558,12 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1093
-#: includes/admin/include/admin_fields.php:1149
+#: includes/admin/include/class.extension-manager.php:76
+msgid "Swatchly"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1142
+#: includes/admin/include/admin_fields.php:1199
 msgid "swing"
 msgstr ""
 
@@ -4265,25 +4605,70 @@ msgstr ""
 msgid "Tablet Resolution"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1094
-#: includes/admin/include/admin_fields.php:1150
+#: includes/admin/include/admin_fields.php:1143
+#: includes/admin/include/admin_fields.php:1200
 msgid "tada"
 msgstr ""
 
-#: classes/class.default_data.php:308
+#: classes/class.default_data.php:331
 msgid "Tag:"
 msgid_plural "Tags:"
 msgstr[0] ""
 msgstr[1] ""
+
+#: includes/admin/include/class.template_cpt.php:25
+#: includes/admin/include/class.template_cpt.php:26
+msgid "Template"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:27
+msgid "Template Archives"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:28
+msgid "Template Attributes"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:64
+#: includes/admin/include/class.template-manager.php:65
+#: includes/admin/include/class.template_cpt.php:53
+msgid "Template Builder"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:660
+msgid "Template has been imported"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:460
+msgid "Template has been inserted"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:524
+#: includes/admin/include/class.template-manager.php:589
+msgid "Template has been updated"
+msgstr ""
 
 #: includes/admin/include/template-library.php:65
 #: includes/admin/include/template-library.php:66
 msgid "Template Library"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1529
+#: includes/admin/include/class.template-manager.php:354
+msgid "Template Settings"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:30
+#: includes/admin/include/admin_fields.php:1633
 #: includes/admin/include/templates_list.php:33
 msgid "Templates"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:47
+msgid "Templates list"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:48
+msgid "Templates list navigation"
 msgstr ""
 
 #: includes/addons/wl_testimonial.php:201
@@ -4293,7 +4678,7 @@ msgid "Ten"
 msgstr ""
 
 #: includes/addons/wl_testimonial.php:41
-#: includes/admin/include/admin_fields.php:316
+#: includes/admin/include/admin_fields.php:338
 msgid "Testimonial"
 msgstr ""
 
@@ -4322,7 +4707,7 @@ msgstr ""
 msgid "Textarea"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:707
+#: includes/admin/include/admin_fields.php:729
 msgid "Thank You Cus.. Address"
 msgstr ""
 
@@ -4331,15 +4716,15 @@ msgstr ""
 msgid "Thank you for contacting with us"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:699
+#: includes/admin/include/admin_fields.php:721
 msgid "Thank You Order"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:715
+#: includes/admin/include/admin_fields.php:737
 msgid "Thank You Order Details"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:172
+#: includes/admin/include/admin_fields.php:194
 msgid "Thank You Page Template"
 msgstr ""
 
@@ -4367,6 +4752,12 @@ msgstr ""
 msgid "Theme Activated"
 msgstr ""
 
+#: includes/modules/shopify-like-checkout/templates/cart-shipping.php:53
+msgid ""
+"There are no shipping options available. Please ensure that your address has "
+"been entered correctly, or contact us if you need any help."
+msgstr ""
+
 #: includes/addons/wl_testimonial.php:194
 #: includes/addons/wb_customer_review.php:182
 #: includes/addons/wl_category_grid.php:191
@@ -4386,11 +4777,11 @@ msgstr ""
 msgid "Thumbnails Position"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:994
+#: includes/admin/include/admin_fields.php:1042
 msgid "Time Interval"
 msgstr ""
 
-#: includes/helper-function.php:726 includes/addons/wl_faq.php:64
+#: includes/helper-function.php:773 includes/addons/wl_faq.php:64
 #: includes/addons/wl_faq.php:338
 #: includes/addons/wl_product_horizontal_filter.php:193
 #: includes/addons/wl_product_horizontal_filter.php:366
@@ -4412,7 +4803,7 @@ msgstr ""
 #: includes/addons/wb_image_marker.php:300 includes/addons/product_tabs.php:165
 #: includes/addons/product_tabs.php:942 includes/addons/add_banner.php:147
 #: includes/addons/wl_category_grid.php:539
-#: includes/admin/include/admin_fields.php:1334
+#: includes/admin/include/admin_fields.php:1438
 msgid "Title"
 msgstr ""
 
@@ -4428,7 +4819,7 @@ msgid "Title Color"
 msgstr ""
 
 #: includes/addons/product_tabs.php:988 includes/addons/product_tabs.php:1070
-#: includes/admin/include/admin_fields.php:1339
+#: includes/admin/include/admin_fields.php:1443
 msgid "Title color"
 msgstr ""
 
@@ -4437,7 +4828,7 @@ msgstr ""
 msgid "Title Hover Color"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1346
+#: includes/admin/include/admin_fields.php:1450
 msgid "Title hover color"
 msgstr ""
 
@@ -4454,7 +4845,7 @@ msgstr ""
 msgid "to"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1451
+#: includes/admin/include/admin_fields.php:1555
 msgid "Tool tip color"
 msgstr ""
 
@@ -4465,11 +4856,11 @@ msgstr ""
 msgid "Top"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:913
+#: includes/admin/include/admin_fields.php:958
 msgid "Top Left"
 msgstr ""
 
-#: includes/helper-function.php:732
+#: includes/helper-function.php:779
 msgid "Top Rated"
 msgstr ""
 
@@ -4479,18 +4870,27 @@ msgstr ""
 msgid "Top Rated Products"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:914
+#: includes/admin/include/admin_fields.php:959
 msgid "Top Right"
 msgstr ""
 
-#: includes/helper-function.php:731
+#: includes/helper-function.php:778
 msgid "Top Seller"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/review-order.php:58
+msgid "Total"
 msgstr ""
 
 #: includes/addons/wl_testimonial.php:193
 #: includes/addons/wb_customer_review.php:181
 #: includes/addons/wl_category_grid.php:190
 msgid "Two"
+msgstr ""
+
+#: includes/admin/include/class.template-manager.php:86
+#: includes/admin/include/class.template-manager.php:351
+msgid "Type"
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:101
@@ -4564,20 +4964,41 @@ msgstr ""
 msgid "Typography"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1319
+#: includes/admin/include/admin_fields.php:1423
 msgid "Universal layout style options"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:239
+#: includes/admin/include/admin_fields.php:261
 msgid "Universal Product"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:770
+#: includes/admin/include/class.template_cpt.php:35
+msgid "Update Template"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1329
+msgid "Upload"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:46
+msgid "Uploaded to this Template"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:792
 msgid "Upsell Pro..( Custom )"
 msgstr ""
 
 #: includes/addons/wb_product_upsell.php:39
 msgid "Upsells"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:44
+msgid "Use as featured image"
+msgstr ""
+
+#: includes/modules/shopify-like-checkout/templates/form-login.php:24
+#: includes/modules/shopify-like-checkout/templates/form-login.php:25
+msgid "Username or email"
 msgstr ""
 
 #: includes/addons/special_day_offer.php:227
@@ -4610,6 +5031,14 @@ msgstr ""
 msgid "Video Tutorial"
 msgstr ""
 
+#: includes/admin/include/class.template_cpt.php:36
+msgid "View Template"
+msgstr ""
+
+#: includes/admin/include/class.template_cpt.php:37
+msgid "View Templates"
+msgstr ""
+
 #: includes/admin/templates/dashboard-welcome.php:31
 msgid ""
 "We create videos to make our customers comprehend the product quickly. Using "
@@ -4635,16 +5064,16 @@ msgstr ""
 msgid "When the product tab is off, Then working slider."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:944
+#: includes/admin/include/admin_fields.php:990
 msgid "When to start notification load duration."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1588
-#: includes/admin/include/class.extension-manager.php:76
+#: includes/admin/include/admin_fields.php:1692
+#: includes/admin/include/class.extension-manager.php:81
 msgid "Whols"
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:108
+#: includes/admin/include/class.extension-manager.php:113
 msgid ""
 "Whols is an outstanding WordPress plugin for WooCommerce that allows store "
 "owners to set wholesale prices for the products of their online stores. This "
@@ -4655,18 +5084,18 @@ msgid ""
 "manually or automatically."
 msgstr ""
 
-#: includes/admin/include/class.extension-manager.php:105
+#: includes/admin/include/class.extension-manager.php:110
 msgid "Whols Pro – WooCommerce Wholesale Prices"
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:429
 #: includes/addons/wl_onepage_slider.php:503
 #: includes/addons/special_day_offer.php:173
-#: includes/admin/include/admin_fields.php:1200
+#: includes/admin/include/admin_fields.php:1251
 msgid "Width"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1209
+#: includes/admin/include/admin_fields.php:1261
 msgid "Width for mobile"
 msgstr ""
 
@@ -4675,7 +5104,7 @@ msgstr ""
 msgid "WishSuite"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1558
+#: includes/admin/include/admin_fields.php:1662
 msgid "WishSuite Table"
 msgstr ""
 
@@ -4732,7 +5161,7 @@ msgid "WL: One page slider"
 msgstr ""
 
 #: includes/addons/product_accordion.php:14
-#: includes/admin/include/admin_fields.php:260
+#: includes/admin/include/admin_fields.php:282
 msgid "WL: Product Accordion"
 msgstr ""
 
@@ -4745,7 +5174,7 @@ msgid "WL: Product Archive Layout (Default)"
 msgstr ""
 
 #: includes/addons/product_curvy.php:14
-#: includes/admin/include/admin_fields.php:246
+#: includes/admin/include/admin_fields.php:268
 msgid "WL: Product Curvy"
 msgstr ""
 
@@ -4770,7 +5199,7 @@ msgid "WL: Product Image"
 msgstr ""
 
 #: includes/addons/product_image_accordion.php:14
-#: includes/admin/include/admin_fields.php:253
+#: includes/admin/include/admin_fields.php:275
 msgid "WL: Product Image Accordion"
 msgstr ""
 
@@ -4846,17 +5275,19 @@ msgstr ""
 msgid "WL: WishSuite Table"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1095
-#: includes/admin/include/admin_fields.php:1151
+#: includes/admin/include/admin_fields.php:1144
+#: includes/admin/include/admin_fields.php:1201
 msgid "wobble"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:38
+#: includes/admin/include/admin_fields.php:39
 msgid "WooCommerce Template"
 msgstr ""
 
-#: includes/base.php:185 includes/admin/admin-init.php:85
-#: includes/admin/admin-init.php:86
+#: includes/base.php:194 includes/admin/admin-init.php:85
+#: includes/admin/admin-init.php:86 includes/admin/include/admin_fields.php:112
+#: includes/admin/include/admin_fields.php:133
+#: includes/admin/include/admin_fields.php:154
 msgid "WooLentor"
 msgstr ""
 
@@ -4891,6 +5322,10 @@ msgstr ""
 msgid "WooLentor Module"
 msgstr ""
 
+#: includes/admin/include/class.template_cpt.php:54
+msgid "WooLentor Template"
+msgstr ""
+
 #: includes/admin/templates/dashboard-sidebar.php:31
 msgid "Woolentor trustpilot rating"
 msgstr ""
@@ -4920,6 +5355,10 @@ msgstr ""
 msgid "Y Position"
 msgstr ""
 
+#: includes/admin/include/class.template-manager.php:127
+msgid "YES"
+msgstr ""
+
 #: includes/addons/wl_faq.php:109 includes/addons/wl_faq.php:188
 #: includes/addons/wl_faq.php:201 includes/addons/wl_testimonial.php:213
 #: includes/addons/wl_testimonial.php:329
@@ -4928,6 +5367,7 @@ msgstr ""
 #: includes/addons/wl_category_grid.php:149
 #: includes/addons/wl_category_grid.php:210
 #: includes/addons/wl_category_grid.php:296
+#: includes/admin/include/class.template-manager.php:384
 msgid "Yes"
 msgstr ""
 
@@ -4935,15 +5375,23 @@ msgstr ""
 msgid "You are not permitted to import the template."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:791
+#: includes/admin/include/admin_fields.php:1338
+msgid "You can choose menu for shopify style checkout page."
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:825
 msgid "You can enable / disable rename label from here."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:879
+#: includes/admin/include/admin_fields.php:922
 msgid "You can enable / disable sales notification from here."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1543
+#: includes/admin/include/admin_fields.php:1317
+msgid "You can enable / disable shopify style checkout page from here."
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1647
 msgid "You can enable duplicator for individual post."
 msgstr ""
 
@@ -4952,24 +5400,24 @@ msgstr ""
 msgid "You can enable or disable all options by one click."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:96
+#: includes/admin/include/admin_fields.php:85
 msgid "You can enable/disable template builder from here."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1201
-#: includes/admin/include/admin_fields.php:1210
+#: includes/admin/include/admin_fields.php:1252
+#: includes/admin/include/admin_fields.php:1262
 msgid "You can handle the notificaton width."
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:104
+#: includes/admin/include/admin_fields.php:93
 msgid "You can handle the product limit for the Shop page"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:137
+#: includes/admin/include/admin_fields.php:148
 msgid "You can select a custom template for the Product Archive page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:117
+#: includes/admin/include/admin_fields.php:106
 msgid "You can select a custom template for the product details page layout"
 msgstr ""
 
@@ -4977,55 +5425,59 @@ msgstr ""
 msgid "You can select a custom template for the Shop page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:147
+#: includes/admin/include/admin_fields.php:169
 msgid "You can select a template for the Cart page layout"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:160
+#: includes/admin/include/admin_fields.php:182
 msgid "You can select a template for the Checkout page layout"
+msgstr ""
+
+#: includes/admin/include/admin_fields.php:1326
+msgid "You can upload your logo for shopify style checkout page from here."
 msgstr ""
 
 #: includes/addons/wl_onepage_slider.php:480
 msgid "Zippers cotton jogger"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1125
+#: includes/admin/include/admin_fields.php:1174
 msgid "zoomIn"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1126
+#: includes/admin/include/admin_fields.php:1175
 msgid "zoomInDown"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1127
+#: includes/admin/include/admin_fields.php:1176
 msgid "zoomInLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1128
+#: includes/admin/include/admin_fields.php:1177
 msgid "zoomInRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1129
+#: includes/admin/include/admin_fields.php:1178
 msgid "zoomInUp"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1181
+#: includes/admin/include/admin_fields.php:1231
 msgid "zoomOut"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1182
+#: includes/admin/include/admin_fields.php:1232
 msgid "zoomOutDown"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1183
+#: includes/admin/include/admin_fields.php:1233
 msgid "zoomOutLeft"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1184
+#: includes/admin/include/admin_fields.php:1234
 msgid "zoomOutRight"
 msgstr ""
 
-#: includes/admin/include/admin_fields.php:1185
+#: includes/admin/include/admin_fields.php:1235
 msgid "zoomOutUp"
 msgstr ""
 

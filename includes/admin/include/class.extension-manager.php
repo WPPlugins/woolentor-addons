@@ -70,6 +70,11 @@ class Woolentor_Extension_Manager{
 	    			'location'	=> 'ever-compare.php',
 	    			'name'		=> esc_html__( 'EverCompare', 'woolentor' )
 	    		),
+				array(
+	    			'slug'		=> 'swatchly',
+	    			'location'	=> 'swatchly.php',
+	    			'name'		=> esc_html__( 'Swatchly', 'woolentor' )
+	    		),
 	    		array(
 	    			'slug'		=> 'whols',
 	    			'location'	=> 'whols.php',
