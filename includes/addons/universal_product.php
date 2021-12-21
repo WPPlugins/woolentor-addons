@@ -73,6 +73,19 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             );
 
             $this->add_control(
+                'same_height_box',
+                [
+                    'label'         => __( 'Same Height Box ?', 'woolentor' ),
+                    'type'          => Controls_Manager::SWITCHER,
+                    'label_on'      => __( 'Yes', 'woolentor' ),
+                    'label_off'     => __( 'No', 'woolentor' ),
+                    'return_value'  => 'yes',
+                    'default'       => 'no',
+                ]
+            );
+
+
+            $this->add_control(
                 'woolentor_product_grid_column',
                 [
                     'label' => esc_html__( 'Columns', 'woolentor' ),
@@ -2055,6 +2068,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         $order              = $this->get_settings_for_display('order');
         $tabuniqid          = $this->get_id();
         $columns            = $this->get_settings_for_display('woolentor_product_grid_column');
+        $same_height_box    = $this->get_settings_for_display('same_height_box');
 
         // Query Argument
         $query_args = array(
@@ -2260,7 +2274,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             <?php }; ?>
 
             <?php if( is_array( $product_cats ) && (count( $product_cats ) > 0) && ( $settings['product_layout_style'] == 'tab' ) ): ?>
-                <div class="ht-products woocommerce">
+                <div class="<?php echo $same_height_box == 'yes' ? 'woolentor-product-same-height' : ''; ?> ht-products woocommerce">
                     
                     <?php
                     $z=0;
@@ -2476,7 +2490,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
             <?php else: ?>
                 <?php if( $settings['product_layout_style'] == 'slider' ){ echo '<div class="ht-row">'; } ?>
-                    <div class="ht-products woocommerce <?php if( $settings['product_layout_style'] == 'slider' ){ echo esc_attr( 'product-slider' ); } else{ echo 'ht-row'; } ?>" dir="<?php echo $direction; ?>" data-settings='<?php if( $settings['product_layout_style'] == 'slider' ){ echo wp_json_encode( $slider_settings ); } ?>'>
+                    <div class="<?php echo $same_height_box == 'yes' ? 'woolentor-product-same-height' : ''; ?> ht-products woocommerce <?php if( $settings['product_layout_style'] == 'slider' ){ echo esc_attr( 'product-slider' ); } else{ echo 'ht-row'; } ?>" dir="<?php echo $direction; ?>" data-settings='<?php if( $settings['product_layout_style'] == 'slider' ){ echo wp_json_encode( $slider_settings ); } ?>'>
 
                         <?php
                             if( $products->have_posts() ):

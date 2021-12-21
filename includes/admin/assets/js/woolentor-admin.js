@@ -320,7 +320,7 @@
                     section : $section,
                     fileds  : $field_keys,
                     action  : 'woolentor_save_opt_data',
-                    data    : $option_form.serializeJSON()
+                    data    : $(this).closest('.woolentor-module-setting-popup-content').find('form.woolentor-module-setting-data > div:not(.woolentor-repeater-hidden) :input').serializeJSON()
                 },
                 beforeSend: function(){
                     $savebtn.text( WOOLENTOR_ADMIN.message.loading ).addClass('updating-message');
@@ -367,7 +367,81 @@
         WooLentorOnChangeField('.woolentor-module-setting-popup-content .radio', 'radio', '.notification_fake', 'fakes' );
         WooLentorOnChangeField('.woolentor-module-setting-popup-content .radio', 'radio', '.notification_real', 'actual' );
 
+        // Repeater Field
+        woolentor_repeater_field();
+        
+
     }
+
+    /* Repeater Item control */
+    function woolentor_repeater_field(){
+        
+        /* Add field */
+        $('.woolentor-repeater-item-add').on('click',function(e){
+            e.preventDefault();
+
+            var $this       = $(this),
+                $hidden     =  $this.prev('.woolentor-repeater-hidden').clone(true),
+                $itemCount  = $('.woolentor-option-repeater-item:not(.woolentor-repeater-hidden)').length;
+            
+            $hidden.attr('data-id', $itemCount );
+            $('.woolentor-option-repeater-item-area .woolentor-option-repeater-item').siblings().removeClass('woolentor_active_repeater');
+            $hidden.removeClass('woolentor-repeater-hidden').addClass('woolentor_active_repeater');
+            $hidden.insertAfter( '.woolentor-option-repeater-item-area div.woolentor-option-repeater-item:last' );
+
+            // Enable Button
+            $('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+
+            return false;
+
+        });
+
+        // Hide Show Manage
+        $('.woolentor-option-repeater-item').on('click', '.woolentor-option-repeater-tools', function(){
+            const $this = $(this),
+                $parentItem = $this.parent();
+            if( $parentItem.hasClass('woolentor_active_repeater') ) {
+                $parentItem.removeClass('woolentor_active_repeater');
+            } else {
+                $parentItem.addClass('woolentor_active_repeater').siblings().removeClass('woolentor_active_repeater');
+            }
+        });
+
+        // Remove Element
+        $( '.woolentor-option-repeater-item-remove' ).on('click', function( event ) {
+            $(this).parents('.woolentor-option-repeater-item').remove();
+            // ID Reorder
+            $('.woolentor-option-repeater-item:not(.woolentor-repeater-hidden)').each( function( index ) {
+                $(this).attr('data-id', index );
+            });
+
+            // If delete all item then insert empty item
+            if( $('.woolentor-option-repeater-item').length == 1 ){
+                var emptyHtml = $('<div class="woolentor-option-repeater-item-area"><div class="woolentor-option-repeater-item" style="margin:0;height:0;">&nbsp;</div></div>');
+                emptyHtml.insertAfter('.woolentor-repeater-heading');
+            }
+
+            // Enable Button
+            $('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+
+            return false;
+        });
+
+        // Initiate sortable Field
+        if( $( ".woolentor-option-repeater-item-area" ).length > 0 ){
+            $( ".woolentor-option-repeater-item-area" ).sortable({
+                axis: 'y',
+                connectWith: ".woolentor-option-repeater-item",
+                handle: ".woolentor-option-repeater-tools",
+                placeholder: "widget-placeholder",
+                update: function( event, ui ) {
+                    $('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+                }
+            });
+        }
+
+    }
+    woolentor_repeater_field();
 
     // Extension Tabs
     woolentor_admin_tabs( $(".woolentor-admin-tabs"), '.woolentor-admin-tab-pane' );

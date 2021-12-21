@@ -31,12 +31,14 @@ class Woolentor_Admin_Fields_Manager {
         wp_enqueue_style( 'wp-color-picker' );
         wp_enqueue_media();
         wp_enqueue_script( 'wp-color-picker' );
+        wp_enqueue_script( 'jquery-ui-sortable' );
         wp_enqueue_script( 'jquery' );
     }
 
     public function add_field( $option, $section ){
 
         $name       = isset( $option['option_id'] ) ? $option['option_id'] : $option['name'];
+        $value      = isset( $option['value'] ) ? $option['value'] : '';
         $type       = isset( $option['type'] ) ? $option['type'] : 'text';
         $label      = isset( $option['label'] ) ? $option['label'] : '';
         $preview    = isset( $option['preview'] ) ? $option['preview'] : '';
@@ -45,6 +47,7 @@ class Woolentor_Admin_Fields_Manager {
         $require_settings  = isset( $option['require_settings'] ) ? $option['require_settings'] : '';
         $setting_fields    = isset( $option['setting_fields'] ) ? $option['setting_fields'] : '';
         $is_pro            = isset( $option['is_pro'] ) ? $option['is_pro'] : '';
+        $fields            = isset( $option['fields'] ) ? $option['fields'] : [];
         $callback          = isset( $option['callback'] ) ? $option['callback'] : [ $this, 'callback_' . $type ];
 
         $args = array(
@@ -52,6 +55,8 @@ class Woolentor_Admin_Fields_Manager {
             'class'             => isset( $option['class'] ) ? $option['class'] : $name,
             'desc'              => isset( $option['desc'] ) ? $option['desc'] : '',
             'name'              => $label,
+            'value'             => $value,
+            'title_field'       => isset( $option['title_field'] ) ? $option['title_field'] : '',
             'section'           => $section,
             'size'              => isset( $option['size'] ) ? $option['size'] : null,
             'options'           => isset( $option['options'] ) ? $option['options'] : '',
@@ -63,6 +68,7 @@ class Woolentor_Admin_Fields_Manager {
             'max'               => isset( $option['max'] ) ? $option['max'] : '',
             'step'              => isset( $option['step'] ) ? $option['step'] : '',
             'headding'          => isset( $option['headding'] ) ? $option['headding'] : '',
+            'fields'            => $fields,
             'additional_info'   => [
                 'preview'           => $preview,
                 'documentation'     => $documentation,
@@ -132,7 +138,7 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_text( $args ) {
 
-        $value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value       = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
         $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
         $type        = isset( $args['type'] ) ? $args['type'] : 'text';
         $placeholder = empty( $args['placeholder'] ) ? '' : ' placeholder="' . $args['placeholder'] . '"';
@@ -165,7 +171,7 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_image_upload( $args ) {
 
-        $value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value       = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
         $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
         $id          = $args['section']  . '[' . $args['id'] . ']';
 
@@ -241,13 +247,82 @@ class Woolentor_Admin_Fields_Manager {
     }
 
     /**
+     * Displays a repeater field for a settings field
+     *
+     * @param array $args settings field args
+    */
+    public function callback_repeater( $args ) {
+
+        $values = $this->get_option( $args['id'], $args['section'], $args['std'] );
+        echo '<div class="woolentor-admin-option woolentor-repeater-heading">';
+            echo $this->get_field_title( $args );
+            echo $this->get_field_description( $args );
+        echo '</div>';
+        $number = 0;
+        if ( ! empty( $values ) && is_array( $values ) ) {        
+            echo '<div class="woolentor-option-repeater-item-area">';
+                foreach( $values as $key => $value ){
+                    echo '<div class="woolentor-option-repeater-item" data-id="'.esc_attr( $number ).'">';
+
+                    $title_field = isset( $values[$key][$args['title_field']] ) ? $values[$key][$args['title_field']] : '';
+                    ?>
+                        <div class="woolentor-option-repeater-tools">
+                            <div class="woolentor-option-repeater-item-title">
+                                <?php echo esc_html( $title_field ); ?>
+                            </div>
+                            <div class="woolentor-option-repeater-item-remove">
+                                <span class="dashicon dashicons dashicons-no-alt">&nbsp;</span>
+                            </div>
+                        </div>
+                        <div class="woolentor-option-repeater-fields">
+                            <?php
+                                foreach ( $args['fields'] as $field ) {
+                                    $field['option_id'] = '['.$args['id'].'][]['.$field['name'].']';
+                                    $field['value']     = ( isset( $field['name'] ) && isset( $values[$key][$field['name']] ) ) ? $values[$key][$field['name']] : '';
+                                    $this->add_field( $field, $args['section'] );
+                                }
+                            ?>
+                        </div>
+                    <?php
+                    echo '</div>';
+                    $number++;
+                }
+            echo '</div>';
+        }else{
+            echo '<div class="woolentor-option-repeater-item-area"><div class="woolentor-option-repeater-item" style="margin:0;height:0;">&nbsp;</div></div>';
+        }
+
+        echo '<div class="woolentor-option-repeater-item woolentor-repeater-hidden">';
+        ?>
+            <div class="woolentor-option-repeater-tools">
+                <div class="woolentor-option-repeater-item-title">&nbsp;</div>
+                <div class="woolentor-option-repeater-item-remove">
+                    <span class="dashicon dashicons dashicons-no-alt">&nbsp;</span>
+                </div>
+            </div>
+            <div class="woolentor-option-repeater-fields">
+                <?php 
+                    foreach( $args['fields'] as $field ){
+                        $field['option_id'] = '['.$args['id'].'][]['.$field['name'].']';
+                        $this->add_field( $field, $args['section'] );
+                    }
+                ?>
+            </div>
+        <?php
+        echo '</div>';
+        echo '<button type="button" class="woolentor-repeater-item-add woolentor-admin-btn-primary"><span class="dashicon dashicons dashicons-plus-alt2"></span>'.esc_html__('Add Item','woolentor').'</button>';
+
+
+    }
+
+    /**
      * Displays a checkbox for a settings field
      *
      * @param array   $args settings field args
      */
     public function callback_element( $args ) {
 
-        $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
         
         $checked = checked( $value, 'on', false );
         $switch_id = esc_attr('data-switch-id=element');
@@ -296,7 +371,8 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_number( $args ) {
 
-        $value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+
         $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
         $type        = isset( $args['type'] ) ? $args['type'] : 'number';
         $placeholder = empty( $args['placeholder'] ) ? '' : ' placeholder="' . $args['placeholder'] . '"';
@@ -334,7 +410,7 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_checkbox( $args ) {
 
-        $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 
         $checked = checked( $value, 'on', false );
         $data_atr = '';
@@ -366,7 +442,7 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_radio( $args ) {
 
-        $value = $this->get_option( $args['id'], $args['section'], $args['std'] );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? $args['value'] : $this->get_option( $args['id'], $args['section'], $args['std'] );
 
         $data_atr = $disabled = '';
         if( $args['additional_info']['is_pro'] === true ){
@@ -403,7 +479,7 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_select( $args ) {
 
-        $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
         $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
 
         $data_atr = $disabled = '';
@@ -438,7 +514,8 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_selectgroup( $args ) {
 
-        $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+
         $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
 
         $data_atr = $disabled = '';
@@ -484,7 +561,7 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_multiselect( $args ) {
 
-        $value = $this->get_option( $args['id'], $args['section'], $args['std'] );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? $args['value'] : $this->get_option( $args['id'], $args['section'], $args['std'] );
 
         $data_atr = $disabled = '';
         if( $args['additional_info']['is_pro'] === true ){
@@ -522,7 +599,8 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_color( $args ) {
 
-        $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+
         $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
 
         $data_atr = $disabled = '';
@@ -553,7 +631,7 @@ class Woolentor_Admin_Fields_Manager {
      */
     public function callback_dimensions( $args ) {
 
-        $value = $this->get_option( $args['id'], $args['section'], $args['std'] );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? $args['value'] : $this->get_option( $args['id'], $args['section'], $args['std'] );
 
         $data_atr = $disabled = '';
         if( $args['additional_info']['is_pro'] === true ){
@@ -584,6 +662,39 @@ class Woolentor_Admin_Fields_Manager {
             $html .= '</ul></div>';
 
         $html .= '</div>';
+
+        echo $html;
+    }
+
+    /**
+     * Displays a date picker field for a settings field
+     *
+     * @param array   $args settings field args
+     */
+    public function callback_date( $args ) {
+
+        $value       = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
+        $type        = isset( $args['type'] ) ? $args['type'] : 'text';
+        $placeholder = empty( $args['placeholder'] ) ? '' : ' placeholder="' . $args['placeholder'] . '"';
+
+        $data_atr = $disabled = '';
+        if( $args['additional_info']['is_pro'] === true ){
+            $disabled = esc_attr('disabled=true');
+            $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
+        }
+
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'">';
+            $html  .= '<div class="woolentor-admin-option-content">';
+                $html  .= $this->get_field_title( $args );
+                $html  .= $this->get_field_description( $args );
+            $html  .= '</div>';
+            $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
+                $html  .= '<div class="woolentor-admin-input">';
+                    $html  .= sprintf( '<input type="%1$s" class="%2$s-text woolentor-date-picker-field" id="%3$s[%4$s]" name="%4$s" value="%5$s" %6$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder );
+                $html  .= '</div>';
+            $html  .= '</div>';
+        $html  .= '</div>';
 
         echo $html;
     }
@@ -673,6 +784,17 @@ class Woolentor_Admin_Fields_Manager {
                     var self = $(this);
                     self.siblings('.woolentor-url').val('').change();
                     self.siblings('.woolentor_display').html('');
+                });
+
+                // Initiate sortable Field
+                $( ".woolentor-option-repeater-item-area" ).sortable({
+                    axis: 'y',
+                    connectWith: ".woolentor-option-repeater-item",
+                    handle: ".woolentor-option-repeater-tools",
+                    placeholder: "widget-placeholder",
+                    update: function( event, ui ) {
+                        $('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+                    }
                 });
 
             });

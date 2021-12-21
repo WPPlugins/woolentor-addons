@@ -3,11 +3,11 @@ Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.8.2
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-WooLentor is a Elementor Addons for WooCommerce Product.
+All-in-one solution to enhance your WooCommerce website including WooCommerce Elementor Addons, splendid features, and a WooCommerce builder for Elementor.
 
 == Description ==
 WooLentor is a WooCommerce Addons plugin for Elementor Page Builder. WooCommerce Builder is included in this plugin to build custom product page and archive pages.
@@ -324,6 +324,11 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 2.1.2 - Date: 2021-12-07 =
+* Added : Product box same height option in Universal product layout
+* Improved : Elelementor Widget register.
+* Solved : Logo dimension issue for shopify style checkout page.
 
 = Version: 2.1.1 - Date: 2021-11-29 =
 * Added : Template Builder option added from own post type.

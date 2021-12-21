@@ -386,7 +386,12 @@
   position: relative;
   overflow: hidden;
 }
-
+.woolentor-product-same-height.ht-products .ht-product .ht-product-inner{
+  height: 100%;
+}
+.woolentor-product-same-height.ht-products.product-slider .slick-list,.woolentor-product-same-height.ht-products.product-slider .slick-track,.woolentor-product-same-height.ht-products.product-slider .ht-product{
+	height: 100% !important;
+}
 .ht-products .ht-product .ht-product-inner .ht-product-countdown-wrap {
   position: absolute;
   left: 0;
@@ -4967,7 +4972,7 @@ div[class*="woolentor-single-select-drop"] .select2-results__option::before{
 /**
  * Thirdparty plugin support
  */
-.woocommerce-cart .woolentor-page-template .woocommerce {
+.woocommerce-cart .woolentor-page-template .woocommerce:not(.ht-row) {
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
         -ms-flex-flow: column;

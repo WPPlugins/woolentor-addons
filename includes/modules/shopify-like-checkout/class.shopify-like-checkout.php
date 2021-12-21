@@ -54,10 +54,17 @@ class Woolentor_Shopify_Like_Checkout extends \WC_Checkout{
             return;
         }
 
-        if ( apply_filters( 'wooLentor_wc_styles_dependency', true ) ) {
+        if ( apply_filters( 'woolentor_wc_styles_dependency', true ) ) {
+            
+            wp_dequeue_style( 'woocommerce-layout' );
+            wp_dequeue_style( 'woocommerce-smallscreen' );
+            wp_dequeue_style( 'woocommerce-general' );
+
+            //Over Confirm for Default style
             wp_deregister_style( 'woocommerce-layout' );
             wp_deregister_style( 'woocommerce-smallscreen' );
             wp_deregister_style( 'woocommerce-general' );
+
         }
 
         // Styles
@@ -73,6 +80,7 @@ class Woolentor_Shopify_Like_Checkout extends \WC_Checkout{
                 'nonce'    => wp_create_nonce('woolentor_slc_nonce') // Nonce for shopify like checkout
             )
         );
+        
     }
 
     /**

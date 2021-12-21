@@ -104,7 +104,7 @@
 }
 
 .woolentor-checkout__logo img{
-    width: 100%;
+    max-width: 100%;
 }
 
 .woolentor-checkout__breadcrumb {

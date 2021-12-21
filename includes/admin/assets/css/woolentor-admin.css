@@ -443,6 +443,70 @@
     font-size: 13px;
     text-transform: uppercase;
   }
+
+  /* For Repeater */
+  .woolentor-admin-option.woolentor-repeater-heading {
+    display: block !important;
+    text-align: left;
+    padding-bottom: 0 !important;
+}
+  .woolentor-option-repeater-item:not(.woolentor_active_repeater) .woolentor-option-repeater-fields, .woolentor-option-repeater-item.woolentor-repeater-hidden {
+    display: none;
+  }
+  .woolentor-option-repeater-item-area{
+    margin-right: 10px;
+  }
+  .woolentor-option-repeater-item {
+    margin-bottom: 10px;
+  }
+  .woolentor-option-repeater-item + .woolentor-option-repeater-item {
+    margin-top: 10px;
+  }
+  .woolentor-option-repeater-item .woolentor-option-repeater-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #d5dadf;
+    cursor: pointer;
+    background-color: #FFFFFF;
+  }
+  .woolentor-option-repeater-tools .woolentor-option-repeater-item-title {
+    margin-left: 10px;
+  }
+  .woolentor-option-repeater-item-remove {
+    width: 40px;
+    display: flex;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    border-left: 1px solid #d5dadf;
+  }
+  .woolentor-option-repeater-item-remove:hover{
+    color: rgb(230, 23, 23);
+  }
+  .woolentor-option-repeater-fields {
+    border: 1px solid #d5dadf;
+    padding: 10px;
+    border-top: 0;
+  }
+  button.woolentor-repeater-item-add {
+    padding: 5px 15px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 10px;
+    text-transform: uppercase;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    border: none;
+    border-radius: 3px;
+    transition: 0.4s;
+  }
+  button.woolentor-repeater-item-add:hover {
+    border-color: #0065cc;
+    background-color: #0065cc;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  }
   
   /* Icon List */
   @font-face {

@@ -653,6 +653,14 @@ class Woolentor_Admin_Fields {
                 ),
 
                 array(
+                    'name'  => 'wl_myaccount_navigationp',
+                    'label' => esc_html__( 'My Account Navigation', 'woolentor' ),
+                    'type'  => 'element',
+                    'default' => 'off',
+                    'is_pro' => true,
+                ),
+
+                array(
                     'name'  => 'wl_myaccount_dashboardp',
                     'label' => esc_html__( 'My Account Dashboard', 'woolentor' ),
                     'type'  => 'element',

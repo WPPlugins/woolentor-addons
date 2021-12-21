@@ -264,8 +264,7 @@ class Woolentor_Admin_Init{
 
         wp_send_json_success([
             'message' => esc_html__( 'Data Saved successfully!', 'woolentor' ),
-            'data' => $data,
-            'savedata' => get_option('woolentor_elements_tabs'),
+            'data'    => $data
         ]);
 
     }
