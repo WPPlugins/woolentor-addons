@@ -26,7 +26,7 @@ class Woolentor_Woo_Custom_Template_Layout{
 
         // Product details page
         add_filter( 'wc_get_template_part', array( $this, 'wl_get_product_page_template' ), 99, 3 );
-        add_filter( 'template_include', array( $this, 'wl_get_product_elementor_template' ), 100 );
+        add_filter( 'template_include', array( $this, 'wl_get_product_elementor_template' ), 999 );
         add_action( 'woolentor_woocommerce_product_content', array( $this, 'wl_get_product_content_elementor' ), 5 );
         add_action( 'woolentor_woocommerce_product_content', array( $this, 'wl_get_default_product_data' ), 10 );
 

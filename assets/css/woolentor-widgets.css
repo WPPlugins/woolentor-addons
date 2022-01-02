@@ -364,6 +364,10 @@
 .woocommerce div.product.mb-30 {
   margin-bottom: 30px;
 }
+li.woolentor-cart .button:before {
+  opacity: 1;
+  filter: inherit;
+}
 
 /*Product Wrap*/
 .ht-products {
@@ -1916,6 +1920,9 @@
 #htwlquick-viewmodal .htcloseqv:hover{
   color: red;
   background: transparent;
+}
+.woolentor-placeholder-remove{
+  display: none !important;
 }
 #htwlquick-viewmodal .htwl-modal-dialog {
   max-width: 960px;

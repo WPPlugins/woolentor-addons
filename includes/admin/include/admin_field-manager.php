@@ -304,6 +304,7 @@ class Woolentor_Admin_Fields_Manager {
                 <?php 
                     foreach( $args['fields'] as $field ){
                         $field['option_id'] = '['.$args['id'].'][]['.$field['name'].']';
+                        $field['field_class'] = 'woolentor-hidden';
                         $this->add_field( $field, $args['section'] );
                     }
                 ?>

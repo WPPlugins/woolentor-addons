@@ -3,7 +3,7 @@ Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.8.2
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -324,6 +324,11 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 2.1.3 - Date: 2021-12-21 =
+* Solved : Post Duplicator security issue.
+* Solved : Template library pop style issue.
+* Solved : WAVE Tool empty content error issue.
 
 = Version: 2.1.2 - Date: 2021-12-07 =
 * Added : Product box same height option in Universal product layout

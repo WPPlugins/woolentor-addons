@@ -28,7 +28,7 @@ class Woolentor_Template_Library{
             add_action( 'wp_ajax_woolentor_ajax_theme_activation', [ $this, 'ajax_theme_activation' ] );
         }
         
-        add_action( 'admin_enqueue_scripts', [ $this, 'scripts' ] );
+        add_action( 'admin_enqueue_scripts', [ $this, 'scripts' ], 999 );
 
     }
 
@@ -124,6 +124,9 @@ class Woolentor_Template_Library{
     public function scripts( $hook ) {
 
         if( 'woolentor_page_woolentor_templates' == $hook ){
+
+            wp_dequeue_style( 'uap_jquery-ui.min.css' );
+            wp_dequeue_style( 'jquery-ui' );
 
             // CSS
             wp_enqueue_style( 'woolentor-selectric' );

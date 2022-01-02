@@ -127,19 +127,30 @@ class WooLentor_Post_Dupicator{
                 /*
                  * duplicate all post meta just in two SQL queries
                  */
-                $post_meta_infos = $wpdb->get_results("SELECT meta_key, meta_value FROM $wpdb->postmeta WHERE post_id=$post_id");
+                $post_meta_infos = $wpdb->get_results(
+                    $wpdb->prepare("SELECT meta_key, meta_value FROM $wpdb->postmeta WHERE post_id=%d",$post_id)
+                );
                 if ( is_array( $post_meta_infos ) && count( $post_meta_infos ) !=0) {
-                    $sql_query = "INSERT INTO $wpdb->postmeta (post_id, meta_key, meta_value) ";
+
+                    $sql_query = "INSERT INTO $wpdb->postmeta (post_id, meta_key, meta_value) VALUES ";
+
                     foreach ($post_meta_infos as $meta_info) {
-                        $meta_key = $meta_info->meta_key;
+
+                        $meta_key = esc_sql( $meta_info->meta_key );
                         if( $meta_key == '_wp_old_slug' ) continue;
-                        $meta_value = addslashes($meta_info->meta_value);
-                        $sql_query_sel[]= "SELECT $new_post_id, '$meta_key', '$meta_value'";
+                        $meta_value =  $meta_info->meta_value;
+                        $sql_query_val[]= "( %d, %s, %s )";
+                        $sql_query_sel[]= $new_post_id;
+                        $sql_query_sel[]= $meta_key;
+                        $sql_query_sel[]= $meta_value;
+
                     }
-                    $sql_query.= implode(" UNION ALL ", $sql_query_sel);
-                    $wpdb->query($sql_query);
+                    $sql_query.= implode(",", $sql_query_val). ';';
+                    $wpdb->query( $wpdb->prepare( $sql_query, $sql_query_sel ) );
                 }
+                
             }
+
             $redirect_to = admin_url( 'post.php?action=edit&post=' . $new_post_id );
             wp_safe_redirect( $redirect_to );
 
