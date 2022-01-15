@@ -1354,6 +1354,9 @@
     max-width: 100%;
     height: auto;
 }
+.woolentor-checkout__box .woocommerce-billing-fields__field-wrapper{
+	overflow: hidden;
+}
 
 /*Small devices (normal/smart phone)*/
 @media (max-width: 767px) {

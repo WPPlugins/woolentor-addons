@@ -122,16 +122,40 @@
                 }
             });
 
+            // All Field value sent
+            var item = {};
+            var generateData = '';
+            var loginformArea = $( '.elementor-widget-wl-checkout-login-form');
+            loginformArea.find('input:text, input:password, input:file, input:hidden, select, textarea').each(function() {
+                var $thisitem = $( this ),
+                    attributeName = $thisitem.attr( 'name' ),
+                    attributevalue = $thisitem.val();
+
+                if ( attributevalue.length === 0 ) {
+                    generateData = generateData + '&' + attributeName + '=' + '';
+                } else {
+                    item[attributeName] = attributevalue;
+                    generateData = generateData + '&' + attributeName + '=' + attributevalue;
+                }
+
+            });
+            loginformArea.find('input:radio, input:checkbox').each(function() {
+                var $thisitem = $( this ),
+                    attributeName = $thisitem.attr( 'name' ),
+                    attributevalue = $thisitem.val();
+
+                if( $thisitem.is(":checked") ){
+                    generateData = generateData + '&' + attributeName + '=' + attributevalue;
+                }
+
+            });
+
+            var generateData = '&login=login&action=woolentor_ajax_login' + generateData;
+
             $.ajax({  
                 type: 'POST',
-                url:  wc_checkout_params.ajax_url,  
-                data: { 
-                    'action': 'woolentor_ajax_login',
-                    'login': 'login',
-                    'username': $( '.elementor-widget-wl-checkout-login-form').find('input[name="username"]').val(),
-                    'password': $( '.elementor-widget-wl-checkout-login-form').find('input[name="password"]').val(), 
-                    'woocommerce-login-nonce': $( '.elementor-widget-wl-checkout-login-form').find('input[id="woocommerce-login-nonce"]').val()
-                },
+                url:  wc_checkout_params.ajax_url,
+                data: JSON.stringify( generateData ),
                 success: function( response ){
                     if( response.data ){
                         $('.elementor-widget-wl-checkout-login-form').find('.woocommerce-error').remove();

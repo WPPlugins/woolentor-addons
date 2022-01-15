@@ -213,14 +213,14 @@ function woolentor_get_all_create_menus() {
  *  Taxonomy List
  * @return array
  */
-function woolentor_taxonomy_list( $taxonomy = 'product_cat' ){
+function woolentor_taxonomy_list( $taxonomy = 'product_cat', $option_value = 'slug' ){
     $terms = get_terms( array(
         'taxonomy' => $taxonomy,
         'hide_empty' => true,
     ));
     if ( ! empty( $terms ) && ! is_wp_error( $terms ) ){
         foreach ( $terms as $term ) {
-            $options[ $term->slug ] = $term->name;
+            $options[ $term->$option_value ] = $term->name;
         }
         return $options;
     }
@@ -312,12 +312,11 @@ function woolentor_wltemplate_list( $type = [] ){
     $templates = new WP_Query( $args );
 
     if( $templates->have_posts() ){
-        while( $templates->have_posts() ): $templates->the_post();
-            $template_lists[ get_the_ID() ] = get_the_title();
-        endwhile;
+        foreach ( $templates->get_posts() as $post ) {
+            $template_lists[ $post->ID ] = $post->post_title;
+        }
     }
-    wp_reset_query(); wp_reset_postdata();
-    
+    wp_reset_query();
     return $template_lists;
 
 }

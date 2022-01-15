@@ -368,6 +368,9 @@ li.woolentor-cart .button:before {
   opacity: 1;
   filter: inherit;
 }
+[dir=rtl] .slick-prev {
+  right: auto;
+}
 
 /*Product Wrap*/
 .ht-products {
@@ -4972,7 +4975,7 @@ div[class*="woolentor-single-select-drop"] .select2-results__option::before{
 }
 
 /* blocksy */
-.woolentor_current_theme_blocksy form.woocommerce-checkout {
+.woolentor_current_theme_blocksy .woolentor-page-template form.woocommerce-checkout {
   display: block;
 }
 

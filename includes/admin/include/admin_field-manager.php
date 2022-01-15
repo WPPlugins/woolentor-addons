@@ -277,8 +277,9 @@ class Woolentor_Admin_Fields_Manager {
                         <div class="woolentor-option-repeater-fields">
                             <?php
                                 foreach ( $args['fields'] as $field ) {
-                                    $field['option_id'] = '['.$args['id'].'][]['.$field['name'].']';
-                                    $field['value']     = ( isset( $field['name'] ) && isset( $values[$key][$field['name']] ) ) ? $values[$key][$field['name']] : '';
+                                    $field['option_id']   = '['.$args['id'].'][]['.$field['name'].']';
+                                    $field['class']       = $field['class'].' woolentor-repeater-field';
+                                    $field['value']       = ( isset( $field['name'] ) && isset( $values[$key][$field['name']] ) ) ? $values[$key][$field['name']] : '';
                                     $this->add_field( $field, $args['section'] );
                                 }
                             ?>
@@ -304,7 +305,7 @@ class Woolentor_Admin_Fields_Manager {
                 <?php 
                     foreach( $args['fields'] as $field ){
                         $field['option_id'] = '['.$args['id'].'][]['.$field['name'].']';
-                        $field['field_class'] = 'woolentor-hidden';
+                        $field['class']     = $field['class'].' woolentor-repeater-field';
                         $this->add_field( $field, $args['section'] );
                     }
                 ?>

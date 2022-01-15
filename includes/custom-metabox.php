@@ -24,6 +24,7 @@
                     'label'       => __( 'Custom Product Badge Text', 'woolentor' ),
                     'placeholder' => __( 'New', 'woolentor' ),
                     'description' => __( 'Enter your preferred SaleFlash text. Ex: New / Free etc', 'woolentor' ),
+                    'desc_tip' => true
                 ) );
             echo '</div>';
         }

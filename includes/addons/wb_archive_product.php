@@ -942,10 +942,10 @@ class Woolentor_Elementor_Widget_Archive_Product extends Widget_Base {
         $shortcode = new \Archive_Products_Render( $settings );
 
         $content = $shortcode->get_content();
-        if ( $content ) {
+        if ( strip_tags( trim( $content ) ) ) {
             echo $content;
         } else{
-            echo '<div class="products-not-found">' . esc_html__( 'Product Not Available','woolentor' ) . '</div>';
+            echo '<div class="products-not-found"><p class="woocommerce-info">' . esc_html__( 'No products were found matching your selection.','woolentor' ) . '</p></div>';
         }
 
     }

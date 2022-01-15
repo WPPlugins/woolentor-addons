@@ -3,7 +3,7 @@ Contributors: hasthemes, htplugins, devitemsllc, tarekht
 Tags: Elementor, WooCommerce, WooCommerce Elementor, WooCommerce Builder, WooCommerce Product
 Requires at least: 4.7
 Tested up to: 5.8.2
-Stable tag: 2.1.3
+Stable tag: 2.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -236,11 +236,17 @@ WooLentor Pro allows us to customize the checkout page to reduce the bounce rate
 <strong>[Customize WooCommerce Single Product Template](https://hasthemes.com/how-to-build-a-custom-product-template-using-woolentor-plugin/)</strong>
 WooLentor allows us to create a custom single product template. Create a unique design for your product page. Free version has the option to create a common product page template, the pro version allows to create a different design for each product page.
 
+<strong>Flash Sale Countdown</strong>
+Flash Sale Countdown module allows you to show discounts available for a limited time. Short-term sales can be a fantastic way to sell a large number of items in a few hours. If your company expects an exceptional rise in your checkout counts, you ought to use the Flash Sale Countdown module on New Year's Eve, Black Friday, Christmas, and other holiday sales.
+
 <strong>Shopify Style Checkout Page in WooCommerce</strong>
 When it comes to the Checkout page, customers always prefer a clean and simple one rather than a complicated one with lots of fields. A lengthy Checkout form can even increase cart abandonment while also negatively affecting the conversion rates. With this in mind, we have added a fantastic feature, which will enable you to create a Shopify style Checkout page that is pretty straightforward. Furthermore, it will provide the customers with an amazing Checkout experience.
 
 <strong>Multi-Step Checkout (Pro)</strong>
 The checkout process is the most important step in your customer’s journey, and it should be as easy and seamless as possible. That’s why we created our Multi-Step Checkout feature that allows you to create a more effective and organized checkout page by dividing the process into several simpler steps.
+
+<strong>Partial Payment (Pro)</strong>
+Customers may utilize the partial payment option to make a part payment since they just don't have enough money on hand to pay the invoice in full. Store owners can handle partial payments and decide whether or not consumers can get the product right away or only after they pay full price.
 
 == Extensions: ==
 
@@ -324,6 +330,16 @@ Feel free to [Contact us](https://hasthemes.com/contact-us/)
 Elementor Pro is not required. But you can use wooLentor with Elementor free & Pro.
 
 == Changelog ==
+
+= Version: 2.1.5 - Date: 2022-01-03 =
+* Solved : Gutenberg Blocks Console Error issue.
+
+= Version: 2.1.4 - Date: 2022-01-02 =
+* Added : Flash Sale Event Module.
+* Improved : Gutenberg Blocks Assets load.
+* Solved : Product not found message showing issue.
+* Solved : Country, State selection issue in shopify style checkout page.
+* Solved : Translate issue in shopify style checkout page.
 
 = Version: 2.1.3 - Date: 2021-12-21 =
 * Solved : Post Duplicator security issue.

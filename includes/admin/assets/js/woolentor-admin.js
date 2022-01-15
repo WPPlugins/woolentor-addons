@@ -235,17 +235,17 @@
     function woolentor_module_ajax_reactive(){
 
         // Select 2 Multiple selection
-        $('.woolentor-module-setting-popup .woolentor-admin-select select[multiple="multiple"]').each(function(){
+        $('.woolentor-module-setting-popup').find('.woolentor-admin-option:not(.woolentor-repeater-field) .woolentor-admin-select select[multiple="multiple"]').each(function(){
             const $this = $(this),
                 $parent = $this.parent();
             $this.select2({
                 dropdownParent: $parent,
-                placeholder: "Select template"
+                placeholder: "Select Item"
             });
         });
 
         //Initiate Color Picker
-        $('.wp-color-picker-field').wpColorPicker({
+        $('.woolentor-module-setting-popup').find('.woolentor-admin-option:not(.woolentor-repeater-field) .wp-color-picker-field').wpColorPicker({
             change: function (event, ui) {
                 $(this).closest('.woolentor-module-setting-popup-content').find('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
             },
@@ -259,8 +259,20 @@
             $(this).attr("disabled", true);
         });
 
+        /* Number Input */
+        $('.woolentor-admin-number-btn').on('click', function(e){
+            e.preventDefault()
+            const $this = $(this),
+                $input = $this.parent('.woolentor-admin-number').find('input[type="number"]')[0]
+            if($this.hasClass('increase')) {
+                $input.value = Number($input.value) + 1
+            } else if($this.hasClass('decrease') && Number($input.value) > 1) {
+                $input.value = Number($input.value) - 1
+            }
+        });
+
         // Icon Picker
-        $('.woolentor_icon_picker .regular-text').fontIconPicker({
+        $('.woolentor-module-setting-popup').find('.woolentor-admin-option:not(.woolentor-repeater-field).woolentor_icon_picker .regular-text').fontIconPicker({
             source: woolentor_fields.iconset,
             emptyIcon: true,
             hasSearch: true,
@@ -374,6 +386,30 @@
     }
 
     /* Repeater Item control */
+    $(document).on('repeater_field_added', function( e, hidden_repeater_elem ){
+
+        $( hidden_repeater_elem ).find('.woolentor-admin-select select[multiple="multiple"]').each(function(){
+            const $this = $(this),
+                $parent = $this.parent();
+            $this.select2({
+                dropdownParent: $parent,
+                placeholder: "Select template"
+            });
+        });
+
+        $( hidden_repeater_elem ).find('.wp-color-picker-field').each(function(){
+            $(this).wpColorPicker({
+                change: function (event, ui) {
+                    $(this).closest('.woolentor-module-setting-popup-content').find('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+                },
+                clear: function (event) {
+                    $(this).closest('.woolentor-module-setting-popup-content').find('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
+                }
+            });
+        });
+
+    });
+
     function woolentor_repeater_field(){
         
         /* Add field */
@@ -388,6 +424,8 @@
             $('.woolentor-option-repeater-item-area .woolentor-option-repeater-item').siblings().removeClass('woolentor_active_repeater');
             $hidden.removeClass('woolentor-repeater-hidden').addClass('woolentor_active_repeater');
             $hidden.insertAfter( '.woolentor-option-repeater-item-area div.woolentor-option-repeater-item:last' );
+
+            $(document).trigger('repeater_field_added', [ $('.woolentor-module-setting-data .woolentor-option-repeater-item.woolentor_active_repeater') ] );
 
             // Enable Button
             $('.woolentor-admin-module-save').removeClass('disabled').attr('disabled', false).text( WOOLENTOR_ADMIN.message.btntxt );
@@ -404,6 +442,7 @@
                 $parentItem.removeClass('woolentor_active_repeater');
             } else {
                 $parentItem.addClass('woolentor_active_repeater').siblings().removeClass('woolentor_active_repeater');
+                $(document).trigger('repeater_field_added', [ $('.woolentor-module-setting-data .woolentor-option-repeater-item.woolentor_active_repeater') ] );
             }
         });
 

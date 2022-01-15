@@ -46,7 +46,7 @@ if( !empty( $get_custom_menu_id ) ){
                 </div>
                 <ul class="woolentor-checkout__breadcrumb">
                     <li class="woolentor-checkout__breadcrumb-item">
-                        <a class="woolentor-checkout__breadcrumb-link" href="<?php echo esc_url(wc_get_cart_url()) ?>"><?php echo esc_html__('Cart','woolentor');?></a>
+                        <a class="woolentor-checkout__breadcrumb-link" href="<?php echo esc_url(wc_get_cart_url()) ?>"><?php echo esc_html__('Cart','woolentor') ?></a>
                     </li>
                     <li class="woolentor-checkout__breadcrumb-item active" data-step="step--info">
                         <span class="woolentor-checkout__breadcrumb-text"><?php echo esc_html__('Informations', 'woolentor') ?></span>

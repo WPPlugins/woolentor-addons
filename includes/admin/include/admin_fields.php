@@ -1353,6 +1353,175 @@ class Woolentor_Admin_Fields {
                         )
 
                     ),
+
+                    array(
+                        'name'     => 'woolentor_flash_sale_event_settings',
+                        'label'    => esc_html__( 'Flash Sale Countdown', 'woolentor' ),
+                        'type'     => 'module',
+                        'default'  => 'off',
+                        'section'  => 'woolentor_flash_sale_settings',
+                        'option_id'=> 'enable',
+                        'require_settings'  => true,
+                        'setting_fields' => array(
+    
+                            array(
+                                'name'  => 'enable',
+                                'label' => esc_html__( 'Enable / Disable', 'woolentor' ),
+                                'desc'  => esc_html__( 'You can enable / disable flash sale from here.', 'woolentor' ),
+                                'type'  => 'checkbox',
+                                'default' => 'off',
+                                'class' => 'woolentor-action-field-left'
+                            ),
+    
+                            array(
+                                'name'    => 'override_sale_price',
+                                'label'   => esc_html__( 'Override Sale Price', 'woolentor' ),
+                                'type'    => 'checkbox',
+                                'default' => 'off',
+                                'class'   => 'woolentor-action-field-left'
+                            ),
+    
+                            array(
+                                'name'    => 'enable_countdown_on_product_details_page',
+                                'label'   => esc_html__( 'Show Countdown On Product Details Page', 'woolentor' ),
+                                'type'    => 'checkbox',
+                                'default' => 'on',
+                                'class'   => 'woolentor-action-field-left'
+                            ),
+    
+                             array(
+                                 'name'        => 'countdown_position',
+                                 'label'       => esc_html__( 'Countdown Position', 'woolentor' ),
+                                 'type'        => 'select',
+                                 'options'     => array(
+                                    'woocommerce_before_add_to_cart_form'      => esc_html__('Add to cart - Before', 'woolentor'),
+                                    'woocommerce_after_add_to_cart_form'       => esc_html__('Add to cart - After', 'woolentor'),
+                                    'woocommerce_product_meta_start'           => esc_html__('Product meta - Before', 'woolentor'),
+                                    'woocommerce_product_meta_end'             => esc_html__('Product meta - After', 'woolentor'),
+                                    'woocommerce_single_product_summary'       => esc_html__('Product summary - Before', 'woolentor'),
+                                    'woocommerce_after_single_product_summary' => esc_html__('Product summary - After', 'woolentor'),
+                                 ),
+                                 'class'       => 'woolentor-action-field-left'
+                             ),
+    
+                            array(
+                                'name'    => 'countdown_timer_title',
+                                'label'   => esc_html__( 'Countdown Timer Title', 'woolentor' ),
+                                'type'    => 'text',
+                                'default' => esc_html__('Hurry Up! Offer ends in', 'woolentor'),
+                                'class'   => 'woolentor-action-field-left'
+                            ),
+    
+                            array(
+                                'name'        => 'deals',
+                                'label'       => esc_html__( 'Sale Events', 'woolentor' ),
+                                'desc'        => esc_html__( 'Repeater field description', 'woolentor' ),
+                                'type'        => 'repeater',
+                                'title_field' => 'title',
+                                'fields'  => [
+    
+                                    array(
+                                        'name'        => 'status',
+                                        'label'       => esc_html__( 'Enable', 'woolentor' ),
+                                        'desc'        => esc_html__( 'Enable / Disable', 'woolentor' ),
+                                        'type'        => 'checkbox',
+                                        'default'     => 'on',
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'        => 'title',
+                                        'label'       => esc_html__( 'Event Name', 'woolentor' ),
+                                        'type'        => 'text',
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'        => 'start_date',
+                                        'label'       => esc_html__( 'Valid From', 'woolentor' ),
+                                        'desc'        => __( 'The date and time the event should be enabled. Please set time based on your server time settings. Current Server Date / Time: '. current_time('Y M d, h:m a'), 'woolentor' ),
+                                        'type'        => 'date',
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'        => 'end_date',
+                                        'label'       => esc_html__( 'Valid To', 'woolentor' ),
+                                        'desc'        => esc_html__( 'The date and time the event should be disabled.', 'woolentor' ),
+                                        'type'        => 'date',
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'        => 'apply_on_all_products',
+                                        'label'       => esc_html__( 'Apply On All Products', 'woolentor' ),
+                                        'type'        => 'checkbox',
+                                        'default'     => 'off',
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'        => 'categories',
+                                        'label'       => esc_html__( 'Select Categories', 'woolentor' ),
+                                        'desc'        => esc_html__( 'Select the categories in wich products the discount will be applied.', 'woolentor' ),
+                                        'type'        => 'multiselect',
+                                        'options'     => woolentor_taxonomy_list('product_cat','term_id'),
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'        => 'products',
+                                        'label'       => esc_html__( 'Select Products', 'woolentor' ),
+                                        'desc'        => esc_html__( 'Select individual products in wich the discount will be applied.', 'woolentor' ),
+                                        'type'        => 'multiselect',
+                                        'options'     => woolentor_post_name( 'product' ),
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'        => 'exclude_products',
+                                        'label'       => esc_html__( 'Exclude Products', 'woolentor' ),
+                                        'type'        => 'multiselect',
+                                        'options'     => woolentor_post_name( 'product' ),
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'        => 'discount_type',
+                                        'label'       => esc_html__( 'Discount Type', 'woolentor' ),
+                                        'type'        => 'select',
+                                        'options'     => array(
+                                            'fixed_discount'      => esc_html__( 'Fixed Discount', 'woolentor' ),
+                                            'percentage_discount' => esc_html__( 'Percentage Discount', 'woolentor' ),
+                                            'fixed_price'         => esc_html__( 'Fixed Price', 'woolentor' ),
+                                        ),
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                    array(
+                                        'name'  => 'discount_value',
+                                        'label' => esc_html__( 'Discount Value', 'woolentor-pro' ),
+                                        'min'               => 0.0,
+                                        'step'              => 0.01,
+                                        'type'              => 'number',
+                                        'default'           => '50',
+                                        'sanitize_callback' => 'floatval',
+                                        'class'             => 'woolentor-action-field-left',
+                                    ),
+    
+                                    array(
+                                        'name'        => 'apply_discount_only_for_registered_customers',
+                                        'label'       => esc_html__( 'Apply Discount Only For Registered Customers', 'woolentor' ),
+                                        'type'        => 'checkbox',
+                                        'class'       => 'woolentor-action-field-left'
+                                    ),
+    
+                                ]
+                            ),
+                            
+                        )
+    
+                    ),
                     
                     array(
                         'name'    => 'ajaxsearch',
@@ -1368,6 +1537,16 @@ class Woolentor_Admin_Fields {
                         'desc'     => esc_html__( 'AJAX Add to Cart on Single Product page', 'woolentor' ),
                         'type'     => 'element',
                         'default'  => 'off',
+                    ),
+
+                    array(
+                        'name'   => 'partial_paymentp',
+                        'label'  => esc_html__( 'Partial Payment', 'woolentor' ),
+                        'desc'   => esc_html__( 'Sticky Add to Cart on Single Product page', 'woolentor' ),
+                        'type'   => 'module',
+                        'default'=> 'off',
+                        'require_settings' => true,
+                        'is_pro' => true
                     ),
                     
                     array(

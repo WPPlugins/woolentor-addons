@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 		<?php if ( WC()->cart->needs_shipping() && WC()->cart->show_shipping() ) : ?>
 
 			<tr class="woolentor-shipping-cost">
-				<th><?php echo esc_html('Shipping', 'woolentor') ?></th>
+				<th><?php echo esc_html__('Shipping', 'woolentor') ?></th>
 				<td><span class="woolentor-order-reivew-shipping-cost"><?php echo wc_price( Woolentor_Shopify_Like_Checkout::get_cart_totals_shipping_cost() ) ?></span></td>
 			</tr>
 

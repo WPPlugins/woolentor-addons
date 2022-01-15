@@ -55,8 +55,8 @@ class Scripts {
 		wp_enqueue_script(
 		    'woolentor-block-main',
 		    WOOLENTOR_BLOCK_URL . '/src/assets/js/script.js',
-		    $dependencies['dependencies'],
-		    $dependencies['version'],
+		    array(),
+		    WOOLENTOR_VERSION,
 		    true
 		);
 
