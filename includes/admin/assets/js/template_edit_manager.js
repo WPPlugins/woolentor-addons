@@ -5,17 +5,56 @@
 
         instance: [],
         templateId: 0,
+        templateType:[
+            'shop',
+            'archive',
+            'single',
+            'cart',
+            'emptycart',
+            'checkout',
+            'myaccount',
+            'myaccountlogin',
+            'dashboard',
+            'orders',
+            'downloads',
+            'edit-address',
+            'edit-account',
+            'lost-password',
+            'reset-password',
+            'thankyou',
+            'popup',
+            'quickview',
+            'minicart'
+        ],
 
         init: function() {
             this.renderPopup();
             this.slickSlider();
+            this.initProModal();
 
             $('#woolentor-template-type').on('change', function() {
-                woolentorTemplateAdmin.showSampleDemoTypeWise( this.value );
+                var selectedEditor = $('#woolentor-template-editor').val() ? $('#woolentor-template-editor').val() : 'gutenberg';
+                if( woolentorTemplateAdmin.templateType.indexOf(this.value) == -1 ){
+                    $('#woolentor-template-editor').find('option[value="gutenberg"]').attr('disabled',true);
+                    $('#woolentor-template-editor').find('option[value="elementor"]').prop("selected",true);
+                    selectedEditor = 'elementor';
+                    woolentorTemplateAdmin.manageEditButton( selectedEditor );
+                }else{
+                    woolentorTemplateAdmin.manageEditButton( selectedEditor );
+                    $('#woolentor-template-editor').find('option[value="gutenberg"]').removeAttr('disabled');
+                }
+
+                woolentorTemplateAdmin.showSampleDemoTypeWise( this.value, selectedEditor );
+            });
+
+            $('#woolentor-template-editor').on('change', function() {
+                var selectedType = $('#woolentor-template-type').val();
+                woolentorTemplateAdmin.manageEditButton( this.value );
+                woolentorTemplateAdmin.showSampleDemoTypeWise( selectedType, this.value );
             });
 
             $( 'body.post-type-woolentor-template #wpcontent' )
-                .on( 'click.woolentorTemplateAdmin', '.page-title-action, .row-title, .row-actions [class*="edit"] a', this.openPopup );
+                .on( 'click.woolentorTemplateAdmin', '.page-title-action, .row-title, .row-actions .edit > a', this.openPopup );
             
             $( document )
                 .on( 'click.woolentorTemplateAdmin', '.woolentor-body-overlay,.woolentor-template-edit-cross', this.closePopup )
@@ -34,12 +73,17 @@
                 content = null;
 
             content = popupTmp( {
+                haselementor: WLTMCPT.haselementor,
                 templatetype: WLTMCPT.templatetype,
+                editor:       WLTMCPT.editor,
                 heading:      WLTMCPT.labels,
                 templatelist: WLTMCPT.templatelist,
             } );
 
             $( 'body' ).append( content );
+
+            // Show sample demo after popup open
+            this.showSampleDemo();
 
         },
 
@@ -61,7 +105,7 @@
         },
 
         // Show Demo template
-        showSampleDemoTypeWise: function( tmpType ){
+        showSampleDemoTypeWise: function( tmpType = 'single', tmpEditor = 'elementor' ){
 
             // Sample design showing button hide/show
             if( $('.woolentor-template-edit-demo-design-show-wrap').find('.woolentor-template-edit-demo-design-slider.demo-'+tmpType).length == 0 ){
@@ -71,8 +115,18 @@
             }
 
             $('.woolentor-template-edit-demo-design-slider').removeClass('demo-show');
-            $('.woolentor-template-edit-demo-design-slider.demo-'+tmpType).addClass('demo-show').slick('refresh');
+            if( tmpEditor === 'gutenberg'){
+                $('.woolentor-template-edit-demo-design-slider.demo-'+tmpType).not('.woolentor-elementor-temp').addClass('demo-show').slick('refresh');
+            }else{
+                $('.woolentor-template-edit-demo-design-slider.demo-'+tmpType).not('.woolentor-gutenberg-temp').addClass('demo-show').slick('refresh');
+            }
             
+        },
+
+        // Manage Edit button based on Editor
+        manageEditButton : function ( editor ){
+            $('.woolentor-template-button-item[class*="woolentor-editor-"]').removeClass('button-show');
+            $('.woolentor-template-button-item.woolentor-editor-'+editor).addClass('button-show');
         },
 
         // Active Save Button
@@ -120,6 +174,9 @@
                 tmpId = rowId.replace( 'post-', '' );
                 editLink = 'post.php?post='+tmpId+'&action=edit';
                 elementorEditlink = 'post.php?post='+tmpId+'&action=elementor';
+                // Hide Editor Selector Field
+                $('.woolentor-template-editor-field').hide();
+                woolentorTemplateAdmin.enableDisableEditorButton();
             }
             $('.woolentor-tmp-save').attr( 'data-tmpid', tmpId );
             $('.woolentor-tmp-gutenberg').attr( { 'data-link': editLink, 'data-tmpid': tmpId } );
@@ -153,11 +210,20 @@
                             $('#woolentor-template-default').prop('checked', false);
                         }
 
+                        let tmpBuilder = 'gutenberg';
+                        if( WLTMCPT.haselementor === 'yes' ){
+                            tmpBuilder = response.data.tmpEditor;
+                        }
+
                         // Enable edit button
-                        woolentorTemplateAdmin.enableDisableEditorButton('yes');
+                        woolentorTemplateAdmin.manageEditButton( tmpBuilder );
+                        woolentorTemplateAdmin.enableDisableEditorButton( 'yes' );
 
                         // Show Demo Design
-                        woolentorTemplateAdmin.showSampleDemoTypeWise( response.data.tmpType );
+                        woolentorTemplateAdmin.showSampleDemoTypeWise( response.data.tmpType, tmpBuilder );
+
+                        // Fire custom event.
+                        $(document).trigger('woolentor_template_edit_popup_open_ajax_success', [ response.data.tmpType ]);
 
                     },
 
@@ -175,21 +241,35 @@
                 $('body.post-type-woolentor-template').removeClass('woolentor-tmp-new-add');
 
             }else{
-                $('#woolentor-template-title').attr( 'value', '' );
+                $('#woolentor-template-title').attr( 'value', woolentorTemplateAdmin.generateTitle() );
                 $("#woolentor-template-type").removeAttr('disabled');
                 document.querySelector("#woolentor-template-type option[value='single']").selected = "true";
                 $('#woolentor-template-default').prop('checked', false);
+
+                let tmpBuilder = WLTMCPT.haselementor === 'yes' ? 'elementor' : 'gutenberg';
 
                 // Disabled Button
                 woolentorTemplateAdmin.enableDisableEditorButton();
 
                 // Show Demo Design
-                woolentorTemplateAdmin.showSampleDemoTypeWise('single');
+                woolentorTemplateAdmin.showSampleDemoTypeWise('single', tmpBuilder);
+
+                // Show Editor Selector Field
+                $('.woolentor-template-editor-field').show();
 
             }
 
             $('body.post-type-woolentor-template').addClass('open-editor');
 
+            // Fire custom event.
+            $(document).trigger('woolentor_template_edit_popup_open');
+
+        },
+
+        // Generate Title
+        generateTitle: function(){
+            let title = 'New Template - ' + new Date().getTime();
+            return title;
         },
 
         // Close Popup
@@ -210,12 +290,14 @@
                 title = $('#woolentor-template-title').val(),
                 setdefault = $('#woolentor-template-default').is(":checked") ? 'yes' : 'no',
                 tmpType = $('#woolentor-template-type').val(),
+                tmpEditor = $('#woolentor-template-editor').val(),
                 sampleDemoId = '',
                 sampleDemoBuilder = '';
             
-            if( $('.woolentor-template-edit-demo-plan input[name="woolentor-template-edit-demo-plan"]').is(":checked") ){
+            if( $('.woolentor-template-edit-demo-plan input[name="woolentor-template-edit-demo-plan"]:visible').is(":checked") ){
                 sampleDemoId = $('.woolentor-template-edit-demo-plan input[name="woolentor-template-edit-demo-plan"]:checked').val();
                 sampleDemoBuilder = $('.woolentor-template-edit-demo-plan input[name="woolentor-template-edit-demo-plan"]:checked').data('builder');
+                title = ( title.length == 0 ) ? $('.woolentor-template-edit-demo-plan input[name="woolentor-template-edit-demo-plan"]:checked').data('title') : title;
             }
 
             $.ajax({
@@ -226,6 +308,7 @@
                     'tmpId' : tmpId,
                     'title' : title,
                     'tmpType' : tmpType,
+                    'tmpEditor' : tmpEditor,
                     'setDefault' : setdefault,
                     'sampleTmpID' : sampleDemoId,
                     'sampleTmpBuilder' : sampleDemoBuilder,
@@ -384,6 +467,26 @@
                 }
             })
 
+        },
+
+        initProModal: function() {
+            // Pro modal click handlers
+            $(document).on('click', '.woolentor-pro-tab', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $('.woolentor-pro-modal').fadeIn(200).addClass('show');
+            });
+
+            $(document).on('click', '.woolentor-pro-modal-dismiss, .woolentor-pro-modal-overlay', function() {
+                $('.woolentor-pro-modal').fadeOut(200).removeClass('show');
+            });
+
+            // Close modal on escape key
+            $(document).on('keyup', function(e) {
+                if (e.key === "Escape") {
+                    $('.woolentor-pro-modal').fadeOut(200).removeClass('show');
+                }
+            });
         }
 
 

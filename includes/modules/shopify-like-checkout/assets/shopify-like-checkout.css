@@ -1,3 +1,7 @@
+/* If Enable theme header footer */
+.wl-slc-isolated .woolentor-checkout__left-sidebar {
+    padding-left: 0;
+}
 .woolentor-checkout__box {
     font-family:  -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;
     margin: 0;
@@ -13,6 +17,13 @@
     text-decoration: none;
 }
 
+.woolentor-checkout__all_notices{
+    margin-top: 20px;
+}
+.woolentor-checkout__box .woolentor-checkout__all_notices ul.woocommerce-error li{
+    line-height: 20px;
+}
+
 .woolentor-checkout__container {
     max-width: 1200px;
     margin: 0 auto;
@@ -23,7 +34,9 @@
     -ms-flex: 1 0 auto;
     flex: 1 0 auto;
 }
-
+.woolentor-checkout-header__responsive{
+    display: none;
+}
 @media only screen and (min-width: 768px) and (max-width: 991px), only screen and (max-width: 767px) {
     .woolentor-checkout__container {
         -webkit-box-orient: vertical;
@@ -32,6 +45,12 @@
         flex-direction: column;
         -ms-flex-direction: column-reverse;
             flex-direction: column-reverse;
+    }
+    .woolentor-checkout__header:not(.woolentor-checkout-header__responsive){
+        display: none;
+    }
+    .woolentor-checkout-header__responsive{
+        display: block;
     }
 }
 
@@ -102,9 +121,16 @@
     margin-bottom: 20px;
     max-width: 100%;
 }
+.woolentor-checkout__logo h1 {
+    margin: 0;
+    font-size: 32px;
+}
 
 .woolentor-checkout__logo img{
     max-width: 100%;
+}
+.woolentor-checkout__logo a{
+    display: inline-block;
 }
 
 .woolentor-checkout__breadcrumb {
@@ -184,9 +210,14 @@
 
 .woolentor-checkout__section-title,
 .woolentor-checkout__box #ship-to-different-address {
-    font-size: 17px;
+    font-size: 17px !important;
     font-weight: normal;
     margin-bottom: 0;
+}
+.woolentor-checkout__section-title{
+    margin-bottom: 0 !important;
+    border: none !important;
+    padding: 0 !important;
 }
 .woolentor-checkout__box #ship-to-different-address{
     margin-bottom: 15px;
@@ -277,9 +308,10 @@
     display: block;
     box-sizing: border-box;
     width: 100%;
-    padding: 26px 15px 8px 15px;
+    padding: 26px 15px 8px 15px !important;
     word-break: normal;
     line-height: inherit;
+    height: inherit !important;
     font-size: 15px;
     -webkit-transition: all 0.2s;
     transition: all 0.2s;
@@ -292,6 +324,7 @@
 
 .woolentor-checkout__box .input-text::-webkit-input-placeholder {
     opacity: 0;
+    filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
     -webkit-transition: inherit;
     transition: inherit;
@@ -299,6 +332,7 @@
 
 .woolentor-checkout__box .input-text:focus::-webkit-input-placeholder {
     opacity: 1;
+    filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
 }
 
@@ -323,6 +357,7 @@
     touch-action: manipulation;
     background: #fff url(../images/icons/selector-icon.webp) no-repeat center right 14px;
     background-color: #fff;
+    appearance: none;
     -moz-appearance: none;
     -webkit-appearance: none;
 }
@@ -514,6 +549,14 @@
     color: #000;
 }
 
+/* Checkout page processing spinner */
+.woolentor-checkout__container .woocommerce-checkout.processing .blockUI.blockOverlay {
+	background-image:url('spinner.gif') !important;
+	background-position: center 50% !important;
+	background-repeat: no-repeat !important;
+	position: fixed !important;
+}
+
 .woolentor-checkout__box .input-text[type=number]::-webkit-inner-spin-button {
     -webkit-appearance: none;
 }
@@ -527,17 +570,23 @@
     position: absolute;
     right: 0;
     opacity: 0;
+    filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
 }
 
-.woocommerce-input-wrapper .input-text:placeholder-shown + label{
+.woolentor-checkout__body .woocommerce-input-wrapper > strong{
+    padding: 26px 15px 8px 15px;
+    display: block;
+}
+
+.woocommerce-input-wrapper .input-text:placeholder-shown ~ label{
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     top: 16px;
     color: #737373;
 }
-.woolentor-checkout__box .input-text:-moz-placeholder-shown + label {
+.woolentor-checkout__box .input-text:-moz-placeholder-shown ~ label {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -545,7 +594,7 @@
     color: #737373;
 }
 
-.woolentor-checkout__box .input-text:-ms-input-placeholder + label {
+.woolentor-checkout__box .input-text:-ms-input-placeholder ~ label {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -553,7 +602,7 @@
     color: #737373;
 }
 
-.woolentor-checkout__box .input-text:placeholder-shown + label {
+.woolentor-checkout__box .input-text:placeholder-shown ~ label {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -562,18 +611,18 @@
     line-height: 1;
 }
 
-.woolentor-checkout__box .input-text:not(:-moz-placeholder-shown) + label {
+.woolentor-checkout__box .input-text:not(:-moz-placeholder-shown) ~ label {
     top: 5px;
     cursor: pointer;
 }
 
-.woolentor-checkout__box .input-text:not(:-ms-input-placeholder) + label {
+.woolentor-checkout__box .input-text:not(:-ms-input-placeholder) ~ label {
     top: 5px;
     cursor: pointer;
 }
 
-.woolentor-checkout__box .input-text:not(:placeholder-shown) + label,
-.woolentor-checkout__box .input-text:focus + label {
+.woolentor-checkout__box .input-text:not(:placeholder-shown) ~ label,
+.woolentor-checkout__box .input-text:focus ~ label {
     top: 5px;
     cursor: pointer;
     line-height: 1.5;
@@ -623,6 +672,7 @@
 .woolentor-checkout__box ul li .shipping_method,
 .woolentor-checkout__box #payment .payment_methods li.wc_payment_method>input[type=radio]:first-child,
 .woolentor-checkout__box .woolentor-footer--3 .wc-terms-and-conditions input[type="checkbox"] {
+    appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
 }
@@ -675,6 +725,7 @@
     -webkit-transition: all 0.2s ease-in-out;
     transition: all 0.2s ease-in-out;
     opacity: 0;
+    filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
     width: 10px;
     height: 8px;
@@ -689,6 +740,7 @@
     -webkit-transition-delay: 0.1s;
     transition-delay: 0.1s;
     opacity: 1;
+    filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
 }
 
@@ -773,6 +825,17 @@
 .woolentor-checkout__product-name {
     font-weight: 600;
     font-size: 14px;
+}
+
+.woolentor-checkout__product-meta dl.variation{
+    margin: 0;
+}
+.woolentor-checkout__product-meta dl.variation dt{
+    float: left;
+    clear: both;
+    margin-right: 0.25em;
+    list-style: none outside;
+    font-weight: 500;
 }
 
 .woolentor-checkout__product-price {
@@ -876,6 +939,7 @@
 .woolentor-checkout__box .woocommerce-checkout-review-order-table .cart-subtotal,
 .woolentor-checkout__box .woocommerce-checkout-review-order-table .order-total {
     border-top: 1px solid rgba(175, 175, 175, 0.34);
+    border-bottom: none;
 }
 
 .woocommerce-checkout-review-order-table .cart-subtotal th,
@@ -983,6 +1047,14 @@
 .woolentor-checkout__box .form-row {
     margin-bottom: 20px;
 }
+.woolentor-checkout__box .form-row.form-row-wide:not(.woolentor-one-third) {
+    width: 100%;
+    float: left;
+}
+
+.woolentor-checkout__box .form-row.form-row-wide:is(.create-account){
+    float: none;
+}
 
 .woolentor-checkout__shipping-method th {
     display: none;
@@ -1082,6 +1154,10 @@
     display: block;
 }
 
+.woolentor-step--payment .woolentor-step--payment{
+    margin-bottom: 5px;
+}
+
 .woolentor-checkout__box a:focus, .woolentor-checkout__box input:focus, .woolentor-checkout__box textarea:focus, .woolentor-checkout__box button:focus {
     outline: none;
 }
@@ -1099,6 +1175,9 @@
 
 .woolentor-checkout__box .checkout_coupon {
     display: block !important;
+    padding: 0;
+    border: none;
+    margin: 0 !important;
 }
 
 .woolentor-checkout__right-sidebar .woocommerce-message,
@@ -1296,6 +1375,7 @@
 }
 .woolentor-checkout__box .woolentor-checkout__right-sidebar .shop_table {
     background-color: transparent;
+    width: 100%;
 }
 .woolentor-step--payment #order_payment_heading {
     display: none !important;
@@ -1358,6 +1438,31 @@
 	overflow: hidden;
 }
 
+/* OceanWP Theme */
+.woolentor-checkout__box #owp-qv-wrap,.woolentor-checkout__box #oceanwp-cart-sidebar-wrap{
+    display: none !important;
+}
+
+/* Custom Field */
+.woolentor-field-area.woolentor-field-radio span.woocommerce-input-wrapper label,.woolentor-field-multiselect label,.woolentor-field-checkbox label,.woolentor-field-checkboxgroup label {
+    position: static !important;
+}
+.woolentor-field-area{
+    width: 100%;
+    float: left;
+}
+.woolentor-field-area .woocommerce-input-wrapper,.woolentor-field-area .woocommerce-input-wrapper select{
+    width: 100%;
+    float: left;
+}
+.woolentor-woocommerce-checkout .form-row.woolentor-field-heading,.form-row.woolentor-field-heading {
+    border-bottom: 1px solid #ebebeb;
+    padding: 10px 10px 10px;
+  }
+.woolentor-woocommerce-checkout .form-row.woolentor-field-heading *,.form-row.woolentor-field-heading *{
+    margin: 0;
+}
+
 /*Small devices (normal/smart phone)*/
 @media (max-width: 767px) {
     .woolentor-checkout__box{
@@ -1390,4 +1495,16 @@
     .woolentor-checkout__left-sidebar{
         padding: 0 40px;
     }
+}
+
+/* Third party compatibility
+======================================================= */
+/* WooFunnel's order bump plugin */
+.woolentor-slc-terms-and-conditions .wfob_bump_wrapper{
+    margin-top: 10px;
+}
+
+/* Flatsome */
+.woolentor-checkout__box .mobile-sidebar{
+    display: none;
 }

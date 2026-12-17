@@ -1,0 +1,77 @@
+/**
+ * Pack Widgets — Base styles: shop-by-category
+ *
+ * Registered by Style_Pack_Manager. A page loads core.css plus the base file of each pack widget
+ * on it, never the base rules of widgets it does not use. Copy changes made here to
+ * pack-widgets-base.css, which older ShopLentor Pro versions still load.
+ *
+ * @package WooLentor
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Shop by Category structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-sbc,
+[data-wl-pack] .wl-sbc *,
+[data-wl-pack] .wl-sbc *::before,
+[data-wl-pack] .wl-sbc *::after {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-sbc-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--wl-sbc-cols, 4), minmax(0, 1fr));
+    gap: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-sbc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sbc-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sbc-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-sbc-name,
+[data-wl-pack] .wl-sbc-count,
+[data-wl-pack] .wl-sbc-sub {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-sbc-icon,
+[data-wl-pack] .wl-sbc-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-sbc-icon svg,
+[data-wl-pack] .wl-sbc-go svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-sbc-viewall {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}

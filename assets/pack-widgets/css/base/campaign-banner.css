@@ -1,0 +1,319 @@
+/**
+ * Pack Widgets — Base styles: campaign-banner
+ *
+ * Registered by Style_Pack_Manager. A page loads core.css plus the base file of each pack widget
+ * on it, never the base rules of widgets it does not use. Copy changes made here to
+ * pack-widgets-base.css, which older ShopLentor Pro versions still load.
+ *
+ * @package WooLentor
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Campaign Banner structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-cb-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--wl-pack-space-gap);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+[data-wl-pack] .wl-cb-inner--split {
+    align-items: stretch;
+}
+
+/* Editorial v3 stacks a header row over its own split, so the outer box is a
+   column and the split lives one level down. */
+
+[data-wl-pack] .wl-cb-inner--stack {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+[data-wl-pack] .wl-cb-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-cb-media-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+[data-wl-pack] .wl-cb-rule {
+    display: block;
+    width: 100%;
+    height: 1px;
+}
+
+[data-wl-pack] .wl-cb-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--wl-pack-space-gap);
+    width: 100%;
+}
+
+[data-wl-pack] .wl-cb-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: var(--wl-cb-body-align, flex-start);
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-cb-media {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-cb-inner--overlay .wl-cb-media {
+    position: absolute;
+    inset: 0;
+}
+
+[data-wl-pack] .wl-cb-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+[data-wl-pack] .wl-cb-media-track,
+[data-wl-pack] .wl-cb-media-track .slick-list,
+[data-wl-pack] .wl-cb-media-track .slick-track,
+[data-wl-pack] .wl-cb-media-slide {
+    height: 100%;
+}
+
+[data-wl-pack] .wl-cb-media-track:not(.slick-initialized) .wl-cb-media-slide {
+    position: absolute;
+    inset: 0;
+}
+
+[data-wl-pack] .wl-cb-media-track:not(.slick-initialized) .wl-cb-media-slide:first-child {
+    position: relative;
+}
+
+/* The badge sits inside its slide, so it changes with the photograph without any
+   JavaScript — the reference does the same swap from script, keyed off data attributes. */
+
+[data-wl-pack] .wl-cb-media-slide {
+    position: relative;
+}
+
+[data-wl-pack] .wl-cb-media-tag {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-wl-pack] .wl-cb-media-tag-label {
+    display: inline-flex;
+    align-items: center;
+}
+
+[data-wl-pack] .wl-cb-media-tag-dot {
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+[data-wl-pack] .wl-cb-media-tag-title,
+[data-wl-pack] .wl-cb-media-tag-meta {
+    display: block;
+}
+
+[data-wl-pack] .wl-cb-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+}
+
+[data-wl-pack] .wl-cb-headline,
+[data-wl-pack] .wl-cb-desc,
+[data-wl-pack] .wl-cb-note {
+    margin: 0;
+}
+
+/* A tight block inside a loosely-spaced body: the prompt, the action and the fine
+   print belong together, so the section's own gap must not push them apart. */
+
+[data-wl-pack] .wl-cb-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: var(--wl-cb-body-align, flex-start);
+    gap: var(--wl-cb-cta-gap, 14px);
+    width: 100%;
+}
+
+[data-wl-pack] .wl-cb-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--wl-cb-actions-gap, 14px);
+}
+
+[data-wl-pack] .wl-cb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wl-cb-btn-gap, 8px);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+[data-wl-pack] .wl-cb-btn svg {
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-wl-pack] .wl-cb-btn:hover svg {
+    transform: translateX(3px);
+}
+
+[data-wl-pack] .wl-cb-figure {
+    display: flex;
+    align-items: flex-start;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-cb-figure-value,
+[data-wl-pack] .wl-cb-figure-suffix {
+    display: block;
+}
+
+[data-wl-pack] .wl-cb-coupon {
+    display: inline-block;
+    width: max-content;
+    max-width: 100%;
+}
+
+/* Floating product cards — a scrolling row, not a carousel, so no JavaScript. */
+
+[data-wl-pack] .wl-cb-cards {
+    position: absolute;
+    z-index: 3;
+}
+
+[data-wl-pack] .wl-cb-cards-label {
+    display: block;
+}
+
+[data-wl-pack] .wl-cb-cards-track {
+    position: relative;
+}
+
+[data-wl-pack] .wl-cb-cards-track:not(.slick-initialized) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--wl-cb-cards-view, 3) - 1) * var(--wl-cb-cards-gap, 10px)) / var(--wl-cb-cards-view, 3));
+    gap: var(--wl-cb-cards-gap, 10px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-cb-cards-track:not(.slick-initialized) {
+        --wl-cb-cards-view: var(--wl-cb-cards-view-tablet, 2);
+    }
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-cb-cards-track:not(.slick-initialized) {
+        --wl-cb-cards-view: var(--wl-cb-cards-view-mobile, 1);
+    }
+}
+
+[data-wl-pack] .wl-cb-cards-track:not(.slick-initialized)::-webkit-scrollbar {
+    display: none;
+}
+
+[data-wl-pack] .wl-cb-card {
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Slick has no gap, so the gutter is padding on the slide pulled back off the list. */
+
+[data-wl-pack] .wl-cb-cards-track.slick-initialized .slick-list {
+    margin: 0 calc(var(--wl-cb-cards-gap, 10px) / -2);
+}
+
+[data-wl-pack] .wl-cb-cards-track.slick-initialized .slick-slide {
+    height: auto;
+    padding: 0 calc(var(--wl-cb-cards-gap, 10px) / 2);
+}
+
+[data-wl-pack] .wl-cb-card-slide {
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-cb-card-img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-cb-card-info {
+    display: block;
+}
+
+[data-wl-pack] .wl-cb-card-badge,
+[data-wl-pack] .wl-cb-card-name {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+}
+
+[data-wl-pack] .wl-cb-card-name {
+    width: auto;
+}
+
+[data-wl-pack] .wl-cb-card-prices {
+    display: flex;
+    align-items: baseline;
+}
+
+[data-wl-pack] .wl-cb-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-cb-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+[data-wl-pack] .wl-cb-stat+.wl-cb-stat {
+    border-left: 1px solid currentColor;
+}
+
+/* Stacked on phones */
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-cb-inner {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+    }
+}

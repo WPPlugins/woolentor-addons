@@ -1,0 +1,433 @@
+/**
+ * Pack Widgets — Base styles: product-bundle
+ *
+ * Registered by Style_Pack_Manager. A page loads core.css plus the base file of each pack widget
+ * on it, never the base rules of widgets it does not use. Copy changes made here to
+ * pack-widgets-base.css, which older ShopLentor Pro versions still load.
+ *
+ * @package WooLentor
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Product Bundle
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-pb {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-pb *,
+[data-wl-pack] .wl-pb *::before,
+[data-wl-pack] .wl-pb *::after {
+    box-sizing: inherit;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pb-heading {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-pb-desc {
+    display: inline-block;
+    margin: 0;
+}
+
+[data-wl-pack] .wl-pb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+/* ── Layout ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-grid {
+    display: grid;
+    grid-template-columns: var(--wl-pb-cols, repeat(3, 1fr));
+    gap: var(--wl-pb-gap, 24px);
+}
+
+[data-wl-pack] .wl-pb-split {
+    display: grid;
+    grid-template-columns: var(--wl-pb-split, 1fr 1fr);
+    gap: var(--wl-pb-split-gap, 48px);
+    align-items: center;
+}
+
+[data-wl-pack] .wl-pb-grid>*,
+[data-wl-pack] .wl-pb-split>* {
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-pb-grid {
+        grid-template-columns: var(--wl-pb-cols-md, 1fr 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+
+    [data-wl-pack] .wl-pb-grid,
+    [data-wl-pack] .wl-pb-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+[data-wl-pack] .wl-pb-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+[data-wl-pack] .wl-pb-stage>.wl-pb-bundle {
+    display: none;
+}
+
+[data-wl-pack] .wl-pb-stage>.wl-pb-bundle.is-active {
+    display: block;
+}
+
+/* ── Image ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-image {
+    position: relative;
+    aspect-ratio: 1 / var(--wl-pb-ratio, 0.75);
+}
+
+[data-wl-pack] .wl-pb-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+[data-wl-pack] .wl-pb-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+[data-wl-pack] .wl-pb-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+[data-wl-pack] .wl-pb-caption {
+    position: absolute;
+    z-index: 2;
+}
+
+/* ── Thumbnail strip ──────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-thumbstrip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wl-pb-thumbstrip-gap, 10px);
+}
+
+[data-wl-pack] .wl-pb-thumb {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-pb-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-pb-plus {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* ── Item list ────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-pb-row-gap, 0px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+[data-wl-pack] .wl-pb-item {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-pb-item-gap, 12px);
+}
+
+[data-wl-pack] .wl-pb-item-media {
+    flex: 0 0 auto;
+    width: var(--wl-pb-thumb-size, 44px);
+    height: var(--wl-pb-thumb-size, 44px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-pb-item-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-pb-item-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-pb-item-name,
+[data-wl-pack] .wl-pb-item-meta {
+    display: block;
+}
+
+[data-wl-pack] .wl-pb-item-price,
+[data-wl-pack] .wl-pb-item-badge {
+    flex: 0 0 auto;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-pb-item-was {
+    text-decoration: line-through;
+}
+
+/* ── Toggle (V2) ──────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-item.is-toggle {
+    cursor: pointer;
+    user-select: none;
+}
+
+[data-wl-pack] .wl-pb-item.is-locked {
+    cursor: default;
+}
+
+[data-wl-pack] .wl-pb-item.is-off {
+    opacity: 0.45;
+}
+
+[data-wl-pack] .wl-pb-check {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wl-pb-check-size, 20px);
+    height: var(--wl-pb-check-size, 20px);
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-pb-check svg {
+    width: 62%;
+    height: 62%;
+}
+
+[data-wl-pack] .wl-pb-item.is-off .wl-pb-check svg {
+    visibility: hidden;
+}
+
+[data-wl-pack] .wl-pb-item.is-toggle:focus-visible,
+[data-wl-pack] .wl-pb-check:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ── Selection bar ────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-selectbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pb-selectbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-pb-selectbar-actions button {
+    cursor: pointer;
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+}
+
+/* ── Free-gift progress ───────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-gift-track {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: var(--wl-pb-gift-height, 6px);
+}
+
+[data-wl-pack] .wl-pb-gift-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width 260ms ease;
+}
+
+/* ── Total ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-total {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pb-was {
+    text-decoration: line-through;
+}
+
+[data-wl-pack] .wl-pb-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+/* ── CTA ──────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    border: 0;
+    transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+[data-wl-pack] .wl-pb-cta[disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+[data-wl-pack] .wl-pb-cta.is-loading {
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+/* ── Switcher — four modes, one structure ─────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-switch {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-pb-switch-gap, 10px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pb-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-pb-switch--thumbs .wl-pb-switch-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+[data-wl-pack] .wl-pb-switch-thumb {
+    display: block;
+    width: var(--wl-pb-switch-thumb, 72px);
+    height: var(--wl-pb-switch-thumb, 72px);
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-pb-switch--counter,
+[data-wl-pack] .wl-pb-switch--arrows {
+    justify-content: flex-end;
+}
+
+[data-wl-pack] .wl-pb-switch-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wl-pb-arrow-size, 40px);
+    height: var(--wl-pb-arrow-size, 40px);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-pb-switch-arrow[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+[data-wl-pack] .wl-pb-switch-btn:focus-visible,
+[data-wl-pack] .wl-pb-switch-arrow:focus-visible,
+[data-wl-pack] .wl-pb-selectbar-actions button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ── Ribbon and small labels ──────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-tag,
+[data-wl-pack] .wl-pb-flag,
+[data-wl-pack] .wl-pb-ribbon,
+[data-wl-pack] .wl-pb-save {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-pb-body>.wl-pb-tag,
+[data-wl-pack] .wl-pb-body>.wl-pb-ribbon,
+[data-wl-pack] .wl-pb-body>.wl-pb-save,
+[data-wl-pack] .wl-pb-summary>.wl-pb-tag,
+[data-wl-pack] .wl-pb-summary>.wl-pb-ribbon,
+[data-wl-pack] .wl-pb-summary>.wl-pb-save,
+[data-wl-pack] .wl-pb-visual>.wl-pb-tag,
+[data-wl-pack] .wl-pb-visual>.wl-pb-save {
+    align-self: flex-start;
+}
+
+[data-wl-pack] .wl-pb .added_to_cart {
+    display: block;
+    margin-top: 8px;
+}

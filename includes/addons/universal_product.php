@@ -1,13 +1,9 @@
 <?php
 namespace Elementor;
 
-// Elementor Classes
-use \Elementor\Core\Schemes\Color as Scheme_Color;
-use \Elementor\Core\Schemes\Typography as Scheme_Typography;
-
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
+class Woolentor_Universal_Product_Widget extends Widget_Base {
 
     public function get_name() {
         return 'woolentor-universal-product';
@@ -23,6 +19,10 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
     
     public function get_categories() {
         return [ 'woolentor-addons' ];
+    }
+
+    public function get_help_url() {
+        return 'https://woolentor.com/documentation/';
     }
 
     public function get_style_depends(){
@@ -137,10 +137,11 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 'woolentor_product_id',
                 [
                     'label' => __( 'Select Product', 'woolentor' ),
-                    'type' => Controls_Manager::SELECT2,
+                    'type' => 'woolentor-select',
                     'label_block' => true,
                     'multiple' => true,
-                    'options' => woolentor_post_name( 'product' ),
+                    'ajax_search' => true,
+                    'post_type' => 'product',
                     'condition' => [
                         'woolentor_product_grid_product_filter' => 'show_byid',
                     ]
@@ -176,10 +177,29 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                     'type' => Controls_Manager::SELECT2,
                     'label_block' => true,
                     'multiple' => true,
-                    'options' => woolentor_taxonomy_list(),
+                    'options' => woolentor_elementor_taxonomy_options(),
                     'condition' => [
                         'woolentor_product_grid_product_filter!' => 'show_byid',
                     ]
+                ]
+            );
+
+            $this->add_control(
+                'hidden_outofstock',
+                [
+                    'label' => esc_html__( 'Exclude Out Of Stock Item', 'woolentor-pro' ),
+                    'type' => Controls_Manager::SWITCHER,
+                    'return_value' => 'yes',
+                    'default' => 'no',
+                ]
+            );
+            $this->add_control(
+                'hidden_item',
+                [
+                    'label' => esc_html__( 'Exclude Hidden Item', 'woolentor-pro' ),
+                    'type' => Controls_Manager::SWITCHER,
+                    'return_value' => 'yes',
+                    'default' => 'no',
                 ]
             );
 
@@ -711,6 +731,17 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                     'label' => __('Pause on Hover?', 'woolentor'),
                 ]
             );
+            $this->add_control(
+                'infinite_loop',
+                [
+                    'type'      => Controls_Manager::SWITCHER,
+                    'label_off' => __('No', 'woolentor'),
+                    'label_on'  => __('Yes', 'woolentor'),
+                    'return_value' => 'yes',
+                    'default'   => 'yes',
+                    'label'     => __('Infinite loop?', 'woolentor'),
+                ]
+            );
 
             $this->add_control(
                 'slautolay',
@@ -966,6 +997,17 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             );
 
             $this->add_control(
+                'product_outofstock_badge_color',
+                [
+                    'label' => __( 'Out of Stock Badge Color', 'woolentor' ),
+                    'type' => Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-image-wrap .ht-product-label.ht-stockout' => 'color: {{VALUE}} !important;',
+                    ],
+                ]
+            );
+
+            $this->add_control(
                 'product_badge_bg_color',
                 [
                     'label' => __( 'Badge Background Color', 'woolentor-pro' ),
@@ -1043,10 +1085,12 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 'product_category_margin',
                 [
                     'label' => __( 'Margin', 'woolentor' ),
+                    'description'=>__( 'If select content style two then only work bottom and right margin','woolentor' ),
                     'type' => Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', '%', 'em' ],
                     'selectors' => [
-                        '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-categories' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-categories:not(.ht-product-brand)' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .ht-products .ht-product.ht-product-category-right-bottom .ht-product-inner .ht-product-content .ht-product-content-inner .ht-product-categories:not(.ht-product-brand)'=>'bottom: {{BOTTOM}}{{UNIT}}; right: {{RIGHT}}{{UNIT}}; margin: 0 !important;',
                     ],
                 ]
             );
@@ -1320,6 +1364,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                             ],
                             'selectors' => [
                                 '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-action ul li a i' => 'font-size: {{SIZE}}{{UNIT}};',
+                                '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-action ul li a.wishsuite-button svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                                 '{{WRAPPER}} .woolentor-compare.compare::before,{{WRAPPER}} .ht-product-action ul li.woolentor-cart a::before' => 'font-size: {{SIZE}}{{UNIT}};',
                             ],
                         ]
@@ -1348,7 +1393,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                             ],
                             'selectors' => [
                                 '{{WRAPPER}} .ht-products .ht-product .ht-product-inner .ht-product-action ul li a i' => 'line-height: {{SIZE}}{{UNIT}};',
-                                '{{WRAPPER}} .woolentor-compare.compare::before,{{WRAPPER}} .ht-product-action ul li.woolentor-cart a::before' => 'line-height: {{SIZE}}{{UNIT}};',
+                                '{{WRAPPER}} .woolentor-compare.compare::before,{{WRAPPER}} .ht-product-action ul li.woolentor-cart a,{{WRAPPER}} .ht-product-action ul li.woolentor-cart a::before' => 'line-height: {{SIZE}}{{UNIT}};',
                             ],
                         ]
                     );
@@ -2032,8 +2077,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                         [
                             'name' => 'tabmenu_hover_border',
                             'label' => __( 'Border', 'woolentor' ),
-                            'selector' => '{{WRAPPER}} .ht-tab-menus li a:hover',
-                            'selector' => '{{WRAPPER}} .ht-tab-menus li a.htactive',
+                            'selector' => '{{WRAPPER}} .ht-tab-menus li a:hover, {{WRAPPER}} .ht-tab-menus li a.htactive',
                         ]
                     );
 
@@ -2102,6 +2146,9 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             );
         }
 
+        $query_args['hidden'] = ( 'yes' === $settings['hidden_item'] );
+        $query_args['hide_out_of_stock'] = ( 'yes' === $settings['hidden_outofstock'] );
+
         $args = woolentor_product_query( $query_args );
 
         $products = new \WP_Query( $args );
@@ -2122,8 +2169,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $collumval .= ' ht-product-action-style-2';
         }elseif( $settings['action_button_style'] == 3 ){
             $collumval .= ' ht-product-action-style-2 ht-product-action-round';
-        }else{
-            $collumval = $collumval;
         }
 
         // Position Action Button
@@ -2135,8 +2180,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $collumval .= ' ht-product-action-middle';
         }elseif( $settings['action_button_position'] == 'contentbottom' ){
             $collumval .= ' ht-product-action-bottom-content';
-        }else{
-            $collumval = $collumval;
         }
 
         // Show Action
@@ -2151,8 +2194,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $collumval .= ' ht-product-ratting-top-right';
         }elseif( $settings['product_content_style'] == 4 ){
             $collumval .= ' ht-product-content-allcenter';
-        }else{
-            $collumval = $collumval;
         }
 
         // Position countdown
@@ -2166,8 +2207,6 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             $collumval .= ' ht-product-countdown-bottom';
         }elseif( $settings['product_countdown_position'] == 'contentbottom' ){
             $collumval .= ' ht-product-countdown-content-bottom';
-        }else{
-            $collumval = $collumval;
         }
 
         // Countdown Gutter 
@@ -2178,10 +2217,10 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         // Countdown Custom Label
         if( $settings['show_countdown'] == 'yes' ){
             $data_customlavel = [];
-            $data_customlavel['daytxt'] = ! empty( $settings['customlabel_days'] ) ? $settings['customlabel_days'] : 'Days';
-            $data_customlavel['hourtxt'] = ! empty( $settings['customlabel_hours'] ) ? $settings['customlabel_hours'] : 'Hours';
-            $data_customlavel['minutestxt'] = ! empty( $settings['customlabel_minutes'] ) ? $settings['customlabel_minutes'] : 'Min';
-            $data_customlavel['secondstxt'] = ! empty( $settings['customlabel_seconds'] ) ? $settings['customlabel_seconds'] : 'Sec';
+            $data_customlavel['daytxt'] = ! empty( $settings['customlabel_days'] ) ? sanitize_text_field( $settings['customlabel_days'] ) : 'Days';
+            $data_customlavel['hourtxt'] = ! empty( $settings['customlabel_hours'] ) ? sanitize_text_field( $settings['customlabel_hours'] ) : 'Hours';
+            $data_customlavel['minutestxt'] = ! empty( $settings['customlabel_minutes'] ) ? sanitize_text_field( $settings['customlabel_minutes'] ) : 'Min';
+            $data_customlavel['secondstxt'] = ! empty( $settings['customlabel_seconds'] ) ? sanitize_text_field( $settings['customlabel_seconds'] ) : 'Sec';
         }
 
         // Slider Options
@@ -2191,6 +2230,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
             'arrows' => ('yes' === $settings['slarrows']),
             'dots' => ('yes' === $settings['sldots']),
             'autoplay' => ('yes' === $settings['slautolay']),
+            'infinite' => ('yes' === $settings['infinite_loop']),
             'autoplay_speed' => absint($settings['slautoplay_speed']),
             'animation_speed' => absint($settings['slanimation_speed']),
             'pause_on_hover' => ('yes' === $settings['slpause_on_hover']),
@@ -2198,15 +2238,14 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
         ];
 
         $slider_responsive_settings = [
-            'product_items' => $settings['slitems'],
-            'scroll_columns' => $settings['slscroll_columns'],
-            'tablet_width' => $settings['sltablet_width'],
-            'tablet_display_columns' => $settings['sltablet_display_columns'],
-            'tablet_scroll_columns' => $settings['sltablet_scroll_columns'],
-            'mobile_width' => $settings['slmobile_width'],
-            'mobile_display_columns' => $settings['slmobile_display_columns'],
-            'mobile_scroll_columns' => $settings['slmobile_scroll_columns'],
-
+            'product_items' => absint($settings['slitems']),
+            'scroll_columns' => absint($settings['slscroll_columns']),
+            'tablet_width' => absint($settings['sltablet_width']),
+            'tablet_display_columns' => absint($settings['sltablet_display_columns']),
+            'tablet_scroll_columns' => absint($settings['sltablet_scroll_columns']),
+            'mobile_width' => absint($settings['slmobile_width']),
+            'mobile_display_columns' => absint($settings['slmobile_display_columns']),
+            'mobile_scroll_columns' => absint($settings['slmobile_scroll_columns']),
         ];
         $slider_settings = array_merge( $slider_settings, $slider_responsive_settings );
 
@@ -2230,12 +2269,13 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
                                 // Category retrive
                                 $catargs = array(
+                                    'taxonomy'   => 'product_cat',
                                     'orderby'    => 'name',
                                     'order'      => 'ASC',
                                     'hide_empty' => true,
                                     'slug'       => $product_cats,
                                 );
-                                $prod_categories = get_terms( 'product_cat', $catargs );
+                                $prod_categories = get_terms( $catargs );
 
                                 foreach( $prod_categories as $prod_cats ){
                                     $m++;
@@ -2261,8 +2301,8 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
                                     if( $fetchproduct->have_posts() ){
                                         ?>
-                                            <li><a class="<?php if($m==1){ echo 'htactive';}?>" href="#woolentortab<?php echo $tabuniqid.esc_attr($m);?>">
-                                                <?php echo esc_attr( $prod_cats->name,'woolentor' );?>
+                                            <li><a class="<?php if($m==1){ echo 'htactive';}?>" href="#woolentortab<?php echo esc_attr($tabuniqid.$m);?>">
+                                                <?php echo esc_attr( $prod_cats->name );?>
                                             </a></li>
                                         <?php
                                     }
@@ -2271,7 +2311,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                         ?>
                     </ul>
                 </div>
-            <?php }; ?>
+            <?php } ?>
 
             <?php if( is_array( $product_cats ) && (count( $product_cats ) > 0) && ( $settings['product_layout_style'] == 'tab' ) ): ?>
                 <div class="<?php echo $same_height_box == 'yes' ? 'woolentor-product-same-height' : ''; ?> ht-products woocommerce">
@@ -2279,12 +2319,13 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                     <?php
                     $z=0;
                     $tabcatargs = array(
+                        'taxonomy'   => 'product_cat',
                         'orderby'    => 'name',
                         'order'      => 'ASC',
                         'hide_empty' => true,
                         'slug'       => $product_cats,
                     );
-                    $tabcat_fach = get_terms( 'product_cat', $tabcatargs );
+                    $tabcat_fach = get_terms( $tabcatargs );
                     foreach( $tabcat_fach as $cats ):
                         $z++;
                         $field_name = is_numeric( $product_cats[0] ) ? 'term_id' : 'slug';
@@ -2308,7 +2349,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
 
                         if( $products->have_posts() ):
                     ?>
-                        <div class="ht-tab-pane <?php if( $z==1 ){ echo 'htactive'; } ?>" id="<?php echo 'woolentortab'.$tabuniqid.$z;?>">
+                        <div class="ht-tab-pane <?php if( $z==1 ){ echo 'htactive'; } ?>" id="<?php echo esc_attr('woolentortab'.$tabuniqid.$z);?>">
                             <div class="ht-row">
 
                                 <?php
@@ -2330,7 +2371,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                 ?>
 
                                     <!--Product Start-->
-                                    <div <?php wc_product_class( $collumval ); ?>>
+                                    <div class="<?php echo esc_attr( $collumval ); ?>">
                                         <div class="ht-product-inner">
 
                                             <div class="ht-product-image-wrap">
@@ -2342,10 +2383,12 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                 ?>
                                                 <div class="ht-product-image">
                                                     <?php  if( $settings['thumbnails_style'] == 2 && $gallery_images_ids ): ?>
-                                                        <div class="ht-product-image-slider ht-product-image-thumbnaisl-<?php echo $tabuniqid; ?>">
+                                                        <div class="ht-product-image-slider ht-product-image-thumbnaisl-<?php echo esc_attr($tabuniqid); ?>">
                                                             <?php
+                                                                $i = 0;
                                                                 foreach ( $gallery_images_ids as $gallery_attachment_id ) {
-                                                                    echo '<a href="'.esc_url( get_the_permalink() ).'" class="item">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_thumbnail' ).'</a>';
+                                                                    $i++;
+                                                                    echo '<a href="'.esc_url( get_the_permalink() ).'" class="item '.($i === 1 ? 'ht-slider-first-item' : '').' ">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_thumbnail' ).'</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                                 }
                                                             ?>
                                                         </div>
@@ -2357,7 +2400,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                                 foreach ( $gallery_images_ids as $gallery_attachment_id ) {
                                                                     $i++;
                                                                     if( $i == 1 ){ $tabactive = 'htactive'; }else{ $tabactive = ' '; }
-                                                                    echo '<div class="ht-product-cus-tab-pane '.$tabactive.'" id="image-'.$i.get_the_ID().'"><a href="'.esc_url( get_the_permalink() ).'">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_thumbnail' ).'</a></div>';
+                                                                    echo '<div class="ht-product-cus-tab-pane '.esc_attr($tabactive).'" id="'.esc_attr('image-'.$i.get_the_ID()).'"><a href="'.esc_url( get_the_permalink() ).'">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_thumbnail' ).'</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                                 }
                                                             ?>
                                                         </div>
@@ -2367,7 +2410,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                                 foreach ( $gallery_images_ids as $gallery_attachment_id ) {
                                                                     $j++;
                                                                     if( $j == 1 ){ $tabactive = 'htactive'; }else{ $tabactive = ' '; }
-                                                                    echo '<li><a href="#image-'.$j.get_the_ID().'" class="'.$tabactive.'">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_gallery_thumbnail' ).'</a></li>';
+                                                                    echo '<li><a href="'.esc_attr('#image-'.$j.get_the_ID()).'" class="'.esc_attr($tabactive).'">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_gallery_thumbnail' ).'</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                                 }
                                                             ?>
                                                         </ul>
@@ -2386,22 +2429,24 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                     ): 
                                                 ?>
                                                     <div class="ht-product-countdown-wrap">
-                                                        <div class="ht-product-countdown" data-countdown="<?php echo esc_attr( $offer_end_date ); ?>" data-customlavel='<?php echo wp_json_encode( $data_customlavel ) ?>'></div>
+                                                        <div class="ht-product-countdown" data-countdown="<?php echo esc_attr( $offer_end_date ); ?>" data-customlavel="<?php echo esc_attr( wp_json_encode( $data_customlavel ) ); ?>"></div>
                                                     </div>
                                                 <?php endif; endif; ?>
 
                                                 <?php if( $settings['show_action_button'] == 'yes' ){ if( $settings['action_button_position'] != 'contentbottom' ): ?>
                                                     <div class="ht-product-action">
                                                         <ul <?php echo $this->get_render_attribute_string( 'action_btn_attr' ); ?>>
-                                                            <li>
-                                                                <a href="javascript:void(0);" class="woolentorquickview" data-quick-id="<?php the_ID();?>" >
-                                                                    <i class="sli sli-magnifier"></i>
-                                                                    <span class="ht-product-action-tooltip"><?php esc_html_e('Quick View','woolentor'); ?></span>
-                                                                </a>
-                                                            </li>
+                                                            <?php if( true === woolentor_has_quickview() ): ?>
+                                                                <li>
+                                                                    <a href="#" class="woolentorquickview" data-product_id="<?php the_ID();?>" <?php echo wc_implode_html_attributes( ['aria-label'=>$product->get_title()] ); ?>>
+                                                                        <i class="sli sli-magnifier"></i>
+                                                                        <span class="ht-product-action-tooltip"><?php esc_html_e('Quick View','woolentor'); ?></span>
+                                                                    </a>
+                                                                </li>
+                                                            <?php endif; ?>
                                                             <?php
                                                                 if( true === woolentor_has_wishlist_plugin() ){
-                                                                    echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
+                                                                    echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                                 }
                                                             ?>
                                                             <?php
@@ -2427,22 +2472,28 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                             <div class="ht-product-content">
                                                 <div class="ht-product-content-inner">
                                                     <div class="ht-product-categories"><?php woolentor_get_product_category_list(); ?></div>
-                                                    <?php echo sprintf( "<%s class='ht-product-title'><a href='%s'>%s</a></%s>", $title_html_tag, get_the_permalink(), get_the_title(), $title_html_tag ); ?>
+                                                    <?php do_action( 'woolentor_universal_before_title' ); ?>
+                                                    <?php echo sprintf( "<%s class='ht-product-title'><a href='%s'>%s</a></%s>", $title_html_tag, get_the_permalink(), get_the_title(), $title_html_tag ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                                                    <?php do_action( 'woolentor_universal_after_title' ); ?>
+                                                    <?php do_action( 'woolentor_universal_before_price' ); ?>
                                                     <div class="ht-product-price"><?php woocommerce_template_loop_price();?></div>
-                                                    <div class="ht-product-ratting-wrap"><?php echo woolentor_wc_get_rating_html(); ?></div>
+                                                    <?php do_action( 'woolentor_universal_after_price' ); ?>
+                                                    <div class="ht-product-ratting-wrap"><?php echo woolentor_wc_get_rating_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 
                                                     <?php if( $settings['show_action_button'] == 'yes' ){ if( $settings['action_button_position'] == 'contentbottom' ): ?>
                                                         <div class="ht-product-action">
                                                             <ul <?php echo $this->get_render_attribute_string( 'action_btn_attr' ); ?>>
-                                                                <li>
-                                                                    <a href="javascript:void(0);" class="woolentorquickview" data-quick-id="<?php the_ID();?>" >
-                                                                        <i class="sli sli-magnifier"></i>
-                                                                        <span class="ht-product-action-tooltip"><?php esc_html_e('Quick View','woolentor'); ?></span>
-                                                                    </a>
-                                                                </li>
+                                                                <?php if( true === woolentor_has_quickview() ): ?>
+                                                                    <li>
+                                                                        <a href="#" class="woolentorquickview" data-product_id="<?php the_ID();?>" <?php echo wc_implode_html_attributes( ['aria-label'=>$product->get_title()] ); ?>>
+                                                                            <i class="sli sli-magnifier"></i>
+                                                                            <span class="ht-product-action-tooltip"><?php esc_html_e('Quick View','woolentor'); ?></span>
+                                                                        </a>
+                                                                    </li>
+                                                                <?php endif;?>
                                                                 <?php
                                                                     if( true === woolentor_has_wishlist_plugin() ){
-                                                                        echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
+                                                                        echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                                     }
                                                                 ?>
                                                                 <?php
@@ -2471,7 +2522,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                         ):
                                                 ?>
                                                     <div class="ht-product-countdown-wrap">
-                                                        <div class="ht-product-countdown" data-countdown="<?php echo esc_attr( $offer_end_date ); ?>" data-customlavel='<?php echo wp_json_encode( $data_customlavel ) ?>'></div>
+                                                        <div class="ht-product-countdown" data-countdown="<?php echo esc_attr( $offer_end_date ); ?>" data-customlavel="<?php echo esc_attr( wp_json_encode( $data_customlavel ) ); ?>"></div>
                                                     </div>
                                                 <?php endif; endif; ?>
                                             </div>
@@ -2489,8 +2540,14 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 </div>
 
             <?php else: ?>
-                <?php if( $settings['product_layout_style'] == 'slider' ){ echo '<div class="ht-row">'; } ?>
-                    <div class="<?php echo $same_height_box == 'yes' ? 'woolentor-product-same-height' : ''; ?> ht-products woocommerce <?php if( $settings['product_layout_style'] == 'slider' ){ echo esc_attr( 'product-slider' ); } else{ echo 'ht-row'; } ?>" dir="<?php echo $direction; ?>" data-settings='<?php if( $settings['product_layout_style'] == 'slider' ){ echo wp_json_encode( $slider_settings ); } ?>'>
+                <?php
+                    $slider_main_div_style = '';
+                    if( $settings['product_layout_style'] == 'slider' ){
+                        $slider_main_div_style = "style='display:none'";
+                        echo '<div class="ht-row">'; 
+                    } 
+                ?>
+                    <div class="<?php echo $same_height_box == 'yes' ? 'woolentor-product-same-height' : ''; ?> ht-products woocommerce <?php if( $settings['product_layout_style'] == 'slider' ){ echo esc_attr( 'product-slider' ); } else{ echo 'ht-row'; } ?>" dir="<?php echo esc_attr($direction); ?>" data-settings="<?php if( $settings['product_layout_style'] == 'slider' ){ echo esc_attr( wp_json_encode( $slider_settings ) ); } ?>" <?php echo $slider_main_div_style; ?> >
 
                         <?php
                             if( $products->have_posts() ):
@@ -2513,7 +2570,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                         ?>
 
                             <!--Product Start-->
-                            <div class="<?php echo $collumval; ?>">
+                            <div class="<?php echo esc_attr($collumval); ?>">
                                 <div class="ht-product-inner">
 
                                     <div class="ht-product-image-wrap">
@@ -2525,10 +2582,12 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                         ?>
                                         <div class="ht-product-image">
                                             <?php  if( $settings['thumbnails_style'] == 2 && $gallery_images_ids ): ?>
-                                                <div class="ht-product-image-slider ht-product-image-thumbnaisl-<?php echo $tabuniqid; ?>" data-slick='{"rtl":<?php if( is_rtl() ){ echo 'true'; }else{ echo 'false'; } ?> }'>
+                                                <div class="ht-product-image-slider ht-product-image-thumbnaisl-<?php echo esc_attr($tabuniqid); ?>" data-slick='{"rtl":<?php if( is_rtl() ){ echo 'true'; }else{ echo 'false'; } ?> }'>
                                                     <?php
+                                                        $i=0;
                                                         foreach ( $gallery_images_ids as $gallery_attachment_id ) {
-                                                            echo '<a href="'.esc_url( get_the_permalink() ).'" class="item">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_thumbnail' ).'</a>';
+                                                            $i++;
+                                                            echo '<a href="'.esc_url( get_the_permalink() ).'" class="item '.($i === 1 ? 'ht-slider-first-item' : '').' ">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_thumbnail' ).'</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                         }
                                                     ?>
                                                 </div>
@@ -2540,7 +2599,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                         foreach ( $gallery_images_ids as $gallery_attachment_id ) {
                                                             $i++;
                                                             if( $i == 1 ){ $tabactive = 'htactive'; }else{ $tabactive = ' '; }
-                                                            echo '<div class="ht-product-cus-tab-pane '.$tabactive.'" id="image-'.$i.get_the_ID().'"><a href="#">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_thumbnail' ).'</a></div>';
+                                                            echo '<div class="ht-product-cus-tab-pane '.esc_attr($tabactive).'" id="'.esc_attr('image-'.$i.get_the_ID()).'"><a href="#">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_thumbnail' ).'</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                         }
                                                     ?>
                                                 </div>
@@ -2550,7 +2609,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                         foreach ( $gallery_images_ids as $gallery_attachment_id ) {
                                                             $j++;
                                                             if( $j == 1 ){ $tabactive = 'htactive'; }else{ $tabactive = ' '; }
-                                                            echo '<li><a href="#image-'.$j.get_the_ID().'" class="'.$tabactive.'">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_gallery_thumbnail' ).'</a></li>';
+                                                            echo '<li><a href="'.esc_attr('#image-'.$j.get_the_ID()).'" class="'.esc_attr($tabactive).'">'.wp_get_attachment_image( $gallery_attachment_id, 'woocommerce_gallery_thumbnail' ).'</a></li>';
                                                         }
                                                     ?>
                                                 </ul>
@@ -2569,22 +2628,24 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                             ): 
                                         ?>
                                             <div class="ht-product-countdown-wrap">
-                                                <div class="ht-product-countdown" data-countdown="<?php echo esc_attr( $offer_end_date ); ?>" data-customlavel='<?php echo wp_json_encode( $data_customlavel ) ?>'></div>
+                                                <div class="ht-product-countdown" data-countdown="<?php echo esc_attr( $offer_end_date ); ?>" data-customlavel="<?php echo esc_attr( wp_json_encode( $data_customlavel ) ); ?>"></div>
                                             </div>
                                         <?php endif; endif; ?>
 
                                         <?php if( $settings['show_action_button'] == 'yes' ){ if( $settings['action_button_position'] != 'contentbottom' ): ?>
                                             <div class="ht-product-action">
                                                 <ul <?php echo $this->get_render_attribute_string( 'action_btn_attr' ); ?>>
-                                                    <li>
-                                                        <a href="javascript:void(0);" class="woolentorquickview" data-quick-id="<?php the_ID();?>" >
-                                                            <i class="sli sli-magnifier"></i>
-                                                            <span class="ht-product-action-tooltip"><?php esc_html_e('Quick View','woolentor'); ?></span>
-                                                        </a>
-                                                    </li>
+                                                    <?php if( true === woolentor_has_quickview() ): ?>
+                                                        <li>
+                                                            <a href="#" class="woolentorquickview" data-product_id="<?php the_ID();?>" <?php echo wc_implode_html_attributes( ['aria-label'=>$product->get_title()] ); ?>>
+                                                                <i class="sli sli-magnifier"></i>
+                                                                <span class="ht-product-action-tooltip"><?php esc_html_e('Quick View','woolentor'); ?></span>
+                                                            </a>
+                                                        </li>
+                                                    <?php endif;?>
                                                     <?php
                                                         if( true === woolentor_has_wishlist_plugin() ){
-                                                            echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
+                                                            echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                         }
                                                     ?>
                                                     <?php
@@ -2610,22 +2671,28 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                     <div class="ht-product-content">
                                         <div class="ht-product-content-inner">
                                             <div class="ht-product-categories"><?php woolentor_get_product_category_list(); ?></div>
-                                            <?php echo sprintf( "<%s class='ht-product-title'><a href='%s'>%s</a></%s>", $title_html_tag, get_the_permalink(), get_the_title(), $title_html_tag ); ?>
+                                            <?php do_action( 'woolentor_universal_before_title' ); ?>
+                                            <?php echo sprintf( "<%s class='ht-product-title'><a href='%s'>%s</a></%s>", $title_html_tag, get_the_permalink(), get_the_title(), $title_html_tag ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                                            <?php do_action( 'woolentor_universal_after_title' ); ?>
+                                            <?php do_action( 'woolentor_universal_before_price' ); ?>
                                             <div class="ht-product-price"><?php woocommerce_template_loop_price();?></div>
-                                            <div class="ht-product-ratting-wrap"><?php echo woolentor_wc_get_rating_html(); ?></div>
+                                            <?php do_action( 'woolentor_universal_after_price' ); ?>
+                                            <div class="ht-product-ratting-wrap"><?php echo woolentor_wc_get_rating_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 
                                             <?php if( $settings['show_action_button'] == 'yes' ){ if( $settings['action_button_position'] == 'contentbottom' ): ?>
                                                 <div class="ht-product-action">
                                                     <ul <?php echo $this->get_render_attribute_string( 'action_btn_attr' ); ?>>
-                                                        <li>
-                                                            <a href="javascript:void(0);" class="woolentorquickview" data-quick-id="<?php the_ID();?>" >
-                                                                <i class="sli sli-magnifier"></i>
-                                                                <span class="ht-product-action-tooltip"><?php esc_html_e('Quick View','woolentor'); ?></span>
-                                                            </a>
-                                                        </li>
+                                                        <?php if( true === woolentor_has_quickview() ): ?>
+                                                            <li>
+                                                                <a href="#" class="woolentorquickview" data-product_id="<?php the_ID();?>" <?php echo wc_implode_html_attributes( ['aria-label'=>$product->get_title()] ); ?>>
+                                                                    <i class="sli sli-magnifier"></i>
+                                                                    <span class="ht-product-action-tooltip"><?php esc_html_e('Quick View','woolentor'); ?></span>
+                                                                </a>
+                                                            </li>
+                                                        <?php endif; ?>
                                                         <?php
                                                             if( true === woolentor_has_wishlist_plugin() ){
-                                                                echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>';
+                                                                echo '<li>'.woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>', 'yes').'</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                                             }
                                                         ?>
                                                         <?php
@@ -2653,7 +2720,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                                                 ):
                                         ?>
                                             <div class="ht-product-countdown-wrap">
-                                                <div class="ht-product-countdown" data-countdown="<?php echo esc_attr( $offer_end_date ); ?>" data-customlavel='<?php echo wp_json_encode( $data_customlavel ) ?>'></div>
+                                                <div class="ht-product-countdown" data-countdown="<?php echo esc_attr( $offer_end_date ); ?>" data-customlavel="<?php echo esc_attr( wp_json_encode( $data_customlavel ) ); ?>"></div>
                                             </div>
                                         <?php endif; endif; ?>
                                     </div>
@@ -2671,7 +2738,7 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
                 <script>
                     ;jQuery(document).ready(function($) {
                         'use strict';
-                        $(".ht-product-image-thumbnaisl-<?php echo $tabuniqid; ?>").slick({
+                        $(".ht-product-image-thumbnaisl-<?php echo esc_js($tabuniqid); ?>").slick({
                             dots: true,
                             arrows: true,
                             prevArrow: '<button class="slick-prev"><i class="sli sli-arrow-left"></i></button>',
@@ -2686,5 +2753,3 @@ class Woolentor_Universal_Product_Layout_Widget extends Widget_Base {
     }
 
 }
-
-Plugin::instance()->widgets_manager->register_widget_type( new Woolentor_Universal_Product_Layout_Widget() );

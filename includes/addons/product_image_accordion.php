@@ -4,7 +4,7 @@ namespace Elementor;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
+class Woolentor_Product_Image_Accordion_Widget extends Widget_Base {
 
     public function get_name() {
         return 'woolentor-image-accordion-product';
@@ -20,6 +20,10 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
     
     public function get_categories() {
         return [ 'woolentor-addons' ];
+    }
+
+    public function get_help_url() {
+        return 'https://woolentor.com/documentation/';
     }
 
     public function get_style_depends(){
@@ -75,10 +79,11 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
                 'woolentor_product_id',
                 [
                     'label' => __( 'Select Product', 'woolentor' ),
-                    'type' => Controls_Manager::SELECT2,
+                    'type' => 'woolentor-select',
                     'label_block' => true,
                     'multiple' => true,
-                    'options' => woolentor_post_name( 'product' ),
+                    'ajax_search' => true,
+                    'post_type' => 'product',
                     'condition' => [
                         'woolentor_product_grid_product_filter' => 'show_byid',
                     ]
@@ -114,7 +119,7 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
                     'type' => Controls_Manager::SELECT2,
                     'label_block' => true,
                     'multiple' => true,
-                    'options' => woolentor_taxonomy_list(),
+                    'options' => woolentor_elementor_taxonomy_options(),
                     'condition' => [
                         'woolentor_product_grid_product_filter!' => 'show_byid',
                     ]
@@ -642,8 +647,6 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
         $order              = $this->get_settings_for_display('order');
         $tabuniqid          = $this->get_id();
        
-
-
         // Query Argument
         $args = array(
             'post_type'             => 'product',
@@ -731,7 +734,7 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
 
         ?>     
         <div class=" ht-row ht-products woocommerce product">
-            <div class="wl_horizontal-hover-accordion">
+            <div class="ht-col-lg-12 wl_horizontal-hover-accordion">
                 <ul class="accordion-ul">
 
                 <?php
@@ -756,7 +759,7 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
               ?>
 
         
-                <li style="background-image: url('<?php echo $image_url; ?>');">
+                <li style="background-image: url('<?php echo esc_url($image_url); ?>');">
                     <div class="accordion-product-content">
                         <div class="accordion-product-item">
                             <div class="product-content">
@@ -765,12 +768,13 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
                                 <div class="product-price">
                                     <span class="new-price"><?php woocommerce_template_loop_price(); ?></span>
                                 </div>
+                                <?php do_action( 'woolentor_addon_after_price' ); ?>
                                 <div class="action">
-                                        <a href="<?php echo $product->add_to_cart_url(); ?>" data-quantity="1" class="action-item <?php echo $btna_class; ?>" data-product_id="<?php echo $product->get_id(); ?>"><?php echo __( $cart_btn, 'woolentor' );?></a>
+                                        <a href="<?php echo $product->add_to_cart_url(); ?>" data-quantity="1" class="action-item <?php echo esc_attr($btna_class); ?>" data-product_id="<?php echo $product->get_id(); ?>"><?php echo $cart_btn; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
                                     <?php 
                                      
                                         if( true === woolentor_has_wishlist_plugin() ){
-                                            echo woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>');
+                                            echo woolentor_add_to_wishlist_button('<i class="sli sli-heart"></i>','<i class="sli sli-heart"></i>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                         }
                                     
                                         if( function_exists('woolentor_compare_button') && true === woolentor_exist_compare_plugin() && !Plugin::instance()->editor->is_edit_mode() ){
@@ -803,5 +807,3 @@ class Woolentor_Product_Image_Accordion_Layout_Widget extends Widget_Base {
     }
 
 }
-
-Plugin::instance()->widgets_manager->register_widget_type( new Woolentor_Product_Image_Accordion_Layout_Widget() );

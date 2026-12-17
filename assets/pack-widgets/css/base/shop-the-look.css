@@ -1,0 +1,586 @@
+/**
+ * Pack Widgets — Base styles: shop-the-look
+ *
+ * Registered by Style_Pack_Manager. A page loads core.css plus the base file of each pack widget
+ * on it, never the base rules of widgets it does not use. Copy changes made here to
+ * pack-widgets-base.css, which older ShopLentor Pro versions still load.
+ *
+ * @package WooLentor
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shop the Look
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-stl-stage {
+    position: relative;
+}
+
+[data-wl-pack] .wl-stl-look {
+    display: none;
+}
+
+[data-wl-pack] .wl-stl-look.is-active {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-image {
+    position: relative;
+    aspect-ratio: 1 / var(--wl-stl-ratio, 0.66);
+}
+
+[data-wl-pack] .wl-stl-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* ── Pin ──────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-stl-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+[data-wl-pack] .wl-stl-pin.is-open {
+    z-index: 4;
+}
+
+[data-wl-pack] .wl-stl-pin-btn {
+    --wl-stl-pin-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wl-stl-pin-size);
+    height: var(--wl-stl-pin-size);
+    padding: 0;
+    border: 1.5px solid transparent;
+    background: #FFFFFF;
+    color: #111111;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+[data-wl-pack] .wl-stl-pin-btn:hover {
+    transform: scale(1.08);
+}
+
+[data-wl-pack] .wl-stl-pin-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+[data-wl-pack] .wl-stl-pin-glyph {
+    position: relative;
+    width: 44%;
+    height: 44%;
+}
+
+[data-wl-pack] .wl-stl-pin-glyph::before,
+[data-wl-pack] .wl-stl-pin-glyph::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform 200ms ease;
+}
+
+[data-wl-pack] .wl-stl-pin-glyph::before {
+    width: 100%;
+    height: 1.5px;
+}
+
+[data-wl-pack] .wl-stl-pin-glyph::after {
+    width: 1.5px;
+    height: 100%;
+}
+
+/* Open turns the plus into a close cross — same element, no second glyph. */
+
+[data-wl-pack] .wl-stl-pin.is-open .wl-stl-pin-glyph::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+[data-wl-pack] .wl-stl-pin.is-open .wl-stl-pin-glyph::after {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-stl-card[hidden] {
+    display: none;
+}
+
+[data-wl-pack] .wl-stl-card {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 14px);
+    width: 300px;
+    max-width: min(300px, 70vw);
+    transform: translateY(calc(-50% + var(--wl-stl-card-y, 0px)));
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+    text-align: left;
+    cursor: default;
+}
+
+[data-wl-pack] .wl-stl-pin.is-card-left .wl-stl-card,
+[data-wl-pack] .wl-stl-pin.is-flipped .wl-stl-card {
+    left: auto;
+    right: calc(100% + 14px);
+}
+
+@media (max-width: 575px) {
+    [data-wl-pack] .wl-stl-pin .wl-stl-card {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+        border-radius: 12px 12px 0 0;
+        z-index: 9;
+    }
+}
+
+[data-wl-pack] .wl-stl-card-inner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+[data-wl-pack] .wl-stl-card-media {
+    flex: 0 0 auto;
+    width: 84px;
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-media,
+[data-wl-pack] .wl-stl-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+[data-wl-pack] .wl-stl-card-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-stl-brand,
+[data-wl-pack] .wl-stl-title,
+[data-wl-pack] .wl-stl-price {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-stl-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+[data-wl-pack] .wl-stl-rating svg.star {
+    width: 13px;
+    height: 13px;
+}
+
+[data-wl-pack] .wl-stl-cart {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-cart a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+/* ── Dimming, for the packs whose list and image behave as one control ────── */
+
+[data-wl-pack] .wl-stl-pin.is-dim,
+[data-wl-pack] .wl-stl-row.is-dim {
+    opacity: 0.4;
+}
+
+/* ── Shop the Look — header, split, list and switcher ─────────────────────── */
+
+[data-wl-pack] .wl-stl-head {
+    margin-bottom: 40px;
+}
+
+[data-wl-pack] .wl-stl-eyebrow,
+[data-wl-pack] .wl-stl-heading,
+[data-wl-pack] .wl-stl-desc {
+    display: block;
+    margin: 0;
+}
+
+[data-wl-pack] .wl-stl-desc {
+    display: inline-block;
+}
+
+[data-wl-pack] .wl-stl-split {
+    display: grid;
+    grid-template-columns: var(--wl-stl-split, 1.4fr 1fr);
+    gap: var(--wl-stl-split-gap, 48px);
+    align-items: center;
+}
+
+[data-wl-pack] .wl-stl-split>* {
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-stl-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+[data-wl-pack] .wl-stl-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-stl-row-gap, 16px);
+}
+
+[data-wl-pack] .wl-stl-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-stl-row-media {
+    flex: 0 0 auto;
+    width: var(--wl-stl-row-thumb, 60px);
+}
+
+[data-wl-pack] .wl-stl-row-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-stl-row-index,
+[data-wl-pack] .wl-stl-row-name,
+[data-wl-pack] .wl-stl-meta {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-row .wl-stl-price {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+[data-wl-pack] .wl-stl-cta a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+/* ── Switcher ─────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-stl-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wl-stl-switch-gap, 10px);
+}
+
+[data-wl-pack] .wl-stl-switch-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+[data-wl-pack] .wl-stl-switch-thumb {
+    flex: 0 0 auto;
+    width: var(--wl-stl-switch-thumb, 44px);
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-stl-switch-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* ── Compact card ─────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-stl-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* ── Shop the Look — footer bar, card index and flag ──────────────────────── */
+
+[data-wl-pack] .wl-stl-foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-stl-foot .wl-stl-cta {
+    margin-left: auto;
+}
+
+[data-wl-pack] .wl-stl-foot .wl-stl-cta a {
+    width: auto;
+}
+
+[data-wl-pack] .wl-stl-total-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-stl-total ins {
+    text-decoration: none;
+}
+
+/* A badge burnt into a corner of the image, carrying the look's own label. */
+
+[data-wl-pack] .wl-stl-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+
+[data-wl-pack] .wl-stl-card-index {
+    display: block;
+}
+
+/* ── Shop the Look — panel rows, swatches and the bulk button ─────────────── */
+
+[data-wl-pack] .wl-stl-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+[data-wl-pack] .wl-stl-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-stl-item-gap, 14px);
+}
+
+[data-wl-pack] .wl-stl-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+[data-wl-pack] .wl-stl-item-media {
+    flex: 0 0 auto;
+    width: var(--wl-stl-item-thumb, 56px);
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-item-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-stl-item-name {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-stl-item-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The bag button is the row's own control, so it keeps the end of the row
+   whatever else the row carries. */
+
+[data-wl-pack] .wl-stl-item .wl-stl-cart {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+[data-wl-pack] .wl-stl-items .wl-stl-item a.wl-stl-cart-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wl-stl-icon-size, 36px);
+    height: var(--wl-stl-icon-size, 36px);
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    border: none;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-stl-cart-icon svg {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+[data-wl-pack] .wl-stl-swatch {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+[data-wl-pack] .wl-stl-swatch-more {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+[data-wl-pack] .wl-stl-bulk-btn {
+    display: block;
+    width: 100%;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-stl-bulk-btn[disabled] {
+    opacity: 0.6;
+    cursor: default;
+}
+
+[data-wl-pack] .wl-stl-foot-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* ── Shop the Look — the counter switcher and numbered pins ───────────────── */
+
+[data-wl-pack] .wl-stl-topbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-stl-counter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+[data-wl-pack] .wl-stl-counter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+[data-wl-pack] .wl-stl-pin-num {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-stl-item-right {
+    flex: 0 0 auto;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+/* The numeral burnt into the thumbnail rather than leading the row. */
+
+[data-wl-pack] .wl-stl-item-media {
+    position: relative;
+}
+
+[data-wl-pack] .wl-stl-item-media .wl-stl-item-num {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+[data-wl-pack] .wl-stl-switch-num {
+    display: none;
+}
+
+/* The caption line the three room studies carry under their badge. */
+
+[data-wl-pack] .wl-stl-caption {
+    position: absolute;
+    z-index: 3;
+}
+
+[data-wl-pack] .wl-stl-cart .added_to_cart {
+    display: block;
+    margin-top: 8px;
+}
+
+/* ── Shop the Look — "it went in" feedback ────────────────────────────────── */
+
+[data-wl-pack] .wl-stl-cart-icon .wl-stl-icon-bag,
+[data-wl-pack] .wl-stl-cart-icon .wl-stl-icon-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-stl-cart-icon .wl-stl-icon-check,
+[data-wl-pack] .wl-stl-cart-icon.added .wl-stl-icon-bag {
+    display: none;
+}
+
+[data-wl-pack] .wl-stl-cart-icon.added .wl-stl-icon-check {
+    display: flex;
+}
+
+[data-wl-pack] .wl-stl-bulk-btn.is-loading {
+    opacity: 0.75;
+}

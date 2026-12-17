@@ -7,6 +7,7 @@ class Woolentor_Template_Manager{
 
     const CPTTYPE = 'woolentor-template';
 	const CPT_META = 'woolentor_template_meta';
+	public static $language_code = '';
 
     private static $_instance = null;
     public static function instance(){
@@ -19,9 +20,13 @@ class Woolentor_Template_Manager{
     function __construct(){
 		Woolentor_Template_CPT::instance();
 
+		add_action('wp_loaded', function(){
+			self::$language_code = apply_filters('woolentor_current_language_code', 'en');
+		} );
+
         //Add Menu
         add_action( 'admin_menu', [ $this, 'admin_menu' ], 225 );
-		
+
         // Load Scripts
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
 
@@ -37,6 +42,11 @@ class Woolentor_Template_Manager{
 
 		// query filter
 		add_filter( 'parse_query', [ $this, 'query_filter' ] );
+		
+		// Post Row Action
+		add_filter( 'post_row_actions', [ $this, 'row_actions' ], 10, 2 );
+
+		add_filter('theme_'.self::CPTTYPE.'_templates', [ $this, 'add_page_templates' ], 999, 4 );
 
         // Template store ajax action
 		add_action( 'wp_ajax_woolentor_template_store', [ $this, 'template_store_request' ] );
@@ -65,7 +75,7 @@ class Woolentor_Template_Manager{
 			esc_html__('Template Builder', 'woolentor'),
 			'manage_options',
 			$link_custom_post,
-            NULL
+            ''
 		);
     }
 
@@ -84,7 +94,8 @@ class Woolentor_Template_Manager{
 		unset( $columns['author'] );
 
 		$columns['type'] 		= esc_html__('Type', 'woolentor');
-		$columns['setdefault'] 	= esc_html__('Default', 'woolentor');
+		$current_tab 			= isset( $_GET['tabs'] ) ? sanitize_key( $_GET['tabs'] ) : '';
+		$columns['setdefault'] 	= ( $current_tab === 'popup' ) ? esc_html__('Condition', 'woolentor') : esc_html__('Default', 'woolentor');
 		$columns['author'] 		= esc_html( $column_author );
 		$columns['date'] 		= esc_html( $column_date );
 
@@ -118,13 +129,17 @@ class Woolentor_Template_Manager{
 
 		if( $column_name === 'type' ){
 			$tabs = '';
-			echo isset( self::get_template_type()[$tmpType] ) ? '<a class="column-tmptype" href="edit.php?post_type='.self::CPTTYPE.'&template_type='.$tmpType.'&tabs='.$tmpTypeGroup.'">'.self::get_template_type()[$tmpType]['label'].'</a>' : '-';
+			echo isset( self::get_template_type()[$tmpType] ) ? '<a class="column-tmptype" href="edit.php?post_type='.self::CPTTYPE.'&template_type='.$tmpType.'&tabs='.$tmpTypeGroup.'">'.self::get_template_type()[$tmpType]['label'].'</a>' : '-'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}elseif( $column_name === 'setdefault' ){
 
-			$value = woolentor_get_option( self::get_template_type()[$tmpType]['optionkey'], 'woolentor_woo_template_tabs', '0' );
-			$checked = checked( $value, $post_id, false );
+			if( $tmpType === 'popup' ){
+				echo '<button type="button" class="button button-primary wlpb-list-condition-btn" data-popup_id="'.esc_attr( $post_id ).'"><span class="dashicons dashicons-admin-generic"></span>'.esc_html__('Condition','woolentor').'</button>';
+			} else {
+				$value = $this->get_template_id( self::get_template_type()[$tmpType]['optionkey'] );
+				$checked = checked( $value, $post_id, false );
 
-			echo '<label class="woolentor-default-tmp-status-switch" id="woolentor-default-tmp-status-'.esc_attr( $tmpType ).'-'.esc_attr( $post_id ).'"><input class="woolentor-status-'.esc_attr( $tmpType ).'" id="woolentor-default-tmp-status-'.esc_attr( $tmpType ).'-'.esc_attr( $post_id ).'" type="checkbox" value="'.esc_attr( $post_id ).'" '.$checked.'/><span><span>'.esc_html__('NO','woolentor').'</span><span>'.esc_html__('YES','woolentor').'</span></span><a>&nbsp;</a></label>';
+				echo '<label class="woolentor-default-tmp-status-switch" id="woolentor-default-tmp-status-'.esc_attr( $tmpType ).'-'.esc_attr( $post_id ).'"><input class="woolentor-status-'.esc_attr( $tmpType ).'" id="woolentor-default-tmp-status-'.esc_attr( $tmpType ).'-'.esc_attr( $post_id ).'" type="checkbox" value="'.esc_attr( $post_id ).'" '.$checked.'/><span><span>'.esc_html__('NO','woolentor').'</span><span>'.esc_html__('YES','woolentor').'</span></span><a>&nbsp;</a></label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
 
 		}
 
@@ -147,17 +162,98 @@ class Woolentor_Template_Manager{
 	 * @return void
 	 */
 	public function query_filter( \WP_Query $query ) {
-
 		if ( ! is_admin() || ! $this->is_current_screen() || ! empty( $query->query_vars['meta_key'] ) ) {
 			return;
 		}
-		if( isset( $_GET['template_type'] ) && $_GET['template_type'] != '' && $_GET['template_type'] != 'all') {
-			$type                              = isset( $_GET['template_type'] ) ? sanitize_key( $_GET['template_type'] ) : '';
-			$query->query_vars['meta_key']     = self::CPT_META . '_type';
-			$query->query_vars['meta_value']   = $type;
-			$query->query_vars['meta_compare'] = '=';
-		}
 
+		if( isset( $_GET['template_type'] ) && $_GET['template_type'] != '' && $_GET['template_type'] != 'all') {
+			$type = isset( $_GET['template_type'] ) ? sanitize_key( $_GET['template_type'] ) : '';
+
+			if ( ( 'emails' === $type ) && ( 'on' == woolentor_get_option( 'enable', 'woolentor_email_customizer_settings', 'off' ) ) ) {
+				$emails = woolentor_wc_get_emails( 'id' );
+				$emails = array_map( function ( $id ) { return 'email_' . $id; }, $emails );
+
+				$meta_query = [
+					'relation' => 'OR'
+				];
+
+				foreach ( $emails as $email ) {
+					$meta_query[] = [
+			            'key'     => self::CPT_META . '_type',
+			            'value'   => $email,
+			            'compare' => '=',
+			        ];
+				}
+				$query->query_vars['meta_query'] = $meta_query;
+
+			} else {
+				$query->query_vars['meta_key']     = self::CPT_META . '_type';
+				$query->query_vars['meta_value']   = $type;
+				$query->query_vars['meta_compare'] = '=';
+			}
+		} else {
+			// Meta query to fetch only the posts that doest not containt the meta key '_woolentor_order_bump'
+			$query->query_vars['meta_query'] = [
+				[
+					'key'     => '_woolentor_order_bump',
+					'compare' => 'NOT EXISTS',	
+				],
+			];
+		}
+	}
+
+	/**
+	 * Manage Row Action
+	 *
+	 * @param [array] $actions
+	 * @param [object] $post
+	 * @return array
+	 */
+	public function row_actions( $actions, $post ) {
+        if ( $post->post_type == self::CPTTYPE ) {
+
+			if( $this->edit_with_gutenberg( $post->ID ) ) {
+				$actions['woolentor_edit_with_gutenberg'] = '<a href="'.get_edit_post_link($post->ID).'">'.esc_html__('Edit With Gutenberg', 'woolentor').'</a>';
+			}
+
+        }
+        return $actions;
+    }
+
+	/**
+	 * Add page templates.
+	 *
+	 * Fired by `theme_self::CPTTYPE_templates` filter.
+	 *
+	 * @param array $page_templates Array of page templates. Keys are filenames,
+	 *
+	 * @param \WP_Theme $wp_theme
+	 * @param \WP_Post $post
+	 *
+	 * @return array Page templates.
+	 */
+	public function add_page_templates( $page_templates, $wp_theme, $post ){
+		unset( $page_templates['elementor_theme'] );
+
+		$page_templates['woolentor_canvas']    = esc_html__('ShopLentor Canvas', 'woolentor');
+		$page_templates['woolentor_fullwidth'] = esc_html__('ShopLentor Full width', 'woolentor');
+
+		return $page_templates;
+	}
+
+	/**
+	 * Check edit with gutenberg
+	 *
+	 * @param [ind] $id
+	 * @return boolean
+	 */
+	public function edit_with_gutenberg( $id ){
+		$editor = get_post_meta( $id, 'woolentor_template_meta_editor', true );
+		if( ! empty( $editor ) && $editor === 'gutenberg' ){
+			return true;
+		}else{
+			return false;
+		}
 	}
 
 	/**
@@ -178,8 +274,41 @@ class Woolentor_Template_Manager{
 				'label' => __('Single','woolentor')
 			],
 		];
+		
+		// Show locked pro tabs when pro is not active
+		if( !defined('WOOLENTOR_VERSION_PRO') ){
+			$tabs['cart'] = [
+				'label' => __('Cart','woolentor'),
+				'is_pro' => true
+			];
+			$tabs['checkout'] = [
+				'label' => __('Checkout','woolentor'),
+				'is_pro' => true
+			];
+			$tabs['myaccount'] = [
+				'label' => __('My Account','woolentor'),
+				'is_pro' => true
+			];
+			$tabs['quickview'] = [
+				'label' => __('Quick View','woolentor'),
+				'is_pro' => true
+			];
+		}
 
-		return apply_filters( 'woolentor_template_menu_tabs', $tabs );
+		$tabs = apply_filters( 'woolentor_template_menu_tabs', $tabs );
+
+		// Reorder: free tabs first, pro (locked) tabs last
+		$free_tabs = [];
+		$pro_tabs = [];
+		foreach( $tabs as $key => $tab ){
+			if( !empty( $tab['is_pro'] ) ){
+				$pro_tabs[$key] = $tab;
+			} else {
+				$free_tabs[$key] = $tab;
+			}
+		}
+
+		return array_merge( $free_tabs, $pro_tabs );
 
 	}
 
@@ -204,7 +333,6 @@ class Woolentor_Template_Manager{
 				'optionkey' => 'singleproductpage'
 			],
 		];
-
 		return apply_filters( 'woolentor_template_types', $template_type );
 
 	}
@@ -217,29 +345,38 @@ class Woolentor_Template_Manager{
 	public function get_template_library(){
 
 		// Delete transient data
-		if ( get_option( 'woolentor_do_activation_library_cache', FALSE ) ) {
-            delete_transient( 'woolentor_template_info' );
-			delete_option('woolentor_do_activation_library_cache');
-        }
+		// if ( get_option( 'woolentor_do_activation_library_cache', FALSE ) ) {
+        //     delete_transient( 'woolentor_template_info' );
+		// 	delete_option('woolentor_do_activation_library_cache');
+        // }
 
-		$get_data = get_transient( 'woolentor_template_info' ) ? get_transient( 'woolentor_template_info' ) : Woolentor_Template_Library_Manager::get_templates_info( true );
+		$elementor_template = Woolentor_Template_Library_Manager::get_templates_info();
+		$gutenberg_template	= Woolentor_Template_Library_Manager::get_gutenberg_templates_info();
+		$get_data = (!empty( $elementor_template['templates'] ) && !empty( $gutenberg_template['templates'] )) ?  array_merge($elementor_template['templates'],$gutenberg_template['templates']) : [];
 		$data = [];
 
-		if( !empty( $get_data['templates'] ) ){
-			foreach( $get_data['templates'] as $template ){
+		if( !empty( $get_data ) ){
+			foreach( $get_data as $template ){
 
-				if( $template['shareId'] == 'Shop'){
-					$data['shop'][] = $template;
-					$data['archive'][] = $template;
-				}else if($template['shareId'] == 'Product Details'){
-					$data['single'][] = $template;
-				}else if($template['shareId'] == 'Cart'){
-					$data['cart'][] = $template;
-				}else if( $template['shareId'] == 'Checkout Page' ){
-					$data['checkout'][] = $template;
-				}
-				else if( $template['shareId'] == 'My Account' ){
-					$data['myaccount'][] = $template;
+				if( $template['post_type'] === 'woolentor-template' ){
+					$data[$template['type']][] = $template;
+					if( $template['shareId'] == 'Shop' ){
+						$data['archive'][] = $template;
+					}
+				}else{
+					if( $template['shareId'] == 'Shop'){
+						$data['shop'][] = $template;
+						$data['archive'][] = $template;
+					}else if($template['shareId'] == 'Product Details'){
+						$data['single'][] = $template;
+					}else if($template['shareId'] == 'Cart'){
+						$data['cart'][] = $template;
+					}else if( $template['shareId'] == 'Checkout Page' ){
+						$data['checkout'][] = $template;
+					}
+					else if( $template['shareId'] == 'My Account' ){
+						$data['myaccount'][] = $template;
+					}
 				}
 
 			}
@@ -257,6 +394,9 @@ class Woolentor_Template_Manager{
 	public function print_popup() {
 		if( isset( $_GET['post_type'] ) && $_GET['post_type'] == 'woolentor-template' ){
 			include_once( WOOLENTOR_ADDONS_PL_PATH. 'includes/admin/templates/template_edit_popup.php' );
+			if( !defined('WOOLENTOR_VERSION_PRO') ){
+				include_once( WOOLENTOR_ADDONS_PL_PATH. 'includes/admin/templates/template_pro_popup.php' );
+			}
 		}
     }
 
@@ -276,11 +416,16 @@ class Woolentor_Template_Manager{
         ?>
             <div id="woolentor-template-tabs-wrapper" class="nav-tab-wrapper">
 				<div class="woolentor-menu-area">
-					<a class="nav-tab <?php echo $active_class; ?>" href="edit.php?post_type=<?php echo self::CPTTYPE; ?>"><?php echo __('All','woolentor');?></a>
+					<a class="nav-tab <?php echo esc_attr($active_class); ?>" href="edit.php?post_type=<?php echo esc_attr(self::CPTTYPE); ?>"><?php echo esc_html__('All','woolentor');?></a>
 					<?php
 						foreach( self::get_tabs() as $tabkey => $tab ){
 							$active_class = ( $current_type == $tabkey ? 'nav-tab-active' : '' );
-							echo '<a class="nav-tab '.$active_class.'" href="edit.php?post_type='.self::CPTTYPE.'&template_type='.$tabkey.'&tabs='.$tabkey.'">'.$tab['label'].'</a>';
+
+							if( !empty($tab['is_pro']) ){
+								echo '<a class="nav-tab woolentor-pro-tab '.esc_attr($active_class).'" href="#">'.esc_html($tab['label']).'<span class="woolentor-pro-badge">'.esc_html__('Pro', 'woolentor').'</span></a>';
+							}else{
+								echo '<a class="nav-tab '.esc_attr($active_class).'" href="edit.php?post_type='.esc_attr(self::CPTTYPE).'&template_type='.esc_attr($tabkey).'&tabs='.esc_attr($tabkey).'">'.esc_html($tab['label']).'</a>';
+							}
 						}
 					?>
 				</div>
@@ -302,11 +447,11 @@ class Woolentor_Template_Manager{
 					}
 
 					echo '<div class="woolentor-template-subtabs"><ul>';
-						echo '<li><a class="woolentor-sub-tab '.$sub_tab_active_class.'" href="edit.php?post_type='.self::CPTTYPE.'&template_type='.$current_type.'&tabs='.$current_type.'">'.self::get_tabs()[$current_type]['label'].'</a></li>';
+						echo '<li><a class="woolentor-sub-tab '.esc_attr($sub_tab_active_class).'" href="edit.php?post_type='.esc_attr(self::CPTTYPE).'&template_type='.esc_attr($current_type).'&tabs='.esc_attr($current_type).'">'.esc_html(self::get_tabs()[$current_type]['label']).'</a></li>';
 
 						foreach( self::get_tabs()[$current_type]['submenu'] as $subtabkey => $subtab ){
 							$sub_tab_active_class = ( $current_sub_tab == $subtabkey ? 'woolentor-sub-tab-active' : '' );
-							echo '<li><a class="woolentor-sub-tab '.$sub_tab_active_class.'" href="edit.php?post_type='.self::CPTTYPE.'&template_type='.$subtabkey.'&tabs='.$current_type.'&tab='.$subtabkey.'">'.$subtab['label'].'</a></li>';
+							echo '<li><a class="woolentor-sub-tab '.esc_attr($sub_tab_active_class).'" href="edit.php?post_type='.esc_attr(self::CPTTYPE).'&template_type='.esc_attr($subtabkey).'&tabs='.esc_attr($current_type).'&tab='.esc_attr($subtabkey).'">'.esc_html($subtab['label']).'</a></li>';
 						}
 
 					echo '</ul></div>';
@@ -326,20 +471,30 @@ class Woolentor_Template_Manager{
     public function enqueue_scripts( $hook ){
 
         if( isset( $_GET['post_type'] ) && $_GET['post_type'] == 'woolentor-template' ){
-            wp_enqueue_style( 'woolentor-template-edit-manager', WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/css/template_edit_manager.css' );
 
-			wp_enqueue_style('woolentor-sweetalert', WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/lib/css/sweetalert2.min.css');
-			wp_enqueue_style('slick', WOOLENTOR_ADDONS_PL_URL . 'assets/css/slick.css' );
+			// Thickbox.
+        	add_thickbox();
+
+			// CSS
+            wp_enqueue_style( 'woolentor-template-edit-manager', WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/css/template_edit_manager.css', [], WOOLENTOR_VERSION );
+			wp_enqueue_style('woolentor-sweetalert');
+			wp_enqueue_style('slick', WOOLENTOR_ADDONS_PL_URL . 'assets/css/slick.css', [], WOOLENTOR_VERSION );
+			
+			// JS
+			wp_enqueue_script('woolentor-sweetalert');
 			wp_enqueue_script('slick', WOOLENTOR_ADDONS_PL_URL . 'assets/js/slick.min.js', array('jquery'), WOOLENTOR_VERSION, true );
-
-            wp_enqueue_script( 'woolentor-sweetalert', WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/lib/js/sweetalert2.min.js', WOOLENTOR_VERSION, true );
-
             wp_enqueue_script( 'woolentor-template-edit-manager', WOOLENTOR_ADDONS_PL_URL . 'includes/admin/assets/js/template_edit_manager.js', array('jquery', 'wp-util'), WOOLENTOR_VERSION, true );
 
 			$localize_data = [
                 'ajaxurl' 	=> admin_url( 'admin-ajax.php' ),
+				'prostatus'	=> is_admin() ? is_plugin_active('woolentor-addons-pro/woolentor_addons_pro.php') : false,
 				'nonce' 	=> wp_create_nonce('woolentor_tmp_nonce'),
 				'templatetype' => self::get_template_type(),
+				'haselementor' => woolentor_is_elementor_editor() ? 'yes' : 'no',
+				'editor' => [
+					'elementor' => __('Elementor','woolentor'),
+					'gutenberg' => __('Gutenberg','woolentor')
+				],
 				'templatelist' => $this->get_template_library(),
 				'adminURL'	=> admin_url(),
 				'labels' => [
@@ -349,6 +504,7 @@ class Woolentor_Template_Manager{
 							'placeholder' => __('Enter a template name','woolentor')
 						],
 						'type'		 => __('Type','woolentor'),
+						'editor' 	 => __('Select Editor','woolentor'),
 						'setdefault' => __('Set Default','woolentor'),
 					],
 					'head' => __('Template Settings','woolentor'),
@@ -369,8 +525,9 @@ class Woolentor_Template_Manager{
 						]
 					],
 					'sampledata' => [
-						'visibility' => __('Sample Design','woolentor'),
+						'visibility' => __('Ready Templates','woolentor'),
 						'elementor'  => __('Elementor','woolentor'),
+						'gutenberg'  => __('Gutenberg','woolentor'),
 						'pro' 		 => __('Pro','woolentor'),
 					],
 					'importer' =>[
@@ -396,15 +553,21 @@ class Woolentor_Template_Manager{
     /**
 	 * Store Template
 	 *
-	 * @return int || JSON Data
+	 * @return void
 	 */
 	public function template_store_request(){
 		if ( isset( $_POST ) ) {
 
-			$nonce = $_POST['nonce'];
-			if ( ! wp_verify_nonce( $nonce, 'woolentor_tmp_nonce' ) ) {
+			if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'woolentor_tmp_nonce' ) ){
 				$errormessage = array(
 					'message'  => __('Nonce Varification Faild !','woolentor')
+				);
+				wp_send_json_error( $errormessage );
+			}
+
+			if( ! self::current_user_can_manage() ){
+				$errormessage = array(
+					'message'  => __('You are unauthorize to adding template!','woolentor')
 				);
 				wp_send_json_error( $errormessage );
 			}
@@ -412,9 +575,17 @@ class Woolentor_Template_Manager{
 			$title 		= !empty( $_POST['title'] ) ? sanitize_text_field( $_POST['title'] ) : esc_html__( 'WooLentor template '.time(), 'woolentor' );
 			$tmpid 		= !empty( $_POST['tmpId'] ) ? sanitize_text_field( $_POST['tmpId'] ) : '';
 			$tmpType 	= !empty( $_POST['tmpType'] ) ? sanitize_text_field( $_POST['tmpType'] ) : 'single';
+			$tmpEditor 	= !empty( $_POST['tmpEditor'] ) ? sanitize_text_field( $_POST['tmpEditor'] ) : 'gutenberg';
 			$setDefault = !empty( $_POST['setDefault'] ) ? sanitize_text_field( $_POST['setDefault'] ) : 'no';
 			$sampleTmpID = !empty( $_POST['sampleTmpID'] ) ? sanitize_text_field( $_POST['sampleTmpID'] ) : '';
 			$sampleTmpBuilder = !empty( $_POST['sampleTmpBuilder'] ) ? sanitize_text_field( $_POST['sampleTmpBuilder'] ) : '';
+
+			if( ! self::is_valid_template_type( $tmpType ) ){
+				$this->invalid_request( __( 'Invalid template type.', 'woolentor' ) );
+			}
+			if( ! empty( $tmpid ) && ( ! self::is_template_post( $tmpid ) || ! current_user_can( 'edit_post', absint( $tmpid ) ) ) ){
+				$this->invalid_request( __( 'Invalid template.', 'woolentor' ) );
+			}
 
 			$data = [
 				'title' 		=> $title,
@@ -424,6 +595,10 @@ class Woolentor_Template_Manager{
 				'sampletmpid' 	=> $sampleTmpID,
 				'sampletmpbuilder' => $sampleTmpBuilder
 			];
+
+			if( empty( $tmpid ) ){
+				$data['tmpeditor'] = $tmpEditor;
+			}
 
 			if( $tmpid ){
 				$this->update( $data );
@@ -444,13 +619,13 @@ class Woolentor_Template_Manager{
 	 * Template Insert
 	 *
 	 * @param [array] $data
-	 * @return JSON
+	 * @return void
 	 */
 	public function insert( $data ){
 
 		$args = [
 			'post_type'    => self::CPTTYPE,
-			'post_status'  => 'publish',
+			'post_status'  => $data['tmptype'] == 'popup' ? 'draft' : 'publish',
 			'post_title'   => $data['title'],
 		];
 		$new_post_id = wp_insert_post( $args );
@@ -462,19 +637,24 @@ class Woolentor_Template_Manager{
 			);
 
 			// Meta data
-			update_post_meta( $new_post_id, self::CPT_META . '_type', $data['tmptype'] );
-			update_post_meta( $new_post_id, '_wp_page_template', 'elementor_header_footer' );
+			$template_slug 			= ( $data['tmpeditor'] === 'elementor' ) ? 'elementor_header_footer' : 'woolentor_fullwidth';
+			$default_page_template 	= apply_filters( 'woolentor_default_page_template', $template_slug, $data['tmptype'] );
 
-			// Sample data import
-			if( !empty( $data['sampletmpid'] ) && $data['sampletmpbuilder'] == 'elementor' ){
-				$templateurl    = sprintf( Woolentor_Template_Library_Manager::get_api_templateapi(), $data['sampletmpid'] );
-				$response_data  = Woolentor_Template_Library_Manager::get_content_remote_request( $templateurl );
-				update_post_meta( $new_post_id, '_elementor_data', $response_data['content']['content'] );
-				update_post_meta( $new_post_id, '_elementor_edit_mode', 'builder' );
+			update_post_meta( $new_post_id, self::CPT_META . '_type', $data['tmptype'] );
+			update_post_meta( $new_post_id, self::CPT_META . '_editor', $data['tmpeditor'] );
+			update_post_meta( $new_post_id, '_wp_page_template', $default_page_template );
+
+			if( $data['tmpeditor'] === 'elementor' ){
+				update_post_meta( $new_post_id, '_elementor_edit_mode', 'builder');
 			}
 
+			// Sample data import
+			$this->sampleTemplateImport($data, $new_post_id);
+
+			// Update Default template if user is set default
 			if( $data['setdefaullt'] == 'yes' ) {
-				$this->update_option( 'woolentor_woo_template_tabs' , self::get_template_type()[$data['tmptype']]['optionkey'], $new_post_id );
+				$data['id'] = $new_post_id;
+				$this->update_option( 'woolentor_woo_template_tabs', self::get_template_type()[$data['tmptype']]['optionkey'], $new_post_id, $data );
 			}
 
 			wp_send_json_success( $return );
@@ -492,7 +672,7 @@ class Woolentor_Template_Manager{
 	 * Template Update
 	 *
 	 * @param [array] $data
-	 * @return JSON
+	 * @return void
 	 */
 	public function update( $data ){
 
@@ -504,20 +684,15 @@ class Woolentor_Template_Manager{
 
 		// Update Meta data
 		update_post_meta( $data['id'], self::CPT_META . '_type', $data['tmptype'] );
-		update_post_meta( $data['id'], '_wp_page_template', 'elementor_header_footer' );
 
 		// Sample data import
-		if( !empty( $data['sampletmpid'] ) && $data['sampletmpbuilder'] == 'elementor' ){
-			$templateurl    = sprintf( Woolentor_Template_Library_Manager::get_api_templateapi(), $data['sampletmpid'] );
-			$response_data  = Woolentor_Template_Library_Manager::get_content_remote_request( $templateurl );
-			update_post_meta( $data['id'], '_elementor_data', $response_data['content']['content'] );
-			update_post_meta( $data['id'], '_elementor_edit_mode', 'builder' );
-		}
+		$this->sampleTemplateImport( $data, $data['id'] );
 
+		// Update Default template if user is set default
 		if( $data['setdefaullt'] == 'yes' ) {
-			$this->update_option( 'woolentor_woo_template_tabs', self::get_template_type()[$data['tmptype']]['optionkey'], $data['id'] );
+			$this->update_option( 'woolentor_woo_template_tabs', self::get_template_type()[$data['tmptype']]['optionkey'], $data['id'], $data );
 		}else{
-			$this->update_option( 'woolentor_woo_template_tabs', self::get_template_type()[$data['tmptype']]['optionkey'], '0' );
+			$this->update_option( 'woolentor_woo_template_tabs', self::get_template_type()[$data['tmptype']]['optionkey'], '0', $data );
 		}
 
 		$return = array(
@@ -528,13 +703,56 @@ class Woolentor_Template_Manager{
 
 	}
 
+	/**
+	 * Sample Desing Importer
+	 *
+	 * @return void
+	 */
+	public function sampleTemplateImport($data, $post_id){
+
+		if( !empty( $data['sampletmpid'] ) ){
+
+			$response_data = ($data['sampletmpbuilder'] == 'elementor') ? Woolentor_Template_Library_Manager::get_template_data('template', $data['sampletmpid']) : Woolentor_Template_Library_Manager::get_template_data('gutenberg', $data['sampletmpid']);
+
+			$this->popBuilderSettings( $response_data, $post_id );
+
+			if( $data['sampletmpbuilder'] == 'elementor' ){
+				$json_value 	= wp_slash( wp_json_encode( $response_data['content']['content'] ) );
+				update_post_meta( $post_id, '_elementor_data', $json_value );
+			}else{
+				wp_update_post( ['ID' => $post_id, 'post_content'=> $response_data['content']] );
+			}
+		}
+		
+	}
+
+	/**
+	 * Add PopupBuilder Additional Settings
+	 *
+	 * @param [type] $data
+	 * @param [type] $post_id
+	 * @return void
+	 */
+	public function popBuilderSettings( $data, $post_id ){
+		if( !empty( $data['type'] ) && $data['type'] == 'popup' ){
+			update_post_meta( $post_id, '_wlpb_popup_seetings', $data['popup_settings']);
+		}
+	}
+
     /**
 	 * Get Template data by id
 	 *
-	 * @return JSON
+	 * @return void
 	 */
 	public function get_post_By_id(){
 		if ( isset( $_POST ) ) {
+
+			if( ! self::current_user_can_manage() ){
+				$errormessage = array(
+					'message'  => __('You are unauthorize to adding template!','woolentor')
+				);
+				wp_send_json_error( $errormessage );
+			}
 
 			$nonce = $_POST['nonce'];
 			if ( ! wp_verify_nonce( $nonce, 'woolentor_tmp_nonce' ) ) {
@@ -545,12 +763,17 @@ class Woolentor_Template_Manager{
 			}
 
 			$tmpid = !empty( $_POST['tmpId'] ) ? sanitize_text_field( $_POST['tmpId'] ) : '';
+			if( ! self::is_template_post( $tmpid ) ){
+				$this->invalid_request( __( 'Invalid template.', 'woolentor' ) );
+			}
 			$postdata = get_post( $tmpid );
 			$tmpType = !empty( get_post_meta( $tmpid, self::CPT_META . '_type', true ) ) ? get_post_meta( $tmpid, self::CPT_META . '_type', true ) : 'single';
+			$tmpEditor = !empty( get_post_meta( $tmpid, self::CPT_META . '_editor', true ) ) ? get_post_meta( $tmpid, self::CPT_META . '_editor', true ) : 'elementor';
 			$data = [
 				'tmpTitle' 	 => $postdata->post_title,
 				'tmpType' 	 => $tmpType,
-				'setDefault' => isset( self::get_template_type()[$tmpType]['optionkey'] ) ? woolentor_get_option( self::get_template_type()[$tmpType]['optionkey'], 'woolentor_woo_template_tabs', '0' ) : '0',
+				'tmpEditor'	 => $tmpEditor,
+				'setDefault' => isset( self::get_template_type()[$tmpType]['optionkey'] ) ? $this->get_template_id(self::get_template_type()[$tmpType]['optionkey']) : '0',
 			];
             wp_send_json_success( $data );
 
@@ -572,6 +795,13 @@ class Woolentor_Template_Manager{
 
 		if ( isset( $_POST ) ) {
 
+			if( ! self::current_user_can_manage() ){
+				$errormessage = array(
+					'message'  => __('You are unauthorize to adding template!','woolentor')
+				);
+				wp_send_json_error( $errormessage );
+			}
+
 			$nonce = $_POST['nonce'];
 			if ( ! wp_verify_nonce( $nonce, 'woolentor_tmp_nonce' ) ) {
 				$errormessage = array(
@@ -583,7 +813,21 @@ class Woolentor_Template_Manager{
 			$tmpid 		= !empty( $_POST['tmpId'] ) ? sanitize_text_field( $_POST['tmpId'] ) : '0';
 			$tmpType 	= !empty( $_POST['tmpType'] ) ? sanitize_text_field( $_POST['tmpType'] ) : 'single';
 
-			$this->update_option( 'woolentor_woo_template_tabs', self::get_template_type()[$tmpType]['optionkey'], $tmpid );
+			// Only a ShopLentor template (or 0, to unset the default) can become the default for a known type.
+			if( ! self::is_valid_template_type( $tmpType ) ){
+				$this->invalid_request( __( 'Invalid template type.', 'woolentor' ) );
+			}
+			if( '0' !== (string) $tmpid && ! self::is_template_post( $tmpid ) ){
+				$this->invalid_request( __( 'Invalid template.', 'woolentor' ) );
+			}
+
+			$data = [
+				'id' 			=> $tmpid,
+				'tmptype' 		=> $tmpType,
+				'setdefaullt'	=> ( $tmpid == '0' ) ? 'no' : 'yes',
+			];
+
+			$this->update_option( 'woolentor_woo_template_tabs', self::get_template_type()[$tmpType]['optionkey'], $tmpid, $data );
 
 			$return = array(
 				'message'  => __('Template has been updated','woolentor'),
@@ -602,14 +846,114 @@ class Woolentor_Template_Manager{
 	}
 
 	/**
+	 * option value Manage
+	 *
+	 * @return string
+	 */
+
+	 public function template_id_manage( $option_value, $template_data ){
+		$option_value = !empty( $option_value ) ? maybe_unserialize( $option_value ) : [];
+
+		$data = [ 'lang' => [] ];
+
+		if( is_array( $option_value ) && isset( $option_value['lang'] ) && is_array( $option_value['lang'] ) && array_key_exists( self::$language_code, $option_value['lang'] ) ){
+			$option_value['lang'][self::$language_code]['template_id'] = $template_data['id'];
+			$option_value['lang'][self::$language_code]['default'] = $template_data['setdefaullt'];
+			$data = $option_value;
+		}else{
+			if( is_array( $option_value ) && isset( $option_value['lang'] ) ){
+				$data['lang'] = $option_value['lang'];
+			}
+			$data['lang'][self::$language_code] = [
+				'template_id' => $template_data['id'],
+				'default' => $template_data['setdefaullt'],
+			];
+		}
+		return serialize( $data );
+		
+	}
+
+	/**
+	 * get_template_id function
+	 *
+	 * @return [int]
+	 */
+	public function get_template_id( $template_key, $callback = false ){
+		$option_value = ( $callback && is_callable( $callback ) ) ? $callback( $template_key, 'woolentor_woo_template_tabs', '0' ) : woolentor_get_option( $template_key, 'woolentor_woo_template_tabs', '0' );
+		$option_value = maybe_unserialize( $option_value );
+		$lang_data = ( is_array( $option_value ) && isset( $option_value['lang'] ) && is_array( $option_value['lang'] ) ) ? $option_value['lang'] : [];
+		$language_code = (string) self::$language_code;
+
+		// Current language first, then English. A language can be stored with '0' (switched off)
+		// and 'en' may not exist at all on a site that is not in English (e.g. WPML / Polylang with only Dutch).
+		if( isset( $lang_data[ $language_code ]['template_id'] ) && '0' != $lang_data[ $language_code ]['template_id'] ){
+			$template_id = $lang_data[ $language_code ]['template_id'];
+		}elseif( isset( $lang_data['en']['template_id'] ) ){
+			$template_id = $lang_data['en']['template_id'];
+		}elseif( ! is_array( $option_value ) ){
+			$template_id = $option_value; // Old format: plain template ID
+		}else{
+			$template_id = '0';
+		}
+		return $template_id;
+	}
+
+	/**
+	 * Whether the current user can manage templates (create, change the default, import).
+	 * Same capability as the Template Builder screen. Filterable for sites that let other roles manage it.
+	 *
+	 * @return bool
+	 */
+	public static function current_user_can_manage(){
+		$capability = apply_filters( 'woolentor_template_manager_capability', 'manage_options' );
+		return current_user_can( $capability );
+	}
+
+	/**
+	 * Whether the ID is a ShopLentor template post.
+	 *
+	 * @param mixed $id
+	 * @return bool
+	 */
+	public static function is_template_post( $id ){
+		$id = absint( $id );
+		return $id > 0 && self::CPTTYPE === get_post_type( $id );
+	}
+
+	/**
+	 * Whether the template type is a registered one.
+	 *
+	 * @param string $type
+	 * @return bool
+	 */
+	public static function is_valid_template_type( $type ){
+		return is_string( $type ) && array_key_exists( $type, self::get_template_type() );
+	}
+
+	/**
+	 * Stop an AJAX request with an error message.
+	 *
+	 * @param string $message
+	 * @return void
+	 */
+	private function invalid_request( $message ){
+		wp_send_json_error( [ 'message' => $message ] );
+	}
+
+	/**
 	 * update_option
 	 *
 	 * @return void
 	 */
-	public function update_option( $section, $option_key, $new_value ){
+	public function update_option( $section, $option_key, $new_value, $template_data ){
         if( $new_value === Null ){ $new_value = ''; }
         $options_datad = is_array( get_option( $section ) ) ? get_option( $section ) : array();
-        $options_datad[$option_key] = $new_value;
+		if( defined( 'WOOLENTOR_VERSION_PRO' ) && ( '2.0.6' >= WOOLENTOR_VERSION_PRO ) ){
+			$options_datad[$option_key] = $new_value;
+		}else{
+			$options_data_value = isset( $options_datad[$option_key] ) ? $options_datad[$option_key] : '';
+			$options_datad[$option_key] = $this->template_id_manage( $options_data_value, $template_data );
+		}
         update_option( $section, $options_datad );
     }
 
@@ -621,6 +965,13 @@ class Woolentor_Template_Manager{
 	public function template_import(){
 		if ( isset( $_POST ) ) {
 			
+			if( ! self::current_user_can_manage() ){
+				$errormessage = array(
+					'message'  => __('You are unauthorize to adding template!','woolentor')
+				);
+				wp_send_json_error( $errormessage );
+			}
+			
 			$nonce = $_POST['nonce'];
 			if ( ! wp_verify_nonce( $nonce, 'woolentor_tmp_nonce' ) ) {
 				$errormessage = array(
@@ -631,7 +982,7 @@ class Woolentor_Template_Manager{
 
 			foreach( self::get_template_type() as $key => $template_type ){
 
-				$tmp_id = woolentor_get_option( $template_type['optionkey'], 'woolentor_woo_template_tabs', '0' );
+				$tmp_id = $this->get_template_id( $template_type['optionkey'] );
 
 				$get_args = array( 
 					'p' 		=> $tmp_id, 

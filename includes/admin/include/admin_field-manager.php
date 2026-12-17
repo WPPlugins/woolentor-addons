@@ -35,11 +35,14 @@ class Woolentor_Admin_Fields_Manager {
         wp_enqueue_script( 'jquery' );
     }
 
+    // Available dependency conditions: ==, !=, >=, >, <=, <, any, not-any
     public function add_field( $option, $section ){
 
         $name       = isset( $option['option_id'] ) ? $option['option_id'] : $option['name'];
+        $depend_id  = isset( $option['option_depend_id'] ) ? $option['option_depend_id'] : $option['name'];
         $value      = isset( $option['value'] ) ? $option['value'] : '';
         $type       = isset( $option['type'] ) ? $option['type'] : 'text';
+        $tooltip    = isset( $option['tooltip'] ) && is_array( $option['tooltip'] ) ? sprintf( '<span class="woolenor-help-tip"><span class="woolentor-help-tip-trigger">%s</span><span class="woolenor-help-text woolentor-helptip-%s">%s</span></span>','<i class="dashicons dashicons-editor-help"></i>',$option['tooltip']['placement'], $option['tooltip']['text'] ) : '';
         $label      = isset( $option['label'] ) ? $option['label'] : '';
         $preview    = isset( $option['preview'] ) ? $option['preview'] : '';
         $section    = isset( $option['section'] ) ? $option['section'] : $section;
@@ -50,11 +53,36 @@ class Woolentor_Admin_Fields_Manager {
         $fields            = isset( $option['fields'] ) ? $option['fields'] : [];
         $callback          = isset( $option['callback'] ) ? $option['callback'] : [ $this, 'callback_' . $type ];
 
+        $depend = '';
+        if ( ! empty( $option['condition'] ) ) {
+
+            $condition       = $option['condition'];
+            $data_controller = '';
+            $data_condition  = '';
+            $data_value      = '';
+
+            if ( is_array( $condition[0] ) ) {
+                $data_controller = implode( '|', array_column( $condition, 0 ) );
+                $data_condition  = implode( '|', array_column( $condition, 1 ) );
+                $data_value      = implode( '|', array_column( $condition, 2 ) );
+            } else {
+                $data_controller = ( ! empty( $condition[0] ) ) ? $condition[0] : '';
+                $data_condition  = ( ! empty( $condition[1] ) ) ? $condition[1] : '';
+                $data_value      = ( ! empty( $condition[2] ) ) ? $condition[2] : '';
+            }
+    
+            $depend .= ' data-controller="'. esc_attr( $data_controller ) .'"';
+            $depend .= ' data-condition="'. esc_attr( $data_condition ) .'"';
+            $depend .= ' data-value="'. esc_attr( $data_value ) .'"';
+
+        }
+
         $args = array(
             'id'                => $name,
+            'depend_id'         => $depend_id,
             'class'             => isset( $option['class'] ) ? $option['class'] : $name,
             'desc'              => isset( $option['desc'] ) ? $option['desc'] : '',
-            'name'              => $label,
+            'name'              => $label.$tooltip,
             'value'             => $value,
             'title_field'       => isset( $option['title_field'] ) ? $option['title_field'] : '',
             'section'           => $section,
@@ -68,7 +96,11 @@ class Woolentor_Admin_Fields_Manager {
             'max'               => isset( $option['max'] ) ? $option['max'] : '',
             'step'              => isset( $option['step'] ) ? $option['step'] : '',
             'headding'          => isset( $option['headding'] ) ? $option['headding'] : '',
+            'html'              => isset( $option['html'] ) ? $option['html'] : '',
+            'add_limit'         => isset( $option['add_limit'] ) ? $option['add_limit'] : 0,
+            'custom_button'     => isset( $option['custom_button'] ) ? $option['custom_button'] : false,
             'fields'            => $fields,
+            'depend'            => $depend,
             'additional_info'   => [
                 'preview'           => $preview,
                 'documentation'     => $documentation,
@@ -83,7 +115,9 @@ class Woolentor_Admin_Fields_Manager {
     }
 
     public function create_field( $args, $callback ){
-        call_user_func( $callback, $args );
+        if ( method_exists( $callback[0], $callback[1] ) && is_callable( $callback ) ){
+            call_user_func( $callback, $args );
+        }
     }
 
     /**
@@ -124,10 +158,51 @@ class Woolentor_Admin_Fields_Manager {
      *
      * @param array $args settings field args
      */
+    public function callback_html( $args ) {
+        $html  = isset( $args['html'] ) ? $args['html'] : '';
+        $html  = sprintf( '<div class="woolentor-admin-option %2$s" %3$s>%1$s</div>', $html, $args['class'], $args['depend'] );
+        echo $html;
+    }
+
+    /**
+     * Get Title for display
+     *
+     * @param array $args settings field args
+     */
+    public function callback_button( $args ) {
+        $button_html  = isset( $args['html'] ) ? $args['html'] : '';
+        
+        $data_atr = $disabled = '';
+        if( $args['additional_info']['is_pro'] === true ){
+            $disabled = esc_attr('disabled=true');
+            $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
+        }
+
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'" '.$args['depend'].'>';
+            $html  .= '<div class="woolentor-admin-option-content">';
+                $html  .= $this->get_field_title( $args );
+                $html  .= $this->get_field_description( $args );
+            $html  .= '</div>';
+            $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
+                $html  .= '<div class="woolentor-admin-button-type">';
+                    $html  .= $button_html;
+                $html  .= '</div>';
+            $html  .= '</div>';
+        $html  .= '</div>';
+
+        echo $html;
+
+    }
+
+    /**
+     * Get Title for display
+     *
+     * @param array $args settings field args
+     */
     public function callback_title( $args ) {
         $headding  = isset( $args['headding'] ) ? $args['headding'] : '';
         $size      = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
-        $html      = sprintf( '<div class="woolentor-admin-option-heading %3$s"><h4 class="woolentor-admin-option-heading-title %1$s-title">%2$s</h4></div>', $size, $headding, $args['class'] );
+        $html      = sprintf( '<div class="woolentor-admin-option-heading %3$s" %4$s><h4 class="woolentor-admin-option-heading-title %1$s-title">%2$s</h4></div>', $size, $headding, $args['class'], $args['depend'] );
         echo $html;
     }
 
@@ -149,14 +224,46 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'" '.$args['depend'].'>';
             $html  .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html  .= '</div>';
             $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
                 $html  .= '<div class="woolentor-admin-input">';
-                    $html  .= sprintf( '<input type="%1$s" class="%2$s-text" id="%3$s[%4$s]" name="%4$s" value="%5$s" %6$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder );
+                    $html  .= sprintf( '<input type="%1$s" class="%2$s-text" id="%3$s[%4$s]" name="%4$s" value="%5$s" %6$s data-depend-id="%7$s" />', $type, $size, $args['section'], $args['id'], $value, $placeholder, $args['depend_id'] );
+                $html  .= '</div>';
+            $html  .= '</div>';
+        $html  .= '</div>';
+
+        echo $html;
+    }
+
+    /**
+     * Displays a textarea field for a settings field
+     *
+     * @param array   $args settings field args
+     */
+    public function callback_textarea( $args ) {
+
+        $value       = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
+        $placeholder = empty( $args['placeholder'] ) ? '' : ' placeholder="' . $args['placeholder'] . '"';
+
+        $data_atr = $disabled = '';
+        if( $args['additional_info']['is_pro'] === true ){
+            $disabled = esc_attr('disabled=true');
+            $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
+        }
+
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'" '.$args['depend'].'>';
+            $html  .= '<div class="woolentor-admin-option-content">';
+                $html  .= $this->get_field_title( $args );
+                $html  .= $this->get_field_description( $args );
+            $html  .= '</div>';
+            $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
+                $html  .= '<div class="woolentor-admin-input">';
+                    $html  .= sprintf( '<textarea rows="4" cols="50" class="%1$s-text" id="%2$s[%3$s]" name="%3$s" %4$s data-depend-id="%6$s">%5$s</textarea>', $size, $args['section'], $args['id'], $placeholder, $value, $args['depend_id'] );
                 $html  .= '</div>';
             $html  .= '</div>';
         $html  .= '</div>';
@@ -185,7 +292,7 @@ class Woolentor_Admin_Fields_Manager {
         $remove_label = isset( $args['options']['button_remove_label'] ) ? $args['options']['button_remove_label'] : __( 'Remove' );
         $save_file    = ( $value != '' ) ? '<img src="'.esc_url( $value ).'" alt="'.esc_attr__( $label, 'woolentor' ).'">' : '';
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'" '.$args['depend'].'>';
             $html  .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
@@ -193,7 +300,7 @@ class Woolentor_Admin_Fields_Manager {
             $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
                 $html  .= '<div class="woolentor-admin-media-upload">';
                     $html .= '<div class="woolentor_display">'.$save_file.'</div>';
-                    $html  .= sprintf( '<input type="hidden" class="%1$s-text woolentor-url" id="%2$s[%3$s]" name="%3$s" value="%4$s"/>', $size, $args['section'], $args['id'], $value );
+                    $html  .= sprintf( '<input type="hidden" class="%1$s-text woolentor-url" id="%2$s[%3$s]" name="%3$s" value="%4$s" data-depend-id="%5$s"/>', $size, $args['section'], $args['id'], $value, $args['depend_id'] );
                     $html  .= '<input type="button" class="button woolentor-browse" value="' . $label . '" />';
                     $html  .= '<input type="button" class="button woolentor-remove" value="' . $remove_label . '" />';
                 $html  .= '</div>';
@@ -205,13 +312,23 @@ class Woolentor_Admin_Fields_Manager {
     }
 
     /**
-     * Displays a checkbox for a settings field
+     * Displays a module for a settings field
      *
      * @param array   $args settings field args
      */
     public function callback_module( $args ) {
 
-        $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        if ( strstr( $args['id'], ',' ) ) {
+            $option_ids = explode( ',' , $args['id'] );
+            foreach( $option_ids as $key => $option_id ){
+                $value = esc_attr( $this->get_option( $option_id, $args['section'], $args['std'] ) );
+                if( $value === 'on' ){
+                    break;
+                }
+            }
+        }else{
+            $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        }
         
         $probadge = $data_atr = '';
         if( $args['additional_info']['is_pro'] === true ){
@@ -225,15 +342,15 @@ class Woolentor_Admin_Fields_Manager {
 
         $setting_fields = '';
         if( !empty( $args['additional_info']['setting_fields'] ) ){
-            $setting_fields = wp_json_encode( $args['additional_info']['setting_fields'] );
+            $setting_fields = wp_json_encode( $this->get_field_key( $args['additional_info']['setting_fields'], 'name' ) );
         }
 
-        $html  = '<div class="woolentor-admin-switch-block woolentor-module-field '.esc_attr( $args['class'] ).'">';
+        $html  = '<div class="woolentor-admin-switch-block woolentor-module-field '.esc_attr( $args['class'] ).'" '.$args['depend'].' >';
             $html .= '<div class="woolentor-admin-switch-block-content">';
                 $html  .= sprintf('<h6 class="woolentor-admin-switch-block-title">%1$s</h6>', $args['name'] );
                 $html  .= '<div class="woolentor-admin-switch-block-info">';
-                    $html  .= !empty( $args['additional_info']['preview'] ) ? '<a href="'.$args['additional_info']['preview'].'" data-woolentor-tooltip="'.esc_attr__('Preview','woolentor').'"><i class="wli wli-monitor"></i></a>' : '';
-                    $html  .= !empty( $args['additional_info']['documentation'] ) ? '<a href="'.$args['additional_info']['documentation'].'" data-woolentor-tooltip="'.esc_attr__('Documentation','woolentor').'"><i class="wli wli-question"></i></a>' : '';
+                    $html  .= !empty( $args['additional_info']['preview'] ) ? '<a href="'.$args['additional_info']['preview'].'" data-woolentor-tooltip="'.esc_attr__('Preview','woolentor').'" target="_blank"><i class="wli wli-monitor"></i></a>' : '';
+                    $html  .= !empty( $args['additional_info']['documentation'] ) ? '<a href="'.$args['additional_info']['documentation'].'" data-woolentor-tooltip="'.esc_attr__('Documentation','woolentor').'" target="_blank"><i class="wli wli-question"></i></a>' : '';
                     $html .= $probadge;
                 $html  .= '</div>';
             $html  .= '</div>';
@@ -254,17 +371,29 @@ class Woolentor_Admin_Fields_Manager {
     public function callback_repeater( $args ) {
 
         $values = $this->get_option( $args['id'], $args['section'], $args['std'] );
-        echo '<div class="woolentor-admin-option woolentor-repeater-heading">';
+        echo '<div class="woolentor-admin-option woolentor-repeater-heading" '.$args['depend'].'>';
             echo $this->get_field_title( $args );
             echo $this->get_field_description( $args );
-        echo '</div>';
+        echo '</div><div class="woolenor-reapeater-fields-area" '.$args['depend'].'>';
         $number = 0;
-        if ( ! empty( $values ) && is_array( $values ) ) {        
+        if ( ! empty( $values ) && is_array( $values ) ) {
             echo '<div class="woolentor-option-repeater-item-area">';
                 foreach( $values as $key => $value ){
-                    echo '<div class="woolentor-option-repeater-item" data-id="'.esc_attr( $number ).'">';
+
+                    // If already reach limit.
+                    if( ( $args['add_limit'] !== 0 ) && ( $args['add_limit'] === $number ) ){
+                        break;
+                    }
+
+                    echo '<div class="woolentor-option-repeater-item" data-depend-id="'.$args['id'].'" data-id="'.esc_attr( $number ).'">';
 
                     $title_field = isset( $values[$key][$args['title_field']] ) ? $values[$key][$args['title_field']] : '';
+                    $title_field_key = array_search( $args['title_field'], array_column( $args['fields'], 'name' ) );
+
+                    if( $args['fields'][$title_field_key]['type'] === 'select' ){
+                        $title_field = $args['fields'][$title_field_key]['options'][$title_field];
+                    }
+
                     ?>
                         <div class="woolentor-option-repeater-tools">
                             <div class="woolentor-option-repeater-item-title">
@@ -277,8 +406,10 @@ class Woolentor_Admin_Fields_Manager {
                         <div class="woolentor-option-repeater-fields">
                             <?php
                                 foreach ( $args['fields'] as $field ) {
+                                    $title_field_class    = $args['title_field'] == $field['name'] ? 'woolentor-repeater-title-field' : '';
                                     $field['option_id']   = '['.$args['id'].'][]['.$field['name'].']';
-                                    $field['class']       = $field['class'].' woolentor-repeater-field';
+                                    $field['depend_id']   = $field['name'];
+                                    $field['class']       = isset( $field['class'] ) ? $field['class'].' woolentor-repeater-field '.$title_field_class : 'woolentor-repeater-field '.$title_field_class;
                                     $field['value']       = ( isset( $field['name'] ) && isset( $values[$key][$field['name']] ) ) ? $values[$key][$field['name']] : '';
                                     $this->add_field( $field, $args['section'] );
                                 }
@@ -293,7 +424,12 @@ class Woolentor_Admin_Fields_Manager {
             echo '<div class="woolentor-option-repeater-item-area"><div class="woolentor-option-repeater-item" style="margin:0;height:0;">&nbsp;</div></div>';
         }
 
-        echo '<div class="woolentor-option-repeater-item woolentor-repeater-hidden">';
+        $add_limit = $args['add_limit'] !== 0 ? 'data-limit="'.$args['add_limit'].'"' : '';
+        $custom_button = 'data-customaction="'.esc_attr( htmlspecialchars( wp_json_encode( $args['custom_button'] ) ) ).'"';
+        $custom_button_html = $args['custom_button'] ? sprintf('<button class="button button-primary woolentor-repeater-custom-action woolentor-admin-btn-primary" type="button" %1$s>%2$s</button>', $custom_button, $args['custom_button']['text'] ) : '';
+        $add_button_label = isset( $args['options']['button_label'] ) ? $args['options']['button_label'] : esc_html__('Add Item','woolentor');
+
+        echo '<div class="woolentor-option-repeater-item woolentor-repeater-hidden" data-depend-id="'.$args['id'].'">';
         ?>
             <div class="woolentor-option-repeater-tools">
                 <div class="woolentor-option-repeater-item-title">&nbsp;</div>
@@ -304,28 +440,74 @@ class Woolentor_Admin_Fields_Manager {
             <div class="woolentor-option-repeater-fields">
                 <?php 
                     foreach( $args['fields'] as $field ){
+                        $title_field_class  = $args['title_field'] == $field['name'] ? 'woolentor-repeater-title-field' : '';
                         $field['option_id'] = '['.$args['id'].'][]['.$field['name'].']';
-                        $field['class']     = $field['class'].' woolentor-repeater-field';
+                        $field['class']     = $field['class'].' woolentor-repeater-field '.$title_field_class;
                         $this->add_field( $field, $args['section'] );
                     }
                 ?>
             </div>
         <?php
         echo '</div>';
-        echo '<button type="button" class="woolentor-repeater-item-add woolentor-admin-btn-primary"><span class="dashicon dashicons dashicons-plus-alt2"></span>'.esc_html__('Add Item','woolentor').'</button>';
+        echo '<button type="button" class="woolentor-repeater-item-add woolentor-admin-btn-primary" '.$add_limit.'><span class="dashicon dashicons dashicons-plus-alt2"></span>'.esc_html( $add_button_label ).'</button>'.$custom_button_html.'</div>';
 
 
     }
 
     /**
-     * Displays a checkbox for a settings field
+     * Displays a Single field shortable for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
+    */
+    public function callback_shortable( $args ) {
+
+        $values = $this->get_option( $args['id'], $args['section'], $args['std'] );
+
+        $field_options = is_array( $values ) ? array_merge( $values, $args['options'] ) : $args['options'];
+
+        echo '<div class="woolentor-admin-option woolentor-repeater-heading" '.$args['depend'].'>';
+            echo $this->get_field_title( $args );
+            echo $this->get_field_description( $args );
+        echo '</div><div class="woolenor-shortable-fields woolenor-reapeater-fields-area" '.$args['depend'].'>';
+        if ( ! empty( $field_options ) && is_array( $field_options ) ) {
+            echo '<div class="woolentor-option-repeater-item-area">';
+                foreach( $field_options as $key => $value ){
+
+                    $checked = ( is_array( $values ) && array_key_exists( $key, $values ) ) ? $key : '0';
+
+                    $input_fields = sprintf( '<input type="checkbox" class="checkbox" id="woolentor_sp_%1$s[%2$s][%3$s]" name="[%2$s][%3$s]" value="%3$s" %4$s />', $args['section'], $args['id'], $key, checked( $checked, $key, false ) );
+
+                    echo '<div class="woolentor-option-repeater-item" data-depend-id="'.$args['id'].'">';
+
+                    $title_field = isset( $field_options[$key] ) ? $field_options[$key] : '';
+
+                    ?>
+                        <div class="woolentor-option-repeater-tools">
+                            <div class="woolentor-option-repeater-item-title">
+                                <?php 
+                                   echo sprintf( '<label for="woolentor_sp_%1$s[%2$s][%3$s]">%4$s %5$s</label>', $args['section'], $args['id'], $key, $input_fields, esc_html($title_field) );
+                                ?>
+                            </div>
+                        </div>
+                    <?php
+                    echo '</div>';
+                }
+            echo '</div>';
+        }
+
+        echo '</div>';
+
+
+    }
+
+    /**
+     * Displays a element for a settings field
+     *
+     * @param array $args settings field args
      */
     public function callback_element( $args ) {
 
         $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
-        
         $checked = checked( $value, 'on', false );
         $switch_id = esc_attr('data-switch-id=element');
         $probadge = $data_atr = '';
@@ -338,26 +520,26 @@ class Woolentor_Admin_Fields_Manager {
 
         $setting_fields = '';
         if( !empty( $args['additional_info']['setting_fields'] ) ){
-            $setting_fields = wp_json_encode( $args['additional_info']['setting_fields'] );
+            $setting_fields = wp_json_encode( $this->get_field_key( $args['additional_info']['setting_fields'], 'name' ) );
         }
         $visibility = 'woolentor-visibility-none';
         if( ( $args['additional_info']['require_settings'] === true ) && ( $value === 'on' ) ){
             $visibility = '';
         }
 
-        $html  = '<div class="woolentor-admin-switch-block '.esc_attr( $args['class'] ).'">';
+        $html  = '<div class="woolentor-admin-switch-block '.esc_attr( $args['class'] ).'" '.$args['depend'].'>';
             $html .= '<div class="woolentor-admin-switch-block-content">';
                 $html  .= sprintf('<h6 class="woolentor-admin-switch-block-title">%1$s</h6>', $args['name'] );
                 $html  .= '<div class="woolentor-admin-switch-block-info">';
-                    $html  .= !empty( $args['additional_info']['preview'] ) ? '<a href="'.$args['additional_info']['preview'].'" data-woolentor-tooltip="'.esc_attr__('Preview','woolentor').'"><i class="wli wli-monitor"></i></a>' : '';
-                    $html  .= !empty( $args['additional_info']['documentation'] ) ? '<a href="'.$args['additional_info']['documentation'].'" data-woolentor-tooltip="'.esc_attr__('Documentation','woolentor').'"><i class="wli wli-question"></i></a>' : '';
+                    $html  .= !empty( $args['additional_info']['preview'] ) ? '<a href="'.$args['additional_info']['preview'].'" data-woolentor-tooltip="'.esc_attr__('Preview','woolentor').'" target="_blank"><i class="wli wli-monitor"></i></a>' : '';
+                    $html  .= !empty( $args['additional_info']['documentation'] ) ? '<a href="'.$args['additional_info']['documentation'].'" data-woolentor-tooltip="'.esc_attr__('Documentation','woolentor').'" target="_blank"><i class="wli wli-question"></i></a>' : '';
                     $html .= $probadge;
                 $html  .= '</div>';
             $html  .= '</div>';
             $html  .= '<div class="woolentor-admin-switch-block-actions" '.$data_atr.'>';
-            $html  .= !empty( $args['additional_info']['require_settings'] ) ? '<a href="#" class="woolentor-admin-switch-block-setting '.$visibility.'" data-section="'.$args['section'].'" data-fields=\'' .$setting_fields. '\'><i class="wli wli-cog-light"></i></a>' : '';
+            $html  .= !empty( $args['additional_info']['require_settings'] ) ? '<a href="#" class="woolentor-admin-switch-block-setting '.$visibility.'" data-section="'.$args['section'].'" data-fieldname="'.$args['id'].'" data-fields=\'' .$setting_fields. '\'><i class="wli wli-cog-light"></i></a>' : '';
                 $html  .= '<div class="woolentor-admin-switch" '.$switch_id.'>';
-                        $html  .= sprintf( '<input type="checkbox" class="checkbox" id="woolentor_field_%1$s[%2$s]" name="%2$s" value="on" %3$s/>', $args['section'], $args['id'], $checked );
+                        $html  .= sprintf( '<input type="checkbox" class="checkbox" id="woolentor_field_%1$s[%2$s]" name="%2$s" data-depend-id="%4$s" value="on" %3$s/>', $args['section'], $args['id'], $checked, $args['depend_id'] );
                         $html  .= sprintf( '<label for="woolentor_field_%1$s[%2$s]"><span class="woolentor-admin-switch-label on">%3$s</span><span class="woolentor-admin-switch-label off">%4$s</span><span class="woolentor-admin-switch-indicator"></span></label>', $args['section'], $args['id'], 'on', 'off' );
                     $html  .= '</div>';
                 $html  .= '</div>';
@@ -369,7 +551,7 @@ class Woolentor_Admin_Fields_Manager {
     /**
      * Displays a number field for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
      */
     public function callback_number( $args ) {
 
@@ -388,14 +570,14 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'" '.$args['depend'].'>';
             $html  .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html  .= '</div>';
             $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
                 $html  .= '<div class="woolentor-admin-number">';
-                    $html  .= sprintf( '<input type="%1$s" class="%2$s-number" id="%3$s[%4$s]" name="%4$s" value="%5$s" %6$s%7$s%8$s%9$s%10$s />', $type, $size, $args['section'], $args['id'], $value, $placeholder, $min, $max, $step, $checked );
+                    $html  .= sprintf( '<input type="%1$s" class="%2$s-number" id="%3$s[%4$s]" name="%4$s" data-depend-id="%11$s" value="%5$s" %6$s%7$s%8$s%9$s%10$s />', $type, $size, $args['section'], $args['id'], $value, $placeholder, $min, $max, $step, $checked, $args['depend_id'] );
                     $html  .= '<span class="woolentor-admin-number-btn increase">+</span>';
                     $html  .= '<span class="woolentor-admin-number-btn decrease">-</span>';
                 $html  .= '</div>';
@@ -408,11 +590,11 @@ class Woolentor_Admin_Fields_Manager {
      /**
      * Displays a checkbox for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
      */
     public function callback_checkbox( $args ) {
 
-        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? esc_attr( $args['value'] ) : esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+        $value = ( isset( $args['value'] ) && !empty ( $args['value'] ) ) ? $args['value'] : $this->get_option( $args['id'], $args['section'], $args['std'] );
 
         $checked = checked( $value, 'on', false );
         $data_atr = '';
@@ -421,14 +603,14 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'" '.$args['depend'].'>';
             $html  .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html  .= '</div>';
             $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
                 $html  .= '<div class="woolentor-admin-switch">';
-                    $html  .= sprintf( '<input type="checkbox" class="checkbox" id="woolentor_field_%1$s[%2$s]" name="%2$s" value="on" %3$s/>', $args['section'], $args['id'], $checked );
+                    $html  .= sprintf( '<input type="checkbox" class="checkbox" id="woolentor_field_%1$s[%2$s]" data-depend-id="%4$s" name="%2$s" value="on" %3$s/>', $args['section'], $args['id'], $checked, $args['depend_id'] );
                     $html  .= sprintf( '<label for="woolentor_field_%1$s[%2$s]"><span class="woolentor-admin-switch-label on">%3$s</span><span class="woolentor-admin-switch-label off">%4$s</span><span class="woolentor-admin-switch-indicator"></span></label>', $args['section'], $args['id'], 'on', 'off' );
                 $html  .= '</div>';
             $html  .= '</div>';
@@ -440,7 +622,7 @@ class Woolentor_Admin_Fields_Manager {
     /**
      * Displays a radio button for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
      */
     public function callback_radio( $args ) {
 
@@ -452,7 +634,7 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' ">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' " '.$args['depend'].'>';
             $html  .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
@@ -461,7 +643,7 @@ class Woolentor_Admin_Fields_Manager {
 
                 foreach ( $args['options'] as $key => $label ) {
                     $html  .= '<div class="woolentor-admin-radio">';
-                        $html .= sprintf( '<input type="radio" class="radio" id="woolentor_field_%1$s[%2$s][%3$s]" name="%2$s" value="%3$s" %4$s %5$s />', $args['section'], $args['id'], $key, checked( $value, $key, false ), $disabled );
+                        $html .= sprintf( '<input type="radio" class="radio" id="woolentor_field_%1$s[%2$s][%3$s]" name="%2$s" data-depend-id="%6$s" value="%3$s" %4$s %5$s />', $args['section'], $args['id'], $key, checked( $value, $key, false ), $disabled, $args['depend_id'] );
                         $html .= sprintf( '<label for="woolentor_field_%1$s[%2$s][%3$s]">%4$s</label>',  $args['section'], $args['id'], $key, $label );
                     $html  .= '</div>';
                 }
@@ -477,7 +659,7 @@ class Woolentor_Admin_Fields_Manager {
     /**
      * Displays a selectbox for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
      */
     public function callback_select( $args ) {
 
@@ -490,14 +672,14 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' ">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' " '. $args['depend'] .'>';
             $html .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html .= '</div>';
             $html .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
                 $html .= '<div class="woolentor-admin-select">';
-                    $html  .= sprintf( '<select class="%1$s" name="%3$s" id="%2$s[%3$s]" %4$s>', $size, $args['section'], $args['id'], $disabled );
+                    $html  .= sprintf( '<select class="%1$s" name="%3$s" data-depend-id="%5$s" id="%2$s[%3$s]" %4$s>', $size, $args['section'], $args['id'], $disabled, $args['depend_id'] );
                         foreach ( $args['options'] as $key => $label ) {
                             $html .= sprintf( '<option value="%s"%s>%s</option>', $key, selected( $value, $key, false ), $label );
                         }
@@ -526,14 +708,14 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' ">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' " '.$args['depend'].'>';
             $html .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html .= '</div>';
             $html .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
                 $html .= '<div class="woolentor-admin-select">';
-                    $html  .= sprintf( '<select class="%1$s" name="%3$s" id="%2$s[%3$s]" %4$s>', $size, $args['section'], $args['id'], $disabled );
+                    $html  .= sprintf( '<select class="%1$s" name="%3$s" data-depend-id="%5$s" id="%2$s[%3$s]" %4$s>', $size, $args['section'], $args['id'], $disabled, $args['depend_id'] );
                         
                         foreach( $args['options']['group'] as $key => $label ){
 
@@ -559,7 +741,7 @@ class Woolentor_Admin_Fields_Manager {
     /**
      * Displays a multiselect for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
      */
     public function callback_multiselect( $args ) {
 
@@ -570,14 +752,14 @@ class Woolentor_Admin_Fields_Manager {
             $disabled = esc_attr('disabled=true');
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' ">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' " '.$args['depend'].'>';
             $html .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html .= '</div>';
-            $html .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
+            $html .= '<div class="woolentor-admin-option-action" '.$data_atr.' data-depend-id="'.$args['depend_id'].'">';
                 $html .= '<div class="woolentor-admin-select">';
-                    $html .= sprintf( '<select multiple="multiple" class="%1$s" name="%2$s[]" id="%1$s[%2$s]" %3$s>', $args['section'], $args['id'], $disabled );
+                    $html .= sprintf( '<select multiple="multiple" class="%1$s" name="%2$s[]" %3$s>', $args['section'], $args['id'], $disabled );
                         foreach ( $args['options'] as $key => $label ) {
                             $selected = '';
                             if( !empty( $value ) ){
@@ -597,7 +779,7 @@ class Woolentor_Admin_Fields_Manager {
     /**
      * Displays a color picker field for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
      */
     public function callback_color( $args ) {
 
@@ -611,14 +793,14 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' ">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' " '.$args['depend'].'>';
             $html  .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html  .= '</div>';
             $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
                 $html  .= '<div class="woolentor-admin-color">';
-                    $html  .= sprintf( '<input type="text" class="%1$s-text wp-color-picker-field" id="%2$s[%3$s]" name="%3$s" value="%4$s" data-default-color="%5$s" />', $size, $args['section'], $args['id'], $value, $args['std'] );
+                    $html  .= sprintf( '<input type="text" class="%1$s-text wp-color-picker-field" id="%2$s[%3$s]" name="%3$s" data-depend-id="%6$s" value="%4$s" data-default-color="%5$s" />', $size, $args['section'], $args['id'], $value, $args['std'], $args['depend_id'] );
                 $html  .= '</div>';
             $html  .= '</div>';
         $html  .= '</div>';
@@ -629,7 +811,7 @@ class Woolentor_Admin_Fields_Manager {
     /**
      * Displays a DIMENSIONS for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
      */
     public function callback_dimensions( $args ) {
 
@@ -641,14 +823,14 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
         
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' ">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).' " '.$args['depend'].'>';
 
             $html  .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html  .= '</div>';
 
-            $html .= '<div class="woolentor-admin-option-action" '.$data_atr.'><ul class="woolentor_dimensions">';
+            $html .= '<div class="woolentor-admin-option-action" '.$data_atr.'><ul class="woolentor_dimensions" data-depend-id="'.$args['depend_id'].'">';
                 foreach ( $args['options'] as $key => $label ) {
                     $new_value = isset( $value[$key] ) ? $value[$key] : '';
                     $html .= '<li>';
@@ -671,7 +853,7 @@ class Woolentor_Admin_Fields_Manager {
     /**
      * Displays a date picker field for a settings field
      *
-     * @param array   $args settings field args
+     * @param array $args settings field args
      */
     public function callback_date( $args ) {
 
@@ -686,14 +868,14 @@ class Woolentor_Admin_Fields_Manager {
             $data_atr = esc_attr( 'data-woolentor-pro=disabled' );
         }
 
-        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'">';
+        $html  = '<div class="woolentor-admin-option '.esc_attr( $args['class'] ).'" '.$args['depend'].'>';
             $html  .= '<div class="woolentor-admin-option-content">';
                 $html  .= $this->get_field_title( $args );
                 $html  .= $this->get_field_description( $args );
             $html  .= '</div>';
             $html  .= '<div class="woolentor-admin-option-action" '.$data_atr.'>';
                 $html  .= '<div class="woolentor-admin-input">';
-                    $html  .= sprintf( '<input type="%1$s" class="%2$s-text woolentor-date-picker-field" id="%3$s[%4$s]" name="%4$s" value="%5$s" %6$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder );
+                    $html  .= sprintf( '<input type="%1$s" class="%2$s-text woolentor-date-picker-field" id="%3$s[%4$s]" name="%4$s" data-depend-id="%7$s" value="%5$s" %6$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder, $args['depend_id'] );
                 $html  .= '</div>';
             $html  .= '</div>';
         $html  .= '</div>';
@@ -715,6 +897,34 @@ class Woolentor_Admin_Fields_Manager {
             return $options[$option];
         }
         return $default;
+    }
+
+    /**
+     * Get Field Key value
+     *
+     * @param [array] $elements
+     * @param string] $key
+     * @return array
+     */
+    public function get_field_key( $elements, $key ){
+        $element_keys = array_map(
+            function( $element ) use( $key ){ 
+                if( $element['type'] !== 'title' ){
+                    if( isset( $element['is_pro'] ) && $element['is_pro'] == true ){
+                        return false;
+                    }if( isset( $element['html'] ) && !empty( $element['html'] ) ){
+                        return false;
+                    }else{
+                        return $element[$key]; 
+                    }
+                }else{
+                    return false;
+                }
+            }, 
+            $elements
+        );
+        $element_values = array_values( array_filter( $element_keys, function( $element ){ if( $element !== false ){return $element;} } ) );
+        return $element_values;
     }
 
     /**
@@ -803,7 +1013,6 @@ class Woolentor_Admin_Fields_Manager {
         </script>
         <?php
     }
-
     
 
 }

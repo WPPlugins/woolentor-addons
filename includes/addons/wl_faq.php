@@ -3,7 +3,7 @@ namespace Elementor;
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-class WL_Faq_Element extends Widget_Base {
+class Woolentor_Wl_Faq_Widget extends Widget_Base {
 
     public function get_name() {
         return 'wl-faq';
@@ -19,6 +19,10 @@ class WL_Faq_Element extends Widget_Base {
 
     public function get_categories() {
         return [ 'woolentor-addons' ];
+    }
+
+    public function get_help_url() {
+        return 'https://woolentor.com/documentation/';
     }
 
     public function get_style_depends(){
@@ -93,7 +97,7 @@ class WL_Faq_Element extends Widget_Base {
                     'label'   => esc_html__( 'Select Template', 'woolentor' ),
                     'type'    => Controls_Manager::SELECT,
                     'default' => '0',
-                    'options' => woolentor_elementor_template(),
+                    'options' => woolentor_elementor_template_options(),
                     'condition' => [
                         'content_source' =>'elementor',
                     ],
@@ -236,7 +240,7 @@ class WL_Faq_Element extends Widget_Base {
                 [
                     'label'   => esc_html__( 'Icon Position', 'woolentor' ),
                     'type'    => Controls_Manager::SELECT,
-                    'default' => 'before',
+                    'default' => 'after',
                     'options' => [
                         'before'=> esc_html__( 'Before Title', 'woolentor' ),
                         'after' => esc_html__( 'After Title', 'woolentor' ),
@@ -918,9 +922,9 @@ class WL_Faq_Element extends Widget_Base {
                             <div class="htwoolentor-faq-card">
                                 <?php
                                     if( $settings['icon_position'] == 'after'){
-                                        echo sprintf( '<div class="htwoolentor-faq-head">%2$s %1$s</div>',$open_close_icon, $title );
+                                        echo sprintf( '<div class="htwoolentor-faq-head">%2$s %1$s</div>',$open_close_icon, $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                     }else{
-                                        echo sprintf( '<div class="htwoolentor-faq-head">%1$s %2$s</div>',$open_close_icon, $title );
+                                        echo sprintf( '<div class="htwoolentor-faq-head">%1$s %2$s</div>',$open_close_icon, $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                     }
                                 ?>
                                 <div class="htwoolentor-faq-body">
@@ -929,7 +933,7 @@ class WL_Faq_Element extends Widget_Base {
                                         if ( $accordion['content_source'] == 'custom' && !empty( $accordion['content'] ) ) {
                                             echo wp_kses_post( $accordion['content'] );
                                         } elseif ( $accordion['content_source'] == "elementor" && !empty( $accordion['template_id'] )) {
-                                            echo Plugin::instance()->frontend->get_builder_content_for_display( $accordion['template_id'] );
+                                            echo woolentor_get_template_content_by_id( $accordion['template_id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                         }
                                     ?>
                                     </div>
@@ -945,4 +949,3 @@ class WL_Faq_Element extends Widget_Base {
     }
 
 }
-Plugin::instance()->widgets_manager->register_widget_type( new WL_Faq_Element() );

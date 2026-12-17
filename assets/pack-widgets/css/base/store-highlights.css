@@ -1,0 +1,63 @@
+/**
+ * Pack Widgets — Base styles: store-highlights
+ *
+ * Registered by Style_Pack_Manager. A page loads core.css plus the base file of each pack widget
+ * on it, never the base rules of widgets it does not use. Copy changes made here to
+ * pack-widgets-base.css, which older ShopLentor Pro versions still load.
+ *
+ * @package WooLentor
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Store Highlights structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-sh-list {
+    --wl-sh-cols: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--wl-sh-cols, 4), minmax(0, 1fr));
+    gap: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-sh-item {
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-sh-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--wl-pack-primary);
+}
+
+/* Sized in em so one icon-size control drives both icon fonts and inline SVG. */
+
+[data-wl-pack] .wl-sh-icon svg {
+    display: block;
+    width: 1.375em;
+    height: 1.375em;
+    fill: currentColor;
+}
+
+[data-wl-pack] .wl-sh-label,
+[data-wl-pack] .wl-sh-text,
+[data-wl-pack] .wl-sh-title,
+[data-wl-pack] .wl-sh-sub {
+    display: block;
+}
+
+/* — Responsive column defaults. Elementor's Columns control overrides these. */
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-sh-list {
+        --wl-sh-cols: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-sh-list {
+        --wl-sh-cols: 1;
+    }
+}

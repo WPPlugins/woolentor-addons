@@ -26,9 +26,18 @@ class Widgets_Control{
         // Register custom category
         add_action( 'elementor/elements/categories_registered', [ $this, 'add_category' ] );
 
-        // Init Widgets
-        add_action( 'elementor/widgets/widgets_registered', [ $this, 'init_widgets' ] );
+        // Register custom controls
+        add_action( 'elementor/controls/register', [ $this, 'register_custom_controls' ] );
 
+        // Init Widgets
+        add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
+
+    }
+
+    // Register custom controls
+    public function register_custom_controls( $controls_manager ) {
+        require_once WOOLENTOR_ADDONS_PL_PATH . 'includes/custom-control/woolentor-select.php';
+        $controls_manager->register( new \WooLentor\CustomControl\Woolentor_Select() );
     }
 
     // Add custom category.
@@ -37,7 +46,7 @@ class Widgets_Control{
         $elements_manager->add_category(
             'woolentor-addons',
             [
-               'title'  => __( 'Woolentor Addons','woolentor'),
+               'title'  => __( 'ShopLentor','woolentor'),
                 'icon' => 'fa fa-plug',
             ]
         );
@@ -45,7 +54,7 @@ class Widgets_Control{
         $elements_manager->add_category(
             'woolentor-addons-pro',
             [
-               'title'  => __( 'Woolentor Pro','woolentor-pro'),
+               'title'  => __( 'ShopLentor Pro','woolentor-pro'),
                 'icon' => 'fa fa-plug',
             ]
         );
@@ -78,17 +87,47 @@ class Widgets_Control{
             $tmpType = '';
         }
 
+        if ( !function_exists('wp_strip_all_tags') ) {
+            require_once( ABSPATH . 'wp-includes/formatting.php' );
+        }
+
         foreach ( $this->widget_list_manager( $tmpType ) as $element_key => $element ){
 
-            $widget_path = ( $element['is_pro'] == true ) ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH;
+            if ( isset( $element['location'] ) ) {
+                $widget_file = trailingslashit( $element['location'] ) . $element_key . '.php';
+            } else {
+                $widget_path = ( $element['is_pro'] == true ) ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH;
+                $widget_file = $widget_path.'includes/addons/'.$element_key.'.php';
+            }
 
-            if (  ( woolentor_get_option( $element_key, 'woolentor_elements_tabs', 'on' ) === 'on' ) && file_exists( $widget_path.'includes/addons/'.$element_key.'.php' ) ){
-                require_once( $widget_path.'includes/addons/'.$element_key.'.php' );
+            if (  ( woolentor_get_option( $element_key, 'woolentor_elements_tabs', 'on' ) === 'on' ) && file_exists( $widget_file ) ){
+                require_once( $widget_file );
+
+                $widget_class = '\Elementor\\Woolentor_'. self::generate_classname( $element_key ) .'_Widget';
+                if ( class_exists( $widget_class ) ) {
+
+                    if ( woolentor_is_elementor_version( '>=', '3.5.0' ) ) {
+                        woolentor_elementor()->widgets_manager->register( new $widget_class() );
+                    }else{
+                        woolentor_elementor()->widgets_manager->register_widget_type( new $widget_class() );
+                    }
+
+                }
+
             }
 
         }
         
     }
+
+    // Generate Class name
+    public static function generate_classname( $element_key ) {
+		$class_name = explode( '_', $element_key );
+		$class_name = array_map( 'ucfirst', $class_name );
+		$class_name = implode( '_', $class_name );
+
+		return $class_name;
+	}
 
     /* Widget list generate */
     public function widget_list_manager( $tmpType ){
@@ -115,7 +154,7 @@ class Widgets_Control{
             $generate_list = array_merge( $template_wise, $common_widget, $builder_common );
         }
 
-        return $generate_list;
+        return apply_filters( 'woolentor_load_widget_list', $generate_list, $this->widget_list(), $tmpType );
 
     }
 
@@ -160,6 +199,11 @@ class Widgets_Control{
             case 'edit-account':
                 $template_type = 'myaccount';
                 break;
+            
+            case 'lost-password':
+            case 'reset-password':
+                $template_type = 'lostpassword';
+                break;
 
             case 'thankyou':
                 $template_type = 'thankyou';
@@ -168,6 +212,10 @@ class Widgets_Control{
             default:
                 $template_type = '';
 
+        }
+
+        if ( 0 === strpos($type, 'email') ) {
+            $template_type = 'emails';
         }
 
         return $template_type;
@@ -229,6 +277,18 @@ class Widgets_Control{
                     'title'     => esc_html__('Product Accordion'),
                     'is_pro'    => false,
                 ],
+                'wl_archive_title' => [
+                    'title'    => esc_html__('Archive Title','woolentor'),
+                    'is_pro'   => false,
+                ],
+                'wl_breadcrumbs' => [
+                    'title'    => esc_html__('Breadcrumbs','woolentor'),
+                    'is_pro'   => false,
+                ],
+                'wl_recently_viewed_products' => [
+                    'title'    => esc_html__('Recently Viewed Products','woolentor'),
+                    'is_pro'   => false,
+                ],
                 'wl_category' => [
                     'title'    => esc_html__('Category','woolentor'),
                     'is_pro'   => $is_pro,
@@ -246,17 +306,106 @@ class Widgets_Control{
                     'is_pro'   => $is_pro,
                 ],
 
+                // Product Grid Style Widgets
+                'product_grid_modern' => [
+                    'title'    => esc_html__('Product Grid - Modern','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ($is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH) . 'includes/addons/product-grid/',
+                ],
+                'product_grid_luxury' => [
+                    'title'    => esc_html__('Product Grid - Luxury','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ($is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH) . 'includes/addons/product-grid/',
+                ],
+                'product_grid_editorial' => [
+                    'title'    => esc_html__('Product Grid - Editorial','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ($is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH) . 'includes/addons/product-grid/'
+                ],
+                'product_grid_magazine' => [
+                    'title'    => esc_html__('Product Grid - Magazine','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ($is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH) . 'includes/addons/product-grid/'
+                ],
+
+                // Pack Widgets — Home Page Sections
+                'hero_banner' => [
+                    'title'    => esc_html__('Hero Banner - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/hero-banner/',
+                ],
+                'store_highlights' => [
+                    'title'    => esc_html__('Store Highlights - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/store-highlights/',
+                ],
+                'marquee' => [
+                    'title'    => esc_html__('Marquee - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/marquee/',
+                ],
+                'offer_banner' => [
+                    'title'    => esc_html__('Offer Banner - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/offer-banner/',
+                ],
+                'campaign_banner' => [
+                    'title'    => esc_html__('Campaign Banner - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/campaign-banner/',
+                ],
+                'shop_by_category' => [
+                    'title'    => esc_html__('Shop by Category - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/shop-by-category/',
+                ],
+                'product_showcase' => [
+                    'title'    => esc_html__('Product Showcase - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/product-showcase/',
+                ],
+                'shop_the_look' => [
+                    'title'    => esc_html__('Shop the Look - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/shop-the-look/',
+                ],
+                'product_bundle' => [
+                    'title'    => esc_html__('Product Bundle - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/product-bundle/',
+                ],
+                'social_proof' => [
+                    'title'    => esc_html__('Social Proof - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/social-proof/',
+                ],
+                'blog_posts' => [
+                    'title'    => esc_html__('Blog Posts - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/blog-posts/',
+                ],
+                'flash_sale' => [
+                    'title'    => esc_html__('Flash Sale - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/flash-sale/',
+                ],
+                'compare_table' => [
+                    'title'    => esc_html__('Compare Table - 2026','woolentor'),
+                    'is_pro'   => false,
+                    'location' => ( $is_pro ? WOOLENTOR_ADDONS_PL_PATH_PRO : WOOLENTOR_ADDONS_PL_PATH ) . 'includes/addons/pack-widgets/elementor/compare-table/',
+                ]
+
             ],
 
             'builder_common' => [
 
                 'wl_product_filter' => [
                     'title'    => esc_html__('Product Filter','woolentor'),
-                    'is_pro'   => false,
+                    'is_pro'   => $is_pro,
                 ],
                 'wl_product_horizontal_filter' => [
                     'title'    => esc_html__('Horizontal Product Filter','woolentor'),
-                    'is_pro'   => false,
+                    'is_pro'   => $is_pro,
                 ],
                 'wb_product_call_for_price' => [
                     'title'    => esc_html__('Product Call for Price','woolentor'),
@@ -330,6 +479,18 @@ class Widgets_Control{
                     'title'    => esc_html__('Product Meta','woolentor'),
                     'is_pro'   => false,
                 ],
+                'wb_product_sku' => [
+                    'title'    => esc_html__('Product SKU','woolentor'),
+                    'is_pro'   => false,
+                ],
+                'wb_product_tags' => [
+                    'title'    => esc_html__('Product Tags','woolentor'),
+                    'is_pro'   => false,
+                ],
+                'wb_product_categories' => [
+                    'title'    => esc_html__('Product Categories','woolentor'),
+                    'is_pro'   => false,
+                ],
                 'wb_product_qr_code' => [
                     'title'    => esc_html__('Product QR Code','woolentor'),
                     'is_pro'   => false,
@@ -341,18 +502,44 @@ class Widgets_Control{
                     'title'    => esc_html__('Archive Layout Default','woolentor'),
                     'is_pro'   => false,
                 ],
+                'wb_archive_result_count' => [
+                    'title'    => esc_html__('Archive Result Count','woolentor'),
+                    'is_pro'   => false,
+                ],
+                'wb_archive_catalog_ordering' => [
+                    'title'    => esc_html__('Archive Catalog Ordering','woolentor'),
+                    'is_pro'   => false,
+                ],
             ]
 
         ];
 
-        if( is_plugin_active('wishsuite/wishsuite.php') ){
-            $widget_list['common']['wb_wishsuite_table'] = [
-                'title'    => esc_html__('WishSuite Table','woolentor'),
+        if( woolentor_get_option( 'ajaxsearch', 'woolentor_others_tabs', 'off' ) == 'on' ){
+            $widget_list['common']['ajax_search_form'] = [
+                'title'    => esc_html__('Ajax Search Form','woolentor'),
+                'is_pro'   => $is_pro
+            ];
+        }
+
+        if( woolentor_get_option('enable', 'woolentor_flash_sale_settings') == 'on' ){
+            $widget_list['common']['product_flash_sale'] = [
+                'title'    => esc_html__('WL: Product Flash Sale','woolentor'),
                 'is_pro'   => false,
             ];
         }
 
-        if( is_plugin_active('ever-compare/ever-compare.php') ){
+        if( class_exists('WishSuite_Base') || class_exists('Woolentor_WishSuite_Base') ){
+            $widget_list['common']['wb_wishsuite_table'] = [
+                'title'    => esc_html__('WishSuite Table','woolentor'),
+                'is_pro'   => false,
+            ];
+            $widget_list['common']['wb_wishsuite_counter'] = [
+                'title'    => esc_html__('WishSuite Counter','woolentor'),
+                'is_pro'   => false,
+            ];
+        }
+
+        if( class_exists('Ever_Compare') || class_exists('Woolentor_Ever_Compare') ){
             $widget_list['common']['wb_ever_compare_table'] = [
                 'title'    => esc_html__('EverCompare','woolentor'),
                 'is_pro'   => false,
@@ -383,6 +570,327 @@ class Widgets_Control{
         return apply_filters( 'woolentor_widget_list', $widget_list );
 
 
+    }
+
+    /**
+     * Promotional Widget List
+     *
+     * @return void
+     */
+    public static function promotional_widget_list(){
+        $action_url = 'https://woolentor.com/pricing/?utm_source=admin&utm_medium=editor&utm_campaign=free';
+
+        $promotional_widgets = [
+            [
+                'name'  => 'woolentor-product-grid',
+                'title' => __('WL: Product Grid','woolentor'),
+                'icon'  => 'woolentor-pro-promotion eicon-products',
+                'action_url' => $action_url,
+            ],
+            [
+                'name'  => 'woolentor-product-expanding-grid',
+                'title' => __('WL: Product Expanding Grid','woolentor'),
+                'icon'  => 'woolentor-pro-promotion eicon-products',
+                'action_url' => $action_url,
+            ],
+            [
+                'name'  => 'woolentor-product-filterable-grid',
+                'title' => __( 'WL: Filterable Product Grid', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-products',
+                'action_url' => $action_url,
+            ],
+            [
+                'name'  => 'woolentor-advance-filter',
+                'title' => __( 'WL: Advance Product Filter', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-user-preferences',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your shop/archive page template filter widget.', 'woolentor' ),
+                'module_description' => __( 'This widget requires the Product Filter module to be enabled. Go to ShopLentor > Settings > Modules to enable it.', 'woolentor' ),
+                'module_disabled' => woolentor_get_option('enable', 'woolentor_product_filter_settings') == 'on' ? false : true,
+            ],
+            [
+                'name'  => 'woolentor-product-archive-custom',
+                'title' => __( 'WL: Product Archive Layout (Custom)', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-products',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your shop page template.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-advance-product-image',
+                'title' => __( 'WL: Advance Product Image', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-product-images',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your single product page template image widget.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-product-image-with-zoom',
+                'title' => __( 'WL: Product Image With Zoom', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-product-images',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your single product page template image.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-product-social-share',
+                'title' => __( 'WL: Product Social Share', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-social-icons',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your single product page template.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-product-stock-progressbar',
+                'title' => __( 'WL: Available Stock Progressbar', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-skill-bar',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your single product page template.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-product-sale-schedule',
+                'title' => __( 'WL: Product Sale Schedule', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-countdown',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your single product page template.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-related-product-custom',
+                'title' => __( 'WL: Related Product layout(Custom)', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-cart-light',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your single product page template related product widget.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-upsell-product-custom',
+                'title' => __( 'WL: Upsell Product layout(Custom)', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-cart-light',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your single product page template upsell product widget.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-product-navigation',
+                'title' => __( 'WL: Single Product Navigation', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-post-navigation',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your single product page template.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-cart-table',
+                'title' => __( 'WL: Cart Table', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-product-breadcrumbs',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your cart page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-cart-table-list',
+                'title' => __( 'WL: Cart Table(List Style)', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-product-breadcrumbs',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your cart page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-cart-total',
+                'title' => __( 'WL: Cart Total', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your cart page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-cart-cross-sell',
+                'title' => __( 'WL: Cross Sell', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your cart page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-cart-empty-message',
+                'title' => __( 'WL: Empty Cart Message', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your empty cart page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-return-to-shop',
+                'title' => __( 'WL: Return To Shop Button', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your cart / empty cart page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-checkout-billing-form',
+                'title' => __( 'WL: Checkout Billing Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your checkout page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-checkout-shipping-form',
+                'title' => __( 'WL: Checkout Shipping Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your checkout page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-checkout-additional-form',
+                'title' => __( 'WL: Checkout Additional info Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your checkout page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-checkout-coupon-form',
+                'title' => __( 'WL: Coupon Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your checkout page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-checkout-login-form',
+                'title' => __( 'WL: Login Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your checkout page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-checkout-payment-method',
+                'title' => __( 'WL: Checkout Payment Method', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your checkout page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-checkout-shipping-method',
+                'title' => __( 'WL: Checkout Shipping Method', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-editor-list-ul',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your checkout page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-checkout-multi-step',
+                'title' => __( 'WL: Multi Step Checkout', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your checkout page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount',
+                'title' => __( 'WL: My Account', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-elementor',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-dashboard',
+                'title' => __( 'WL: My Account Dashboard', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-elementor',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-address',
+                'title' => __( 'WL: My Account Address', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-download',
+                'title' => __( 'WL: My Account Download', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-download-button',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-edit-account',
+                'title' => __( 'WL: My Account Edit', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-edit',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-login-form',
+                'title' => __( 'WL: My Account Login Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-logout',
+                'title' => __( 'WL: My Account Logout', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-sign-out',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-lost-password-form',
+                'title' => __( 'WL: My Account Lost Password Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-navigation',
+                'title' => __( 'WL: My Account Navigation', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-elementor',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-order',
+                'title' => __( 'WL: My Account Order', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-register-form',
+                'title' => __( 'WL: My Account Register Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-myaccount-reset-password-form',
+                'title' => __( 'WL: My Account Reset Password Form', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-form-horizontal',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your myaccount page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-thankyou-customer-address',
+                'title' => __( 'WL: Customer Address Details', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your thankyou page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-thankyou-order-details',
+                'title' => __( 'WL: Order Details', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your thankyou page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-thankyou-order',
+                'title' => __( 'WL: Thank You Order', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-woocommerce',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of your thankyou page.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-mini-cart',
+                'title' => __( 'WL: Mini Cart', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-cart-light',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of build side mini cart template.', 'woolentor' ),
+            ],
+            [
+                'name'  => 'woolentor-quickview-image',
+                'title' => __( 'WL: Quickview Product Image', 'woolentor' ),
+                'icon'  => 'woolentor-pro-promotion eicon-product-images',
+                'action_url' => $action_url,
+                'description' => __( 'Use %s widget and numerous advanced features to enhance the functionality of build quickview.', 'woolentor' ),
+            ],
+        ];
+
+        return apply_filters('woolentor_promotional_widget_list', $promotional_widgets );
     }
 
 

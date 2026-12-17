@@ -13,10 +13,32 @@ class Woolentor_Template_CPT{
         return self::$_instance;
     }
 
+	/**
+	 * Class Constructor
+	 */
     function __construct(){
-        add_action( 'init', [ $this, 'register_custom_post_type' ] );
+        add_action( 'init', [ $this, 'init' ] );
     }
 
+	/**
+	 * Initial Function
+	 *
+	 * @return void
+	 */
+	public function init(){
+		//Register Custom Post Type
+		$this->register_custom_post_type();
+		// Register Custom Meta Field
+		$this->register_post_meta_field();
+		// Flash rewrite rules
+		$this->flush_rewrite_rules();
+	}
+
+	/**
+	 * Register Builder Custom post
+	 *
+	 * @return void
+	 */
     public function register_custom_post_type() {
 
 		$labels = array(
@@ -53,13 +75,13 @@ class Woolentor_Template_CPT{
 			'label'               => esc_html__('Template Builder', 'woolentor'),
 			'description'         => esc_html__('WooLentor Template', 'woolentor'),
 			'labels'              => $labels,
-			'supports'            => array('title', 'editor', 'elementor', 'author', 'permalink'),
+			'supports'            => array('title', 'editor', 'elementor', 'author', 'permalink', 'custom-fields'),
 			'hierarchical'        => false,
 			'public'              => true,
 			'show_ui'             => true,
 			'show_in_menu'        => false,
 			'show_in_admin_bar'   => false,
-			'show_in_nav_menus'   => false,
+			'show_in_nav_menus'   => true,
 			'can_export'          => true,
 			'has_archive'         => false,
 			'rewrite'             => array(
@@ -72,14 +94,53 @@ class Woolentor_Template_CPT{
 			'exclude_from_search' => true,
 			'publicly_queryable'  => true,
 			'capability_type'     => 'page',
+			'map_meta_cap'        => true,
 			'show_in_rest'        => true,
 			'rest_base'           => self::CPTTYPE,
 		);
 
+		$capabilities = $this->get_template_capabilities();
+		if ( ! empty( $capabilities ) ) {
+			$args['capabilities'] = $capabilities;
+		}
+
 		register_post_type( self::CPTTYPE, $args );
 
-		// Flash rewrite rules
-		$this->flush_rewrite_rules();
+	}
+
+	/**
+	 * Capabilities for editing templates.
+	 *
+	 * By default templates use the same capabilities as pages (no change for existing sites).
+	 * Sites that want only certain users to edit template content can return a capability
+	 * from the 'woolentor_template_edit_capability' filter, e.g.:
+	 *
+	 *     add_filter( 'woolentor_template_edit_capability', function() { return 'manage_options'; } );
+	 *
+	 * @return array Primitive capability map, empty to keep the page capabilities.
+	 */
+	private function get_template_capabilities() {
+		$capability = apply_filters( 'woolentor_template_edit_capability', '' );
+		if ( ! is_string( $capability ) || '' === trim( $capability ) ) {
+			return [];
+		}
+		$capability = trim( $capability );
+
+		$primitive_caps = [
+			'edit_posts',
+			'edit_others_posts',
+			'edit_private_posts',
+			'edit_published_posts',
+			'publish_posts',
+			'read_private_posts',
+			'delete_posts',
+			'delete_private_posts',
+			'delete_published_posts',
+			'delete_others_posts',
+			'create_posts',
+		];
+
+		return array_fill_keys( $primitive_caps, $capability );
 
 	}
 
@@ -94,5 +155,29 @@ class Woolentor_Template_CPT{
         }
     }
 
+	/**
+	 * Register Metaboxes
+	 *
+	 * @return void
+	 */
+	public function register_post_meta_field() {
+
+		// Get Default Value from Global Option
+		$default_width = function_exists( 'woolentor_get_option' ) ? (int)woolentor_get_option( 'container_width', 'woolentor_gutenberg_tabs', 1140 ) : 1140;
+
+		// Meta Field for Container Width
+		register_post_meta( self::CPTTYPE, '_woolentor_container_width',
+			[
+				'show_in_rest' 	=> true,
+				'single' 		=> true,
+				'type' 			=> 'number',
+				'default' 		=> $default_width,
+				'auth_callback' => function() {
+					return current_user_can( 'edit_posts' );
+				}
+			] 
+		);
+
+	}
 
 }

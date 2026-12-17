@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             <div class="woolentor-template-edit-header">
                 <h3 class="woolentor-template-edit-setting-title">
                     <span class="woolentor-template-edit-setting-image dashicons dashicons-admin-generic"></span>
-                    {{{data.heading.head}}}
+                    {{data.heading.head}}
                 </h3>
                 <span class="woolentor-template-edit-cross">
                     <svg version="1.1" width="18" height="28" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 496.096 496.096" style="enable-background:new 0 0 496.096 496.096;" xml:space="preserve">
@@ -26,37 +26,53 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             <div class="woolentor-template-edit-body">
                 
                 <div class="woolentor-template-edit-field">
-                    <label class="woolentor-template-edit-label">{{{ data.heading.fields.name.title }}}</label>
+                    <label class="woolentor-template-edit-label">{{ data.heading.fields.name.title }}</label>
                     <input class="woolentor-template-edit-input" id="woolentor-template-title" type="text" name="woolentor-template-title" placeholder="{{ data.heading.fields.name.placeholder }}">
                 </div>
 
                 <div class="woolentor-template-edit-field">
-                    <label class="woolentor-template-edit-label">{{{data.heading.fields.type}}}</label>
+                    <label class="woolentor-template-edit-label">{{data.heading.fields.type}}</label>
                     <select class="woolentor-template-edit-input" name="woolentor-template-type" id="woolentor-template-type">
                         <# 
                             _.each( data.templatetype, function( item, key ) {
 
-                                #><option value="{{ key }}">{{{ item.label }}}</option><#
+                                #><option value="{{ key }}">{{ item.label }}</option><#
 
                             } );
                         #>
                     </select>
                 </div>
 
+                <# if( data.haselementor === 'yes' ){ #>
+                    <div class="woolentor-template-edit-field woolentor-template-editor-field">
+                        <label class="woolentor-template-edit-label">{{data.heading.fields.editor}}</label>
+                        <select class="woolentor-template-edit-input" name="woolentor-template-editor" id="woolentor-template-editor">
+                            <# 
+                                _.each( data.editor, function( item, key ) {
+
+                                    #><option value="{{ key }}">{{ item }}</option><#
+
+                                } );
+                            #>
+                        </select>
+                    </div>
+                <# } #>
+
                 <div class="woolentor-template-edit-bottom-box">
 
                     <div class="woolentor-template-edit-set-default-field woolentor-template-edit-set-checkbox">
                         <input class="woolentor-template-edit-set-checkbox-input" type="checkbox" name="woolentor-template-default" id="woolentor-template-default">
                         <label class="woolentor-template-edit-set-checkbox-lable" for="woolentor-template-default">
-                            {{{data.heading.fields.setdefault}}}
+                            {{data.heading.fields.setdefault}}
                             <span class="woolenor-help-tip">
+                                <span class="woolentor-help-tip-trigger"><i class="dashicons dashicons-editor-help"></i></span>
                                 <span class="woolenor-help-text">It will override the WooCommerce default template with the template type you selected above.</span>
                             </span>
                         </label>
                     </div>
 
                     <div class="woolentor-template-edit-set-default-field woolentor-template-edit-set-design">
-                        <label>{{{data.heading.sampledata.visibility}}}</label>
+                        <label>{{data.heading.sampledata.visibility}}</label>
                         <span class="woolentor-template-edit-eye-icon dashicons dashicons-visibility"></span>
                     </div>
 
@@ -64,28 +80,81 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
                 <div class="woolentor-template-edit-demo-design-show-wrap">
 
-                    <# _.each( data.templatelist, function( itemgroup, groupkey ) { #>
-                        <div class="woolentor-template-edit-demo-design-show woolentor-template-edit-demo-design-slider demo-{{groupkey}}">
+                    <# _.each( data.templatelist, function( itemgroup, groupkey ) { 
+
+                        if( WLTMCPT?.prostatus == 1 ){
+                            itemgroup = itemgroup.map( template => ({ ...template, isPro: 0 }) );
+                        }else{
+                            itemgroup.sort((a, b)=>{
+                                const tmpStatus = a.isPro;
+                                let comparison = 0;
+                                if (tmpStatus === 1) {
+                                    comparison = 1;
+                                } else if (tmpStatus === 0) {
+                                    comparison = -1;
+                                }
+                                return comparison;
+                            })
+                        }
+                    #>
+                        <div class="woolentor-template-edit-demo-design-show woolentor-template-edit-demo-design-slider woolentor-gutenberg-temp demo-{{groupkey}}">
                             <#
                                 _.each( itemgroup, function( item, itemkey ) {
                                     var protmp = item.isPro === 1 ? 'tmp-pro' : '';
-                                    #>
-                                    <label class="woolentor-template-edit-demo-plan woolentor-{{ protmp }}" for="woolentor-template-edit-demo-plan-{{groupkey}}-{{item.id}}">
-                                        <# if( item.isPro !== 1 ){ #>
-                                        <input type="radio" data-builder="elementor" name="woolentor-template-edit-demo-plan" id="woolentor-template-edit-demo-plan-{{groupkey}}-{{item.id}}" value="{{item.id}}" />
-                                        <# } #>
-                                        <span class="woolentor-template-edit-demo-content">
-                                            <span class="woolentor-template-edit-demo-image">
-                                                <img src="{{item.thumbnail}}" alt="{{ item.title }}">
-                                            </span>
-                                            <span class="woolentor-template-edit-demo-name">{{{data.heading.sampledata.elementor}}}</span>
-                                            <# if( item.isPro === 1 ){ #>
-                                            <span class="woolentor-template-edit-demo-name tmp-pro">{{{data.heading.sampledata.pro}}}</span>
+
+                                    if( item.builder[0] === "gutenberg"){
+                                        #>
+                                        <label class="woolentor-template-edit-demo-plan woolentor-{{ protmp }}" for="woolentor-template-edit-demo-plan-{{groupkey}}-{{item.id}}">
+                                            <# if( item.isPro !== 1 ){ #>
+                                            <input type="radio" data-builder="gutenberg" name="woolentor-template-edit-demo-plan" id="woolentor-template-edit-demo-plan-{{groupkey}}-{{item.id}}" value="{{item.id}}" data-title="{{ item.title }}" />
                                             <# } #>
-                                            <a class="woolentor-template-edit-demo-eye" href="{{ item.url }}" target="_blank"><span class="dashicons dashicons-admin-links"></span></a>
-                                        </span>
-                                    </label>
-                                    <#
+                                            <span class="woolentor-template-edit-demo-content">
+                                                <span class="woolentor-template-edit-demo-image">
+                                                    <img src="{{item.fullimage || item.thumbnail}}" alt="{{ item.title }}">
+                                                </span>
+                                                <span class="woolentor-template-edit-demo-name">{{data.heading.sampledata.gutenberg}}</span>
+                                                <# if( item.isPro === 1 ){ #>
+                                                <span class="woolentor-template-edit-demo-name tmp-pro">{{data.heading.sampledata.pro}}</span>
+                                                <# } #>
+                                                <a class="woolentor-template-edit-demo-eye thickbox" href="{{ item.fullimage || item.thumbnail }}?TB_iframe=true&width=772&height=577"><span class="dashicons dashicons-visibility"></span></a>
+                                                <span class="woolentor-demo-template-name">{{ item.title }}</span>
+                                            </span>
+                                        </label>
+                                        <#
+                                    }
+                                });
+                                
+                            #>
+                        </div>
+                    <# } ); #>
+
+
+                    <# _.each( data.templatelist, function( itemgroup, groupkey ) { #>
+                        <div class="woolentor-template-edit-demo-design-show woolentor-template-edit-demo-design-slider woolentor-elementor-temp demo-{{groupkey}}">
+                            <#
+                                _.each( itemgroup, function( item, itemkey ) {
+                                    var protmp = item.isPro === 1 ? 'tmp-pro' : '';
+
+                                    if( item.builder[0] === "elementor"){
+                                        #>
+                                        <label class="woolentor-template-edit-demo-plan woolentor-{{ protmp }}" for="woolentor-template-edit-demo-plan-{{groupkey}}-{{item.id}}">
+                                            <# if( item.isPro !== 1 ){ #>
+                                            <input type="radio" data-builder="elementor" name="woolentor-template-edit-demo-plan" id="woolentor-template-edit-demo-plan-{{groupkey}}-{{item.id}}" value="{{item.id}}" data-title="{{ item.title }}" />
+                                            <# } #>
+                                            <span class="woolentor-template-edit-demo-content">
+                                                <span class="woolentor-template-edit-demo-image">
+                                                    <img src="{{item.fullimage || item.thumbnail}}" alt="{{ item.title }}">
+                                                </span>
+                                                <span class="woolentor-template-edit-demo-name">{{data.heading.sampledata.elementor}}</span>
+                                                <# if( item.isPro === 1 ){ #>
+                                                <span class="woolentor-template-edit-demo-name tmp-pro">{{data.heading.sampledata.pro}}</span>
+                                                <# } #>
+                                                <a class="woolentor-template-edit-demo-eye thickbox" href="{{ item.fullimage || item.thumbnail }}?TB_iframe=true&width=772&height=577"><span class="dashicons dashicons-visibility"></span></a>
+                                                <span class="woolentor-demo-template-name">{{ item.title }}</span>
+                                            </span>
+                                        </label>
+                                        <#
+                                    }
                                 });
                                 
                             #>
@@ -99,14 +168,14 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             <div class="woolentor-template-edit-footer">
 
                 <div class="woolentor-template-button-group">
-                    <div class="woolentor-template-button-item">
-                        <button class="woolentor-tmp-elementor">{{{ data.heading.buttons.elementor.label }}}</button>
+                    <div class="woolentor-template-button-item woolentor-editor-elementor {{ data.haselementor === 'yes' ? 'button-show' : '' }}">
+                        <button class="woolentor-tmp-elementor">{{ data.heading.buttons.elementor.label }}</button>
                     </div>
-                    <!-- <div class="woolentor-template-button-item">
-                        <button class="woolentor-tmp-gutenberg">//{{{ data.heading.buttons.gutenberg.label }}}</button>
-                    </div> -->
+                    <div class="woolentor-template-button-item woolentor-editor-gutenberg {{ data.haselementor === 'no' ? 'button-show' : '' }}">
+                        <button class="woolentor-tmp-gutenberg">{{ data.heading.buttons.gutenberg.label }}</button>
+                    </div>
                     <div class="woolentor-template-button-item">
-                        <button class="woolentor-tmp-save button button-primary disabled" disabled="disabled">{{{ data.heading.buttons.save.label }}}</button>
+                        <button class="woolentor-tmp-save button button-primary disabled" disabled="disabled">{{ data.heading.buttons.save.label }}</button>
                     </div>
                 </div>
 

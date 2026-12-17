@@ -1,0 +1,4186 @@
+/**
+ * Pack Widgets — Base Stylesheet (legacy, combined)
+ *
+ * Loaded only through the legacy `wl-pack-base` handle, which older ShopLentor Pro versions use.
+ * Current widgets load base/core.css and base/{widget}.css instead. Do not delete this file, and
+ * copy every change made in base/ here too.
+ *
+ * @package WooLentor
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Slider navigation (arrows + dots)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-pack-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #111;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+[data-wl-pack] .wl-pack-nav:hover {
+    background: var(--wl-pack-primary);
+    color: #fff;
+    border-color: var(--wl-pack-primary);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-50%) scale(1.06);
+}
+
+[data-wl-pack] .wl-pack-nav-prev {
+    left: 16px;
+}
+
+[data-wl-pack] .wl-pack-nav-next {
+    right: 16px;
+}
+
+[data-wl-pack] .wl-pack-nav svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-pack-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex !important;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+[data-wl-pack] .wl-pack-dots li button {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+[data-wl-pack] .wl-pack-dots li.slick-active button {
+    background: #fff;
+    transform: scale(1.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Store Highlights structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-sh-list {
+    --wl-sh-cols: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--wl-sh-cols, 4), minmax(0, 1fr));
+    gap: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-sh-item {
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-sh-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--wl-pack-primary);
+}
+
+/* Sized in em so one icon-size control drives both icon fonts and inline SVG. */
+[data-wl-pack] .wl-sh-icon svg {
+    display: block;
+    width: 1.375em;
+    height: 1.375em;
+    fill: currentColor;
+}
+
+[data-wl-pack] .wl-sh-label,
+[data-wl-pack] .wl-sh-text,
+[data-wl-pack] .wl-sh-title,
+[data-wl-pack] .wl-sh-sub {
+    display: block;
+}
+
+/* — Responsive column defaults. Elementor's Columns control overrides these. */
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-sh-list {
+        --wl-sh-cols: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-sh-list {
+        --wl-sh-cols: 1;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Offer Banner structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-ob-grid {
+    --wl-ob-cols: 2;
+    display: grid;
+    grid-template-columns: var(--wl-ob-template, repeat(var(--wl-ob-cols, 2), minmax(0, 1fr)));
+    gap: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-ob-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 100%;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    isolation: isolate;
+}
+
+[data-wl-pack] .wl-ob-card::after {
+    content: "";
+    grid-area: 1 / 1;
+    padding-top: var(--wl-ob-ratio, 0);
+    pointer-events: none;
+}
+
+[data-wl-pack] .wl-ob-media {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-ob-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-wl-pack] .wl-ob-card:hover .wl-ob-img {
+    transform: scale(var(--wl-ob-img-zoom, 1));
+}
+
+[data-wl-pack] .wl-ob-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+[data-wl-pack] .wl-ob-body {
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: var(--wl-ob-body-align, flex-start);
+    justify-content: var(--wl-ob-body-justify, flex-end);
+}
+
+[data-wl-pack] .wl-ob-eyebrow,
+[data-wl-pack] .wl-ob-title,
+[data-wl-pack] .wl-ob-sub,
+[data-wl-pack] .wl-ob-note {
+    display: block;
+    margin: 0;
+}
+
+[data-wl-pack] .wl-ob-eyebrow {
+    width: max-content;
+    max-width: 100%;
+}
+
+[data-wl-pack] .wl-ob-cta {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+[data-wl-pack] .wl-ob-cta svg {
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-wl-pack] .wl-ob-card:hover .wl-ob-cta svg {
+    transform: translateX(3px);
+}
+
+[data-wl-pack] .wl-ob-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-wl-pack] .wl-ob-feature {
+    display: flex;
+    align-items: flex-start;
+}
+
+[data-wl-pack] .wl-ob-feature svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-ob-badge {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-ob-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* — Responsive column defaults. Elementor's Columns control overrides these. */
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-ob-grid {
+        --wl-ob-cols: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-ob-grid {
+        --wl-ob-cols: 1;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Campaign Banner structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-cb-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--wl-pack-space-gap);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+[data-wl-pack] .wl-cb-inner--split {
+    align-items: stretch;
+}
+
+/* Editorial v3 stacks a header row over its own split, so the outer box is a
+   column and the split lives one level down. */
+[data-wl-pack] .wl-cb-inner--stack {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+[data-wl-pack] .wl-cb-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-cb-media-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+[data-wl-pack] .wl-cb-rule {
+    display: block;
+    width: 100%;
+    height: 1px;
+}
+
+[data-wl-pack] .wl-cb-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--wl-pack-space-gap);
+    width: 100%;
+}
+
+
+
+[data-wl-pack] .wl-cb-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: var(--wl-cb-body-align, flex-start);
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-cb-media {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-cb-inner--overlay .wl-cb-media {
+    position: absolute;
+    inset: 0;
+}
+
+[data-wl-pack] .wl-cb-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+[data-wl-pack] .wl-cb-media-track,
+[data-wl-pack] .wl-cb-media-track .slick-list,
+[data-wl-pack] .wl-cb-media-track .slick-track,
+[data-wl-pack] .wl-cb-media-slide {
+    height: 100%;
+}
+
+[data-wl-pack] .wl-cb-media-track:not(.slick-initialized) .wl-cb-media-slide {
+    position: absolute;
+    inset: 0;
+}
+
+[data-wl-pack] .wl-cb-media-track:not(.slick-initialized) .wl-cb-media-slide:first-child {
+    position: relative;
+}
+
+/* The badge sits inside its slide, so it changes with the photograph without any
+   JavaScript — the reference does the same swap from script, keyed off data attributes. */
+[data-wl-pack] .wl-cb-media-slide {
+    position: relative;
+}
+
+[data-wl-pack] .wl-cb-media-tag {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-wl-pack] .wl-cb-media-tag-label {
+    display: inline-flex;
+    align-items: center;
+}
+
+[data-wl-pack] .wl-cb-media-tag-dot {
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+[data-wl-pack] .wl-cb-media-tag-title,
+[data-wl-pack] .wl-cb-media-tag-meta {
+    display: block;
+}
+
+[data-wl-pack] .wl-cb-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+}
+
+[data-wl-pack] .wl-cb-headline,
+[data-wl-pack] .wl-cb-desc,
+[data-wl-pack] .wl-cb-note {
+    margin: 0;
+}
+
+/* A tight block inside a loosely-spaced body: the prompt, the action and the fine
+   print belong together, so the section's own gap must not push them apart. */
+[data-wl-pack] .wl-cb-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: var(--wl-cb-body-align, flex-start);
+    gap: var(--wl-cb-cta-gap, 14px);
+    width: 100%;
+}
+
+[data-wl-pack] .wl-cb-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--wl-cb-actions-gap, 14px);
+}
+
+[data-wl-pack] .wl-cb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wl-cb-btn-gap, 8px);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+[data-wl-pack] .wl-cb-btn svg {
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-wl-pack] .wl-cb-btn:hover svg {
+    transform: translateX(3px);
+}
+
+[data-wl-pack] .wl-cb-figure {
+    display: flex;
+    align-items: flex-start;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-cb-figure-value,
+[data-wl-pack] .wl-cb-figure-suffix {
+    display: block;
+}
+
+[data-wl-pack] .wl-cb-coupon {
+    display: inline-block;
+    width: max-content;
+    max-width: 100%;
+}
+
+/* Floating product cards — a scrolling row, not a carousel, so no JavaScript. */
+[data-wl-pack] .wl-cb-cards {
+    position: absolute;
+    z-index: 3;
+}
+
+[data-wl-pack] .wl-cb-cards-label {
+    display: block;
+}
+
+[data-wl-pack] .wl-cb-cards-track {
+    position: relative;
+}
+
+[data-wl-pack] .wl-cb-cards-track:not(.slick-initialized) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--wl-cb-cards-view, 3) - 1) * var(--wl-cb-cards-gap, 10px)) / var(--wl-cb-cards-view, 3));
+    gap: var(--wl-cb-cards-gap, 10px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-cb-cards-track:not(.slick-initialized) {
+        --wl-cb-cards-view: var(--wl-cb-cards-view-tablet, 2);
+    }
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-cb-cards-track:not(.slick-initialized) {
+        --wl-cb-cards-view: var(--wl-cb-cards-view-mobile, 1);
+    }
+}
+
+[data-wl-pack] .wl-cb-cards-track:not(.slick-initialized)::-webkit-scrollbar {
+    display: none;
+}
+
+[data-wl-pack] .wl-cb-card {
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Slick has no gap, so the gutter is padding on the slide pulled back off the list. */
+[data-wl-pack] .wl-cb-cards-track.slick-initialized .slick-list {
+    margin: 0 calc(var(--wl-cb-cards-gap, 10px) / -2);
+}
+
+[data-wl-pack] .wl-cb-cards-track.slick-initialized .slick-slide {
+    height: auto;
+    padding: 0 calc(var(--wl-cb-cards-gap, 10px) / 2);
+}
+
+[data-wl-pack] .wl-cb-card-slide {
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-cb-card-img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-cb-card-info {
+    display: block;
+}
+
+[data-wl-pack] .wl-cb-card-badge,
+[data-wl-pack] .wl-cb-card-name {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+}
+
+[data-wl-pack] .wl-cb-card-name {
+    width: auto;
+}
+
+[data-wl-pack] .wl-cb-card-prices {
+    display: flex;
+    align-items: baseline;
+}
+
+[data-wl-pack] .wl-cb-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-cb-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+[data-wl-pack] .wl-cb-stat+.wl-cb-stat {
+    border-left: 1px solid currentColor;
+}
+
+/* Stacked on phones */
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-cb-inner {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Countdown
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-pack-countdown {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-pack-countdown-gap, 12px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pack-countdown-unit {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+[data-wl-pack] .wl-pack-countdown-num {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-pack-countdown-label {
+    display: block;
+}
+
+[data-wl-pack] .wl-pack-countdown-lead {
+    flex-shrink: 0;
+    line-height: 1.2;
+}
+
+[data-wl-pack] .wl-pack-countdown-sep {
+    line-height: 1;
+    align-self: var(--wl-pack-countdown-sep-align, center);
+}
+
+/* — Expiry states, applied by WLPackCountdown when the deadline passes. */
+[data-wl-pack] .wl-pack-countdown--done {
+    display: none;
+}
+
+[data-wl-pack] .wl-pack-countdown--expired {
+    display: block;
+}
+
+[data-wl-pack].wl-pack-hidden {
+    display: none;
+}
+
+
+[data-wl-pack] .wl-pack-marquee {
+    --wl-pack-marquee-duration: 30s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-pack-marquee-track {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    will-change: transform;
+    animation: wl-pack-marquee-scroll var(--wl-pack-marquee-duration) linear infinite;
+}
+
+[data-wl-pack] .wl-pack-marquee--right .wl-pack-marquee-track {
+    animation-direction: reverse;
+}
+
+[data-wl-pack] .wl-pack-marquee--pausable:hover .wl-pack-marquee-track {
+    animation-play-state: paused;
+}
+
+/* Inside a marquee the list is a row, not the shared grid. */
+[data-wl-pack] .wl-pack-marquee-set {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+[data-wl-pack] .wl-pack-marquee-item {
+    display: inline-flex;
+    align-items: center;
+}
+
+[data-wl-pack] .wl-pack-marquee-sep {
+    flex-shrink: 0;
+    color: var(--wl-pack-text-muted);
+}
+
+[data-wl-pack] .wl-pack-marquee-sep--dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+[data-wl-pack] .wl-pack-marquee-sep--dash {
+    width: 14px;
+    height: 1px;
+    background: currentColor;
+}
+
+[data-wl-pack] .wl-pack-marquee-sep--slash::before {
+    content: '/';
+    font-size: var(--wl-pack-text-sm);
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-pack-marquee-sep--star::before {
+    content: '\2726';
+    font-size: var(--wl-pack-text-sm);
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-pack-marquee-sep--diamond::before {
+    content: '\25C6';
+    font-size: var(--wl-pack-text-xs);
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-pack-marquee--faded {
+    --wl-pack-marquee-fade: 6%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #fff var(--wl-pack-marquee-fade), #fff calc(100% - var(--wl-pack-marquee-fade)), transparent);
+    mask-image: linear-gradient(to right, transparent, #fff var(--wl-pack-marquee-fade), #fff calc(100% - var(--wl-pack-marquee-fade)), transparent);
+}
+
+@keyframes wl-pack-marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Stop the scroll and lay the single accessible copy out statically instead. */
+@media (prefers-reduced-motion: reduce) {
+    [data-wl-pack] .wl-pack-marquee {
+        overflow: visible;
+    }
+
+    [data-wl-pack] .wl-pack-marquee::before,
+    [data-wl-pack] .wl-pack-marquee::after {
+        display: none;
+    }
+
+    [data-wl-pack] .wl-pack-marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        white-space: normal;
+    }
+
+    [data-wl-pack] .wl-pack-marquee-set[aria-hidden="true"] {
+        display: none;
+    }
+
+    [data-wl-pack] .wl-pack-marquee-set {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 10px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Shop by Category structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-sbc,
+[data-wl-pack] .wl-sbc *,
+[data-wl-pack] .wl-sbc *::before,
+[data-wl-pack] .wl-sbc *::after {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-sbc-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--wl-sbc-cols, 4), minmax(0, 1fr));
+    gap: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-sbc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sbc-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sbc-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-sbc-name,
+[data-wl-pack] .wl-sbc-count,
+[data-wl-pack] .wl-sbc-sub {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-sbc-icon,
+[data-wl-pack] .wl-sbc-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-sbc-icon svg,
+[data-wl-pack] .wl-sbc-go svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-sbc-viewall {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Common — Product Showcase structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-wl-pack] .wl-ps,
+[data-wl-pack] .wl-ps *,
+[data-wl-pack] .wl-ps *::before,
+[data-wl-pack] .wl-ps *::after {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-ps-tabs {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-ps-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-ps-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--wl-ps-cols, 4), minmax(0, 1fr));
+    gap: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-ps-slider-outer {
+    position: relative;
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-ps-slider-outer {
+        padding: 0;
+    }
+}
+
+[data-wl-pack] .wl-ps .wl-pack-dots {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+[data-wl-pack] .wl-ps .wl-pack-dots li button {
+    background: var(--wl-pack-border);
+}
+
+[data-wl-pack] .wl-ps .wl-pack-dots li.slick-active button {
+    background: var(--wl-pack-primary);
+}
+
+[data-wl-pack] .wl-ps-grid[data-wl-slider="true"] {
+    display: block;
+}
+
+[data-wl-pack] .wl-ps-grid[data-wl-slider="true"] .slick-track {
+    display: flex;
+}
+
+[data-wl-pack] .wl-ps-grid.slick-initialized .wl-ps-slide {
+    height: auto;
+    padding: 0 calc(var(--wl-ps-slide-gap, var(--wl-pack-space-gap, 20px)) / 2);
+}
+
+[data-wl-pack] .wl-ps-grid.slick-initialized .slick-list {
+    margin: 0 calc(var(--wl-ps-slide-gap, var(--wl-pack-space-gap, 20px)) / -2);
+}
+
+/* Cards fill their shell so a shorter one still lines up with its neighbours. */
+[data-wl-pack] .wl-ps-slide .wl-ps-card {
+    height: 100%;
+}
+
+[data-wl-pack] .wl-ps-tagstrip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+[data-wl-pack] .wl-ps-tagtrack {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: wl-ps-tagscroll 22s linear infinite;
+    will-change: transform;
+}
+
+[data-wl-pack] .wl-ps-tag {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@keyframes wl-ps-tagscroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-wl-pack] .wl-ps-tagtrack {
+        animation: none;
+    }
+}
+
+/* An empty tab's message is a grid child, so it has to be told to take the whole row. */
+[data-wl-pack] .wl-ps-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+    color: var(--wl-pack-text-muted);
+}
+
+[data-wl-pack] .wl-ps-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-ps-thumb {
+    position: relative;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-ps-media-link {
+    display: block;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-ps-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-ps-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-ps-img-second {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+[data-wl-pack] .wl-ps-img-second img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-ps-card:hover .wl-ps-img-second {
+    opacity: 1;
+}
+
+[data-wl-pack] .wl-ps-badges {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    pointer-events: none;
+}
+
+/* Badges module output: each badge places itself (top/bottom, left/right) inside the image,
+   so the box covers the whole image instead of being a stack in the corner. */
+[data-wl-pack] .wl-ps-badges.wl-ps-badges--module {
+    inset: 0;
+    display: block;
+}
+
+[data-wl-pack] .wl-ps-badge {
+    display: inline-block;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-ps-iconcol,
+[data-wl-pack] .wl-ps-wishcol {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-ps-iconrow {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 5px;
+}
+
+[data-wl-pack] .wl-ps-iconbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-ps-iconbtn svg {
+    display: block;
+    flex-shrink: 0;
+    margin-right: 0;
+}
+
+[data-wl-pack] .wl-ps-btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+[data-wl-pack] .wl-ps-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-ps-iconbtn a,
+[data-wl-pack] .wl-ps-iconbtn button,
+[data-wl-pack] .wl-ps-iconbtn>div,
+[data-wl-pack] .wl-ps-iconbtn>span:not(.wl-ps-btn-label) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 0;
+    line-height: 1;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-ps-actions {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-ps-cart-wrap {
+    display: inline-flex;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-ps-cart-wrap a.button,
+[data-wl-pack] .wl-ps-cart-wrap a.wl-ps-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-ps-cart-wrap svg {
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-ps-cart-wrap .added_to_cart {
+    display: none;
+}
+
+[data-wl-pack] .wl-ps-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-ps-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-ps-title,
+[data-wl-pack] .wl-ps-meta-line,
+[data-wl-pack] .wl-ps-tagline {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-ps-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-ps-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-ps-rating svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-ps-rating .star.empty {
+    opacity: 0.28;
+}
+
+[data-wl-pack] .wl-ps-mid,
+[data-wl-pack] .wl-ps-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-ps-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-ps-price del {
+    text-decoration: line-through;
+}
+
+[data-wl-pack] .wl-ps-price ins {
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-ps-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-ps-swatch {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-ps-viewall {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+/* Pagination ─────────────────────────────────────────────────────────────────*/
+[data-wl-pack] .wl-ps-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: var(--wl-pack-space-gap);
+}
+
+[data-wl-pack] .wl-ps-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--wl-pack-border);
+    border-radius: var(--wl-pack-radius-sm, 4px);
+    color: var(--wl-pack-text);
+    background: transparent;
+    text-decoration: none;
+    line-height: 1;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+[data-wl-pack] .wl-ps-pagination ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+[data-wl-pack] .wl-ps-pagination li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+[data-wl-pack] .wl-ps-pagination .page-numbers.dots {
+    border-color: transparent;
+}
+
+/* One arrow glyph serves both ends of the pager; the previous link turns it around. */
+[data-wl-pack] .wl-ps-page.prev svg {
+    transform: rotate(180deg);
+}
+
+[data-wl-pack] .wl-ps-loadmore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 32px;
+    border: 1px solid var(--wl-pack-border);
+    border-radius: var(--wl-pack-radius-sm, 4px);
+    background: transparent;
+    color: var(--wl-pack-text);
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+[data-wl-pack] .wl-ps-loadmore.is-done {
+    opacity: 0.55;
+    cursor: default;
+}
+
+[data-wl-pack] .wl-ps-infinite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+}
+
+[data-wl-pack] .wl-ps-spinner {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--wl-pack-border);
+    border-top-color: var(--wl-pack-primary);
+    border-radius: 50%;
+    animation: wl-ps-spin 0.7s linear infinite;
+}
+
+@keyframes wl-ps-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-wl-pack] .wl-ps-spinner {
+        animation-duration: 2.4s;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Modern — Clean white base · Electric blue accent · Sora + Inter
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-wl-pack="modern"] {
+    /* Colors */
+    --wl-pack-primary: #2563EB;
+    --wl-pack-secondary: #080A0F;
+    --wl-pack-accent: #22D3EE;
+    --wl-pack-bg: #FFFFFF;
+    --wl-pack-bg-alt: #F5F7FA;
+    --wl-pack-text: #080A0F;
+    --wl-pack-text-muted: #6B7280;
+    --wl-pack-border: #E5E7EB;
+
+    /* Typography */
+    --wl-pack-font-heading: 'Sora', sans-serif;
+    --wl-pack-font-body: 'Inter', sans-serif;
+    --wl-pack-text-xs: 11px;
+    --wl-pack-text-sm: 13px;
+    --wl-pack-text-base: 16px;
+    --wl-pack-text-lg: 18px;
+    --wl-pack-text-xl: 24px;
+    --wl-pack-text-2xl: 36px;
+    --wl-pack-text-hero: 68px;
+
+    /* Spacing */
+    --wl-pack-space-section: 96px;
+    --wl-pack-space-gap: 24px;
+
+    /* Shape */
+    --wl-pack-radius: 10px;
+    --wl-pack-radius-card: 20px;
+
+    /* Buttons */
+    --wl-pack-btn-bg: #2563EB;
+    --wl-pack-btn-text: #FFFFFF;
+    --wl-pack-btn-radius: 14px;
+    --wl-pack-btn-border: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Luxury — Dark obsidian base · Gold accents · Sora typography
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-wl-pack="luxury"] {
+    /* Colors */
+    --wl-pack-primary: #C9A86A;
+    --wl-pack-secondary: #07080C;
+    --wl-pack-accent: #B8966A;
+    --wl-pack-bg: #F8F6F1;
+    --wl-pack-bg-alt: #07080C;
+    --wl-pack-text: #171717;
+    --wl-pack-text-muted: #8B8175;
+    --wl-pack-border: #E7E2D9;
+
+    /* Typography */
+    --wl-pack-font-heading: 'Sora', sans-serif;
+    --wl-pack-font-body: 'Inter', sans-serif;
+    --wl-pack-text-xs: 11px;
+    --wl-pack-text-sm: 13px;
+    --wl-pack-text-base: 16px;
+    --wl-pack-text-lg: 18px;
+    --wl-pack-text-xl: 24px;
+    --wl-pack-text-2xl: 36px;
+    --wl-pack-text-hero: 72px;
+
+    /* Spacing */
+    --wl-pack-space-section: 120px;
+    --wl-pack-space-gap: 32px;
+
+    /* Shape */
+    --wl-pack-radius: 16px;
+    --wl-pack-radius-card: 24px;
+
+    /* Buttons */
+    --wl-pack-btn-bg: #07080C;
+    --wl-pack-btn-text: #FFFFFF;
+    --wl-pack-btn-radius: 999px;
+    --wl-pack-btn-border: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Editorial — Warm cream base · Clay/terracotta accents · Newsreader serif
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-wl-pack="editorial"] {
+    /* Colors */
+    --wl-pack-primary: #9A6B4F;
+    --wl-pack-secondary: #111111;
+    --wl-pack-accent: #7A523B;
+    --wl-pack-bg: #F7F2EA;
+    --wl-pack-bg-alt: #FFFCF7;
+    --wl-pack-text: #111111;
+    --wl-pack-text-muted: #6F6A64;
+    --wl-pack-border: #E7D8C5;
+
+    /* Typography */
+    --wl-pack-font-heading: 'Newsreader', 'Times New Roman', Georgia, serif;
+    --wl-pack-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --wl-pack-text-xs: 11px;
+    --wl-pack-text-sm: 13px;
+    --wl-pack-text-base: 16px;
+    --wl-pack-text-lg: 18px;
+    --wl-pack-text-xl: 24px;
+    --wl-pack-text-2xl: 40px;
+    --wl-pack-text-hero: 80px;
+
+    /* Spacing */
+    --wl-pack-space-section: 100px;
+    --wl-pack-space-gap: 24px;
+
+    /* Shape */
+    --wl-pack-radius: 4px;
+    --wl-pack-radius-card: 6px;
+
+    /* Buttons */
+    --wl-pack-btn-bg: #111111;
+    --wl-pack-btn-text: #FFFFFF;
+    --wl-pack-btn-radius: 4px;
+    --wl-pack-btn-border: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Magazine — White base · Signal red accent · Barlow Condensed bold type
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-wl-pack="magazine"] {
+    /* Colors */
+    --wl-pack-primary: #EF233C;
+    --wl-pack-secondary: #0F1115;
+    --wl-pack-accent: #FFD60A;
+    --wl-pack-bg: #FFFFFF;
+    --wl-pack-bg-alt: #F8F9FB;
+    --wl-pack-text: #050505;
+    --wl-pack-text-muted: #667085;
+    --wl-pack-border: #D9DEE7;
+
+    /* Typography */
+    --wl-pack-font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --wl-pack-font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --wl-pack-text-xs: 11px;
+    --wl-pack-text-sm: 13px;
+    --wl-pack-text-base: 16px;
+    --wl-pack-text-lg: 18px;
+    --wl-pack-text-xl: 24px;
+    --wl-pack-text-2xl: 36px;
+    --wl-pack-text-hero: 80px;
+
+    /* Spacing */
+    --wl-pack-space-section: 80px;
+    --wl-pack-space-gap: 20px;
+
+    /* Shape */
+    --wl-pack-radius: 8px;
+    --wl-pack-radius-card: 12px;
+
+    /* Buttons */
+    --wl-pack-btn-bg: #EF233C;
+    --wl-pack-btn-text: #FFFFFF;
+    --wl-pack-btn-radius: 6px;
+    --wl-pack-btn-border: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shop the Look
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-stl-stage {
+    position: relative;
+}
+
+[data-wl-pack] .wl-stl-look {
+    display: none;
+}
+
+[data-wl-pack] .wl-stl-look.is-active {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-image {
+    position: relative;
+    aspect-ratio: 1 / var(--wl-stl-ratio, 0.66);
+}
+
+[data-wl-pack] .wl-stl-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* ── Pin ──────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-stl-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+[data-wl-pack] .wl-stl-pin.is-open {
+    z-index: 4;
+}
+
+[data-wl-pack] .wl-stl-pin-btn {
+    --wl-stl-pin-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wl-stl-pin-size);
+    height: var(--wl-stl-pin-size);
+    padding: 0;
+    border: 1.5px solid transparent;
+    background: #FFFFFF;
+    color: #111111;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+[data-wl-pack] .wl-stl-pin-btn:hover {
+    transform: scale(1.08);
+}
+
+[data-wl-pack] .wl-stl-pin-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+[data-wl-pack] .wl-stl-pin-glyph {
+    position: relative;
+    width: 44%;
+    height: 44%;
+}
+
+[data-wl-pack] .wl-stl-pin-glyph::before,
+[data-wl-pack] .wl-stl-pin-glyph::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform 200ms ease;
+}
+
+[data-wl-pack] .wl-stl-pin-glyph::before {
+    width: 100%;
+    height: 1.5px;
+}
+
+[data-wl-pack] .wl-stl-pin-glyph::after {
+    width: 1.5px;
+    height: 100%;
+}
+
+/* Open turns the plus into a close cross — same element, no second glyph. */
+[data-wl-pack] .wl-stl-pin.is-open .wl-stl-pin-glyph::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+[data-wl-pack] .wl-stl-pin.is-open .wl-stl-pin-glyph::after {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+[data-wl-pack] .wl-stl-card[hidden] {
+    display: none;
+}
+
+[data-wl-pack] .wl-stl-card {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 14px);
+    width: 300px;
+    max-width: min(300px, 70vw);
+    transform: translateY(calc(-50% + var(--wl-stl-card-y, 0px)));
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+    text-align: left;
+    cursor: default;
+}
+
+[data-wl-pack] .wl-stl-pin.is-card-left .wl-stl-card,
+[data-wl-pack] .wl-stl-pin.is-flipped .wl-stl-card {
+    left: auto;
+    right: calc(100% + 14px);
+}
+
+@media (max-width: 575px) {
+    [data-wl-pack] .wl-stl-pin .wl-stl-card {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+        border-radius: 12px 12px 0 0;
+        z-index: 9;
+    }
+}
+
+[data-wl-pack] .wl-stl-card-inner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+[data-wl-pack] .wl-stl-card-media {
+    flex: 0 0 auto;
+    width: 84px;
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-media,
+[data-wl-pack] .wl-stl-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+[data-wl-pack] .wl-stl-card-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-stl-brand,
+[data-wl-pack] .wl-stl-title,
+[data-wl-pack] .wl-stl-price {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-stl-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+[data-wl-pack] .wl-stl-rating svg.star {
+    width: 13px;
+    height: 13px;
+}
+
+[data-wl-pack] .wl-stl-cart {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-cart a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+/* ── Dimming, for the packs whose list and image behave as one control ────── */
+
+[data-wl-pack] .wl-stl-pin.is-dim,
+[data-wl-pack] .wl-stl-row.is-dim {
+    opacity: 0.4;
+}
+
+/* ── Shop the Look — header, split, list and switcher ─────────────────────── */
+
+[data-wl-pack] .wl-stl-head {
+    margin-bottom: 40px;
+}
+
+[data-wl-pack] .wl-stl-eyebrow,
+[data-wl-pack] .wl-stl-heading,
+[data-wl-pack] .wl-stl-desc {
+    display: block;
+    margin: 0;
+}
+
+[data-wl-pack] .wl-stl-desc {
+    display: inline-block;
+}
+
+[data-wl-pack] .wl-stl-split {
+    display: grid;
+    grid-template-columns: var(--wl-stl-split, 1.4fr 1fr);
+    gap: var(--wl-stl-split-gap, 48px);
+    align-items: center;
+}
+
+[data-wl-pack] .wl-stl-split>* {
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-stl-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+[data-wl-pack] .wl-stl-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-stl-row-gap, 16px);
+}
+
+[data-wl-pack] .wl-stl-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-stl-row-media {
+    flex: 0 0 auto;
+    width: var(--wl-stl-row-thumb, 60px);
+}
+
+[data-wl-pack] .wl-stl-row-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-stl-row-index,
+[data-wl-pack] .wl-stl-row-name,
+[data-wl-pack] .wl-stl-meta {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-row .wl-stl-price {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+[data-wl-pack] .wl-stl-cta a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+/* ── Switcher ─────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-stl-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wl-stl-switch-gap, 10px);
+}
+
+[data-wl-pack] .wl-stl-switch-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+[data-wl-pack] .wl-stl-switch-thumb {
+    flex: 0 0 auto;
+    width: var(--wl-stl-switch-thumb, 44px);
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-stl-switch-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* ── Compact card ─────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-stl-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* ── Shop the Look — footer bar, card index and flag ──────────────────────── */
+
+[data-wl-pack] .wl-stl-foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-stl-foot .wl-stl-cta {
+    margin-left: auto;
+}
+
+[data-wl-pack] .wl-stl-foot .wl-stl-cta a {
+    width: auto;
+}
+
+[data-wl-pack] .wl-stl-total-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-stl-total ins {
+    text-decoration: none;
+}
+
+/* A badge burnt into a corner of the image, carrying the look's own label. */
+[data-wl-pack] .wl-stl-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+
+[data-wl-pack] .wl-stl-card-index {
+    display: block;
+}
+
+/* ── Shop the Look — panel rows, swatches and the bulk button ─────────────── */
+
+[data-wl-pack] .wl-stl-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+[data-wl-pack] .wl-stl-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-stl-item-gap, 14px);
+}
+
+[data-wl-pack] .wl-stl-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+[data-wl-pack] .wl-stl-item-media {
+    flex: 0 0 auto;
+    width: var(--wl-stl-item-thumb, 56px);
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-item-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-stl-item-name {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-stl-item-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* The bag button is the row's own control, so it keeps the end of the row
+   whatever else the row carries. */
+[data-wl-pack] .wl-stl-item .wl-stl-cart {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+[data-wl-pack] .wl-stl-items .wl-stl-item a.wl-stl-cart-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wl-stl-icon-size, 36px);
+    height: var(--wl-stl-icon-size, 36px);
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    border: none;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-stl-cart-icon svg {
+    display: block;
+}
+
+[data-wl-pack] .wl-stl-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+[data-wl-pack] .wl-stl-swatch {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+[data-wl-pack] .wl-stl-swatch-more {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+[data-wl-pack] .wl-stl-bulk-btn {
+    display: block;
+    width: 100%;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-stl-bulk-btn[disabled] {
+    opacity: 0.6;
+    cursor: default;
+}
+
+[data-wl-pack] .wl-stl-foot-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* ── Shop the Look — the counter switcher and numbered pins ───────────────── */
+
+[data-wl-pack] .wl-stl-topbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-stl-counter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+[data-wl-pack] .wl-stl-counter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+[data-wl-pack] .wl-stl-pin-num {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-stl-item-right {
+    flex: 0 0 auto;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+/* The numeral burnt into the thumbnail rather than leading the row. */
+[data-wl-pack] .wl-stl-item-media {
+    position: relative;
+}
+
+[data-wl-pack] .wl-stl-item-media .wl-stl-item-num {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+[data-wl-pack] .wl-stl-switch-num {
+    display: none;
+}
+
+/* The caption line the three room studies carry under their badge. */
+[data-wl-pack] .wl-stl-caption {
+    position: absolute;
+    z-index: 3;
+}
+
+[data-wl-pack] .wl-stl-cart .added_to_cart {
+    display: block;
+    margin-top: 8px;
+}
+
+/* ── Shop the Look — "it went in" feedback ────────────────────────────────── */
+[data-wl-pack] .wl-stl-cart-icon .wl-stl-icon-bag,
+[data-wl-pack] .wl-stl-cart-icon .wl-stl-icon-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-stl-cart-icon .wl-stl-icon-check,
+[data-wl-pack] .wl-stl-cart-icon.added .wl-stl-icon-bag {
+    display: none;
+}
+
+[data-wl-pack] .wl-stl-cart-icon.added .wl-stl-icon-check {
+    display: flex;
+}
+
+[data-wl-pack] .wl-stl-bulk-btn.is-loading {
+    opacity: 0.75;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Product Bundle
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-pb {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-pb *,
+[data-wl-pack] .wl-pb *::before,
+[data-wl-pack] .wl-pb *::after {
+    box-sizing: inherit;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pb-heading {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-pb-desc {
+    display: inline-block;
+    margin: 0;
+}
+
+[data-wl-pack] .wl-pb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+/* ── Layout ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-grid {
+    display: grid;
+    grid-template-columns: var(--wl-pb-cols, repeat(3, 1fr));
+    gap: var(--wl-pb-gap, 24px);
+}
+
+[data-wl-pack] .wl-pb-split {
+    display: grid;
+    grid-template-columns: var(--wl-pb-split, 1fr 1fr);
+    gap: var(--wl-pb-split-gap, 48px);
+    align-items: center;
+}
+
+[data-wl-pack] .wl-pb-grid>*,
+[data-wl-pack] .wl-pb-split>* {
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-pb-grid {
+        grid-template-columns: var(--wl-pb-cols-md, 1fr 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+
+    [data-wl-pack] .wl-pb-grid,
+    [data-wl-pack] .wl-pb-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+[data-wl-pack] .wl-pb-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+[data-wl-pack] .wl-pb-stage>.wl-pb-bundle {
+    display: none;
+}
+
+[data-wl-pack] .wl-pb-stage>.wl-pb-bundle.is-active {
+    display: block;
+}
+
+/* ── Image ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-image {
+    position: relative;
+    aspect-ratio: 1 / var(--wl-pb-ratio, 0.75);
+}
+
+[data-wl-pack] .wl-pb-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+[data-wl-pack] .wl-pb-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+[data-wl-pack] .wl-pb-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+[data-wl-pack] .wl-pb-caption {
+    position: absolute;
+    z-index: 2;
+}
+
+/* ── Thumbnail strip ──────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-thumbstrip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wl-pb-thumbstrip-gap, 10px);
+}
+
+[data-wl-pack] .wl-pb-thumb {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-pb-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-pb-plus {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* ── Item list ────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-pb-row-gap, 0px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+[data-wl-pack] .wl-pb-item {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-pb-item-gap, 12px);
+}
+
+[data-wl-pack] .wl-pb-item-media {
+    flex: 0 0 auto;
+    width: var(--wl-pb-thumb-size, 44px);
+    height: var(--wl-pb-thumb-size, 44px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-pb-item-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-pb-item-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-pb-item-name,
+[data-wl-pack] .wl-pb-item-meta {
+    display: block;
+}
+
+[data-wl-pack] .wl-pb-item-price,
+[data-wl-pack] .wl-pb-item-badge {
+    flex: 0 0 auto;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-pb-item-was {
+    text-decoration: line-through;
+}
+
+/* ── Toggle (V2) ──────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-item.is-toggle {
+    cursor: pointer;
+    user-select: none;
+}
+
+[data-wl-pack] .wl-pb-item.is-locked {
+    cursor: default;
+}
+
+[data-wl-pack] .wl-pb-item.is-off {
+    opacity: 0.45;
+}
+
+[data-wl-pack] .wl-pb-check {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wl-pb-check-size, 20px);
+    height: var(--wl-pb-check-size, 20px);
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-pb-check svg {
+    width: 62%;
+    height: 62%;
+}
+
+[data-wl-pack] .wl-pb-item.is-off .wl-pb-check svg {
+    visibility: hidden;
+}
+
+[data-wl-pack] .wl-pb-item.is-toggle:focus-visible,
+[data-wl-pack] .wl-pb-check:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ── Selection bar ────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-selectbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pb-selectbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-pb-selectbar-actions button {
+    cursor: pointer;
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+}
+
+/* ── Free-gift progress ───────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-gift-track {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: var(--wl-pb-gift-height, 6px);
+}
+
+[data-wl-pack] .wl-pb-gift-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width 260ms ease;
+}
+
+/* ── Total ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-total {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pb-was {
+    text-decoration: line-through;
+}
+
+[data-wl-pack] .wl-pb-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+/* ── CTA ──────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    border: 0;
+    transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+[data-wl-pack] .wl-pb-cta[disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+[data-wl-pack] .wl-pb-cta.is-loading {
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+/* ── Switcher — four modes, one structure ─────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-switch {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-pb-switch-gap, 10px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-pb-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-pb-switch--thumbs .wl-pb-switch-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+[data-wl-pack] .wl-pb-switch-thumb {
+    display: block;
+    width: var(--wl-pb-switch-thumb, 72px);
+    height: var(--wl-pb-switch-thumb, 72px);
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-pb-switch--counter,
+[data-wl-pack] .wl-pb-switch--arrows {
+    justify-content: flex-end;
+}
+
+[data-wl-pack] .wl-pb-switch-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wl-pb-arrow-size, 40px);
+    height: var(--wl-pb-arrow-size, 40px);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-pb-switch-arrow[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+[data-wl-pack] .wl-pb-switch-btn:focus-visible,
+[data-wl-pack] .wl-pb-switch-arrow:focus-visible,
+[data-wl-pack] .wl-pb-selectbar-actions button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ── Ribbon and small labels ──────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-pb-tag,
+[data-wl-pack] .wl-pb-flag,
+[data-wl-pack] .wl-pb-ribbon,
+[data-wl-pack] .wl-pb-save {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-pb-body>.wl-pb-tag,
+[data-wl-pack] .wl-pb-body>.wl-pb-ribbon,
+[data-wl-pack] .wl-pb-body>.wl-pb-save,
+[data-wl-pack] .wl-pb-summary>.wl-pb-tag,
+[data-wl-pack] .wl-pb-summary>.wl-pb-ribbon,
+[data-wl-pack] .wl-pb-summary>.wl-pb-save,
+[data-wl-pack] .wl-pb-visual>.wl-pb-tag,
+[data-wl-pack] .wl-pb-visual>.wl-pb-save {
+    align-self: flex-start;
+}
+
+[data-wl-pack] .wl-pb .added_to_cart {
+    display: block;
+    margin-top: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Social Proof
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-sp {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-sp *,
+[data-wl-pack] .wl-sp *::before,
+[data-wl-pack] .wl-sp *::after {
+    box-sizing: inherit;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-sp-heading {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-sp-desc {
+    display: inline-block;
+    margin: 0;
+}
+
+/* ── Stars ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wl-sp-star-gap, 2px);
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-sp-star {
+    width: var(--wl-sp-star-size, 15px);
+    height: var(--wl-sp-star-size, 15px);
+    flex: 0 0 auto;
+}
+
+/* A hollow star still has to read as a star, so it keeps its outline and only loses its fill. */
+[data-wl-pack] .wl-sp-star:not(.is-on) {
+    opacity: var(--wl-sp-star-off-opacity, 0.35);
+}
+
+/* ── Aggregate line ───────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-sp-summary-gap, 10px);
+    flex-wrap: wrap;
+}
+
+/* ── Histogram ────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-sp-bar-gap, 6px);
+}
+
+[data-wl-pack] .wl-sp-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+[data-wl-pack] .wl-sp-bar {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--wl-sp-bar-height, 6px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-bar-fill {
+    display: block;
+    height: 100%;
+}
+
+[data-wl-pack] .wl-sp-bar-star,
+[data-wl-pack] .wl-sp-bar-pct {
+    flex: 0 0 auto;
+    min-width: 2.5ch;
+}
+
+/* ── Trust figures ────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-stats {
+    display: flex;
+    gap: var(--wl-sp-stats-gap, 32px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-sp-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Press strip ──────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-press {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wl-sp-press-gap, 22px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-sp-press-sep {
+    width: 1px;
+    height: 14px;
+}
+
+/* ── Layouts ──────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-wall {
+    display: grid;
+    grid-template-columns: var(--wl-sp-cols, repeat(3, 1fr));
+    gap: var(--wl-sp-gap, 20px);
+}
+
+[data-wl-pack] .wl-sp-split {
+    display: grid;
+    grid-template-columns: var(--wl-sp-split, 1fr 1fr);
+    gap: var(--wl-sp-split-gap, 48px);
+    align-items: start;
+}
+
+[data-wl-pack] .wl-sp-wall>*,
+[data-wl-pack] .wl-sp-split>*,
+[data-wl-pack] .wl-sp-col>* {
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-sp-wall {
+        grid-template-columns: var(--wl-sp-cols-md, 1fr 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+
+    [data-wl-pack] .wl-sp-wall,
+    [data-wl-pack] .wl-sp-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── The auto-scrolling wall ──────────────────────────────────────────────── */
+[data-wl-pack] .wl-sp-wall.is-marquee {
+    overflow: hidden;
+    max-height: var(--wl-sp-marquee-height, 620px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+[data-wl-pack] .wl-sp-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-sp-gap, 20px);
+}
+
+[data-wl-pack] .is-marquee .wl-sp-col {
+    animation: wl-sp-scroll var(--wl-sp-marquee-speed, 46s) linear infinite;
+}
+
+[data-wl-pack] .wl-sp-col-copy {
+    display: contents;
+}
+
+[data-wl-pack] .is-marquee .wl-sp-col.is-reverse {
+    animation-direction: reverse;
+}
+
+[data-wl-pack] .wl-sp-wall.is-marquee:hover .wl-sp-col,
+[data-wl-pack] .wl-sp-wall.is-marquee:focus-within .wl-sp-col {
+    animation-play-state: paused;
+}
+
+@keyframes wl-sp-scroll {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+/* Motion is decoration here; the reviews are all in the page either way. */
+@media (prefers-reduced-motion: reduce) {
+    [data-wl-pack] .is-marquee .wl-sp-col {
+        animation: none;
+    }
+
+    [data-wl-pack] .wl-sp-wall.is-marquee {
+        max-height: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* ── The slider — Slick, through the shared WLPackSlider ──────────────────── */
+
+[data-wl-pack] .wl-sp-slider.slick-initialized .slick-track {
+    display: flex;
+    align-items: stretch;
+}
+
+[data-wl-pack] .wl-sp-slider.slick-initialized .wl-sp-slide {
+    height: auto;
+    padding: 0 calc(var(--wl-sp-gap, 20px) / 2);
+}
+
+[data-wl-pack] .wl-sp-slider.slick-initialized .slick-list {
+    margin: 0 calc(var(--wl-sp-gap, 20px) / -2);
+}
+
+/* A shorter review still lines up with its neighbours. */
+[data-wl-pack] .wl-sp-slide>.wl-sp-item {
+    height: 100%;
+}
+
+[data-wl-pack] .wl-sp-slider:not(.slick-initialized) {
+    display: flex;
+    gap: var(--wl-sp-gap, 20px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-slider:not(.slick-initialized)>.wl-sp-slide {
+    flex: 0 0 var(--wl-sp-slide, 360px);
+    max-width: 100%;
+}
+
+[data-wl-pack] .wl-sp-stage:not(.slick-initialized)>.wl-sp-slide {
+    flex-basis: 100%;
+}
+
+/* ── One review ───────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-sp-item-gap, 12px);
+    align-items: flex-start;
+}
+
+[data-wl-pack] .wl-sp-quote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    quotes: none;
+}
+
+[data-wl-pack] .wl-sp-text {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-sp-mark {
+    display: block;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-sp-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-sp-verified .wl-sp-icon {
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
+}
+
+/* ── Byline ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-author {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-sp-author-gap, 10px);
+    width: 100%;
+    margin-top: auto;
+}
+
+[data-wl-pack] .wl-sp-avatar {
+    flex: 0 0 auto;
+    width: var(--wl-sp-avatar-size, 40px);
+    height: var(--wl-sp-avatar-size, 40px);
+    overflow: hidden;
+    border-radius: var(--wl-sp-avatar-radius, 999px);
+}
+
+[data-wl-pack] .wl-sp-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-sp-author-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-sp-name {
+    display: block;
+}
+
+/* Role, badge and date share one line under the name. */
+[data-wl-pack] .wl-sp-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ── Product reference ────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-product {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-sp-product-thumb {
+    flex: 0 0 auto;
+    width: var(--wl-sp-product-thumb, 34px);
+    height: var(--wl-sp-product-thumb, 34px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-product-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-sp-product-price {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-sp-product-price del {
+    opacity: 0.6;
+}
+
+[data-wl-pack] .wl-sp-product-price ins {
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-sp-product-name {
+    min-width: 0;
+    max-width: 26ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ── Slider dots ──────────────────────────────────────────────────────────── */
+[data-wl-pack] .wl-sp-slider .wl-pack-dots {
+    position: static;
+    transform: none;
+    justify-content: center;
+    gap: var(--wl-sp-dot-gap, 8px);
+    margin-top: var(--wl-sp-dot-offset, 28px);
+}
+
+[data-wl-pack] .wl-sp-slider .wl-pack-dots li button {
+    width: var(--wl-sp-dot-size, 8px);
+    height: var(--wl-sp-dot-size, 8px);
+    background: currentColor;
+    opacity: 0.3;
+    transition: opacity 200ms ease, width 300ms ease, border-radius 300ms ease;
+}
+
+[data-wl-pack] .wl-sp-slider .wl-pack-dots li.slick-active button {
+    background: currentColor;
+    opacity: 1;
+    transform: none;
+}
+
+/* ── Closing bar ──────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-foot-aside {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* The faces overlap; each one pulls back over the one before it. */
+[data-wl-pack] .wl-sp-faces {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+[data-wl-pack] .wl-sp-face {
+    display: block;
+    flex: 0 0 auto;
+    width: var(--wl-sp-face-size, 36px);
+    height: var(--wl-sp-face-size, 36px);
+    margin-left: var(--wl-sp-face-overlap, -10px);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-face:first-child {
+    margin-left: 0;
+}
+
+[data-wl-pack] .wl-sp-face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── Picker ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-picker {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-sp-picker-gap, 10px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-sp-picker-btn,
+[data-wl-pack] .wl-sp-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-sp-picker--thumbs .wl-sp-picker-btn,
+[data-wl-pack] .wl-sp-picker--filmstrip .wl-sp-picker-btn {
+    position: relative;
+    flex-direction: column;
+    gap: 6px;
+}
+
+[data-wl-pack] .wl-sp-picker-media {
+    display: block;
+    width: var(--wl-sp-picker-thumb, 56px);
+    height: var(--wl-sp-picker-thumb, 56px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-picker-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-sp-arrow {
+    width: var(--wl-sp-arrow-size, 40px);
+    height: var(--wl-sp-arrow-size, 40px);
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-sp-arrow[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+[data-wl-pack] .wl-sp-picker-btn:focus-visible,
+[data-wl-pack] .wl-sp-arrow:focus-visible,
+[data-wl-pack] .wl-sp-cta:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ── Progress ─────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-progress {
+    position: relative;
+    width: 100%;
+    height: var(--wl-sp-progress-height, 3px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-progress-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width 320ms ease;
+}
+
+/* ── Plate — image with its printed caption underneath ────────────────────── */
+
+[data-wl-pack] .wl-sp-plate {
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-sp-image {
+    position: relative;
+    aspect-ratio: 1 / var(--wl-sp-ratio, 1.25);
+}
+
+[data-wl-pack] .wl-sp-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+[data-wl-pack] .wl-sp-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+[data-wl-pack] .wl-sp-caption {
+    display: block;
+}
+
+/* ── Button ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    border: 0;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-wl-pack] .wl-sp-item>.wl-sp-verified,
+[data-wl-pack] .wl-sp-item>.wl-sp-rating,
+[data-wl-pack] .wl-sp-item>.wl-sp-product,
+[data-wl-pack] .wl-sp-item>.wl-sp-mark {
+    align-self: flex-start;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Blog Posts
+   Mechanics only — grid, aspect ratios, overlays, avatar sizing, the image
+   placeholder. Colour, type, radius and borders live in the pack files under
+   css/blog-posts/, which set the custom properties below.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-bp {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-bp *,
+[data-wl-pack] .wl-bp *::before,
+[data-wl-pack] .wl-bp *::after {
+    box-sizing: inherit;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-bp-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-bp-head-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-bp-heading,
+[data-wl-pack] .wl-bp-desc,
+[data-wl-pack] .wl-bp-title,
+[data-wl-pack] .wl-bp-excerpt {
+    margin: 0;
+}
+
+/* ── Layouts ──────────────────────────────────────────────────────────────── */
+
+/* Grid variants: N equal cards. Lead variants reuse the grid with two tracks — the lead story and
+   the list — which the pack file sets through --wl-bp-cols. */
+[data-wl-pack] .wl-bp-grid {
+    display: grid;
+    grid-template-columns: var(--wl-bp-cols, repeat(3, minmax(0, 1fr)));
+    gap: var(--wl-bp-gap, 28px);
+    align-items: var(--wl-bp-align, stretch);
+}
+
+/* Index variants, and the list beside a lead story: stacked rows. */
+[data-wl-pack] .wl-bp-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-bp-list-gap, 20px);
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-bp-grid>*,
+[data-wl-pack] .wl-bp-list>* {
+    min-width: 0;
+}
+
+/* ── Item ─────────────────────────────────────────────────────────────────── */
+
+/* A card in a grid is a column; a row in a list puts its thumbnail beside its text. */
+[data-wl-pack] .wl-bp-grid>.wl-bp-item {
+    display: flex;
+    flex-direction: column;
+}
+
+[data-wl-pack] .wl-bp-list>.wl-bp-item {
+    display: flex;
+    flex-direction: row;
+    align-items: var(--wl-bp-row-align, center);
+    gap: var(--wl-bp-row-gap, 20px);
+}
+
+[data-wl-pack] .wl-bp-list>.wl-bp-item>.wl-bp-media {
+    flex: 0 0 var(--wl-bp-thumb, 96px);
+    width: var(--wl-bp-thumb, 96px);
+}
+
+[data-wl-pack] .wl-bp-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-bp-body-gap, 10px);
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Labels, pills and links must not stretch across a column body. These target children of
+   .wl-bp-body only, which is always a column — never the row items of a list, where the same
+   reset would top-align everything (the Social Proof lesson). */
+[data-wl-pack] .wl-bp-body>.wl-bp-cat,
+[data-wl-pack] .wl-bp-body>.wl-bp-link,
+[data-wl-pack] .wl-bp-body>.wl-bp-tags,
+[data-wl-pack] .wl-bp-body>.wl-bp-date {
+    align-self: flex-start;
+}
+
+[data-wl-pack] .wl-bp-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ── Media ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-bp-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--wl-bp-ratio, 16 / 10);
+}
+
+[data-wl-pack] .wl-bp-media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+[data-wl-pack] .wl-bp-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* Only when neither a featured image, the fallback image nor the WooCommerce placeholder exists. */
+[data-wl-pack] .wl-bp-img-empty {
+    background: var(--wl-bp-field, rgba(0, 0, 0, 0.06));
+}
+
+[data-wl-pack] .wl-bp-media>.wl-bp-badge,
+[data-wl-pack] .wl-bp-media>.wl-bp-read {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+}
+
+[data-wl-pack] .wl-bp-media>.wl-bp-badge {
+    top: var(--wl-bp-badge-inset, 14px);
+    left: var(--wl-bp-badge-inset, 14px);
+}
+
+[data-wl-pack] .wl-bp-media>.wl-bp-read {
+    top: var(--wl-bp-badge-inset, 14px);
+    right: var(--wl-bp-badge-inset, 14px);
+}
+
+/* ── Small labels ─────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-bp-cat,
+[data-wl-pack] .wl-bp-badge,
+[data-wl-pack] .wl-bp-read,
+[data-wl-pack] .wl-bp-date,
+[data-wl-pack] .wl-bp-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.2;
+}
+
+[data-wl-pack] .wl-bp-meta,
+[data-wl-pack] .wl-bp-byline {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--wl-bp-meta-gap, 8px);
+}
+
+[data-wl-pack] .wl-bp-sep {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+    flex: 0 0 auto;
+}
+
+[data-wl-pack] .wl-bp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+[data-wl-pack] .wl-bp-num {
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-bp-divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.15;
+}
+
+/* ── Author ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-bp-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-bp-avatar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: var(--wl-bp-avatar-size, 32px);
+    height: var(--wl-bp-avatar-size, 32px);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-bp-avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* Sites with avatars switched off get the author's initial instead — never an empty circle. */
+[data-wl-pack] .wl-bp-monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: calc(var(--wl-bp-avatar-size, 32px) * 0.42);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--wl-bp-monogram-color, #fff);
+    background: var(--wl-bp-monogram-bg, currentColor);
+}
+
+/* ── Item foot, links, buttons ────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-bp-item-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+[data-wl-pack] .wl-bp-link,
+[data-wl-pack] .wl-bp-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-wl-pack] .wl-bp-icon {
+    width: 1em;
+    height: 1em;
+    flex: 0 0 auto;
+}
+
+[data-wl-pack] .wl-bp-foot {
+    display: flex;
+    justify-content: center;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-bp-grid {
+        grid-template-columns: var(--wl-bp-cols-md, repeat(2, minmax(0, 1fr)));
+    }
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-bp-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    [data-wl-pack] .wl-bp-list>.wl-bp-item {
+        gap: var(--wl-bp-row-gap-sm, 14px);
+    }
+
+    [data-wl-pack] .wl-bp-list>.wl-bp-item>.wl-bp-media {
+        flex-basis: var(--wl-bp-thumb-sm, 76px);
+        width: var(--wl-bp-thumb-sm, 76px);
+    }
+}
+
+/* ── Pagination and Load More (Pro) ───────────────────────────────────────── */
+
+[data-wl-pack] .wl-bp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+[data-wl-pack] .wl-bp-pager,
+[data-wl-pack] .wl-bp-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: var(--wl-bp-pager-space, 48px);
+}
+
+[data-wl-pack] .wl-bp-pages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+[data-wl-pack] .wl-bp-pages li {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-bp-pager .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--wl-bp-pager-line, rgba(0, 0, 0, 0.14));
+    border-radius: var(--wl-bp-pager-radius, 4px);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-wl-pack] .wl-bp-pager .page-numbers.dots {
+    border-color: transparent;
+}
+
+[data-wl-pack] .wl-bp-pager a.page-numbers:hover,
+[data-wl-pack] .wl-bp-pager a.page-numbers:focus-visible,
+[data-wl-pack] .wl-bp-pager .page-numbers.current {
+    border-color: var(--wl-bp-accent, #111111);
+    background-color: var(--wl-bp-accent, #111111);
+    color: var(--wl-bp-accent-ink, #FFFFFF);
+}
+
+[data-wl-pack] .wl-bp-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 14px 32px;
+    border: 1px solid currentColor;
+    border-radius: var(--wl-bp-pager-radius, 4px);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-wl-pack] .wl-bp-more-btn:hover,
+[data-wl-pack] .wl-bp-more-btn:focus-visible {
+    border-color: var(--wl-bp-accent, #111111);
+    background-color: var(--wl-bp-accent, #111111);
+    color: var(--wl-bp-accent-ink, #FFFFFF);
+}
+
+[data-wl-pack] .wl-bp-more-btn[aria-busy="true"] {
+    cursor: progress;
+    opacity: 0.7;
+}
+
+[data-wl-pack] .wl-bp-more-status {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+[data-wl-pack] .wl-bp-more-status:empty {
+    display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Flash Sale - 2026 — mechanics. Colour, type and radius live in the pack files.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-fs,
+[data-wl-pack] .wl-fs * {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-fs-heading,
+[data-wl-pack] .wl-fs-desc,
+[data-wl-pack] .wl-fs-title {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-fs-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-fs-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--wl-fs-cols, 4), minmax(0, 1fr));
+    gap: var(--wl-fs-gap, 24px);
+}
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-fs-grid {
+        grid-template-columns: repeat(var(--wl-fs-cols-md, 2), minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-fs-grid {
+        grid-template-columns: repeat(var(--wl-fs-cols-sm, 1), minmax(0, 1fr));
+    }
+}
+
+[data-wl-pack] .wl-fs-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-fs-media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--wl-fs-ratio, 1 / 1);
+}
+
+[data-wl-pack] .wl-fs-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+[data-wl-pack] .wl-fs-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease;
+}
+
+[data-wl-pack] .wl-fs-item:hover .wl-fs-img {
+    transform: scale(var(--wl-fs-zoom, 1.05));
+}
+
+[data-wl-pack] .wl-fs-off,
+[data-wl-pack] .wl-fs-tag {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-fs-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-fs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-fs-price {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-fs-price del {
+    order: 2;
+    text-decoration: line-through;
+}
+
+[data-wl-pack] .wl-fs-price ins {
+    order: 1;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-fs-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-fs-rating svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+
+[data-wl-pack] .wl-fs-rating .star.empty {
+    opacity: 0.28;
+}
+
+/* ── Stock ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-fs-stock-bar {
+    overflow: hidden;
+    height: var(--wl-fs-bar-height, 6px);
+}
+
+[data-wl-pack] .wl-fs-stock-fill {
+    height: 100%;
+    border-radius: inherit;
+}
+
+[data-wl-pack] .wl-fs-stock-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 10px;
+}
+
+[data-wl-pack] .wl-fs-stock-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+[data-wl-pack] .wl-fs-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+}
+
+/* ── Actions ──────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-fs-icons {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+[data-wl-pack] .wl-fs-iconbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--wl-fs-icon-size, 36px);
+    height: var(--wl-fs-icon-size, 36px);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-fs-iconbtn svg {
+    display: block;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+[data-wl-pack] .wl-fs-iconbtn a,
+[data-wl-pack] .wl-fs-iconbtn button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 0;
+}
+
+[data-wl-pack] .wl-fs-cart-wrap {
+    display: inline-flex;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-fs-cart-wrap a.button,
+[data-wl-pack] .wl-fs-cart-wrap a.wl-fs-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-fs-cart-wrap .added_to_cart {
+    display: none;
+}
+
+[data-wl-pack] .wl-fs-item a:focus-visible,
+[data-wl-pack] .wl-fs-item button:focus-visible,
+[data-wl-pack] .wl-fs-arrow:focus-visible,
+[data-wl-pack] .wl-fs-cta:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ── Rail ─────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-fs-rail:not(.slick-initialized) {
+    display: flex;
+    gap: var(--wl-fs-gap, 20px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-fs-rail:not(.slick-initialized) .wl-fs-slide {
+    flex: 0 0 calc(100% / var(--wl-fs-shown, 3) - var(--wl-fs-gap, 20px));
+}
+
+[data-wl-pack] .wl-fs-rail.slick-initialized .slick-list {
+    margin: 0 calc(var(--wl-fs-gap, 20px) / -2);
+}
+
+[data-wl-pack] .wl-fs-rail.slick-initialized .slick-track {
+    display: flex;
+    align-items: stretch;
+}
+
+[data-wl-pack] .wl-fs-rail.slick-initialized .wl-fs-slide {
+    height: auto;
+    padding: 0 calc(var(--wl-fs-gap, 20px) / 2);
+}
+
+[data-wl-pack] .wl-fs-rail .wl-fs-slide>.wl-fs-item {
+    height: 100%;
+}
+
+[data-wl-pack] .wl-fs-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-fs-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+[data-wl-pack] .wl-fs-swatch {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+/* ── Plate, split, photograph ─────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-fs-plate {
+    display: grid;
+    grid-template-columns: var(--wl-fs-plate, 1fr 1fr);
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-fs-plate>*,
+[data-wl-pack] .wl-fs-split>* {
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-fs-split {
+    display: grid;
+    grid-template-columns: var(--wl-fs-split, 1fr 2fr);
+    gap: var(--wl-fs-split-gap, 32px);
+    align-items: start;
+}
+
+[data-wl-pack] .wl-fs-photo {
+    position: relative;
+    overflow: hidden;
+    min-height: var(--wl-fs-photo-min, 320px);
+}
+
+[data-wl-pack] .wl-fs-photo-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-fs-nav {
+    display: flex;
+    gap: var(--wl-fs-nav-gap, 10px);
+}
+
+[data-wl-pack] .wl-fs-arrow {
+    width: var(--wl-fs-arrow-size, 44px);
+    height: var(--wl-fs-arrow-size, 44px);
+}
+
+[data-wl-pack] .wl-fs-arrow:disabled {
+    opacity: 0.32;
+    cursor: default;
+}
+
+[data-wl-pack] .wl-fs-arrow .wl-fs-icon {
+    width: var(--wl-fs-arrow-icon, 18px);
+    height: var(--wl-fs-arrow-icon, 18px);
+}
+
+[data-wl-pack] a.wl-fs-item {
+    display: flex;
+    color: inherit;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-fs-panel-head,
+[data-wl-pack] .wl-fs-title,
+[data-wl-pack] .wl-fs-cat,
+[data-wl-pack] .wl-fs-brand {
+    display: block;
+}
+
+[data-wl-pack] .wl-fs-flag {
+    position: absolute;
+    z-index: 2;
+}
+
+@media (max-width: 1024px) {
+
+    [data-wl-pack] .wl-fs-plate,
+    [data-wl-pack] .wl-fs-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   Compare Table - 2026 — mechanics. Colour, type and radius live in the pack files.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-ct,
+[data-wl-pack] .wl-ct * {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-ct {
+    line-height: 1.6;
+}
+
+[data-wl-pack] .wl-ct-heading,
+[data-wl-pack] .wl-ct-desc,
+[data-wl-pack] .wl-ct-name,
+[data-wl-pack] .wl-ct-specs,
+[data-wl-pack] .wl-ct-specs dd {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-ct-sr {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ── Head ─────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-ct-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 30px;
+}
+
+[data-wl-pack] .wl-ct-head-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-ct-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-ct-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+}
+
+/* ── Frame and table ──────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-ct-frame {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+[data-wl-pack] .wl-ct-table {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: transparent;
+}
+
+/* Equal product columns, whatever the length of a name. */
+[data-wl-pack] .wl-ct-table .wl-ct-corner {
+    width: var(--wl-ct-label-w, 22%);
+}
+
+[data-wl-pack] .wl-ct-table th,
+[data-wl-pack] .wl-ct-table td {
+    border: 0;
+    background: transparent;
+    text-align: center;
+    vertical-align: middle;
+}
+
+[data-wl-pack] .wl-ct-table .wl-ct-label {
+    text-align: left;
+}
+
+[data-wl-pack] .wl-ct-table thead th {
+    vertical-align: bottom;
+    font-weight: inherit;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-ct-cards {
+    display: grid;
+    grid-template-columns: repeat(var(--wl-ct-cols, 3), minmax(0, 1fr));
+}
+
+[data-wl-pack] .wl-ct-count-1 { --wl-ct-cols: 1; }
+[data-wl-pack] .wl-ct-count-2 { --wl-ct-cols: 2; }
+[data-wl-pack] .wl-ct-count-3 { --wl-ct-cols: 3; }
+[data-wl-pack] .wl-ct-count-4 { --wl-ct-cols: 4; }
+
+[data-wl-pack] .wl-ct-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-ct-specs .wl-ct-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+[data-wl-pack] .wl-ct-specs .wl-ct-value {
+    text-align: right;
+}
+
+[data-wl-pack] .wl-ct-col .wl-ct-foot {
+    margin-top: auto;
+}
+
+/* ── Product header ───────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-ct-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+[data-wl-pack] .wl-ct-thumb {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    max-width: var(--wl-ct-thumb, 220px);
+    aspect-ratio: 1 / 1;
+}
+
+[data-wl-pack] .wl-ct-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-ct-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-ct-price,
+[data-wl-pack] .wl-ct-value .amount {
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-ct-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0 8px;
+}
+
+[data-wl-pack] .wl-ct-price del {
+    order: 2;
+}
+
+[data-wl-pack] .wl-ct-price ins {
+    order: 1;
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-ct-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-ct-remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 160ms ease;
+}
+
+[data-wl-pack] .wl-ct-remove:hover,
+[data-wl-pack] .wl-ct-remove:focus-visible {
+    opacity: 1;
+}
+
+/* ── Values ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-ct-yes,
+[data-wl-pack] .wl-ct-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--wl-ct-mark, 18px);
+    line-height: 1;
+    vertical-align: middle;
+}
+
+[data-wl-pack] .wl-ct-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+[data-wl-pack] .wl-ct-rating svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+    margin: 0;
+}
+
+[data-wl-pack] .wl-ct-rating-avg {
+    margin-left: 4px;
+}
+
+[data-wl-pack] .wl-ct-rating .star.empty {
+    opacity: 0.28;
+}
+
+[data-wl-pack] .wl-ct-swatches {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+[data-wl-pack] .wl-ct-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+[data-wl-pack] .wl-ct-empty {
+    opacity: 0.45;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-ct-cart-wrap {
+    display: block;
+}
+
+[data-wl-pack] .wl-ct-cart-wrap a.button,
+[data-wl-pack] .wl-ct-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+[data-wl-pack] .wl-ct-cart-wrap .added_to_cart {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ── Split: the copy beside the table ─────────────────────────────────────── */
+
+[data-wl-pack] .wl-ct-split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--wl-ct-split-gap, 64px);
+}
+
+[data-wl-pack] .wl-ct-split .wl-ct-head {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+[data-wl-pack] .wl-ct-split-body {
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-ct-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+}
+
+/* ── Shell for the visitor's list ─────────────────────────────────────────── */
+
+[data-wl-pack] .wl-ct-shell:empty {
+    min-height: 1px;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-ct-count-4 {
+        --wl-ct-cols: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    [data-wl-pack] .wl-ct-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* A fixed table cannot shrink a column below its content, so the table itself is given room
+       and the frame scrolls sideways. */
+    [data-wl-pack] .wl-ct-table {
+        min-width: calc(var(--wl-ct-label-w-sm, 110px) + var(--wl-ct-cols, 3) * var(--wl-ct-col-sm, 140px));
+    }
+
+    [data-wl-pack] .wl-ct-table .wl-ct-corner {
+        width: var(--wl-ct-label-w-sm, 110px);
+    }
+
+    /* The labels stay in view while the products scroll sideways. */
+    [data-wl-pack] .wl-ct-table .wl-ct-label,
+    [data-wl-pack] .wl-ct-table .wl-ct-corner {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: var(--wl-ct-sticky-bg, #FFFFFF);
+    }
+}

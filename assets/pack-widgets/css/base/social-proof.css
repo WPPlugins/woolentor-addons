@@ -1,0 +1,581 @@
+/**
+ * Pack Widgets — Base styles: social-proof
+ *
+ * Registered by Style_Pack_Manager. A page loads core.css plus the base file of each pack widget
+ * on it, never the base rules of widgets it does not use. Copy changes made here to
+ * pack-widgets-base.css, which older ShopLentor Pro versions still load.
+ *
+ * @package WooLentor
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Social Proof
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-wl-pack] .wl-sp {
+    box-sizing: border-box;
+}
+
+[data-wl-pack] .wl-sp *,
+[data-wl-pack] .wl-sp *::before,
+[data-wl-pack] .wl-sp *::after {
+    box-sizing: inherit;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-sp-heading {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-sp-desc {
+    display: inline-block;
+    margin: 0;
+}
+
+/* ── Stars ────────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wl-sp-star-gap, 2px);
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-sp-star {
+    width: var(--wl-sp-star-size, 15px);
+    height: var(--wl-sp-star-size, 15px);
+    flex: 0 0 auto;
+}
+
+/* A hollow star still has to read as a star, so it keeps its outline and only loses its fill. */
+
+[data-wl-pack] .wl-sp-star:not(.is-on) {
+    opacity: var(--wl-sp-star-off-opacity, 0.35);
+}
+
+/* ── Aggregate line ───────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-sp-summary-gap, 10px);
+    flex-wrap: wrap;
+}
+
+/* ── Histogram ────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-sp-bar-gap, 6px);
+}
+
+[data-wl-pack] .wl-sp-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+[data-wl-pack] .wl-sp-bar {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--wl-sp-bar-height, 6px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-bar-fill {
+    display: block;
+    height: 100%;
+}
+
+[data-wl-pack] .wl-sp-bar-star,
+[data-wl-pack] .wl-sp-bar-pct {
+    flex: 0 0 auto;
+    min-width: 2.5ch;
+}
+
+/* ── Trust figures ────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-stats {
+    display: flex;
+    gap: var(--wl-sp-stats-gap, 32px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-sp-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Press strip ──────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-press {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wl-sp-press-gap, 22px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-sp-press-sep {
+    width: 1px;
+    height: 14px;
+}
+
+/* ── Layouts ──────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-wall {
+    display: grid;
+    grid-template-columns: var(--wl-sp-cols, repeat(3, 1fr));
+    gap: var(--wl-sp-gap, 20px);
+}
+
+[data-wl-pack] .wl-sp-split {
+    display: grid;
+    grid-template-columns: var(--wl-sp-split, 1fr 1fr);
+    gap: var(--wl-sp-split-gap, 48px);
+    align-items: start;
+}
+
+[data-wl-pack] .wl-sp-wall>*,
+[data-wl-pack] .wl-sp-split>*,
+[data-wl-pack] .wl-sp-col>* {
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    [data-wl-pack] .wl-sp-wall {
+        grid-template-columns: var(--wl-sp-cols-md, 1fr 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+
+    [data-wl-pack] .wl-sp-wall,
+    [data-wl-pack] .wl-sp-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── The auto-scrolling wall ──────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-wall.is-marquee {
+    overflow: hidden;
+    max-height: var(--wl-sp-marquee-height, 620px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+[data-wl-pack] .wl-sp-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-sp-gap, 20px);
+}
+
+[data-wl-pack] .is-marquee .wl-sp-col {
+    animation: wl-sp-scroll var(--wl-sp-marquee-speed, 46s) linear infinite;
+}
+
+[data-wl-pack] .wl-sp-col-copy {
+    display: contents;
+}
+
+[data-wl-pack] .is-marquee .wl-sp-col.is-reverse {
+    animation-direction: reverse;
+}
+
+[data-wl-pack] .wl-sp-wall.is-marquee:hover .wl-sp-col,
+[data-wl-pack] .wl-sp-wall.is-marquee:focus-within .wl-sp-col {
+    animation-play-state: paused;
+}
+
+@keyframes wl-sp-scroll {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+/* Motion is decoration here; the reviews are all in the page either way. */
+
+@media (prefers-reduced-motion: reduce) {
+    [data-wl-pack] .is-marquee .wl-sp-col {
+        animation: none;
+    }
+
+    [data-wl-pack] .wl-sp-wall.is-marquee {
+        max-height: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* ── The slider — Slick, through the shared WLPackSlider ──────────────────── */
+
+[data-wl-pack] .wl-sp-slider.slick-initialized .slick-track {
+    display: flex;
+    align-items: stretch;
+}
+
+[data-wl-pack] .wl-sp-slider.slick-initialized .wl-sp-slide {
+    height: auto;
+    padding: 0 calc(var(--wl-sp-gap, 20px) / 2);
+}
+
+[data-wl-pack] .wl-sp-slider.slick-initialized .slick-list {
+    margin: 0 calc(var(--wl-sp-gap, 20px) / -2);
+}
+
+/* A shorter review still lines up with its neighbours. */
+
+[data-wl-pack] .wl-sp-slide>.wl-sp-item {
+    height: 100%;
+}
+
+[data-wl-pack] .wl-sp-slider:not(.slick-initialized) {
+    display: flex;
+    gap: var(--wl-sp-gap, 20px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-slider:not(.slick-initialized)>.wl-sp-slide {
+    flex: 0 0 var(--wl-sp-slide, 360px);
+    max-width: 100%;
+}
+
+[data-wl-pack] .wl-sp-stage:not(.slick-initialized)>.wl-sp-slide {
+    flex-basis: 100%;
+}
+
+/* ── One review ───────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-sp-item-gap, 12px);
+    align-items: flex-start;
+}
+
+[data-wl-pack] .wl-sp-quote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    quotes: none;
+}
+
+[data-wl-pack] .wl-sp-text {
+    margin: 0;
+}
+
+[data-wl-pack] .wl-sp-mark {
+    display: block;
+    line-height: 1;
+}
+
+[data-wl-pack] .wl-sp-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-sp-verified .wl-sp-icon {
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
+}
+
+/* ── Byline ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-author {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-sp-author-gap, 10px);
+    width: 100%;
+    margin-top: auto;
+}
+
+[data-wl-pack] .wl-sp-avatar {
+    flex: 0 0 auto;
+    width: var(--wl-sp-avatar-size, 40px);
+    height: var(--wl-sp-avatar-size, 40px);
+    overflow: hidden;
+    border-radius: var(--wl-sp-avatar-radius, 999px);
+}
+
+[data-wl-pack] .wl-sp-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-sp-author-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-sp-name {
+    display: block;
+}
+
+/* Role, badge and date share one line under the name. */
+
+[data-wl-pack] .wl-sp-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ── Product reference ────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-product {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-sp-product-thumb {
+    flex: 0 0 auto;
+    width: var(--wl-sp-product-thumb, 34px);
+    height: var(--wl-sp-product-thumb, 34px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-product-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-sp-product-price {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+[data-wl-pack] .wl-sp-product-price del {
+    opacity: 0.6;
+}
+
+[data-wl-pack] .wl-sp-product-price ins {
+    text-decoration: none;
+}
+
+[data-wl-pack] .wl-sp-product-name {
+    min-width: 0;
+    max-width: 26ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ── Slider dots ──────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-slider .wl-pack-dots {
+    position: static;
+    transform: none;
+    justify-content: center;
+    gap: var(--wl-sp-dot-gap, 8px);
+    margin-top: var(--wl-sp-dot-offset, 28px);
+}
+
+[data-wl-pack] .wl-sp-slider .wl-pack-dots li button {
+    width: var(--wl-sp-dot-size, 8px);
+    height: var(--wl-sp-dot-size, 8px);
+    background: currentColor;
+    opacity: 0.3;
+    transition: opacity 200ms ease, width 300ms ease, border-radius 300ms ease;
+}
+
+[data-wl-pack] .wl-sp-slider .wl-pack-dots li.slick-active button {
+    background: currentColor;
+    opacity: 1;
+    transform: none;
+}
+
+/* ── Closing bar ──────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-foot-aside {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* The faces overlap; each one pulls back over the one before it. */
+
+[data-wl-pack] .wl-sp-faces {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+[data-wl-pack] .wl-sp-face {
+    display: block;
+    flex: 0 0 auto;
+    width: var(--wl-sp-face-size, 36px);
+    height: var(--wl-sp-face-size, 36px);
+    margin-left: var(--wl-sp-face-overlap, -10px);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-face:first-child {
+    margin-left: 0;
+}
+
+[data-wl-pack] .wl-sp-face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── Picker ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-picker {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-sp-picker-gap, 10px);
+    flex-wrap: wrap;
+}
+
+[data-wl-pack] .wl-sp-picker-btn,
+[data-wl-pack] .wl-sp-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+}
+
+[data-wl-pack] .wl-sp-picker--thumbs .wl-sp-picker-btn,
+[data-wl-pack] .wl-sp-picker--filmstrip .wl-sp-picker-btn {
+    position: relative;
+    flex-direction: column;
+    gap: 6px;
+}
+
+[data-wl-pack] .wl-sp-picker-media {
+    display: block;
+    width: var(--wl-sp-picker-thumb, 56px);
+    height: var(--wl-sp-picker-thumb, 56px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-picker-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-wl-pack] .wl-sp-arrow {
+    width: var(--wl-sp-arrow-size, 40px);
+    height: var(--wl-sp-arrow-size, 40px);
+    line-height: 0;
+}
+
+[data-wl-pack] .wl-sp-arrow[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+[data-wl-pack] .wl-sp-picker-btn:focus-visible,
+[data-wl-pack] .wl-sp-arrow:focus-visible,
+[data-wl-pack] .wl-sp-cta:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ── Progress ─────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-progress {
+    position: relative;
+    width: 100%;
+    height: var(--wl-sp-progress-height, 3px);
+    overflow: hidden;
+}
+
+[data-wl-pack] .wl-sp-progress-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width 320ms ease;
+}
+
+/* ── Plate — image with its printed caption underneath ────────────────────── */
+
+[data-wl-pack] .wl-sp-plate {
+    min-width: 0;
+}
+
+[data-wl-pack] .wl-sp-image {
+    position: relative;
+    aspect-ratio: 1 / var(--wl-sp-ratio, 1.25);
+}
+
+[data-wl-pack] .wl-sp-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+[data-wl-pack] .wl-sp-flag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+[data-wl-pack] .wl-sp-caption {
+    display: block;
+}
+
+/* ── Button ───────────────────────────────────────────────────────────────── */
+
+[data-wl-pack] .wl-sp-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    border: 0;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-wl-pack] .wl-sp-item>.wl-sp-verified,
+[data-wl-pack] .wl-sp-item>.wl-sp-rating,
+[data-wl-pack] .wl-sp-item>.wl-sp-product,
+[data-wl-pack] .wl-sp-item>.wl-sp-mark {
+    align-self: flex-start;
+}

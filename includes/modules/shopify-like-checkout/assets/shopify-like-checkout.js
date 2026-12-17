@@ -16,7 +16,7 @@
     // Validate and address fields & go to the next step
     $('.woolentor-checkout__step-footer.woolentor-footer--1').on('click', '.woolentor-checkout__button', function(e){
         e.preventDefault();
-        var step = 'step--shipping';
+        var step = $(this).data('step');
     
         validate_address( step );
 
@@ -60,6 +60,31 @@
             $checkout_box.update_step_class( step );
         }
     });
+
+    // Prepare Form data
+    function serializeFormData(){
+
+        let checkoutForm = $('.woolentor-checkout__section.woolentor-step--info').parents('.woocommerce-checkout');
+        let formSerializeArrayData = checkoutForm.find(':input:visible, [class*="woolentor-"] input[type="hidden"]').serializeArray();
+
+        let allFieldNames = ( function(){
+            let names = [],
+                l = formSerializeArrayData.length - 1;
+            for(; l>=0; l--){
+                names.push( formSerializeArrayData[l].name );
+            }
+            
+            return names;
+        })();
+        
+        $('.woolentor-checkout__section.woolentor-step--info').find('input[type="checkbox"]:not(:checked)').each(function(){
+            if( $.inArray( this.name, allFieldNames ) === -1 ){
+                formSerializeArrayData.push( { name: this.name, value: '' } );
+            }
+        });
+        
+        return formSerializeArrayData;
+    }
     
     // Validate the address fields
     function validate_address( step ){
@@ -74,12 +99,14 @@
             }
         });
 
+        let baseUrl = window.location.origin + window.location.pathname;
+
         $.ajax({
             type : 'POST',
-            url  : woolentor_slc_params.ajax_url,
+            url: baseUrl + '?wl_ajax=validate_1st_step',
             data : {
                 'action': 'validate_1st_step',
-                'fields': $('.woolentor-checkout__section.woolentor-step--info').find(':input').serializeJSON({checkboxUncheckedValue: "0"}),
+                'fields': serializeFormData(), // Instance of "$('.woolentor-checkout__section.woolentor-step--info').find(':input').serialize()"
                 'nonce' : woolentor_slc_params.nonce
             },
             dataType:   'json',
